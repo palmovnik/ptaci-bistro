@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro
 
-Orientační cena celého materiálu je cca **1 945 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35kg barev a metrážové šňůry (při nákupu celých krabiček a 0,75l plechovek cca 2 250 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
+Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35kg barev a metrážové šňůry (při nákupu celých krabiček a 0,75l plechovek cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
 
 ## 1. Dřevo (hobbymarket s přířezem)
 
@@ -42,8 +42,8 @@ Orientační cena celého materiálu je cca **1 945 Kč** při nákupu sypaných
 - [ ] **Tesařská tužka, 3 ks** — *17 Kč*
 - [ ] **Maskovací páska 48 mm** — *69 Kč*  
   Na přilepení šablon a držení kotoučků při barvení.
-- [ ] **Špendlíky nástěnkové** — *45 Kč*  
-  Na propichování šablon 1 : 1 a důlky pro vruty.
+- [ ] **Hřebík 3 × 80 mm (důlčík), 1 ks** — *≈ 2 Kč*  
+  Na důlky skrz šablony 1 : 1 (pevnější než špendlík, důlek je vidět i po 2 vrstvách barvy).
 - [ ] **Venkovní krycí barva Balakryl UNI mat 0,35 kg (nebo tónovaná v míchacím centru), 3 odstíny** — *≈ 3× 135 Kč*  
   Moderní přírodní paleta:
   - **šalvějová zelená** (RAL 6011) — dno A + lišty B, C
@@ -69,7 +69,6 @@ Orientační cena celého materiálu je cca **1 945 Kč** při nákupu sypaných
 - Vrták do kovu **ø4 mm** (na plexi — vrták do dřeva by ho mohl prasknout)
 - Šroubovák **PH2**
 - Nůžky
-- Fixa (na 4 tečky přes šablonu na fólii plexi)
 
 ---
 
@@ -77,8 +76,8 @@ Orientační cena celého materiálu je cca **1 945 Kč** při nákupu sypaných
 
 Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 36).
 
-1. **Sáček 1 · Řezání:** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 × 2000, kulatina ø20 × 1000, 2 brusné houbičky (hrubá + jemná), Šablona D (A4), 3 tesařské tužky, svinovací metr, pokosnice, nástěnkové špendlíky, maskovací páska, 3 odřezky desky.
-2. **Sáček 2 · Šablony a vrtání:** Šablona A (A3), Šablona E (A3), Šablona F (A3). *(Špendlíky, páska a odřezky ze sáčku 1.)*
+1. **Sáček 1 · Řezání:** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 × 2000, kulatina ø20 × 1000, 2 brusné houbičky (hrubá + jemná), Šablona D (A4), 3 tesařské tužky, svinovací metr, pokosnice, hřebík 3 × 80 mm (důlčík), maskovací páska, 3 odřezky desky.
+2. **Sáček 2 · Šablony a vrtání:** Šablona A (A3), Šablona E (A3), Šablona F (A3). *(Hřebík, páska a odřezky ze sáčku 1.)*
 3. **Sáček 3 · Barvy a výstupky:** barvy šalvějová zelená, písková, cihlová, sada 3 štětců, lepidlo Mamut (1 tuba), kolík 8 × 40. *(Páska a odřezky ze sáčku 1.)*
 4. **Sáček 4 · Dno:** vrut 3 × 30 nerez (11×).
 5. **Sáček 5 · Zásobník:** vrut 4,5 × 40 nerez (5×), plexi 240 × 116 (2×), vrut 3 × 16 nerez (9×), Šablona P (A4), Šablona S (A4).

@@ -160,7 +160,7 @@ def icon(name, w=5):
         'scissors': '<circle cx="11" cy="29" r="5" fill="none" stroke="#DA291C" stroke-width="3"/><circle cx="25" cy="31" r="5" fill="none" stroke="#DA291C" stroke-width="3"/><path d="M14 25 L30 5 M22 27 L16 6" stroke="%s" stroke-width="2.6" stroke-linecap="round"/>' % I,
         'mask': '<circle cx="20" cy="20" r="14" fill="#F2E3B3" stroke="%s" stroke-width="2"/><circle cx="20" cy="20" r="7" fill="#fff" stroke="%s" stroke-width="2"/><path d="M33 22 h5 v8 h-9" fill="#F2E3B3" stroke="%s" stroke-width="2"/>' % (I, I, I),
         'marker': '<path d="M9 33 L13 25 L30 8 L34 12 L17 29 Z" fill="#1d2430" stroke="%s" stroke-width="2" stroke-linejoin="round"/><path d="M9 33 L13 25 L17 29 Z" fill="#555"/><path d="M27 11 L31 15" stroke="#fff" stroke-width="2"/>' % I,
-        'nail': '<path d="M14 4 h12 l-2 6 h-8 z" fill="#DA291C" stroke="%s" stroke-width="2" stroke-linejoin="round"/><path d="M11 10 h18 v4 h-18 z" fill="#DA291C" stroke="%s" stroke-width="2"/><path d="M20 14 v20" stroke="%s" stroke-width="2.4"/>' % (I, I, I),
+        'nail': '<path d="M12 5 h16 v3.5 h-16 z" fill="#C3C8CF" stroke="%s" stroke-width="2" stroke-linejoin="round"/><path d="M17.5 8.5 h5 l-0.6 22.5 l-1.9 5.5 l-1.9 -5.5 z" fill="#D5D9DF" stroke="%s" stroke-width="2" stroke-linejoin="round"/>' % (I, I),
         'nail_old': '<path d="M10 6 h20 v4 h-20 z" fill="#C3C8CF" stroke="%s" stroke-width="2"/><path d="M17 10 h6 l-1 20 l-2 6 l-2 -6 z" fill="#D5D9DF" stroke="%s" stroke-width="2" stroke-linejoin="round"/>' % (I, I),
         'string': '<path d="M5 30 C 12 5, 20 38, 26 16 S 35 10, 36 8" fill="none" stroke="#B07A3B" stroke-width="3.2" stroke-linecap="round"/><path d="M5 30 C 12 5, 20 38, 26 16 S 35 10, 36 8" fill="none" stroke="%s" stroke-width="0.8" stroke-dasharray="2 2"/>' % I,
         'paint': '<path d="M8 14 h24 v18 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 Z" fill="#fff" stroke="%s" stroke-width="2"/><path d="M8 14 h24 v7 h-24 Z" fill="#DA291C"/><path d="M8 14 h24" stroke="%s" stroke-width="2"/><path d="M10 14 a10 8 0 0 1 20 0" fill="none" stroke="%s" stroke-width="2"/>' % (I, I, I),
@@ -175,7 +175,15 @@ def icon(name, w=5):
         'clamp': '<path d="M9 6 h22 v6 h-16 v16 h16 v6 h-22 Z" fill="#0A6CC4" stroke="%s" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="12" width="4" height="12" fill="#C3C8CF" stroke="%s" stroke-width="1.6"/><rect x="21" y="24" width="10" height="4" fill="#C3C8CF" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
         'drill': '<path d="M6 12 h20 a4 4 0 0 1 4 4 v2 a4 4 0 0 1 -4 4 h-20 Z" fill="#58AB41" stroke="%s" stroke-width="2"/><path d="M12 22 h7 l2 10 h-9 Z" fill="#3b4250" stroke="%s" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="32" width="13" height="5" rx="1.5" fill="#3b4250" stroke="%s" stroke-width="2"/><path d="M30 17 h8" stroke="%s" stroke-width="2.4"/>' % (I, I, I, I),
         'driver': '<rect x="4" y="15" width="15" height="10" rx="4" fill="#DA291C" stroke="%s" stroke-width="2"/><rect x="19" y="18.5" width="15" height="3" fill="#C3C8CF" stroke="%s" stroke-width="1.4"/><path d="M34 18.5 l3 1.5 l-3 1.5" fill="#C3C8CF" stroke="%s" stroke-width="1.4"/>' % (I, I, I),
-        'bits': '<g stroke="%s" stroke-width="1.4" fill="#C3C8CF"><rect x="7" y="8" width="3" height="26" rx="1"/><rect x="14" y="8" width="4" height="26" rx="1"/><rect x="22" y="8" width="5" height="26" rx="1"/><rect x="31" y="8" width="6" height="26" rx="1"/></g>' % I,
+        'bits': ('<g stroke="%s" stroke-width="1.3" stroke-linejoin="round">'
+                 '<path d="M9 5 L10.6 9 V35 H7.4 V9 Z" fill="#D5D9DF"/><path d="M7.6 13 L10.4 16 M7.6 18 L10.4 21 M7.6 23 L10.4 26" stroke="#5d6877" stroke-width="1"/>'
+                 '<path d="M18.5 4 L20.8 9 V35 H16.2 V9 Z" fill="#D5D9DF"/><path d="M16.5 12 L20.5 16 M16.5 17 L20.5 21 M16.5 22 L20.5 26" stroke="#5d6877" stroke-width="1.1"/>'
+                 '<path d="M30 4 L33.2 9.5 V35 H26.8 V9.5 Z" fill="#D5D9DF"/><path d="M27.2 12 L32.8 16.5 M27.2 17.5 L32.8 22 M27.2 23 L32.8 27.5" stroke="#5d6877" stroke-width="1.2"/>'
+                 '</g>') % I,
+        'bits4': ('<g stroke="%s" stroke-width="1.4" stroke-linejoin="round">'
+                  '<path d="M20 4 L23.5 9.5 V35 H16.5 V9.5 Z" fill="#9ea6b2"/>'
+                  '<path d="M17 12 L23 16.5 M17 17.5 L23 22 M17 23 L23 27.5" stroke="#3b4250" stroke-width="1.3"/>'
+                  '</g>') % I,
         'clock': '<circle cx="20" cy="20" r="14" fill="#fff" stroke="%s" stroke-width="2.4"/><path d="M20 11 V20 L26 24" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (I, I),
         'dad': '<circle cx="20" cy="12" r="6.5" fill="#F7D117" stroke="%s" stroke-width="2"/><path d="M8 36 a12 12 0 0 1 24 0 Z" fill="#0A6CC4" stroke="%s" stroke-width="2"/><path d="M16.5 14.5 q3.5 2.4 7 0" fill="none" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
         'twice': '<path d="M6 28 h28" stroke="%s" stroke-width="2"/><path d="M8 28 v-6 M14 28 v-4 M20 28 v-6 M26 28 v-4 M32 28 v-6" stroke="%s" stroke-width="1.6"/><text x="20" y="15" font-size="11" font-weight="800" text-anchor="middle" font-family="Rubik,sans-serif" fill="%s">2×</text>' % (I, I, I),
@@ -308,9 +316,9 @@ page('''
 # ================================================================== PAGE 2 — NEŽ ZAČNETE
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'tape', 'mitre', 'brush', 'mask'}
-tools = [('mitre', 'Pokosnice'), ('nail', 'Špendlíky'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'),
-         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits', 'Vrtáky do dřeva ø2, ø3, ø8'), ('bits4', 'Vrták do kovu ø4'), ('driver', 'Šroubovák PH2'), ('scissors', 'Nůžky'), ('marker', 'Fixa')]
-_ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i.rstrip('4'), 4), t)
+tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'),
+         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits', 'Vrtáky do dřeva ø2, ø3, ø8'), ('bits4', 'Vrták do kovu ø4'), ('driver', 'Šroubovák PH2'), ('scissors', 'Nůžky')]
+_ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
@@ -326,7 +334,7 @@ HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>
     ('<span class="ltrb">D</span>', 'Písmeno dílu'),
     ('<svg class="ico" viewBox="0 0 60 30" style="width:5cqw"><rect x="4" y="6" width="52" height="18" rx="2" fill="#2F86E8" fill-opacity=".55" stroke="#0B5CAD" stroke-width="2.4" stroke-dasharray="5 3"/></svg>', 'Modré místo – sem díl přijde'),
     ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6), 'S tátou: pila, vrtačka nebo podržet'),
-    (tplchip(['A']), 'Šablona 1 : 1 – přilož a propíchni špendlíkem')])
+    (tplchip(['A']), 'Šablona 1 : 1 – přilož a propíchni hřebíkem')])
 bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(n, 4.4), t, tm) for n, t, tm in bags)
 page('''
 <div class="intro">
@@ -698,8 +706,8 @@ page('''
 </div>''' % (mini, blist))
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(1, 'Řezání', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 × 2000', 'Kulatina ø20 × 1000', '2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Svinovací metr', 'Pokosnice', 'Nástěnkové špendlíky (schovej, budou i dál)', 'Maskovací páska (schovej, bude i dál)', '3 odřezky desky (zbytky po řezání)']),
-          (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Špendlíky, páska a odřezky (ze sáčku 1)']),
+labels = [(1, 'Řezání', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 × 2000', 'Kulatina ø20 × 1000', '2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Svinovací metr', 'Pokosnice', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)', '3 odřezky desky (zbytky po řezání)']),
+          (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík, páska a odřezky (ze sáčku 1)']),
           (3, 'Barvy a výstupky', ['Barva šalvějová, písková, cihlová', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska a odřezky (ze sáčku 1)']),
           (4, 'Dno', ['Vrut 3 × 30, nerez (11×)']),
           (5, 'Zásobník', ['Vrut 4,5 × 40, nerez (5×)', 'Plexi 240 × 116 (2×)', 'Vrut 3 × 16, nerez (9×)', 'Šablona P (A4)', 'Šablona S (A4)']),
@@ -730,7 +738,7 @@ shop = [
                  ('Svinovací metr 3–5 m', '52 Kč', 'Obyčejný, ale jeho vlastní.'),
                  ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
-                 ('Špendlíky nástěnkové', '45 Kč', 'Na propíchnutí šablon a důlky pro vruty – s hlavičkou se drží líp než hřebík.'),
+                 ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (drží se líp než špendlík a důlek je vidět i po 2 vrstvách barvy).'),
                  ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002), cihlová (RAL 8004). Atest EN 71-3 na hračky a styk s potravinami; spotřeba pod 0,1 l na barvu.'),
                  ('Set štětců 25 / 35 / 50 mm', '69 Kč', '')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
@@ -738,7 +746,7 @@ shop = [
     ('Nářadí od táty (není v balení)', [
         ('Ruční pila do pokosnice', '—', ''),
         ('Vrtáky do dřeva ø2, ø3, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu je na plexi – vrták do dřeva by ho mohl prasknout.'),
-        ('Šroubovák PH2, nůžky, fixa', '—', ''),
+        ('Šroubovák PH2, nůžky', '—', ''),
         ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 4,5 × 40 budou dřina.')]),
 ]
 shop_html = ''
@@ -751,7 +759,7 @@ SHOP = '''
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a železářství. Materiál rozděl do 7 sáčků podle štítků na poslední stránce, desky můžou být ve sáčku 1 nebo zvlášť vedle něj. Vrutů je vždy o jeden víc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>≈ 1 945 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 250 Kč)</span></div>
+    <div class="total"><b>≈ 1 900 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 200 Kč)</span></div>
     <p>Desky mu nařežeš na obdélníky (nebo v prodejně). Řezat budou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé jejich.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s

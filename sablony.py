@@ -106,7 +106,7 @@ legend(s, 326, 44, [
     ('corner', 'Rohy šablony přilož|přesně na rohy dna. Přilep páskou.'),
     ('red', 'Červený křížek:|vrták ø3.'),
     ('blue', 'Modrý křížek:|vrták ø8.'),
-    ('note', 'Všechno propíchni špendlíkem|skrz papír do dřeva.'),
+    ('note', 'Všechno propíchni hřebíkem|skrz papír do dřeva.'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -174,7 +174,7 @@ s.part(PX, PY, 240, 116, 'P', 'plexi · použij 2×')
 for x in (9, 231):
     for y in (15, 101): s.hole(PX + x, PY + y, 4, 'green', left=x > 120)
 legend(s, 28, 168, [
-    ('green', 'Zelený křížek: vrták ø4. Šablonu přilep na plexi (fólii nech), středy|propíchni špendlíkem do fólie, šablonu sundej a důlky zvýrazni fixou.'),
+    ('green', 'Zelený křížek: vrták ø4. Šablonu přilep na plexi (fólii nech), středy|ťukni hřebíkem a vrtej rovnou přes šablonu. Pak totéž na druhém plexi.'),
 ])
 s.ruler(170, 182)
 sheets.append(s)
