@@ -252,8 +252,8 @@ SCRE = [q for x in (39, 261) for dd in E_SCREW_D for q in [cyl(Ept(x, dd, 0.02),
 EYES_IN, RINGS_IN = [], []
 for xs, sgn in ((300, 1), (0, -1)):
     p = add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0))
-    EYES_IN.append(cyl(p, (sgn, 0, 0), 1.4, 5, 'metal', n=10))
-    RINGS_IN.append({'t': 'ring', 'pts': [add(p, (sgn * 10, 0, 0))], 'r': 0.85})
+    EYES_IN.append(cyl(p, (sgn, 0, 0), 1.4, 6, 'metal', n=10))
+    RINGS_IN.append({'t': 'ring', 'pts': [add(p, (sgn * 13, 0, 0))], 'r': 0.85})
 fig_eyes = render(bA() + R + G + plexi() + RE + RF + hinges() + pin(m=RD) + eyes27 + SCRE, az=145, el=24,
                   max_w=W2, max_h=H2, pad=8, overlays=ov27)
 
@@ -487,11 +487,14 @@ f_H2 = render(BODY + RE + SCRE + [para(add(AX, X(hx)), (HINGE_L, 0, 0), sc(nE, 1
               overlays=[arrow(add(Fpt(hx + 20, 2), sc(nF, OUTF - 2)), add(Fpt(hx + 20, 2), sc(nF, 2))) for hx in HINGE_X])
 # kolík a očka – se šrouby ve střeše a hlavami vrutů na plexi
 base24 = BODY + RE + SCRE + RF + hinges()
+_H_POST = hinges()
+for _q in _H_POST: _q.post = True
+base24_side = BODY + RE + SCRE + RF + _H_POST
 f_pinD = ('<div class="row2">' +
-          drillfig(render(base24, overlays=[arrow(add(PINPT, sc(nF, 70)), add(PINPT, sc(nF, 5)))],
+          drillfig(render(base24_side, overlays=[arrow(add(PINPT, sc(nF, 70)), add(PINPT, sc(nF, 5)))],
                           extra_pts=[add(PINPT, sc(nF, 80))], az=78, el=14, max_w=26, max_h=H2, pad=10), 'ø8') +
           '<div class="pinbox">' + tapebit(37, 14) + '<small>páska 37 mm od plošky břitu</small></div></div>')
-f_pin = render(base24 + [q.moved(sc(nF, 55)) for q in pin(m=RD, shaft=True)],
+f_pin = render(base24_side + [q.moved(sc(nF, 55)) for q in pin(m=RD, shaft=True)],
                overlays=[arrow(add(PINPT, sc(nF, 46)), add(PINPT, sc(nF, 4))), tag3(add(PINPT, sc(nF, 75)), 'H')], **SIDE)
 f_eyes = render(base24 + pin(m=RD) + eyes27, az=145, el=24, max_w=W2, max_h=H2, pad=8, overlays=ov27,
                 extra_pts=[add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (sg, 0, 0)) for sg in (-60, 360)])
@@ -530,8 +533,8 @@ f_H2s = render(BODY + RE + SCRE + RF + hinges(heads='F') + [q for p in HSE for q
                overlays=[arrow(add(p, sc(nF, 22)), add(p, sc(nF, 2))) for p in HSE])
 
 GHOLE = cyl(add(PINPT, sc(nF, -18.0)), nF, 4, 0.3, 'dark', n=16)        # díra pro kolík v hraně štítu
-fig_32 = render(bA() + R + G + plexi() + plexi_screws() + RE + SE4 + hinges() + [GHOLE] + [q.rotx(AX[1], AX[2], 1.75) for q in RF] + seeds() + EYES_IN,
-                az=35, el=30, max_w=W2, max_h=H2, pad=8, overlays=RINGS_IN + [arrow((150, 140, 300), (150, 120, 190))])
+fig_32 = render(bA() + R + G + plexi() + plexi_screws() + RE + SE4 + hinges() + [GHOLE] + [q.rotx(AX[1], AX[2], 1.75) for q in RF] + seeds() + EYES_IN[:1],
+                az=35, el=30, max_w=W2, max_h=H2, pad=8, overlays=RINGS_IN[:1] + [arrow((150, 140, 300), (150, 120, 190))])
 # 32: šablona S vložená do dna mezi lišty – trojúhelníčky = rohy štítů
 d = D2(-12, -12, 324, 244, 28)
 d.rect(0, 0, 300, 220, '#F4D7A6', INKC, 0.18)
