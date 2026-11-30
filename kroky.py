@@ -146,7 +146,8 @@ SF = studs(RD, 'F')
 _SE = studs(RD, 'E')
 SE10 = [s for s in _SE if min(abs(s.c[0] - 39), abs(s.c[0] - 261)) > 15]
 SE4 = [s for s in _SE if min(abs(s.c[0] - 39), abs(s.c[0] - 261)) <= 15]
-RE = [roofE(RD)] + SE10
+EYE_HOLES = [cyl(add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0)), (sgn, 0, 0), 2.2, 0.45, 'dark', n=14) for xs, sgn in ((300, 1), (0, -1))]
+RE = [roofE(RD)] + SE10 + EYE_HOLES
 RF = [roofF(RD), cyl(add(PINPT, sc(nF, 0.05)), nF, 4, 0.35, 'dark', n=16), cyl(add(PINPT, sc(nF, -18.05)), sc(nF, -1), 4, 0.35, 'dark', n=16)] + SF
 G = [gable(30, YE).recolor(YE, {1: 'wood'}), gable(252, YE).recolor(YE, {0: 'wood'})]   # nenatřená strana dovnitř
 UPG = 90
@@ -250,9 +251,9 @@ fig_25 = render(base24 + [q.moved(sc(nF, 55)) for q in pin(m=RD, shaft=True)],
 eyes27, ov27 = [], []
 for xs, sgn in ((300, 1), (0, -1)):
     p = add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0))
-    eyes27.append(cyl(add(p, (sgn * 22, 0, 0)), (sgn, 0, 0), 1.6, 14, 'metal', n=10))
-    ov27 += [arrow(add(p, (sgn * 20, 0, 0)), add(p, (sgn * 2, 0, 0))), {'t': 'ring', 'pts': [add(p, (sgn * 44, 0, 0))], 'r': 0.85},
-             {'t': 'dot', 'pts': [p], 'col': '#5d6877', 'r': 0.55}]
+    eyes27.append(cyl(add(p, (sgn * 26, 0, 0)), (sgn, 0, 0), 1.6, 14, 'metal', n=10))
+    ov27 += [arrow(add(p, (sgn * 24, 0, 0)), add(p, (sgn * 7, 0, 0))), {'t': 'ring', 'pts': [add(p, (sgn * 48, 0, 0))], 'r': 0.85},
+             {'t': 'dot', 'pts': [p], 'col': '#1d2430', 'r': 0.7}]
 SCRE = [q for x in (39, 261) for dd in E_SCREW_D for q in [cyl(Ept(x, dd, 0.02), nE, 4, 0.4, 'metal', n=18)] + [c.moved(sc(nE, 0.4)) for c in screw(Ept(x, dd, -40), nE, 40, 4)[3:]]]
 EYES_IN, RINGS_IN = [], []
 for xs, sgn in ((300, 1), (0, -1)):
