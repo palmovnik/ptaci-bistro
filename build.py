@@ -226,7 +226,7 @@ def page(body, phase=None, title=None, bagn=None, time=None, cls=''):
     if phase is not None:
         first = phase not in SEEN_PHASE
         SEEN_PHASE.add(phase)
-        openbag = ('<span class="openbag">%s Otevři sáček %s</span>' % (bag(bagn, 1.9), bagn)) if (first and bagn) else ''
+        openbag = ('<span class="openbag">%s Otevři sáček %s!</span>' % (bag(bagn, 2.4), bagn)) if (first and bagn) else ''
         head = ('<header class="ph">%s<div class="pht"><span class="phase">Fáze %s</span><span class="ptitle">%s</span>%s</div>'
                 '<div class="phr">%s<span>%s</span></div></header>'
                 % (bag(bagn, 3.6) if bagn else '', phase, title, openbag, icon('clock', 2.2) if time else '', time or ''))

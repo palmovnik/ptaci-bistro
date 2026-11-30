@@ -245,7 +245,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .subasm small { font-size: 1.05cqw; color: #6b5a1e; text-align: center; line-height: 1.35; }
 .subn { position: absolute; top: .6cqw; left: .7cqw; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 1.2cqw; display: grid; place-items: center; }
 .try { border: .22cqw solid var(--red); border-style: solid; background: #fff; }
-.openbag { display: inline-flex; align-items: center; gap: .4cqw; margin-left: 1cqw; background: #fff; border: .14cqw solid var(--blue); color: var(--blue); border-radius: 2cqw; padding: .2cqw .9cqw .2cqw .4cqw; font-size: 1.1cqw; font-weight: 800; align-self: center; }
+.openbag { display: inline-flex; align-items: center; gap: .55cqw; margin-left: 1.4cqw; background: #F7D117; border: .18cqw solid var(--ink); color: var(--ink); border-radius: .9cqw; padding: .32cqw 1.15cqw .32cqw .55cqw; font-size: 1.45cqw; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; box-shadow: 0 .22cqw 0 rgba(29,36,48,.2); align-self: center; }
 .pf { position: relative; gap: 1.6cqw; }
 .prog { position: relative; flex: 1; height: .5cqw; background: #b9d3ea; border-radius: .3cqw; margin: 1.2cqw 0 0; }
 .prog i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); border-radius: .3cqw; }
