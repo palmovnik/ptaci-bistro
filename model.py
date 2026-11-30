@@ -1,0 +1,154 @@
+"""Geometry of the 'Ptačí bistro' feeder (mm). x = délka, y = hloubka, z = výška."""
+from render3d import *
+from render3d import frustum
+
+P0 = (0, 110, 223)                      # vrchol štítu (x se přičítá)
+uE = (0, -1 / S2, -1 / S2); nE = (0, -1 / S2, 1 / S2)   # pevná střecha E (zadní)
+uF = (0, 1 / S2, -1 / S2);  nF = (0, 1 / S2, 1 / S2)    # víko F (přední)
+AX = add(P0, sc(nF, 18))                 # osa pantů
+STUD_X = [39 + 37 * i for i in range(7)]   # 39 … 261: krajní sloupce nad štíty
+STUD_D = [40, 77]                          # čtvercová mřížka 37 × 37 mm (vruty E v 58 a 95 mm mají ≥ 10 mm rezervu od zadní hrany štítu)
+GABLE_X = [30, 252]
+
+
+def X(x): return (x, 0, 0)
+
+
+def Fpt(x, dist, h=0):
+    return add(add(add(AX, sc(uF, dist)), sc(nF, h)), X(x))
+
+
+def Ept(x, dist, h=0):   # dist měřeno od horní hrany E
+    return add(add(add(AX, sc(uE, dist)), sc(nE, 18 + h)), X(x))
+
+
+def base(m='wood'):
+    fm = {1: 'wood'} if m != 'wood' else {}
+    return box(0, 300, 0, 220, 0, 18, m, face_mat=fm)
+
+
+def rims(m='wood'):
+    return [box(30, 270, 0, 20, 18, 38, m), box(30, 270, 200, 220, 18, 38, m),
+            box(0, 20, 30, 190, 18, 38, m), box(280, 300, 30, 190, 18, 38, m)]
+
+
+def gable(x0, m='wood'):
+    prof = [(45, 18), (175, 18), (175, 158), (110, 223), (45, 158)]
+    return prism([(x0, y, z) for y, z in prof], (18, 0, 0), m)
+
+
+def gables(m='wood'):
+    return [gable(x, m) for x in GABLE_X]
+
+
+def plexi():
+    return [box(30, 270, 175, 178, 34, 150, 'plexi'), box(30, 270, 42, 45, 34, 150, 'plexi')]
+
+
+def roofE(m='wood'):
+    return para(AX, (300, 0, 0), sc(uE, 158), sc(nE, 18), m)
+
+
+def roofF(m='wood'):
+    return para(P0, (300, 0, 0), sc(uF, 140), sc(nF, 18), m)
+
+
+HINGE_X = [75, 185]          # pant 25 × 40 mm, 75 mm od konců
+HINGE_L, HINGE_LEAF, HINGE_T = 40, 12.5, 1.0
+
+
+def hinges(off=0, heads='FE'):
+    """Panty; heads = na kterých listech už jsou zašroubované vruty (F víko, E střecha)."""
+    out = []
+    for x in HINGE_X:
+        o = add(AX, sc(nF, off))
+        for xo in (8, 32):
+            if 'F' in heads:
+                out.append(cyl(add(add(add(o, X(x + xo)), sc(uF, 6)), sc(nF, HINGE_T + 0.15)), nF, 2.6, 0.8, 'metal', n=14))
+            if 'E' in heads:
+                out.append(cyl(add(add(add(o, X(x + xo)), sc(nE, 6)), sc(nF, HINGE_T + 0.15)), nF, 2.6, 0.8, 'metal', n=14))
+        out.append(para(add(o, X(x)), (HINGE_L, 0, 0), sc(uF, HINGE_LEAF), sc(nF, HINGE_T), 'metal'))
+        out.append(para(add(o, X(x)), (HINGE_L, 0, 0), sc(nE, HINGE_LEAF), sc(nF, HINGE_T), 'metal'))
+        # kloub leží NAD listy pantu (nedotýká se jich), jinak by malířův algoritmus schoval šroubky pod list
+        out.append(cyl(add(add(o, X(x)), sc(nF, 3.05)), (1, 0, 0), 2.0, HINGE_L, 'metal', n=12))
+    return out
+
+
+def studs(m='wood', which='FE'):
+    out = []
+    for x in STUD_X:
+        for d in STUD_D:
+            if 'F' in which and (x, d) != PIN_P:
+                out.append(cyl(Fpt(x, d), nF, 10, 8, m))
+            if 'E' in which:
+                out.append(cyl(Ept(x, d + 18), nE, 10, 8, m))
+    for q in out: q.post = True
+    return out
+
+
+PIN_P = (261, 40)      # kolík = jeden z výstupků víka (nad pravým štítem)
+E_SCREW_D = [58, 95]   # vruty E leží pod výstupky (od horní hrany E; 95 mm = 14,9 mm před koncem šikminy štítu)
+DRAIN = [(x, y) for x in (100, 150, 200) for y in (31, 189)]
+
+
+def pin(off=0, m='wood', shaft=False):
+    p = Fpt(PIN_P[0], PIN_P[1], off)
+    out = [cyl(p, nF, 10, 8, m)]
+    out[0].post = off == 0
+    if shaft:
+        out.insert(0, cyl(add(p, sc(nF, -33)), nF, 4, 39, 'wood2'))
+    return out
+
+
+RIDGE_TOP = 223 + 25.5
+EYE_D = 15   # očka: kolmo do boku střechy E, 15 mm od její horní hrany (bezpečná rezerva proti rozštípnutí)
+
+
+def seeds():
+    return [box(48, 252, 45, 175, 18, 92, 'seed'),
+            box(70, 230, 178, 194, 18, 22, 'seed'), box(70, 230, 26, 42, 18, 22, 'seed')]
+
+
+def screw(tip, w, L, head=4, m='metal'):
+    """Vrut: špička, dřík, zápustná hlava s křížkem. tip = špička, w = směr k hlavě."""
+    w = nrm(w)
+    t = (1, 0, 0) if abs(w[0]) < 0.9 else (0, 1, 0)
+    u = nrm(cross(w, t)); v = cross(w, u)
+    hh = head * 0.6
+    out = [frustum(tip, w, 0.25, 1.8, 3.5, m, n=10),
+           cyl(add(tip, sc(w, 3.5)), w, 1.8, L - 3.5 - hh, m, n=10),
+           frustum(add(tip, sc(w, L - hh)), w, 1.8, head, hh, m, n=18)]
+    top = add(tip, sc(w, L))
+    for a, b in ((u, v), (v, u)):
+        out.append(para(add(add(top, sc(a, -head * 0.62)), sc(b, -0.35)), sc(a, head * 1.24), sc(b, 0.7), sc(w, 0.25), 'dark'))
+    return out
+
+
+def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True):
+    g = 'yellow' if painted else 'wood'
+    gr = 'green' if painted else 'wood'
+    rd = 'red' if painted else 'wood'
+    s = [base(gr)] + rims(gr) + gables(g) + plexi() + [roofE(rd)] + hinges()
+    lid = [roofF(rd)] + studs(rd, 'F')
+    if with_pin:
+        lid += pin(m='red' if painted else 'wood')
+    if lid_open:
+        lid = [q.rotx(AX[1], AX[2], lid_open) for q in lid]
+    s += lid + studs(rd, 'E')
+    s += drainsA() + plexi_screws()
+    if with_seeds:
+        s += seeds()
+    return s
+
+
+def drainsA(z=18):
+    """6 odtokových děr ø8 v horní ploše dna (tenký tmavý kotouček na ploše)."""
+    return [cyl((x, y, z), (0, 0, 1), 4, 0.35, 'dark', n=18) for x, y in DRAIN]
+
+
+def plexi_screws():
+    """Půlkulaté hlavy vrutů 3 × 16 na obou plexi (4 + 4)."""
+    out = []
+    for y, sg in ((178, 1), (42, -1)):
+        out += [cyl((x, y, z), (0, sg, 0), 3, 1.2, 'metal', n=16) for x in (39, 261) for z in (49, 135)]
+    return out
