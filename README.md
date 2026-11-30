@@ -1,13 +1,22 @@
 # Ptačí bistro
 
-Dřevěné ptačí krmítko se zásobníkem, otevírací střechou na pantech a střešními výstupky ve stylu kostkové stavebnice — připravené jako dárek pro stavitele (8+ a táta) s kompletním obrázkovým návodem krok za krokem, vrtacími šablonami 1 : 1 a 3D geometrickou simulací.
+Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střechou na pantech a střešními výstupky — s kompletním obrázkovým návodem krok za krokem, tiskovými šablonami 1 : 1 a 3D geometrickou kontrolou.
+
+## Jak stavebnici připravit
+
+1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v jednom hobbymarketu za cca 2 265 Kč) a připrav si **7 sáčků** (uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 400 × 800 mm nařež (nebo si nech nařezat v prodejně) na 5 obdélníků a plexi na 2 kusy.
+2. **Natiskni návod a šablony:**
+   - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně přes **kratší stranu** (hezký je matný papír 160 g).
+   - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: listy **D, P, S** na **A4** a listy **A, E, F** na **A3** (na každém listu je kontrolní pravítko 100 mm).
+3. **Rozděl do 7 sáčků:** z poslední strany návodu (str. 36) vystřihni štítky, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.
+4. **Daruj (nebo rovnou stav):** vlož sáčky, nařezané desky a návod do krabice. Všechno potřebné je uvnitř — ze základního domácího nářadí stačí pila, vrtačka s vrtáky, šroubovák, nůžky a fixa.
 
 ## Hotové soubory k použití
 
 - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (36 stran, 56 kroků, seznam dílů 1 : 1, štítky na 7 sáčků).
 - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3).
-- **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
-- **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu pro dárce.
+- **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
+- **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu.
 
 ## Základní parametry krmítka
 
@@ -15,11 +24,6 @@ Dřevěné ptačí krmítko se zásobníkem, otevírací střechou na pantech a 
 - **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 400 × 800 mm, jednoho hranolku 20 × 20 × 2000 mm, kulatiny ø20 × 1000 mm, akrylátového plexi 3 mm a nerezových vrutů A2.
 - **Zásobník:** objem cca 3,5 l (~1,5 kg slunečnice), snadné dosypávání otevíracím víkem na pantech zajištěným bukovým kolíkem.
 - **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 56 kroků, 83 dílů, cca 8 hodin práce ideálně přes dva víkendy).
-
-## Tisk
-
-- **Návod (`Ptaci-bistro-navod.pdf`):** tiskni na **A4 na šířku**, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně s přetáčením po **kratší straně**. Pěkně vypadá na matném papíře 160 g.
-- **Šablony (`Ptaci-bistro-sablony.pdf`):** tiskni vždy na **100 %** — listy **D, P, S** na **A4** a listy **A, E, F** na **A3**. Na každém listu je kontrolní pravítko 100 mm k přeměření po tisku.
 
 ## Jak projekt funguje
 

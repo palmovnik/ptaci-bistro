@@ -1,6 +1,6 @@
 # Instrukce pro AI agenty (Claude / Gemini) – Ptačí bistro
 
-Tento repozitář generuje kompletní obrázkový návod ve stylu stavebnice, tiskové šablony 1 : 1 a 3D geometrickou kontrolu pro dřevěné ptačí krmítko **Ptačí bistro** (určené pro 9letého stavitele + tátu).
+Tento repozitář generuje kompletní obrázkový návod ve stylu stavebnice, tiskové šablony 1 : 1 a 3D geometrickou kontrolu pro dřevěné ptačí krmítko **Ptačí bistro**.
 
 Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG renderer) + Google Chrome pro export do PDF.
 
@@ -96,6 +96,6 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
      3. `NAKUPNI-SEZNAM.md`,
      4. `simulace.py` (počty vrutů/dílů v balení).
 8. **Styl návodu a čistota repozitáře:**
-   - Piš česky, stručně, věcně a srozumitelně pro 9leté dítě (obrázkový styl stavebnice: krátké věty, jasné piktogramy, bez dlouhých odstavců).
+   - Piš česky, stručně, věcně a srozumitelně (obrázkový styl stavebnice: krátké věty, jasné piktogramy, bez dlouhých odstavců).
    - Negeneruj černobílou verzi návodu — udržujeme pouze barevné PDF a HTML.
    - Do gitu necommituj dočasné PNG náhledy, `__pycache__` ani poznámkové soubory.
