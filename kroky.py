@@ -211,7 +211,8 @@ fig_20 = render(bA() + R + G + plexi() + slope_marks + [q.moved(sc(nE, UPE)) for
 def flat_hinge(x0, z=18, up=0):
     out = [box(x0, x0 + HINGE_L, 0, HINGE_LEAF, z + up, z + up + 1, 'metal'),
            box(x0, x0 + HINGE_L, -HINGE_LEAF, 0, z + up, z + up + 1, 'metal'),
-           cyl((x0, 0, z + up + 1.6), (1, 0, 0), 1.8, HINGE_L, 'metal', n=12)]
+           cyl((x0, 0, z + up + 2.85), (1, 0, 0), 1.8, HINGE_L, 'metal', n=12)]
+    for q in out: q.post = True
     return out
 F_flat = box(0, 300, 0, 140, 0, 18, RD)
 p23a = render([F_flat] + [box(hx, hx + HINGE_L, 0, HINGE_LEAF, 18, 18.5, 'mark') for hx in HINGE_X] +
@@ -273,7 +274,7 @@ def flatboard(L, pts, hole_pts, rr, m=RD):
     s = cyl((x, y, 18 + LIFT), (0, 0, 1), 10, 8, m)
     out.append(s)
     return out
-PIN_F = (300 - PIN_P[0], PIN_P[1])   # poloha kolíku při pohledu zvenku na víko F (vlevo nahoře, shodně se Šablonou F)
+PIN_F = PIN_P   # při az=35 leží x=261 vlevo u horní hrany (y=0), přesně shodně se Šablonou F i krokem 48
 ptsF = [(x, d) for d in STUD_D for x in STUD_X if (x, d) != PIN_F]
 fig_sF = render(flatboard(140, ptsF, [PIN_F], 4), az=35, el=40, max_w=W2, max_h=H2, pad=8,
                 overlays=[arrow(ptsF[len(ptsF) // 2] + (18 + LIFT - 2,), ptsF[len(ptsF) // 2] + (20,)), tag3((150, 140, 30), 'F')])
@@ -513,11 +514,14 @@ pinfig_r = render([cyl((0, 0, -33), (0, 0, 1), 4, 39, 'wood2').moved((0, 0, -20)
                   az=30, el=22, max_w=9, max_h=17, pad=6, overlays=[arrow((0, 0, -12), (0, 0, -3))])
 f_pinH = '<div class="subasm"><span class="subn">H</span>' + pinfig_r + '<small>kapka lepidla do díry</small></div>'
 HSF = [(hx + xo, 6) for hx in HINGE_X for xo in (8, 32)]      # dírky pantu na víku F
-f_H1d = drillfig(render([F_flat.recolor(RD)] + [cyl((x, d, 18), (0, 0, 1), 10, 8, RD) for x in STUD_X for d in STUD_D if (x, d) != PIN_F] +
-                        [q for hx in HINGE_X for q in flat_hinge(hx)] + [cyl((PIN_F[0], PIN_F[1], 18.02), (0, 0, 1), 4, 0.35, 'dark', n=16)], az=35, el=42, max_w=36, max_h=H2, pad=8,
+_F_STUDS = [cyl((x, d, 18), (0, 0, 1), 10, 8, RD) for x in STUD_X for d in STUD_D if (x, d) != PIN_F]
+_F_HOLE = cyl((PIN_F[0], PIN_F[1], 18.02), (0, 0, 1), 4, 0.35, 'dark', n=16)
+for _q in _F_STUDS + [_F_HOLE]: _q.post = True
+_F_SCR = [q for x, y in HSF for q in screw((x, y, 44), (0, 0, 1), 16, 3.2)]
+for _q in _F_SCR: _q.post = True
+f_H1d = drillfig(render([F_flat.recolor(RD)] + _F_STUDS + [q for hx in HINGE_X for q in flat_hinge(hx)] + [_F_HOLE], az=35, el=42, max_w=36, max_h=H2, pad=8,
                         overlays=[arrow((x, y, 50), (x, y, 20), RED) for x, y in HSF] + [tag3((150, 115, 30), 'F')]), 'ø2')
-f_H1s = render([F_flat.recolor(RD)] + [cyl((x, d, 18), (0, 0, 1), 10, 8, RD) for x in STUD_X for d in STUD_D if (x, d) != PIN_F] +
-               [q for hx in HINGE_X for q in flat_hinge(hx)] + [cyl((PIN_F[0], PIN_F[1], 18.02), (0, 0, 1), 4, 0.35, 'dark', n=16)] + [q for x, y in HSF for q in screw((x, y, 44), (0, 0, 1), 16, 3.2)],
+f_H1s = render([F_flat.recolor(RD)] + _F_STUDS + [q for hx in HINGE_X for q in flat_hinge(hx)] + [_F_HOLE] + _F_SCR,
                az=35, el=42, max_w=W2, max_h=H2, pad=8, overlays=[arrow((x, y, 42), (x, y, 21)) for x, y in HSF])
 HSE = [add(add(AX, X(hx + xo)), sc(nE, 6)) for hx in HINGE_X for xo in (8, 32)]   # dírky pantu na hraně E
 f_H2d = drillfig(render(BODY + RE + SCRE + RF + hinges(heads='F'), az=35, el=28, max_w=36, max_h=H2, pad=8,
