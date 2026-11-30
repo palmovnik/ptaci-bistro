@@ -453,7 +453,9 @@ sol = [base(GR)] + drainsA() + R + G + spac + [box(30, 270, 175, 175.6, 34, 150,
 for x, z in PZ: sol += [q.moved((0, PLX_OUT + 34, 0)) for q in screw((x, 178, z), (0, 1, 0), 16, 3.6)]
 f_P1 = render(sol, az=35, el=24, max_w=W2, max_h=H2, pad=8,
               overlays=[arrow((150, 175 + PLX_OUT - 1, 92), (150, 177, 92)), tag3((40, 178 + PLX_OUT, 172), 'P', BLUE), tag3((210, 189, 50), 'G')])
-sol = [base(GR)] + drainsA() + R + G + spac_b + [PFR] + plexi_heads(178, 1) + [box(30, 270, 44.4, 45, 34, 150, 'mark'), PBK.moved((0, -PLX_OUT, 0))] + [q.moved((0, -PLX_OUT, 0)) for q in plexi_holes(42, -1)]
+_p2h = [q.moved((0, -PLX_OUT, 0)) for q in plexi_holes(42, -1)]
+for _q in _p2h: _q.post = True
+sol = [base(GR)] + drainsA() + R + G + spac_b + [PFR] + plexi_heads(178, 1) + [box(30, 270, 44.4, 45, 34, 150, 'mark'), PBK.moved((0, -PLX_OUT, 0))] + _p2h
 for x, z in PZ: sol += [q.moved((0, -PLX_OUT - 34, 0)) for q in screw((x, 42, z), (0, -1, 0), 16, 3.6)]
 f_P2 = render(sol, az=145, el=24, max_w=W2, max_h=H2, pad=8,
               overlays=[arrow((150, 45 - PLX_OUT + 1, 92), (150, 43, 92)), tag3((260, 42 - PLX_OUT, 172), 'P', BLUE)])
@@ -511,9 +513,12 @@ f_try = '<div class="try big"><div class="try-h">Vyzkoušej!</div>' + render(BOD
 # předvrtání ø2 pro vruty 3 mm: do lišt skrz díry v dně, do štítů skrz díry v plexi
 f_dB = drillfig(render([q.recolor(GR) for q in Bt] + [flip(0)] + holes(HB + HC + HD, 18) + holes(DRAIN, 18, 4), az=35, el=32, max_w=36, max_h=H2, pad=8,
                        overlays=[arrow((x, y, 60), (x, y, 19), RED) for x, y in HB]), 'ø2')
-sol = [base(GR)] + drainsA() + R + G + spac + [PFR] + plexi_holes(178, 1)
+_p1m = [box(30, 48, 174.4, 175.0, 34, 150, 'mark'), box(252, 270, 174.4, 175.0, 34, 150, 'mark')]
+_p1h = plexi_holes(178, 1)
+for _q in _p1h: _q.post = True
+sol = [base(GR)] + drainsA() + R + G + spac + _p1m + [PFR] + _p1h
 f_P1d = drillfig(render(sol, az=35, el=24, max_w=36, max_h=H2, pad=8,
-                        overlays=[arrow((x, 230, z), (x, 179, z), RED) for x, z in PZ] + [tag3((210, 189, 50), 'G')]), 'ø2')
+                        overlays=[arrow((x, 230, z), (x, 179, z), RED) for x, z in PZ] + [tag3((40, 178, 165), 'P', BLUE), tag3((210, 189, 50), 'G')]), 'ø2')
 sol = [base(GR)] + drainsA() + R + G + spac + [PFR] + plexi_holes(178, 1)
 for x, z in PZ: sol += [q.moved((0, 34, 0)) for q in screw((x, 178, z), (0, 1, 0), 16, 3.6)]
 f_P1s = render(sol, az=35, el=24, max_w=W2, max_h=H2, pad=8, overlays=[arrow((x, 210, z), (x, 180, z)) for x, z in PZ])
