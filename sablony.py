@@ -96,15 +96,15 @@ s.part(X0, Y0, 300, 220, 'A', 'dno · pohled shora · krok 10–12')
 for x0, x1, y0, y1 in [(30, 270, 0, 20), (30, 270, 200, 220), (0, 20, 30, 190), (280, 300, 30, 190)]:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="none" stroke="#9aa3ad" stroke-width="0.4" stroke-dasharray="2 1.5"/>' % (X0 + x0, Y0 + y0, x1 - x0, y1 - y0))
 for x in (60, 150, 240):
-    for y in (10, 210): s.hole(X0 + x, Y0 + y, 3, 'red')
+    for y in (10, 210): s.hole(X0 + x, Y0 + y, 4, 'red')
 for x in (10, 290):
-    for y in (70, 150): s.hole(X0 + x, Y0 + y, 3, 'red')
+    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red')
 for x, y in DRAIN: s.hole(X0 + x, Y0 + y, 8, 'blue')
 for x in (39, 261):
-    for y in (80, 140): s.hole(X0 + x, Y0 + y, 3, 'red')
+    for y in (80, 140): s.hole(X0 + x, Y0 + y, 4, 'red')
 legend(s, 326, 44, [
     ('corner', 'Rohy šablony přilož|přesně na rohy dna. Přilep páskou.'),
-    ('red', 'Červený křížek:|vrták ø3.'),
+    ('red', 'Červený křížek:|vrták ø4.'),
     ('blue', 'Modrý křížek:|vrták ø8.'),
     ('note', 'Všechno propíchni hřebíkem|skrz papír do dřeva.'),
 ])
@@ -114,16 +114,16 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 2: střecha E (A3)
 s = Sheet(2, 'Šablona E · střecha (krok 13–15)')
 X0, YE = 14, 46
-s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 13–15, 26 a 43–45', ty=26)
+s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 13–15, 26 a 40–41', ty=26)
 s.text(X0 + 150, YE - 3, 'horní hrana (ke špičce)', 3.4, 700, '#5d6877', 'middle')
 for x in (39, 261):
-    for d in E_SCREW_D: s.hole(X0 + x, YE + d, 3, 'red', label=False)
+    for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', label=False)
 for x in STUD_X:
     for d in STUD_D: s.stud(X0 + x, YE + d + 18)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('red', 'Červený křížek: vrták ø3|(krok 14).'),
-    ('stud', 'Výstupky (krok 26):|propíchni střed, kotouček|polož na tečku. Na křížky|až na konci (krok 54).'),
+    ('red', 'Červený křížek: vrták ø4|(krok 14).'),
+    ('stud', 'Výstupky (krok 26):|propíchni střed, kotouček|polož na tečku. Na křížky|až na konci (krok 50).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -131,7 +131,7 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 3: víko F (A3)
 s = Sheet(2, 'Šablona F · víko (krok 16–17)')
 X0, YF = 14, 52
-s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 25 a 46–49', ty=16)
+s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 25 a 42–45', ty=16)
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
@@ -148,7 +148,7 @@ legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('blue', 'Modrý křížek: vrták ø8 (kolík,|krok 17) – s odřezkem pod víkem.'),
     ('stud', 'Výstupky (krok 25):|propíchni střed, kotouček|polož na tečku.'),
-    ('hinge', 'Pant (krok 46–49): u obou pantů|propíchni levou červenou značku|na horní hraně.'),
+    ('hinge', 'Pant (krok 42–45): u obou pantů|propíchni levou červenou značku|na horní hraně.'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -168,11 +168,11 @@ s.ruler(40, 262)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: plexi P (A4 na šířku)
-s = Sheet(5, 'Šablona P · plexi (krok 37–38)', 297, 210, 'A4')
-PX, PY = 28, 40
-s.part(PX, PY, 240, 116, 'P', 'plexi · použij 2×')
+s = Sheet(5, 'Šablona P · plexi (krok 35–36)', 297, 210, 'A4')
+PX, PY = 28, 43
+s.part(PX, PY, 240, 110, 'P', 'plexi · použij 2×')
 for x in (9, 231):
-    for y in (15, 101): s.hole(PX + x, PY + y, 4, 'green', left=x > 120)
+    for y in (15, 95): s.hole(PX + x, PY + y, 4, 'green', left=x > 120)
 legend(s, 28, 168, [
     ('green', 'Zelený křížek: vrták ø4. Šablonu přilep na plexi (fólii nech), středy|ťukni hřebíkem a vrtej rovnou přes šablonu. Pak totéž na druhém plexi.'),
 ])
@@ -180,7 +180,7 @@ s.ruler(170, 182)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
-s = Sheet(5, 'Šablona S · poloha štítů D (krok 32)', 297, 210, 'A4')
+s = Sheet(5, 'Šablona S · poloha štítů D (krok 31)', 297, 210, 'A4')
 s.hpos = (0, -5)
 SX, SY = 18.5, 27
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="0.9"/>' % (SX, SY, INK))
@@ -191,7 +191,7 @@ for gx in (10, 232):
     s.text(SX + gx + 9, SY + 90, 'štít D', 3.4, 700, '#5d6877', 'middle', -90)
 s.text(SX + 130, SY + 72, 'S', 13, 800, '#e7dccb', 'middle')
 s.text(SX + 130, SY + 86, 'vystřihni po tlusté čáře · vlož do dna mezi lišty', 3.6, 600, '#8a7a62', 'middle')
-s.text(SX + 130, SY + 93, 'tužkou označ rohy obou štítů (krok 32)', 3.6, 600, '#8a7a62', 'middle')
+s.text(SX + 130, SY + 93, 'hřebíkem označ rohy obou štítů (krok 31)', 3.6, 600, '#8a7a62', 'middle')
 s.ruler(SX + 80, SY + 150)
 sheets.append(s)
 sheets.sort(key=lambda q: q.n)

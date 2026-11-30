@@ -124,8 +124,8 @@ def screw(step, name, head, direction, length, want):
 
 
 # ================================================================= KROK 1–5: díly
-INV = {  # sáčky / nákupní seznam (sypané nerez vruty s rezervou +1 ks do sáčku)
-    'vrut 4,5x40': 10, 'vrut 3x30': 11, 'vrut 3x16': 17, 'pant 25x40': 2, 'očko 30': 2,
+INV = {  # sáčky / nákupní seznam (jen 2 druhy nerez vrutů: 3,5×35 a 3×16)
+    'vrut 3,5x35': 21, 'vrut 3x16': 17, 'pant 25x40': 2, 'očko 30': 2,
     'kotouček G': 0, 'kolík 8x40': 20}
 USED = {k: 0 for k in INV}
 
@@ -145,15 +145,15 @@ SLOPE_LEN = math.hypot(W / 2, H - SIDE)
 need = 2 * 240 + 2 * 160 + 4 * 2
 log('OK' if need <= 2000 else 'CHYBA', 3, 'Lišty B, B, C, C = %d mm z hranolku 2000 mm' % need)
 
-# krok 4: 30 kotoučků po 8 mm z tyče 1000 mm, prořez 1,5
-need = 30 * (8 + 1.5)
-log('OK' if need <= 1000 else 'CHYBA', 4, '30 kotoučků potřebuje %.0f mm z tyče 1000 mm' % need)
+# krok 4: 30 kotoučků po 10 mm (1 cm) z tyče 1000 mm, prořez 1,5
+need = 30 * (10 + 1.5)
+log('OK' if need <= 1000 else 'CHYBA', 4, '30 kotoučků (10 mm) potřebuje %.0f mm z tyče 1000 mm' % need)
 INV['kotouček G'] = 30
 USED['kolík 8x40'] += 1
-# kolík H: v hlavičce (tl. 8 mm) díra 4 mm od plošky břitu + 2,5 mm středící špička = 6,5 mm < 8 mm (neprojde skrz!)
-# z kolíku 40 mm vyčnívá 36 mm; díra víko (18) + štít (19) = 37 mm ≥ 36 mm (hlavička čistě dosedne)
-log('OK' if 4 + 2.5 <= 7.0 else 'CHYBA', 4, 'Díra v hlavičce kolíku H (4 mm + 2,5 mm špička = 6,5 mm) neprojde skrz 8mm kotouček (rezerva 1,5 mm)')
-log('OK' if 18 + 19 >= 40 - 4 else 'CHYBA', 4, 'Kolík H vyčnívá 36 mm, díra víko+štít je 37 mm (rezerva 1 mm, hlavička dosedne)')
+# kolík H: v hlavičce (tl. 10 mm) díra 6 mm od plošky břitu + 2,5 mm středící špička = 8,5 mm < 10 mm (neprojde skrz!)
+# z kolíku 40 mm vyčnívá 34 mm; díra víko (18) + štít (17) = 35 mm ≥ 34 mm (hlavička čistě dosedne)
+log('OK' if 6 + 2.5 <= 9.0 else 'CHYBA', 4, 'Díra v hlavičce kolíku H (6 mm + 2,5 mm špička = 8,5 mm) neprojde skrz 10mm kotouček (rezerva 1,5 mm)')
+log('OK' if 18 + 17 >= 40 - 6 else 'CHYBA', 4, 'Kolík H vyčnívá 34 mm, díra víko+štít je 35 mm (rezerva 1 mm, hlavička dosedne)')
 
 # ================================================================= KROK 6: dno + lišty
 A = box('dno A', 0, 300, 0, 220, 0, 18)
@@ -177,9 +177,9 @@ names = ['lišta B zadní', 'lišta B přední', 'lišta C levá', 'lišta C pra
 for nm, (x0, x1, y0, y1) in zip(names, rims):
     place(6, box(nm, x0, x1, y0, y1, 18, 38))
 for hx, hy in red:
-    screw(6, 'vrut 3×30 zespodu v [%d,%d]' % (hx, hy), (hx, hy, 0.0), (0, 0, 1), 30,
+    screw(6, 'vrut 3,5×35 zespodu v [%d,%d]' % (hx, hy), (hx, hy, 0.0), (0, 0, 1), 35,
           next(n for n, (x0, x1, y0, y1) in zip(names, rims) if x0 <= hx <= x1 and y0 <= hy <= y1))
-    USED['vrut 3x30'] += 1
+    USED['vrut 3,5x35'] += 1
 
 # ================================================================= KROK 7: štíty
 def gable(name, x0):
@@ -191,14 +191,14 @@ for hx, hy in [(39, 80), (39, 140), (261, 80), (261, 140)]:   # kóty 39 / 80 / 
     tgt = 'štít D levý' if hx < 150 else 'štít D pravý'
     gx = 39 if hx < 150 else 261
     log('OK' if abs(hx - gx) < .01 else 'CHYBA', 7, 'díra x=%d je ve středu tloušťky štítu (%.1f mm od stěny)' % (hx, 9 - abs(hx - gx)))
-    screw(7, 'vrut 4,5×40 zespodu v [%d,%d]' % (hx, hy), (hx, hy, -2.5), (0, 0, 1), 40, tgt)
-    USED['vrut 4,5x40'] += 1
+    screw(7, 'vrut 3,5×35 zespodu v [%d,%d]' % (hx, hy), (hx, hy, -2.0), (0, 0, 1), 35, tgt)
+    USED['vrut 3,5x35'] += 1
 for x, y in blue:
     covered = [b.name for b in WORLD if b.inside((x, y, 18.5), 0.01)]
     log('CHYBA' if covered else 'OK', 7, 'odtoková díra [%d,%d] %s' % (x, y, ('zakrytá: ' + ', '.join(covered)) if covered else 'volná'))
 
 # ================================================================= KROK 8: plexi
-PLEXI_H, PLEXI_W, PLEXI_T, SPACER = 116, 240, 3, 2 * 8   # 240 × 116 × 3, dva kotoučky G = 16 mm
+PLEXI_H, PLEXI_W, PLEXI_T, SPACER = 110, 240, 3, 2 * 10   # 240 × 110 × 3, dva 10mm kotoučky G = 20 mm
 USED['kotouček G'] += 0   # kotoučky se vrací
 zb, zt = 18 + SPACER, 18 + SPACER + PLEXI_H
 PF = box('plexi přední', 30, 30 + PLEXI_W, 175, 175 + PLEXI_T, zb, zt)
@@ -232,12 +232,12 @@ log('OK' if -d_under >= 2 else 'VAROVÁNÍ', 9, 'vůle mezi zadním plexi a stř
 for x in (39, 261):                             # díry E: 39 od konce, 58 a 95 od horní hrany
     for dd in (58, 95):  # šablona E: vruty pod výstupky
         head = add(add(add(E_top, (x, 0, 0)), mul(uE, dd)), mul(nE, 18.5))
-        screw(9, 'vrut 4,5×40 střechou E [x=%d, %d mm od hrany]' % (x, dd), head, mul(nE, -1), 40,
+        screw(9, 'vrut 3,5×35 střechou E [x=%d, %d mm od hrany]' % (x, dd), head, mul(nE, -1), 35,
               'štít D levý' if x < 150 else 'štít D pravý')
         entry = add(add(E_top, (x, 0, 0)), mul(uE, dd))
         margin_y = entry[1] - 45.0
         log('OK' if margin_y >= 8.0 else 'CHYBA', 9, 'okrajová vzdálenost vrutu E [%d,%d] od zadní hrany štítu = %.1f mm (≥ 8 mm)' % (x, dd, margin_y))
-        USED['vrut 4,5x40'] += 1
+        USED['vrut 3,5x35'] += 1
 eave = 30  # přesah na koncích
 log('OK', 9, 'přesah E na koncích = %d mm na obou stranách (300 − 240)/2' % ((300 - 240) // 2))
 e_drip_y = min(v[1] for v in E.verts)
@@ -269,7 +269,7 @@ def rot(p, ang):
     y, z = p[1] - axis[1], p[2] - axis[2]
     return (p[0], axis[1] + y * math.cos(ang) - z * math.sin(ang), axis[2] + y * math.sin(ang) + z * math.cos(ang))
 COLS = [39 + 37 * i for i in range(7)]   # šablony E a F: rozestup 37, krajní nad štíty
-studF = [cyl('výstupek F', add(add(add(peak, mul(nF, 18)), mul(uF, d)), (x, 0, 0)), nF, 10, 8) for x in COLS for d in (40, 77) if (x, d) != (261, 40)]
+studF = [cyl('výstupek F', add(add(add(peak, mul(nF, 18)), mul(uF, d)), (x, 0, 0)), nF, 10, 10) for x in COLS for d in (40, 77) if (x, d) != (261, 40)]
 max_open = 0
 for deg in range(0, 181, 2):
     a = math.radians(deg)
@@ -285,7 +285,7 @@ log('OK' if max_open >= 90 else 'CHYBA', 10, 'víko se otevře bez nárazu do %d
 # šablona F: modrý křížek 39 mm od konce, 40 mm od horní hrany; ø8 skrz víko (18) + 19 mm do štítu = 37 mm
 px = 300 - 39
 top_pt = add(add(add(peak, mul(nF, 18)), mul(uF, 40)), (px, 0, 0))
-lens = screw(11, 'vrták ø8 pro kolík', add(top_pt, mul(nF, 0.5)), mul(nF, -1), 18.5 + 19, 'štít D pravý')
+lens = screw(11, 'vrták ø8 pro kolík', add(top_pt, mul(nF, 0.5)), mul(nF, -1), 18.5 + 17, 'štít D pravý')
 wall = 9 - 4
 log('OK' if wall >= 4 else 'VAROVÁNÍ', 11, 'díra ø8 ve štítu 18 mm: stěna %d mm na každé straně' % wall)
 studs_hit = [(x, d) for x in COLS for d in (40, 77) if (x, d) != (261, 40) and math.hypot(x - px, d - 40) < 10 + 10]
@@ -375,7 +375,7 @@ def cmp(step, name, got, want):
     else: log('CHYBA', step, 'šablona %s nesedí: navíc %s, chybí %s' % (name, sorted(got - want), sorted(want - got)))
 cmp(6, 'A (ø3 lišty i štíty červeně, ø8 odtok modře)', holes(SHEET['A'], 14, 36, 300, 220),
     {(x, y, 'červená') for x, y in red} | {(x, y, 'modrá') for x, y in blue} | {(x, y, 'červená') for x in (39, 261) for y in (80, 140)})
-cmp(8, 'P (plexi ø4 zeleně)', holes(SHEET['P'], 28, 40, 240, 116), {(x, y, 'zelená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
+cmp(8, 'P (plexi ø4 zeleně)', holes(SHEET['P'], 28, 43, 240, 110), {(x, y, 'zelená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
 cmp(9, 'E (vruty ø3 červeně)', holes(SHEET['E'], 14, 46, 300, 158), {(x, d, 'červená') for x in (39, 261) for d in (58, 95)})
 # šablona F je kreslená zepředu (zrcadlově k ose x modelu): kolík x=261 je na šabloně 39 od levého okraje
 cmp(11, 'F (kolík ø8 modře)', holes(SHEET['F'], 14, 52, 300, 140), {(300 - 261, 40, 'modrá')})

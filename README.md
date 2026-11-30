@@ -13,7 +13,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Hotové soubory k použití
 
-- **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (36 stran, 56 kroků, seznam dílů 1 : 1, štítky na 7 sáčků).
+- **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (35 stran, 52 kroků, seznam dílů 1 : 1, štítky na 7 sáčků).
 - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3).
 - **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
 - **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu.
@@ -23,7 +23,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **Rozměry:** základna 300 × 220 mm, střecha 300 × 158 mm (E) + 300 × 140 mm (F) s přesahem mimo podestu, výška cca 210 mm.
 - **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 400 × 800 mm, jednoho hranolku 20 × 20 × 2000 mm, kulatiny ø20 × 1000 mm, akrylátového plexi 3 mm a nerezových vrutů A2.
 - **Zásobník:** objem cca 3,5 l (~1,5 kg slunečnice), snadné dosypávání otevíracím víkem na pantech zajištěným bukovým kolíkem.
-- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 56 kroků, 84 dílů, cca 8 hodin práce ideálně přes dva víkendy).
+- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 52 kroků, 84 dílů, jen 2 druhy vrutů, cca 8 hodin práce ideálně přes dva víkendy).
 
 ## Jak projekt funguje
 

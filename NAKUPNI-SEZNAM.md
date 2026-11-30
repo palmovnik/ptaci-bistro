@@ -9,21 +9,19 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 - [ ] **Hranolek napojovaný 20 × 20 × 2000 mm, smrk** — *125 Kč*  
   Na lišty dna (2× 240 mm + 2× 160 mm; zbyde cca 1 m).
 - [ ] **Tyč kulatá ø20 × 1000 mm, buk** — *75 Kč*  
-  Na 30 kotoučků tl. 8 mm (27 výstupků + 1 hlavička kolíku + 2 náhradní).
+  Na 30 kotoučků tl. 10 mm (1 cm) — 27 výstupků + 1 hlavička kolíku + 2 náhradní.
 - [ ] **Kolíky dřevěné ø8 × 40 mm (balení 20–40 ks)** — *45 Kč*  
   Potřeba je 1 ks na zajišťovací kolík víka.
 
 ## 2. Plexi (hobbymarket / plexi e-shop)
 
 - [ ] **Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm (čiré nebo kouřově šedé)** — *199 Kč*  
-  Akrylát venku nežloutne. Nařízni nožem podle pravítka na **2× 240 × 116 mm** a zlom přes hranu.
+  Akrylát venku nežloutne. Nařízni nožem podle pravítka na **2× 240 × 110 mm** a zlom přes hranu (z 1 tabule vyjdou 2 krmítka).
 
-## 3. Kování – nerez A2 (sypané na váhu v hobbymarketu / železářství)
+## 3. Kování – nerez A2 (jen 2 druhy vrutů!)
 
-- [ ] **Vrut 4,5 × 40 mm, zápustná hlava, nerez A2, 10 ks** — *≈ 25 Kč*  
-  Štíty (4×) i střecha (4×) + 2 náhradní (do sáčků 5 a 6 dej po 5 ks). Na váhu ušetříš ~100 Kč oproti krabičce.
-- [ ] **Vrut 3 × 30 mm, půlkulatá hlava, nerez A2, 11 ks** — *≈ 18 Kč*  
-  Lišty dna (10× + 1 náhradní).
+- [ ] **Vrut 3,5 × 35 mm, zápustná hlava, nerez A2, 21 ks** — *≈ 40 Kč*  
+  Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní (sáček 4: 11 ks, sáček 5: 5 ks, sáček 6: 5 ks).
 - [ ] **Vrut 3 × 16 mm, půlkulatá hlava, nerez A2, 17 ks** — *≈ 22 Kč*  
   Plexi (8×) + panty (8×) + 1 náhradní (sáček 5: 9 ks, sáček 6: 8 ks).
 - [ ] **Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks** — *≈ 78 Kč*  
@@ -65,8 +63,8 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 
 - Ruční pila (do pokosnice)
 - Akuvrtačka / vrtačka
-- Vrtáky do dřeva **ø2, ø3, ø8 mm**
-- Vrták do kovu **ø4 mm** (na plexi — vrták do dřeva by ho mohl prasknout)
+- Vrtáky do dřeva **ø2, ø8 mm**
+- Vrták do kovu **ø4 mm** (na průchozí díry ve dřevě i na plexi — vrták do dřeva by plexi mohl prasknout)
 - Šroubovák **PH2**
 - Nůžky
 
@@ -80,7 +78,7 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, svinovací metr, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
 - **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík, páska a odřezky ze sáčku 1.)*
 - **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (šalvějová zelená, písková, cihlová — při výrobě více sad stačí 1 sada plechovek 0,7 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), kolík 8 × 40. *(Páska a odřezky ze sáčku 1.)*
-- **Sáček 4 · Dno (malý zip):** vrut 3 × 30 nerez (11×).
-- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 116 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 4,5 × 40 nerez (5×), vrut 3 × 16 nerez (9×).
-- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 4,5 × 40 nerez (5×), vrut 3 × 16 nerez (8×). *(Lepidlo ze sáčku 3.)*
+- **Sáček 4 · Dno (malý zip):** vrut 3,5 × 35 nerez (11×).
+- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (9×).
+- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (8×). *(Lepidlo ze sáčku 3.)*
 - **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PP šňůry.

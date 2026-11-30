@@ -42,7 +42,7 @@ def gables(m='wood'):
 
 
 def plexi():
-    return [box(30, 270, 175, 178, 34, 150, 'plexi'), box(30, 270, 42, 45, 34, 150, 'plexi')]
+    return [box(30, 270, 175, 178, 38, 148, 'plexi'), box(30, 270, 42, 45, 38, 148, 'plexi')]
 
 
 def roofE(m='wood'):
@@ -79,9 +79,9 @@ def studs(m='wood', which='FE'):
     for x in STUD_X:
         for d in STUD_D:
             if 'F' in which and (x, d) != PIN_P:
-                out.append(cyl(Fpt(x, d), nF, 10, 8, m))
+                out.append(cyl(Fpt(x, d), nF, 10, 10, m))
             if 'E' in which:
-                out.append(cyl(Ept(x, d + 18), nE, 10, 8, m))
+                out.append(cyl(Ept(x, d + 18), nE, 10, 10, m))
     for q in out: q.post = True
     return out
 
@@ -93,10 +93,10 @@ DRAIN = [(x, y) for x in (100, 150, 200) for y in (31, 189)]
 
 def pin(off=0, m='wood', shaft=False):
     p = Fpt(PIN_P[0], PIN_P[1], off)
-    out = [cyl(p, nF, 10, 8, m)]
+    out = [cyl(p, nF, 10, 10, m)]
     out[0].post = off == 0
     if shaft:
-        out.insert(0, cyl(add(p, sc(nF, -33)), nF, 4, 39, 'wood2'))
+        out.insert(0, cyl(add(p, sc(nF, -34)), nF, 4, 40, 'wood2'))
     return out
 
 
@@ -150,5 +150,5 @@ def plexi_screws():
     """Půlkulaté hlavy vrutů 3 × 16 na obou plexi (4 + 4)."""
     out = []
     for y, sg in ((178, 1), (42, -1)):
-        out += [cyl((x, y, z), (0, sg, 0), 3, 1.2, 'metal', n=16) for x in (39, 261) for z in (49, 135)]
+        out += [cyl((x, y, z), (0, sg, 0), 3, 1.2, 'metal', n=16) for x in (39, 261) for z in (53, 133)]
     return out
