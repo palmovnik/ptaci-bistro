@@ -21,9 +21,9 @@ MATS = {
     'metal':  ('#C3C8CF', 1.0),
     'seed':   ('#4A4038', 1.0),
     'dark':   ('#3b4250', 1.0),
-    'green':  ('#58AB41', 1.0),
-    'yellow': ('#F7D117', 1.0),
-    'red':    ('#DA291C', 1.0),
+    'green':  ('#4E6E58', 1.0),   # šalvějová zelená (RAL 6011)
+    'yellow': ('#E6C27A', 1.0),   # písková / okrová (RAL 1002)
+    'red':    ('#B84A39', 1.0),   # cihlová / terakota (RAL 8004)
     'blue':   ('#0A6CC4', 1.0),
     'ghost':  ('#E9EEF3', 1.0),
     'hi':     ('#FFE27A', 1.0),

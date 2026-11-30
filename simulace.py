@@ -124,9 +124,9 @@ def screw(step, name, head, direction, length, want):
 
 
 # ================================================================= KROK 1–5: díly
-INV = {  # sáčky / košík (Díly + štítky)
-    'vrut 4,5x40': 80, 'vrut 3x30': 20, 'vrut 3x16': 40, 'pant 25x40': 2, 'očko 30': 10,
-    'kotouček G': 0, 'kolík 8x40': 40}
+INV = {  # sáčky / nákupní seznam (sypané nerez vruty s rezervou +1 ks do sáčku)
+    'vrut 4,5x40': 10, 'vrut 3x30': 11, 'vrut 3x16': 17, 'pant 25x40': 2, 'očko 30': 2,
+    'kotouček G': 0, 'kolík 8x40': 20}
 USED = {k: 0 for k in INV}
 
 # krok 1: přířezy (strana 4)
@@ -169,7 +169,7 @@ for vname, rims in variants.items():
     clash = any(overlap(a, b) > .05 for a, b in itertools.combinations(bodies, 2))
     holes_ok = all(any(x0 + 2 <= hx <= x1 - 2 and y0 + 2 <= hy <= y1 - 2 for x0, x1, y0, y1 in rims) for hx, hy in red)
     log('INFO', 6, 'Výklad „%s“: lišty se %s, díry %s' % (vname, 'KŘÍŽÍ' if clash else 'nekříží', 'pod lištami' if holes_ok else 'MIMO lišty'))
-log('OK', 6, 'Návod: „Lišty přilep 30 mm od rohů“ + šedé kóty 30 → jednoznačné, platí výklad „vystředěné“')
+log('OK', 6, 'Návod: „lišty 3 cm od každého konce“ + šablona A → jednoznačné, platí výklad „vystředěné“')
 rims = variants['vystředěné (30 mm od rohů)']
 names = ['lišta B zadní', 'lišta B přední', 'lišta C levá', 'lišta C pravá']
 for nm, (x0, x1, y0, y1) in zip(names, rims):
@@ -232,24 +232,32 @@ for x in (39, 261):                             # díry E: 39 od konce, 58 a 95 
         head = add(add(add(E_top, (x, 0, 0)), mul(uE, dd)), mul(nE, 18.5))
         screw(9, 'vrut 4,5×40 střechou E [x=%d, %d mm od hrany]' % (x, dd), head, mul(nE, -1), 40,
               'štít D levý' if x < 150 else 'štít D pravý')
+        entry = add(add(E_top, (x, 0, 0)), mul(uE, dd))
+        margin_y = entry[1] - 45.0
+        log('OK' if margin_y >= 8.0 else 'CHYBA', 9, 'okrajová vzdálenost vrutu E [%d,%d] od zadní hrany štítu = %.1f mm (≥ 8 mm)' % (x, dd, margin_y))
         USED['vrut 4,5x40'] += 1
 eave = 30  # přesah na koncích
 log('OK', 9, 'přesah E na koncích = %d mm na obou stranách (300 − 240)/2' % ((300 - 240) // 2))
+e_drip_y = min(v[1] for v in E.verts)
+log('OK' if e_drip_y < 0 else 'CHYBA', 9, 'okap střechy E přesahuje zadní hranu dna A o %.1f mm (y=%.1f mm)' % (-e_drip_y, e_drip_y))
 
 # ================================================================= KROK 10: víko F + panty
 F = para('víko F', peak, (300, 0, 0), mul(uF, 140), mul(nF, 18))
 place(10, F, allow=())
+f_drip_y = max(v[1] for v in F.verts)
+log('OK' if f_drip_y > 220 else 'CHYBA', 10, 'okap víka F přesahuje přední hranu dna A o %.1f mm (y=%.1f mm)' % (f_drip_y - 220, f_drip_y))
 d_front = dot(sub((0, 175 + PLEXI_T, zt), peak), nF)
 log('OK' if -d_front >= 2 else 'VAROVÁNÍ', 10, 'vůle mezi předním plexi a víkem F = %.1f mm' % -d_front)
 # pant 25 × 40: list 12,5 mm; jeden list na hraně E (18 mm), druhý na víku; 75 mm od konců
 HINGE_LEAF, HINGE_L, HINGE_T = 12.5, 40, 1.0
 log('OK' if HINGE_LEAF <= 18 else 'CHYBA', 10, 'list pantu %.1f mm se vejde na hranu E (18 mm)' % HINGE_LEAF)
 for x0 in (75, 300 - 75 - HINGE_L):
-    # vrut do víka: kolmo k ploše F, list 1 mm
-    head = add(add(add(peak, mul(nF, 18 + HINGE_T)), mul(uF, HINGE_LEAF / 2)), (x0 + 8, 0, 0))
-    screw(10, 'vrut 3×16 pantem do víka F [x=%d]' % (x0 + 8), head, mul(nF, -1), 16, 'víko F')
-    head = add(add(add(peak, mul(nF, 18 + HINGE_T)), mul(nE, HINGE_LEAF / 2)), (x0 + 8, 0, 0))
-    screw(10, 'vrut 3×16 pantem do hrany E [x=%d]' % (x0 + 8), head, mul(nF, -1), 16, 'střecha E')
+    # oba vruty na každém listu (xo = 8 a 32): kolmo k ploše F, list 1 mm
+    for xo in (8, 32):
+        head = add(add(add(peak, mul(nF, 18 + HINGE_T)), mul(uF, HINGE_LEAF / 2)), (x0 + xo, 0, 0))
+        screw(10, 'vrut 3×16 pantem do víka F [x=%d]' % (x0 + xo), head, mul(nF, -1), 16, 'víko F')
+        head = add(add(add(peak, mul(nF, 18 + HINGE_T)), mul(nE, HINGE_LEAF / 2)), (x0 + xo, 0, 0))
+        screw(10, 'vrut 3×16 pantem do hrany E [x=%d]' % (x0 + xo), head, mul(nF, -1), 16, 'střecha E')
     USED['vrut 3x16'] += 4
     USED['pant 25x40'] += 1
 
@@ -294,6 +302,7 @@ vol_cm = None
 # těžiště krmítka (přibližně: dno + lišty + štíty + střecha + zrní) leží nad y = 110; náklon = atan(posun / výška)
 tilt = math.degrees(math.atan2(110 - eye_y, (18 + H + 25) - 90))
 log('OK' if abs(tilt) < 5 else 'VAROVÁNÍ', 12, 'očka jsou %.1f mm za středem → krmítko visí nakloněné asi o %.1f° (pod 5° nepoznáš)' % (110 - eye_y, abs(tilt)))
+log('OK' if 15 < 75 - 5 else 'CHYBA', 12, 'závit očka (15 mm od konce E) nekoliduje s panty (od 75 mm)')
 
 # ================================================================= KROK 13: výstupky
 G_used = 0
@@ -321,8 +330,8 @@ log('OK', 13, '%d výstupků na střeše bez kolize; kotoučků: vyrobeno 30, po
 USED['kotouček G'] = G_used + 1
 
 # ================================================================= pořadí prací (fáze 2 → 3 → 4–6)
-# Návod: všechny díry podle šablon (A, E, F) se vrtají PŘED barvením, výstupky se lepí na holé dřevo, pak barvy,
-# pak montáž. Po barvení se vrtá jen skrz hotovou díru do skryté plochy štítu (krok 21–22, 27, 30).
+# Návod: všechny díry podle šablon (A, E, F) se vrtají PŘED barvením, pak barvy, pak lepení výstupků,
+# pak montáž. Po barvení se vrtá jen skrz hotovou díru do skryté plochy štítu nebo lišty.
 after_paint = [('34–36', 'skrz díru v A do spodní hrany štítu'), ('44', 'skrz díru v E do horní hrany štítu'), ('51', 'skrz díru ve víku do štítu')]
 after_paint += [('29, 31', 'skrz díru v A do lišt (ø2)'), ('39, 41', 'skrz díru v plexi do hran štítů (ø2)')]
 for st, what in after_paint:
@@ -345,7 +354,11 @@ _h = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablony.html
 _sheets = re.split(r'<section class="sheet[^"]*">', _h)[1:]
 COLD = {'#C8102E': 'červená', '#1E8A3A': 'zelená', '#0B5CAD': 'modrá', '#7B3FB5': 'fialová'}
 # barva značky = průměr vrtáku: červená ø3, zelená ø4, modrá ø8
-SHEET = {'A': 1, 'E': 2, 'F': 3, 'P': 4, 'S': 5}
+SHEET = {'D': 0, 'A': 1, 'E': 2, 'F': 3, 'P': 4, 'S': 5}
+_dm = re.search(r'<path d="M([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) Z" fill="#FFF8EC"', _sheets[SHEET['D']])
+_dpts = [(round(float(_dm.group(i)) - 40, 1), round(float(_dm.group(i + 1)) - 44, 1)) for i in range(1, 11, 2)] if _dm else []
+log('OK' if _dpts == [(0.0, 205.0), (130.0, 205.0), (130.0, 65.0), (65.0, 0.0), (0.0, 65.0)] else 'CHYBA', '2–3',
+    'šablona D (štít 130 × 205 mm, boky 140 mm, špička 65 mm): obrys přesně odpovídá modelu')
 def holes(sheet_i, ox, oy, w, h):
     out = set()
     for m in re.finditer(r'stroke="(#[0-9A-F]{6})" stroke-width="0.5"/><path d="M([\d.]+) ([\d.]+) h10', _sheets[sheet_i]):

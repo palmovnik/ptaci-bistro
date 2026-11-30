@@ -631,7 +631,7 @@ fig13 = d.svg()
 studs_exp = [s.moved(sc(nF, 26)) for s in studs('wood', 'F')]
 fig13b = render([roofF()] + studs_exp, az=25, el=38, max_w=26, max_h=15, pad=6)
 fig14 = render(full(painted=True), az=35, el=27, max_w=27, max_h=38, pad=8)
-sw = [('#58AB41', 'zelená', 'dno A + lišty B, C'), ('#F7D117', 'žlutá', 'štíty D'), ('#DA291C', 'červená', 'střecha E, F, výstupky G + kolík H')]
+sw = [('#4E6E58', 'šalvějová zelená', 'dno A + lišty B, C'), ('#E6C27A', 'písková', 'štíty D'), ('#B84A39', 'cihlová', 'střecha E, F, výstupky G + kolík H')]
 legend = '<div class="legend">%s<div class="sw no"><i></i><span><b>Nebarvi</b> plochu se zrním a&nbsp;vnitřek zásobníku</span></div></div>' % ''.join(
     '<div class="sw"><i style="background:%s"></i><span><b>%s</b> %s</span></div>' % s for s in sw)
 page('<div class="s-two">' +
@@ -696,9 +696,9 @@ page('''
 </div>''' % (mini, blist))
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(1, 'Řezání', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 × 2000', 'Kulatina ø20 × 1000', 'Kolíky 8 × 40', '2 brusné houbičky', 'Lepidlo Mamut, 2 tuby', 'Šablona D (A4)', '3 tesařské tužky', 'Svinovací metr', 'Pokosnice', 'Maskovací páska (schovej, bude i dál)', '3 odřezky desky (zbytky po řezání)']),
+labels = [(1, 'Řezání', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 × 2000', 'Kulatina ø20 × 1000', 'Kolíky 8 × 40', '2 brusné houbičky', 'Lepidlo Mamut, 1 tuba', 'Šablona D (A4)', '3 tesařské tužky', 'Svinovací metr', 'Pokosnice', 'Maskovací páska (schovej, bude i dál)', '3 odřezky desky (zbytky po řezání)']),
           (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Nástěnkové špendlíky', 'Páska ze sáčku 1']),
-          (3, 'Barvy a výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo (ze sáčku 1)']),
+          (3, 'Barvy a výstupky', ['Barva šalvějová, písková, cihlová', 'Sada 3 štětců', 'Lepidlo (ze sáčku 1)']),
           (4, 'Dno', ['Vrut 3 × 30, nerez (11×)']),
           (5, 'Zásobník', ['Vrut 4,5 × 40, nerez (5×)', 'Plexi 240 × 116 (2×)', 'Vrut 3 × 16, nerez (9×)', 'Šablona P (A4)', 'Šablona S (A4)']),
           (6, 'Střecha', ['Vrut 4,5 × 40, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3 × 16 (8×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 1)']),
@@ -712,31 +712,32 @@ page('''
 
 # ================================================================== SHOPPING (screen only)
 shop = [
-    ('Dřevo', [('Spárovka smrková Premium 18 × 400 × 800 mm', '325 Kč', 'Nařezat na A 300 × 220 · E 300 × 158 · F 300 × 140 · 2× D 205 × 130. Premium má méně suků než Standard.'),
+    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 400 × 800 mm', '325 Kč', 'Nařezat na A 300 × 220 · E 300 × 158 · F 300 × 140 · 2× D 205 × 130. Premium má méně suků než Standard.'),
                ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde 1 m.'),
                ('Tyč kulatá 20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
-               ('Kolíky Wolfcraft ø8 × 40, 40 ks', '45 Kč', '')]),
-    ('Plexi', [('Plexisklo akrylátové 500 × 250 × 3 mm, kouřově šedé', '199 Kč', 'Čiré akrylátové v malém formátu online nemají. Akrylát venku nežloutne. Nařízni nožem na 2× 240 × 116 a zlom.')]),
-    ('Kování (nerez A2)', [('Vrut 4,5 × 40 zápustná, nerez, 80 ks', '124 Kč', 'Štíty i střecha.'),
-                ('Vrut 3 × 30 půlkulatá, nerez, 20 ks', '34 Kč', 'Lišty – 3 na dlouhou, 2 na krátkou, bez lepení.'),
-                ('Vrut 3 × 16 půlkulatá, nerez, 40 ks', '44 Kč', 'Plexi i panty. Delší vrut by u pantu prošel víkem skrz.'),
-                ('Kloubový závěs 25 × 40 mm, pozink', '2× 13 Kč', ''),
-                ('Očko se závitem zavřené 30, mosazné, 10 ks', '27 Kč', '2 na zavěšení.')]),
-    ('Lepení a povrch', [('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 2 tuby', '2× 68 Kč', 'Jen na výstupky a kolík. Drží i na natřeném dřevě a venku, malá tuba bez pistole.'),
-                 ('Houba brusná střední/jemná', '2× 22 Kč', ''),
+               ('Kolíky dřevěné ø8 × 40 mm (20–40 ks)', '45 Kč', 'Potřeba je 1 ks na zajišťovací kolík víka.')]),
+    ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm', '199 Kč', 'Čiré nebo kouřově šedé. Akrylát venku nežloutne. Nařízni nožem podle pravítka na 2× 240 × 116 a zlom.')]),
+    ('Kování – nerez A2 (sypané na váhu v hobbymarketu / železářství)', [('Vrut 4,5 × 40 zápustná, nerez A2, 10 ks', '≈ 25 Kč', 'Štíty i střecha (8× + 2 náhradní). Sypané na váhu ušetří ~100 Kč oproti krabičce.'),
+                ('Vrut 3 × 30 půlkulatá, nerez A2, 11 ks', '≈ 18 Kč', 'Lišty dna – 3 na dlouhou, 2 na krátkou (+1 náhradní).'),
+                ('Vrut 3 × 16 půlkulatá, nerez A2, 17 ks', '≈ 22 Kč', 'Plexi (8×) i panty (8×) + 1 náhradní. Delší vrut by u pantu prošel víkem skrz.'),
+                ('Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks', '≈ 78 Kč', 'Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.'),
+                ('Očko se závitem zavřené 30, mosazné nebo nerez, 2 ks', '≈ 20 Kč', 'Kusově na váhu v železářství / hobbymarketu.')]),
+    ('Lepení, barvy a pomůcky', [('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
+                 ('Houba brusná střední + jemná, 2 ks', '2× 22 Kč', ''),
                  ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° a 45° – lišty, kotoučky i rohy štítů. Pilu si půjčí od táty.'),
-                 ('Svinovací metr 5 m', '52 Kč', 'Obyčejný, ale jeho vlastní. Levnější je 2m za 39 Kč.'),
-                 ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní. Ořezává se nožem.'),
-                 ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon.'),
-                 ('Špendlíky nástěnkové', '45 Kč', 'Na propíchnutí šablon a důlky pro vrutky – s hlavičkou se drží líp než hřebík.'),
-                 ('Balakryl multiTOP 9v1 mat 0,75 l – červená, žlutá, zelená', '3× 165 Kč', 'Nejmenší venkovní balení. Obsahuje základ, takže impregnace není potřeba.'),
-                 ('Set štětců 25/35/50 mm', '69 Kč', '')]),
-    ('Ptačí menu', [('Slunečnice černá Vita Garden 3 kg', '139 Kč', ''),
-                    ('Šňůra na prádlo PP 3 mm, 20 m', '85 Kč', 'Na zavěšení stačí 2 m; syntetická venku nezetlí.')]),
-    ('Nářadí – jestli něco přibalíš (v návodu se pak označí „v balení“)', [
+                 ('Svinovací metr 3–5 m', '52 Kč', 'Obyčejný, ale jeho vlastní.'),
+                 ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
+                 ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
+                 ('Špendlíky nástěnkové', '45 Kč', 'Na propíchnutí šablon a důlky pro vruty – s hlavičkou se drží líp než hřebík.'),
+                 ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002), cihlová (RAL 8004). Atest EN 71-3 na hračky a styk s potravinami; spotřeba pod 0,1 l na barvu.'),
+                 ('Set štětců 25 / 35 / 50 mm', '69 Kč', '')]),
+    ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
+                    ('Šňůra PP 3 mm, 2 m (v metráži)', '≈ 15 Kč', 'Koupíš na metry v hobbymarketu nebo galanterii; syntetická venku neshnije.')]),
+    ('Nářadí od táty (není v balení)', [
+        ('Ruční pila do pokosnice', '—', ''),
         ('Vrtáky do dřeva ø2, ø3, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu je na plexi – vrták do dřeva by ho mohl prasknout.'),
-        ('Šroubovák PH2', '≈ 60–150 Kč', ''),
-        ('Akuvrtačka', '≈ 1 500–3 000 Kč', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 4,5 × 40 budou dřina.')]),
+        ('Šroubovák PH2, nůžky, fixa', '—', ''),
+        ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 4,5 × 40 budou dřina.')]),
 ]
 shop_html = ''
 for grp, rows in shop:
@@ -747,8 +748,8 @@ SHOP = '''
   <div class="shop-in">
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
-    <p class="lead">Všechno seženeš v jednom hobbymarketu. Materiál rozděl do 7 sáčků podle štítků na poslední stránce, desky můžou být ve sáčku 1 nebo zvlášť vedle něj. Vrutů je vždy o jeden víc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>2 265 Kč</b><span>orientační košík v Hornbachu (29. 11. 2026); doprava 599 Kč, nebo zdarma při vyzvednutí v prodejně</span></div>
+    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a železářství. Materiál rozděl do 7 sáčků podle štítků na poslední stránce, desky můžou být ve sáčku 1 nebo zvlášť vedle něj. Vrutů je vždy o jeden víc – jako náhradní díl u stavebnice.</p>
+    <div class="total"><b>≈ 1 945 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 250 Kč)</span></div>
     <p>Desky mu nařežeš na obdélníky (nebo v prodejně). Řezat budou štíty do špičky, lišty, 28 kotoučků a kolík – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé jejich.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
