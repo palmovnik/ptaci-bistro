@@ -131,9 +131,14 @@ def holes(pts, z, r=2.2):            # vyvrtané díry = tmavé kotoučky na plo
 def heads(pts, z):                   # hlavy vrutů 3 × 30 (půlkulaté)
     return [cyl((x, y, z), (0, 0, 1), 3, 1.2, 'metal', n=16) for x, y in pts]
 bA = lambda: [base(GR)] + drainsA()   # dno po vrtání: odtoky jsou vidět shora
-fig_12 = render([q.recolor(GR) for q in Bt] + [flip(UP)] + holes(HB + HC + HD, UP + 18) + holes(DRAIN, UP + 18, 4), az=35, el=32, max_w=W2, max_h=H2, pad=8,
-                overlays=[arrow((150, 10, UP - 1), (150, 10, 1)), arrow((150, 210, UP - 1), (150, 210, 1)), tag3((50, 210, TBL + 30), 'B')] +
-                         [{'t': 'text', 'pts': [(150, -30, UP + 18)], 'text': 'dno spodem nahoru', 'size': 1.25, 'col': '#56606e', 'dy': -1.5}])
+UP12 = 88
+_Bm = [box(30, 270, 0, 20, 0, 0.8, 'mark'), box(30, 270, 200, 220, 0, 0.8, 'mark')]
+for _q in _Bm: _q.post = False
+fig_12 = render([q.recolor(GR) for q in Bt] + _Bm + [flip(UP12)] + holes(HB + HC + HD, UP12 + 18) + holes(DRAIN, UP12 + 18, 4), az=35, el=22, max_w=W2, max_h=H2, pad=8,
+                overlays=[arrow((270, 10, UP12 - 2), (270, 10, 2)), arrow((270, 210, UP12 - 2), (270, 210, 2)), arrow((30, 210, UP12 - 2), (30, 210, 2)),
+                          tag3((50, 210, TBL + 28), 'B'),
+                          {'t': 'text', 'pts': [(150, -25, UP12 + 22)], 'text': 'dno spodem nahoru', 'size': 1.25, 'col': '#56606e', 'dy': -1.5},
+                          {'t': 'text', 'pts': [(285, 220, TBL + 10)], 'text': '3 cm', 'size': 1.15, 'col': BLUE}])
 fig_13 = render([q.recolor(GR) for q in Bt] + [flip(0)] + heads(HB, 18) + holes(HC + HD, 18) + holes(DRAIN, 18, 4) + [Ct[0].recolor(GR).moved((-60, 0, 0)), Ct[1].recolor(GR).moved((60, 0, 0))], az=35, el=32, max_w=W2, max_h=H2, pad=8,
                 overlays=[arrow((-50, 110, -10), (8, 110, -10)), arrow((350, 110, -10), (292, 110, -10)), tag3((350, 60, 15), 'C')])
 PINPT = Fpt(PIN_P[0], PIN_P[1])
