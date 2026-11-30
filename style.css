@@ -112,8 +112,8 @@ svg { display: block; max-width: 100%; height: auto; }
 .cvb span { font-size: 1.1cqw; font-weight: 600; color: var(--muted); }
 .cv-r { position: relative; background: #0B5CAD; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .cv-sky { position: absolute; inset: 0; background:
-  radial-gradient(circle at 78% 18%, #2c7fd1 0 14cqw, transparent 14.1cqw),
-  linear-gradient(180deg, #0B5CAD 0 78%, #0a4f95 78% 100%); }
+  radial-gradient(circle at 80% 18%, rgba(255,255,255,.14) 0 14cqw, transparent 14.2cqw),
+  linear-gradient(160deg, #1368bc 0%, #094d92 100%); }
 .cv-art { position: relative; filter: drop-shadow(0 1.2cqw 0 rgba(0,0,0,.18)); }
 .cv-art .r3 { background: none; }
 .cv-bird { position: absolute; right: 5.5cqw; bottom: 10.2cqw; }
