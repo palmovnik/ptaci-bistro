@@ -74,12 +74,13 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 
 ## Rozdělení do 7 sáčků (pro dárce)
 
-Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 36).
+Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 36). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako Sáček 7 sám o sobě:
 
-1. **Sáček 1 · Řezání:** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 × 2000, kulatina ø20 × 1000, 2 brusné houbičky (hrubá + jemná), Šablona D (A4), 3 tesařské tužky, svinovací metr, pokosnice, hřebík 3 × 80 mm (důlčík), maskovací páska, 3 odřezky desky.
-2. **Sáček 2 · Šablony a vrtání:** Šablona A (A3), Šablona E (A3), Šablona F (A3). *(Hřebík, páska a odřezky ze sáčku 1.)*
-3. **Sáček 3 · Barvy a výstupky:** barvy šalvějová zelená, písková, cihlová, sada 3 štětců, lepidlo Mamut (1 tuba), kolík 8 × 40. *(Páska a odřezky ze sáčku 1.)*
-4. **Sáček 4 · Dno:** vrut 3 × 30 nerez (11×).
-5. **Sáček 5 · Zásobník:** vrut 4,5 × 40 nerez (5×), plexi 240 × 116 (2×), vrut 3 × 16 nerez (9×), Šablona P (A4), Šablona S (A4).
-6. **Sáček 6 · Střecha:** vrut 4,5 × 40 nerez (5×), pant 25 × 40 nerez (2×) + vrut 3 × 16 (8×), očko se závitem (2×). *(Lepidlo ze sáčku 3.)*
-7. **Sáček 7 · Ptačí menu:** černá slunečnice 3 kg, šňůra PP 3 mm (2 m).
+- **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), 3 odřezky desky, pokosnice.
+- **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, svinovací metr, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
+- **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík, páska a odřezky ze sáčku 1.)*
+- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (šalvějová zelená, písková, cihlová — při výrobě více sad stačí 1 sada plechovek 0,7 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), kolík 8 × 40. *(Páska a odřezky ze sáčku 1.)*
+- **Sáček 4 · Dno (malý zip):** vrut 3 × 30 nerez (11×).
+- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 116 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 4,5 × 40 nerez (5×), vrut 3 × 16 nerez (9×).
+- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 4,5 × 40 nerez (5×), vrut 3 × 16 nerez (8×). *(Lepidlo ze sáčku 3.)*
+- **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PP šňůry.
