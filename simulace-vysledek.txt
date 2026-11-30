@@ -6,12 +6,13 @@
   [krok 54] poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku
   [krok 55] zásobník pojme ~3.5 l (~1.5 kg slunečnice); v balení 3 kg = asi 2 plnění
 
-== OK (112)
+== OK (113)
   [krok 1] Přířezy A, E, F, 2× D se vejdou do spárovky 400 × 800 (sloupce 380 / 347 mm, délka 602 mm)
   [krok 4] Sklon střechy na štítu = 45.0° (víko i střecha pak leží v pravém úhlu)
   [krok 5–6] Lišty B, B, C, C = 808 mm z hranolku 2000 mm
   [krok 7–8, 27] 30 kotoučků potřebuje 285 mm z tyče 1000 mm
-  [krok 7–8, 27] Kolík H vyčnívá 34 mm, díra víko+štít je 33 mm
+  [krok 7–8, 27] Díra v hlavičce kolíku H (4 mm + 2,5 mm špička = 6,5 mm) neprojde skrz 8mm kotouček (rezerva 1,5 mm)
+  [krok 7–8, 27] Kolík H vyčnívá 36 mm, díra víko+štít je 37 mm (rezerva 1 mm, hlavička dosedne)
   [krok 10–12, 28–31] dno A sedí bez kolize
   [krok 10–12, 28–31] Návod: „lišty 3 cm od každého konce“ + šablona A → jednoznačné, platí výklad „vystředěné“
   [krok 10–12, 28–31] lišta B zadní sedí bez kolize
@@ -81,7 +82,7 @@
   [krok 16, 46–50] vrut 3×16 pantem do víka F [x=217]: vzduch 1 mm → víko F 15 mm → špička v „víko F“
   [krok 16, 46–50] vrut 3×16 pantem do hrany E [x=217]: vzduch 1 mm → střecha E 15 mm → špička v „střecha E“
   [krok 16, 46–50] víko se otevře bez nárazu do 180°
-  [krok 17, 51–52] vrták ø8 pro kolík: vzduch 1 mm → víko F 18 mm → vzduch 1 mm → štít D pravý 15 mm → špička v „štít D pravý“
+  [krok 17, 51–52] vrták ø8 pro kolík: vzduch 1 mm → víko F 18 mm → vzduch 1 mm → štít D pravý 19 mm → špička v „štít D pravý“
   [krok 17, 51–52] díra ø8 ve štítu 18 mm: stěna 5 mm na každé straně
   [krok 17, 51–52] hlavička kolíku ø20 nekoliduje s výstupky
   [krok 17, 51–52] kolík H bez provázku – očko na štítu ani provázek nejsou potřeba

@@ -135,7 +135,8 @@ s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 25 a 46–
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
-    s.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="1.2"/><circle cx="%g" cy="%g" r="1.4" fill="%s"/>' % (X0 + hx, YF, X0 + hx, YF + HINGE_LEAF, INK, X0 + hx, YF + 6, INK))
+    s.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="#C8102E" stroke-width="1.2"/><circle cx="%g" cy="%g" r="1.8" fill="#C8102E"/><path d="M%g %g h7 M%g %g v7" stroke="#C8102E" stroke-width="0.45"/>'
+          % (X0 + hx, YF, X0 + hx, YF + HINGE_LEAF, X0 + hx, YF + 6, X0 + hx - 3.5, YF + 6, X0 + hx, YF + 2.5))
     s.text(X0 + hx + HINGE_L / 2, YF + 8.5, 'pant', 3.4, 700, '#5d6877', 'middle')
 # víko F je kreslené tak, jak ho vidíš zepředu: kolík (x=261 v modelu) je vlevo
 for x in STUD_X:
@@ -147,7 +148,7 @@ legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('blue', 'Modrý křížek: vrták ø8 (kolík,|krok 17) – s odřezkem pod víkem.'),
     ('stud', 'Výstupky (krok 25):|propíchni střed, kotouček|polož na tečku.'),
-    ('hinge', 'Pant (krok 46–49): propíchni|jen levou značku, pant k ní|pak přilož na horní hranu.'),
+    ('hinge', 'Pant (krok 46–49): u obou pantů|propíchni levou červenou značku|na horní hraně.'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -166,14 +167,14 @@ s.text(X0 + 112, Y0 + 20, 'odpad', 3.4, 700, '#C8102E', 'middle')
 s.ruler(40, 262)
 sheets.append(s)
 
-# ------------------------------------------------------------------ SÁČEK 3: plexi P (A4 na šířku)
+# ------------------------------------------------------------------ SÁČEK 5: plexi P (A4 na šířku)
 s = Sheet(5, 'Šablona P · plexi (krok 37–38)', 297, 210, 'A4')
 PX, PY = 28, 40
 s.part(PX, PY, 240, 116, 'P', 'plexi · použij 2×')
 for x in (9, 231):
     for y in (15, 101): s.hole(PX + x, PY + y, 4, 'green', left=x > 120)
 legend(s, 28, 168, [
-    ('green', 'Zelený křížek: vrták ø4. Šablonu přilep páskou na plexi (i s fólií),|středy označ fixou a vrtej. Pak totéž s druhým plexi.'),
+    ('green', 'Zelený křížek: vrták ø4. Šablonu přilep na plexi (fólii nech), středy|propíchni špendlíkem do fólie, šablonu sundej a důlky zvýrazni fixou.'),
 ])
 s.ruler(170, 182)
 sheets.append(s)

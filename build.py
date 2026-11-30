@@ -114,14 +114,16 @@ def hatch_defs():
 
 # ------------------------------------------------------------------ icons (1 unit = 1 mm where it matters)
 def screw_svg(L, d=4, scale=1.0, head='flat'):
-    """Vrut z boku, hlava vlevo, vše souměrně kolem osy. scale=1 -> 1:1 na A4."""
+    """Vrut z boku, hlava vlevo, vše souměrně kolem osy. scale=1 -> 1:1 na A4.
+    Normová délka L: u zápustné hlavy (flat) včetně hlavy, u půlkulaté (pan) pod hlavou."""
     r = d / 2
     hr = d                       # poloměr hlavy (průměr 2d)
     hl = d * 0.9 if head == 'flat' else d * 0.75   # délka hlavy
-    W, H = L + 2, 2 * hr + 2
+    total_L = L if head == 'flat' else (L + hl)
+    W, H = total_L + 2, 2 * hr + 2
     cy = H / 2
     x0 = 1
-    tip = x0 + L
+    tip = x0 + total_L
     tp = d * 1.1                 # délka špičky
     s = []
     if head == 'flat':
@@ -282,7 +284,7 @@ T_P = lambda w=6, h=4: thumb([box(0, 240, 0, 3, 0, 116, 'plexi')], w, h, az=20)
 # ================================================================== PAGE 1 — COVER
 cover_overlays = []
 cover = render(full(painted=True, with_seeds=True), az=35, el=27, max_w=50, max_h=52, pad=8)
-parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 1 + 2 + (9 + 11 + 17 + 2 + 2)
+parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 1 + 2 + (10 + 11 + 17 + 2 + 2)
 page('''
 <div class="cover">
   <div class="cv-l">
@@ -696,13 +698,13 @@ page('''
 </div>''' % (mini, blist))
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(1, 'Řezání', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 × 2000', 'Kulatina ø20 × 1000', 'Kolíky 8 × 40', '2 brusné houbičky', 'Lepidlo Mamut, 1 tuba', 'Šablona D (A4)', '3 tesařské tužky', 'Svinovací metr', 'Pokosnice', 'Maskovací páska (schovej, bude i dál)', '3 odřezky desky (zbytky po řezání)']),
-          (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Nástěnkové špendlíky', 'Páska ze sáčku 1']),
-          (3, 'Barvy a výstupky', ['Barva šalvějová, písková, cihlová', 'Sada 3 štětců', 'Lepidlo (ze sáčku 1)']),
+labels = [(1, 'Řezání', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 × 2000', 'Kulatina ø20 × 1000', '2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Svinovací metr', 'Pokosnice', 'Nástěnkové špendlíky (schovej, budou i dál)', 'Maskovací páska (schovej, bude i dál)', '3 odřezky desky (zbytky po řezání)']),
+          (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Špendlíky, páska a odřezky (ze sáčku 1)']),
+          (3, 'Barvy a výstupky', ['Barva šalvějová, písková, cihlová', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska a odřezky (ze sáčku 1)']),
           (4, 'Dno', ['Vrut 3 × 30, nerez (11×)']),
           (5, 'Zásobník', ['Vrut 4,5 × 40, nerez (5×)', 'Plexi 240 × 116 (2×)', 'Vrut 3 × 16, nerez (9×)', 'Šablona P (A4)', 'Šablona S (A4)']),
-          (6, 'Střecha', ['Vrut 4,5 × 40, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3 × 16 (8×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 1)']),
-          (7, 'Ptačí menu', ['Černá slunečnice 3 kg', 'Šňůra PP 3 mm (ustřihni 2 m)'])]
+          (6, 'Střecha', ['Vrut 4,5 × 40, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3 × 16 (8×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 3)']),
+          (7, 'Ptačí menu', ['Černá slunečnice 3 kg', 'Šňůra PP 3 mm (2 m)'])]
 lab_html = ''.join('<div class="label">%s<div><b>Sáček %d · %s</b><ul>%s</ul></div></div>' % (bag(n, 5.4), n, t, ''.join('<li>%s</li>' % i for i in items)) for n, t, items in labels)
 page('''
 <div class="labels-pg">
@@ -723,8 +725,8 @@ shop = [
                 ('Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks', '≈ 78 Kč', 'Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.'),
                 ('Očko se závitem zavřené 30, mosazné nebo nerez, 2 ks', '≈ 20 Kč', 'Kusově na váhu v železářství / hobbymarketu.')]),
     ('Lepení, barvy a pomůcky', [('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
-                 ('Houba brusná střední + jemná, 2 ks', '2× 22 Kč', ''),
-                 ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° a 45° – lišty, kotoučky i rohy štítů. Pilu si půjčí od táty.'),
+                 ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),
+                 ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pilu si půjčí od táty.'),
                  ('Svinovací metr 3–5 m', '52 Kč', 'Obyčejný, ale jeho vlastní.'),
                  ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
@@ -750,7 +752,7 @@ SHOP = '''
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a železářství. Materiál rozděl do 7 sáčků podle štítků na poslední stránce, desky můžou být ve sáčku 1 nebo zvlášť vedle něj. Vrutů je vždy o jeden víc – jako náhradní díl u stavebnice.</p>
     <div class="total"><b>≈ 1 945 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 250 Kč)</span></div>
-    <p>Desky mu nařežeš na obdélníky (nebo v prodejně). Řezat budou štíty do špičky, lišty, 28 kotoučků a kolík – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé jejich.</p>
+    <p>Desky mu nařežeš na obdélníky (nebo v prodejně). Řezat budou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé jejich.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>

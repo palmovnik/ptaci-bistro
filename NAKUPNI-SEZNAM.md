@@ -35,9 +35,9 @@ Orientační cena celého materiálu je cca **1 945 Kč** při nákupu sypaných
 
 - [ ] **Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba** — *68 Kč*  
   Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku, bez pistole.
-- [ ] **Houba brusná střední + jemná, 2 ks** — *2× 22 Kč*
+- [ ] **Houba brusná hrubá + jemná, 2 ks** — *2× 22 Kč*
 - [ ] **Pokosnice** — *≈ 90 Kč*  
-  Na přesné řezy 90° a 45° (lišty, kotoučky, rohy štítů).
+  Na přesné řezy 90° (lišty a kotoučky).
 - [ ] **Svinovací metr 3–5 m** — *52 Kč*
 - [ ] **Tesařská tužka, 3 ks** — *17 Kč*
 - [ ] **Maskovací páska 48 mm** — *69 Kč*  
@@ -77,10 +77,10 @@ Orientační cena celého materiálu je cca **1 945 Kč** při nákupu sypaných
 
 Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 36).
 
-1. **Sáček 1 · Řezání:** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 × 2000, kulatina ø20 × 1000, kolíky 8 × 40, 2 brusné houbičky, lepidlo Mamut (1 tuba), Šablona D (A4), 3 tesařské tužky, svinovací metr, pokosnice, maskovací páska, 3 odřezky desky.
-2. **Sáček 2 · Šablony a vrtání:** Šablona A (A3), Šablona E (A3), Šablona F (A3), nástěnkové špendlíky.
-3. **Sáček 3 · Barvy a výstupky:** barvy šalvějová zelená, písková, cihlová, sada 3 štětců.
+1. **Sáček 1 · Řezání:** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 × 2000, kulatina ø20 × 1000, 2 brusné houbičky (hrubá + jemná), Šablona D (A4), 3 tesařské tužky, svinovací metr, pokosnice, nástěnkové špendlíky, maskovací páska, 3 odřezky desky.
+2. **Sáček 2 · Šablony a vrtání:** Šablona A (A3), Šablona E (A3), Šablona F (A3). *(Špendlíky, páska a odřezky ze sáčku 1.)*
+3. **Sáček 3 · Barvy a výstupky:** barvy šalvějová zelená, písková, cihlová, sada 3 štětců, lepidlo Mamut (1 tuba), kolík 8 × 40. *(Páska a odřezky ze sáčku 1.)*
 4. **Sáček 4 · Dno:** vrut 3 × 30 nerez (11×).
 5. **Sáček 5 · Zásobník:** vrut 4,5 × 40 nerez (5×), plexi 240 × 116 (2×), vrut 3 × 16 nerez (9×), Šablona P (A4), Šablona S (A4).
-6. **Sáček 6 · Střecha:** vrut 4,5 × 40 nerez (5×), pant 25 × 40 nerez (2×) + vrut 3 × 16 (8×), očko se závitem (2×).
+6. **Sáček 6 · Střecha:** vrut 4,5 × 40 nerez (5×), pant 25 × 40 nerez (2×) + vrut 3 × 16 (8×), očko se závitem (2×). *(Lepidlo ze sáčku 3.)*
 7. **Sáček 7 · Ptačí menu:** černá slunečnice 3 kg, šňůra PP 3 mm (2 m).

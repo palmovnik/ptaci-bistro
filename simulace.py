@@ -145,13 +145,15 @@ SLOPE_LEN = math.hypot(W / 2, H - SIDE)
 need = 2 * 240 + 2 * 160 + 4 * 2
 log('OK' if need <= 2000 else 'CHYBA', 3, 'Lišty B, B, C, C = %d mm z hranolku 2000 mm' % need)
 
-# krok 4: 28 kotoučků po 8 mm z tyče 1000 mm, prořez 1,5
+# krok 4: 30 kotoučků po 8 mm z tyče 1000 mm, prořez 1,5
 need = 30 * (8 + 1.5)
 log('OK' if need <= 1000 else 'CHYBA', 4, '30 kotoučků potřebuje %.0f mm z tyče 1000 mm' % need)
 INV['kotouček G'] = 30
 USED['kolík 8x40'] += 1
-# kolík H: kolík 40, v hlavičce díra 6 → vyčnívá 34; potřeba: víko 18 + štít 15 = 33
-log('OK' if 40 - 6 >= 18 + 15 else 'CHYBA', 4, 'Kolík H vyčnívá 34 mm, díra víko+štít je 33 mm')
+# kolík H: v hlavičce (tl. 8 mm) díra 4 mm od plošky břitu + 2,5 mm středící špička = 6,5 mm < 8 mm (neprojde skrz!)
+# z kolíku 40 mm vyčnívá 36 mm; díra víko (18) + štít (19) = 37 mm ≥ 36 mm (hlavička čistě dosedne)
+log('OK' if 4 + 2.5 <= 7.0 else 'CHYBA', 4, 'Díra v hlavičce kolíku H (4 mm + 2,5 mm špička = 6,5 mm) neprojde skrz 8mm kotouček (rezerva 1,5 mm)')
+log('OK' if 18 + 19 >= 40 - 4 else 'CHYBA', 4, 'Kolík H vyčnívá 36 mm, díra víko+štít je 37 mm (rezerva 1 mm, hlavička dosedne)')
 
 # ================================================================= KROK 6: dno + lišty
 A = box('dno A', 0, 300, 0, 220, 0, 18)
@@ -280,10 +282,10 @@ for deg in range(0, 181, 2):
 log('OK' if max_open >= 90 else 'CHYBA', 10, 'víko se otevře bez nárazu do %d°%s' % (max_open, '' if max_open >= 180 else ' (pak narazí: %s)' % ', '.join(sorted(set(hits)))))
 
 # ================================================================= KROK 11: pojistný kolík
-# šablona F: fialový křížek 39 mm od konce, 45 mm od horní hrany; ø8 skrz víko + 15 mm do štítu
+# šablona F: modrý křížek 39 mm od konce, 40 mm od horní hrany; ø8 skrz víko (18) + 19 mm do štítu = 37 mm
 px = 300 - 39
 top_pt = add(add(add(peak, mul(nF, 18)), mul(uF, 40)), (px, 0, 0))
-lens = screw(11, 'vrták ø8 pro kolík', add(top_pt, mul(nF, 0.5)), mul(nF, -1), 18.5 + 15, 'štít D pravý')
+lens = screw(11, 'vrták ø8 pro kolík', add(top_pt, mul(nF, 0.5)), mul(nF, -1), 18.5 + 19, 'štít D pravý')
 wall = 9 - 4
 log('OK' if wall >= 4 else 'VAROVÁNÍ', 11, 'díra ø8 ve štítu 18 mm: stěna %d mm na každé straně' % wall)
 studs_hit = [(x, d) for x in COLS for d in (40, 77) if (x, d) != (261, 40) and math.hypot(x - px, d - 40) < 10 + 10]
