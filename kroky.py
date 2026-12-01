@@ -50,13 +50,13 @@ fig_4 = lath_fig(240, 'B', 0, 'zbytek schovej – krok 6')
 fig_5 = lath_fig(160, 'C', 486, 'zbytek z kroku 5')
 def tapebit(depth, disp=15, r=4):
     """Vrták s namotanou páskou jako hloubkovým dorazem – měřeno OD ŠPIČKY (tak, jak to dítě změří metrem)."""
-    sh = 2.5                      # středící špička vrtáku do dřeva (od x=0 do x=sh)
+    sh = 4                        # kuželová špička vrtáku (od x=0 do x=sh)
     xt = depth                    # začátek pásky = depth mm od špičky
     w_box = 66 if depth < 15 else 96
     x_end = w_box - 12
     d = D2(-8, -22, w_box, 48, disp); k = d.k
     # dřík vrtáku do dřeva: středící špička sh mm, pak plný ø8 dřík se šroubovicí
-    d.poly([(0, 0), (sh, -min(1.3, r)), (sh, -r), (x_end, -r), (x_end, r), (sh, r), (sh, min(1.3, r))], '#D5D9DF', INKC, 0.16)
+    d.poly([(0, 0), (sh, -r), (x_end, -r), (x_end, r), (sh, r)], '#D5D9DF', INKC, 0.16)   # jasná špička – odtud se měří
     for x in range(int(sh) + 2, x_end - 4, 6):
         d.line(x, -r + .5, x + r - .5, r - .5, '#7d8590', 0.1)
     # páska od xt dál
