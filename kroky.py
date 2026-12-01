@@ -401,12 +401,13 @@ f_C = render([q.recolor(GR) for q in Ct] + _Cm + [q.recolor(GR).moved((0, 0, UP1
                        {'t': 'text', 'pts': [(295, 195, TBL + 10)], 'text': '3 cm', 'size': 1.15, 'col': BLUE},
                        {'t': 'text', 'pts': [(295, 18, TBL + 10)], 'text': '3 cm', 'size': 1.15, 'col': BLUE}])
 # štít: šroubování zespodu (dno přes hranu stolu)
-def under(x, extra=(), ov=()):
+def under(x, extra=(), ov=(), az=35):
     return render(bA() + R + [G[0]] + ([G[1]] if x > 150 else []) + [cyl((xx, yy, -0.05), (0, 0, -1), 2.2, 0.35, 'dark', n=14) for xx, yy in HD] + [cyl((xx, yy, -0.05), (0, 0, -1), 4, 0.35, 'dark', n=16) for xx, yy in DRAIN] +
                   [cyl((xx, yy, 0), (0, 0, -1), 3, 1.2, 'metal', n=16) for xx, yy in HB + HC] + list(extra),
-                  az=35, el=-26, max_w=W2, max_h=H2, pad=10, overlays=list(ov))
-sG = [q for y in (80, 140) for q in screw((39, y, -14), (0, 0, -1), 35, 3.6)]
-f_scG = under(39, sG, [arrow((39, y, -50), (39, y, -16)) for y in (80, 140)])
+                  az=az, el=-26, max_w=W2, max_h=H2, pad=10, overlays=list(ov))
+# krok 33: pohled zespodu od konce se štítem, aby díry pod štítem byly blízko; šipky až do děr, díry v kroužku
+sG = [q for y in (80, 140) for q in screw((39, y, -70), (0, 0, -1), 35, 3.6)]
+f_scG = under(39, sG, [arrow((39, y, -66), (39, y, -3)) for y in (80, 140)] + [{'t': 'ring', 'pts': [(39, y, -0.5)], 'r': 0.85} for y in (80, 140)], az=215)
 # plexi: díry v plexi (vidět, než se zašroubuje) a hlavy vrutů potom
 PZ = [(x, z) for x in (39, 261) for z in (53, 133)]
 def plexi_holes(y, sgn): return [cyl((x, y + sgn * 0.05, z), (0, sgn, 0), 2, 0.35, 'dark', n=14) for x, z in PZ]
