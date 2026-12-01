@@ -45,7 +45,8 @@ class Sheet:
                  '<path d="M%g %gh7.2M%g %gv7.2" stroke="%s" stroke-width="0.3"/>' % (x, y, INK, x - 3.6, y, x, y - 3.6, INK))
 
     def stud(self, x, y):
-        self.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#E07B00" stroke-width="0.5" stroke-dasharray="1.6 1.2"/>'
+        """kotouček G: jen oranžová tečka (důlek), bez obrysu kotoučku"""
+        self.add('<circle cx="%g" cy="%g" r="2.4" fill="#fff" stroke="#E07B00" stroke-width="0.5"/>'
                  '<circle cx="%g" cy="%g" r="0.9" fill="#E07B00"/>' % (x, y, x, y))
 
     def ruler(self, x, y, compact=False):
@@ -78,7 +79,7 @@ def legend(sh, x, y, items):
         if kind in COL:
             sh.hole(x + 5, yy - 1.5, 4, kind, label=False)
         elif kind == 'stud':
-            sh.stud(x + 5, yy - 1.5) if False else sh.add('<circle cx="%g" cy="%g" r="4" fill="none" stroke="#E07B00" stroke-width="0.5" stroke-dasharray="1.6 1.2"/><circle cx="%g" cy="%g" r="0.9" fill="#E07B00"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
+            sh.add('<circle cx="%g" cy="%g" r="2.4" fill="#fff" stroke="#E07B00" stroke-width="0.5"/><circle cx="%g" cy="%g" r="0.8" fill="#E07B00"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
         elif kind == 'eyemark':
             sh.add('<circle cx="%g" cy="%g" r="3.2" fill="#fff" stroke="#5d6877" stroke-width="0.8"/><circle cx="%g" cy="%g" r="1.1" fill="#5d6877"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
         elif kind == 'mark':
@@ -141,8 +142,8 @@ for x in (39, 261):
     for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', label=False, bg=True)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('red', 'Červený křížek: VRTÁ SE – vrták ø4|(krok 15).'),
-    ('stud', 'Oranžové kolečko: NEVRTÁ SE – jen důlek,|v kroku 31 sem přilepíš kotouček G.|Kolečko s křížkem: vyvrtej, kotouček|přilepíš až na konci (krok 60).'),
+    ('red', 'Červený křížek: VRTÁ SE – vrták ø4 (krok 15).|Kotouček na něj přilepíš až na konci (krok 60).'),
+    ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 31 sem přilepíš kotouček G.'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -166,7 +167,7 @@ s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('blue', 'Modrý křížek: ZATÍM NEVRTEJ – jen důlek,|díra pro kolík H se vrtá až v kroku 56.'),
-    ('stud', 'Oranžové kolečko: NEVRTÁ SE – jen důlek,|v kroku 30 sem přilepíš kotouček G.'),
+    ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 30 sem přilepíš kotouček G.'),
     ('hinge', 'Pant (kroky 51–53): u obou pantů|ťukni hřebíkem do červené značky|na levém konci pantu (jen důlek).'),
 ])
 s.ruler(14, 268)
