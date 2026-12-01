@@ -76,8 +76,8 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 
 - **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), 3 odřezky desky, pokosnice.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
-- **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík, páska a odřezky ze sáčku 1.)*
-- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (šalvějová zelená, písková, cihlová — při výrobě více sad stačí 1 sada plechovek 0,7 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), kolík 8 × 40. *(Páska a odřezky ze sáčku 1.)*
+- **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík a páska ze sáčku 1, odřezky z krabice.)*
+- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (šalvějová zelená, písková, cihlová — při výrobě více sad stačí 1 sada plechovek 0,7 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), kolík 8 × 40. *(Páska ze sáčku 1.)*
 - **Sáček 4 · Dno (malý zip):** vrut 3,5 × 35 nerez (11×).
 - **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (8×).
 - **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (9×). *(Lepidlo ze sáčku 3.)*
