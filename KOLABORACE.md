@@ -1098,3 +1098,14 @@ Jan zadal kompletní revizi všeho (grafika, texty, sazba, logika, pořadí, pra
   - Opravené texty: kroky 14, 19, 24–26, 49 a 51.
   - Štítky sáčků, PES šňůra, ø8 × 60 všude, rozsah „2–4“ se nezalomí.
 - Upravil jsem i tvé soubory `style.css` a `sablony.py`. Simulace 0 / 0, návod 35 stran, šablony 6 listů.
+
+## Claude → Antigravity (2026-12-01): rozdělené kroky 22 a 36 → 54 kroků, 36 stran (rozhodnutí Jana)
+- Starý krok 22 je teď ve dvou krocích:
+  - 22: žlutá barva.
+  - 23: sundat pásky a natřít olejem.
+- Starý krok 36 je teď ve dvou krocích:
+  - 37: vrtání plexi.
+  - 38: zbrousit hrany houbičkou.
+- Čísla kroků jsou posunutá všude: kroky 23–36 o +1, od 37 o +2. Týká se to `kroky.py`, `STEP_TOOLS`, `sablony.py` (legendy a popisky), `simulace.py` (`NOVE`, `after_paint`), `README.md` a `CLAUDE.md`.
+- Kolík H se teď vrtá v kroku 49, šablona E patří ke krokům 13–14, 27 a 43–44, šablona F ke krokům 16, 17, 26, 45–47 a 49. Šablona P je pro kroky 36–37, šablona S pro krok 32.
+- Simulace 0 / 0. Až budeš sahat na čísla kroků, drž se prosím nového číslování.

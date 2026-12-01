@@ -132,7 +132,7 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 2: střecha E (A3)
 s = Sheet(2, 'Šablona E · střecha (krok 13–14)')
 X0, YE = 14, 46
-s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 13–14, 26 a 41–42', ty=26)
+s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 13–14, 27 a 43–44', ty=26)
 s.text(X0 + 150, YE - 3, 'horní hrana (ke špičce)', 3.4, 700, '#5d6877', 'middle')
 for x in STUD_X:
     for d in STUD_D: s.stud(X0 + x, YE + d + 18)
@@ -141,7 +141,7 @@ for x in (39, 261):
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('red', 'Červený křížek: vrták ø4|(krok 14).'),
-    ('stud', 'Kotoučky G (krok 26):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.|Na křížky až na konci (krok 50).'),
+    ('stud', 'Kotoučky G (krok 27):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.|Na křížky až na konci (krok 52).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -149,7 +149,7 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 3: víko F (A3)
 s = Sheet(2, 'Šablona F · víko (krok 16–17)')
 X0, YF = 14, 52
-s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 25, 43–45 a 47', ty=16)
+s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 26, 45–47 a 49', ty=16)
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
@@ -164,9 +164,9 @@ s.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#0B5CAD" stroke-width=
 s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('blue', 'Modrý křížek: jen důlek – kolík H,|ø8 se vrtá až v kroku 47.'),
-    ('stud', 'Kotoučky G (krok 25):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.'),
-    ('hinge', 'Pant (krok 43–45): u obou pantů|hřebíkem udělej důlek do levé|červené značky u horní hrany.'),
+    ('blue', 'Modrý křížek: jen důlek – kolík H,|ø8 se vrtá až v kroku 49.'),
+    ('stud', 'Kotoučky G (krok 26):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.'),
+    ('hinge', 'Pant (krok 45–47): u obou pantů|hřebíkem udělej důlek do levé|červené značky u horní hrany.'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -188,7 +188,7 @@ s.ruler(40, 262)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: plexi P (A4 na šířku)
-s = Sheet(5, 'Šablona P · plexi (krok 35–36)', 297, 210, 'A4')
+s = Sheet(5, 'Šablona P · plexi (krok 36–37)', 297, 210, 'A4')
 PX, PY = 28, 43
 s.part(PX, PY, 240, 110, 'P', 'plexi · použij 2×')
 for x in (9, 231):
@@ -201,7 +201,7 @@ s.ruler(168, 188, compact=True)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
-s = Sheet(5, 'Šablona S · poloha štítů D (krok 31)', 297, 210, 'A4')
+s = Sheet(5, 'Šablona S · poloha štítů D (krok 32)', 297, 210, 'A4')
 s.hpos, s.hscale = (8, 1.5), 0.75   # list S je téměř celý šablona: menší hlavička, celá v tisknutelné ploše
 SX, SY = 18.5, 24.5
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
@@ -211,7 +211,7 @@ for gx in (10, 232):
         s.mark(SX + cx, SY + cy)
     s.text(SX + gx + 9, SY + 90, 'štít D', 6.2, 700, '#5d6877', 'middle', -90)
 s.text(SX + 130, SY + 46, 'S', 14, 800, '#b9ab95', 'middle')
-s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 31', 3.6, 600, '#6e604b', 'middle')
+s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 32', 3.6, 600, '#6e604b', 'middle')
 legend(s, SX + 58, SY + 76, [
     ('cut', 'Vystřihni po tlusté čáře a vlož|dovnitř dna přesně mezi lišty.'),
     ('mark', 'V každém černém trojúhelníčku ▲ (8×)|udělej hřebíkem důlek – to jsou rohy štítů D.'),

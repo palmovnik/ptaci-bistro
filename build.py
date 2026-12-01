@@ -329,7 +329,7 @@ page('''
     <div class="cv-badges">
       <div class="cvb"><b>%d</b><span>dílů</span></div>
       <div class="cvb"><b>7</b><span>sáčků</span></div>
-      <div class="cvb"><b>52</b><span>kroků</span></div>
+      <div class="cvb"><b>54</b><span>kroků</span></div>
     </div>
   </div>
   <div class="cv-r">

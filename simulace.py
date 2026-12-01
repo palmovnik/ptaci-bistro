@@ -169,7 +169,7 @@ for vname, rims in variants.items():
     clash = any(overlap(a, b) > .05 for a, b in itertools.combinations(bodies, 2))
     holes_ok = all(any(x0 + 2 <= hx <= x1 - 2 and y0 + 2 <= hy <= y1 - 2 for x0, x1, y0, y1 in rims) for hx, hy in red)
     log('INFO', 6, 'Výklad „%s“: lišty se %s, díry %s' % (vname, 'KŘÍŽÍ' if clash else 'nekříží', 'pod lištami' if holes_ok else 'MIMO lišty'))
-log('OK', 6, 'Návod krok 28: „lišty B 3 cm od konců“, lišty přes dírky → jednoznačné, platí výklad „vystředěné“')
+log('OK', 6, 'Návod krok 29: „lišty B 3 cm od konců“, lišty přes dírky → jednoznačné, platí výklad „vystředěné“')
 rims = variants['vystředěné (30 mm od rohů)']
 names = ['lišta B zadní', 'lišta B přední', 'lišta C levá', 'lišta C pravá']
 for nm, (x0, x1, y0, y1) in zip(names, rims):
@@ -280,7 +280,7 @@ for deg in range(0, 181, 2):
 log('OK' if max_open >= 90 else 'CHYBA', 10, 'víko se otevře bez nárazu do %d°%s' % (max_open, '' if max_open >= 180 else ' (pak narazí: %s)' % ', '.join(sorted(set(hits)))))
 
 # ================================================================= KROK 47–48: kolík H (svisle přes zavřené víko do štítu)
-# šablona F: modrý křížek = jen důlek (krok 16–17); vrtá se až v kroku 47 svisle dolů, páska 50 mm od špičky
+# šablona F: modrý křížek = jen důlek (krok 16–17); vrtá se až v kroku 49 svisle dolů, páska 55 mm od špičky
 from model import PIN_LIFT, PIN_LEN
 px = 300 - 39
 top_pt = add(add(add(peak, mul(nF, 18)), mul(uF, 40)), (px, 0, 0))
@@ -347,21 +347,21 @@ USED['kotouček G'] = G_used + 1
 # ================================================================= pořadí prací (fáze 2 → 3 → 4–6)
 # Návod: všechny díry podle šablon (A, E, F) se vrtají PŘED barvením, pak barvy, pak lepení výstupků,
 # pak montáž. Po barvení se vrtá jen skrz hotovou díru do skryté plochy štítu nebo lišty.
-after_paint = [('47', 'svisle skrz zavřené víko do štítu (ø8 pro kolík)')]
-after_paint += [('37, 39', 'skrz díru v plexi do hran štítů (ø2)'), ('44', 'skrz díru v pantu do hrany E (ø2)')]
+after_paint = [('49', 'svisle skrz zavřené víko do štítu (ø8 pro kolík)')]
+after_paint += [('39, 41', 'skrz díru v plexi do hran štítů (ø2)'), ('46', 'skrz díru v pantu do hrany E (ø2)')]
 for st, what in after_paint:
     log('OK', st, 'vrtání po barvení jen %s – na viditelné barvě vrták ani páska nejsou' % what)
-log('INFO', '25–26', '23 kotoučků G (13 + 10; další 4 v kroku 50) se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku')
+log('INFO', '26–27', '23 kotoučků G (13 + 10; další 4 v kroku 52) se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku')
 d_min = min(abs(sx - x) for x in (39, 261) for sx in COLS[1:-1]) - 10
-log('OK' if d_min >= 15 else 'VAROVÁNÍ', '42', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
-log('INFO', '50', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
-log('OK', '37, 39, 44', 'předvrtání ø2 jen tam, kde vrut jde do úzké hrany (plexi → hrana štítu, pant → hrana E) a u oček (krok 15); do plochy desky a do lišt se nepředvrtává')
+log('OK' if d_min >= 15 else 'VAROVÁNÍ', '44', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
+log('INFO', '52', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
+log('OK', '39, 41, 46', 'předvrtání ø2 jen tam, kde vrut jde do úzké hrany (plexi → hrana štítu, pant → hrana E) a u oček (krok 15); do plochy desky a do lišt se nepředvrtává')
 lath_margin = 20 - (35 - 18)
-log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '29–30', 'vrut 3,5×35 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
+log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '30–31', 'vrut 3,5×35 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
 hinge_margin = 18 - (16 - 1)
-log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '43', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
+log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '45', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
 G_need = 13 + 10 + 4 + 1
-log('OK' if G_need <= 30 else 'CHYBA', '8, 25–26, 50', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
+log('OK' if G_need <= 30 else 'CHYBA', '8, 26–27, 52', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
 
 # ================================================================= KROK 15: zrní
 vol = (252 - 48) * (175 - 45) * (zt - 18) / 1e6
@@ -409,7 +409,7 @@ inner = (280 - 20, 200 - 20)
 log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '31',
     'šablona S %s × %s mm přesně vyplní vnitřek dna mezi lištami (%d × %d)' % (_w.group(1) if _w else '?', _w.group(2) if _w else '?', inner[0], inner[1]))
 marks = {(round(float(a) - _sx + 20, 1), round(float(b) + 2.2 - _sy + 20, 1)) for a, b in re.findall(r'<path d="M([\d.]+) ([\d.]+) l2.2 3.8 h-4.4 z"', _s)}
-cmp('31', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
+cmp('32', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
 
 # ================================================================= spotřeba vs. balení
 for k in INV:
@@ -420,8 +420,8 @@ for k in INV:
     log('OK' if ok else 'CHYBA', 'Σ', '%s: použito %d, v balení %d' % (k, USED[k], INV[k]))
 
 # ================================================================= výpis
-# simulace vznikla podle 15 velkých kroků; návod je teď rozdělený na 52 malých – převod čísel kroků
-NOVE = {1: '1', 2: '4', 3: '5–6', 4: '7–8, 27', 6: '10–12, 28–30', 7: '31–34', 8: '35–40', 9: '13–14, 41–42', 10: '16, 43–46', 11: '17, 47–48', 12: '15, 49', 13: '25–26, 50', 15: '51', 'Σ': 'Σ'}
+# simulace vznikla podle 15 velkých kroků; návod je teď rozdělený na 54 malých – převod čísel kroků
+NOVE = {1: '1', 2: '4', 3: '5–6', 4: '7–8, 28', 6: '10–12, 29–31', 7: '32–35', 8: '36–42', 9: '13–14, 43–44', 10: '16, 45–48', 11: '17, 49–50', 12: '15, 51', 13: '26–27, 52', 15: '53', 'Σ': 'Σ'}
 REPORT[:] = [(l, NOVE.get(st, st), m) for l, st, m in REPORT]
 order = {'CHYBA': 0, 'MEZERA': 1, 'VAROVÁNÍ': 2, 'INFO': 3, 'OK': 4}
 for lvl in ('CHYBA', 'MEZERA', 'VAROVÁNÍ', 'INFO', 'OK'):
