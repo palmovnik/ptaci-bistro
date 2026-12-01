@@ -359,7 +359,7 @@ import re, os
 _h = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablony.html')).read()
 _sheets = re.split(r'<section class="sheet[^"]*">', _h)[1:]
 COLD = {'#C8102E': 'červená', '#1E8A3A': 'zelená', '#0B5CAD': 'modrá', '#7B3FB5': 'fialová'}
-# barva značky = průměr vrtáku: červená ø3, zelená ø4, modrá ø8
+# barva značky = průměr vrtáku: červená ø4 (dřevo i plexi), modrá ø8
 SHEET = {'D': 0, 'A': 1, 'E': 2, 'F': 3, 'P': 4, 'S': 5}
 _dm = re.search(r'<path d="M([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) Z" fill="#FFF8EC"', _sheets[SHEET['D']])
 _dpts = [(round(float(_dm.group(i)) - 40, 1), round(float(_dm.group(i + 1)) - 44, 1)) for i in range(1, 11, 2)] if _dm else []
@@ -379,7 +379,7 @@ def cmp(step, name, got, want):
     else: log('CHYBA', step, 'šablona %s nesedí: navíc %s, chybí %s' % (name, sorted(got - want), sorted(want - got)))
 cmp(6, 'A (ø3 lišty i štíty červeně, ø8 odtok modře)', holes(SHEET['A'], 14, 36, 300, 220),
     {(x, y, 'červená') for x, y in red} | {(x, y, 'modrá') for x, y in blue} | {(x, y, 'červená') for x in (39, 261) for y in (80, 140)})
-cmp(8, 'P (plexi ø4 zeleně)', holes(SHEET['P'], 28, 43, 240, 110), {(x, y, 'zelená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
+cmp(8, 'P (plexi ø4 červeně)', holes(SHEET['P'], 28, 43, 240, 110), {(x, y, 'červená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
 cmp(9, 'E (vruty ø3 červeně)', holes(SHEET['E'], 14, 46, 300, 158), {(x, d, 'červená') for x in (39, 261) for d in (58, 95)})
 # šablona F je kreslená zepředu (zrcadlově k ose x modelu): kolík x=261 je na šabloně 39 od levého okraje
 cmp(11, 'F (kolík ø8 modře)', holes(SHEET['F'], 14, 52, 300, 140), {(300 - 261, 40, 'modrá')})

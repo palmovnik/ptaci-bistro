@@ -344,7 +344,7 @@ def step(n, cal='', *a, **kw):
 
 # ================================================================ v45: jeden úkon = jeden krok, jednotný styl šablon a vrtání
 # Pohled shora na desku: stejný styl pro šablonu (papír) i pro vrtání (dřevo/plexi s propíchnutými značkami)
-MK = {'r': ('#C8102E', 4, 'ø3'), 'b': ('#0B5CAD', 6, 'ø8'), 'g': ('#1E8A3A', 5, 'ø4')}
+MK = {'r': ('#C8102E', 4, 'ø3'), 'b': ('#0B5CAD', 6, 'ø8'), 'g': ('#C8102E', 5, 'ø4')}   # plexi ø4: červeně jako ostatní ø4
 def tview(Wd, Ht, marks, surf='paper', hi=None, disp=28, top=None, holes_done=()):
     d = D2(-16, -18 if top else -14, Wd + 32, Ht + (36 if top else 30), disp); kk = d.k
     if surf == 'plexi':
@@ -386,7 +386,7 @@ def _leg_xh(col):
             '<path d="M2 12h20M12 2v20" stroke="%s" stroke-width="1.5"/></svg>' % (col, col))
 LEGT = {'r': (_leg_xh('#C8102E'), 'červený křížek', 'vrták ø4'),
         'b': (_leg_xh('#0B5CAD'), 'modrý křížek', 'vrták ø8'),
-        'g': (_leg_xh('#1E8A3A'), 'zelený křížek', 'vrták ø4 – skrz šablonu'),
+        'g': (_leg_xh('#C8102E'), 'červený křížek', 'vrták ø4 – skrz šablonu'),
         'tri': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><path d="M12 4L20 19H4Z" fill="#1d2430"/></svg>', 'trojúhelníček', 'roh štítu (krok 32)'),
         'studE': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#E07B00" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.2" fill="#E07B00"/></svg>', 'oranžové kolečko', 'kotouček G (krok 26)'),
         'studF': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#E07B00" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.2" fill="#E07B00"/></svg>', 'oranžové kolečko', 'kotouček G (krok 25)'),
