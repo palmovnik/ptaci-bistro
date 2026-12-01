@@ -304,7 +304,7 @@ def _eyes_final():
         ov.append({'t': 'ring', 'pts': [add(p, (sg * 10, 0, 0))], 'r': 0.85})
     return sol, ov
 _EYS, _EYO = _eyes_final()
-_EYO = _EYO[1:]   # při az=35 je vidět jen očko vyčnívající za pravým koncem; kroužek druhého by se kreslil přes přední střechu
+_EYO = []   # při az=35 je vidět jen očko vyčnívající za pravým koncem; kroužek druhého by se kreslil přes přední střechu
 cover = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO)
 parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 1 + 2 + (21 + 17 + 2 + 2)
 page('''
