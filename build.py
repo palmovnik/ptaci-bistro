@@ -268,7 +268,14 @@ def tplchip(names):
             '<div><b>%s</b><span>v sáčku %d</span></div></div>') % (names[0][0].upper() if names[0] != 'měrky' else 'M', lab, sheet)
 
 
+import re as _re_nb
+def nbsp(t):
+    """Česká typografie: jednopísmenné předložky/spojky nesmí zůstat na konci řádku."""
+    return _re_nb.sub(r'(?<![\w&;])([vkszouaiVKSZOUAI]) (?=\S)', r'\1&nbsp;', t)
+
+
 def step(n, cal='', fig='', cap='', dad=False, cls='', extra='', tpl=None):
+    cap = nbsp(cap)
     return ('<div class="step %s"><div class="sh"><div class="sn">%d</div>%s%s</div>'
             '<div class="fig">%s</div>%s<p class="cap">%s%s</p></div>'
             % (cls, n, cal, tplchip(tpl) if tpl else '', fig, extra, ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6)) if dad else '', cap))
