@@ -367,12 +367,12 @@ def _leg_xh(col):
     return ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none">'
             '<circle cx="12" cy="12" r="7" fill="#fff" stroke="%s" stroke-width="2.2"/>'
             '<path d="M2 12h20M12 2v20" stroke="%s" stroke-width="1.5"/></svg>' % (col, col))
-LEGT = {'r': (_leg_xh('#C8102E'), 'červený křížek', 'vrták ø4'),
-        'b': (_leg_xh('#0B5CAD'), 'modrý křížek', 'kolík H – vrtá se až v&nbsp;kroku 56'),
+LEGT = {'r': (_leg_xh('#C8102E'), 'červený křížek', '<span style="color:#C8102E;font-weight:800">vrtá se</span> – vrták ø4'),
+        'b': (_leg_xh('#0B5CAD'), 'modrý křížek', '<span style="color:#0B5CAD;font-weight:800">zatím nevrtej</span> – díra pro kolík H, vrtá se až v&nbsp;kroku 56'),
         'g': (_leg_xh('#C8102E'), 'červený křížek', 'vrták ø4 – skrz šablonu'),
         'tri': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><path d="M12 4L20 19H4Z" fill="#1d2430"/></svg>', 'trojúhelníček', 'roh štítu (krok 38)'),
-        'studE': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#E07B00" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.2" fill="#E07B00"/></svg>', 'oranžové kolečko', 'kotouček G (krok 31)&nbsp;– na 4 červené křížky až v&nbsp;kroku 60'),
-        'studF': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#E07B00" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.2" fill="#E07B00"/></svg>', 'oranžové kolečko', 'kotouček G (krok 30)'),
+        'studE': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#E07B00" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.2" fill="#E07B00"/></svg>', 'oranžové kolečko', '<span style="color:#B85F00;font-weight:800">nevrtá se</span> – jen důlek, sem přilepíš kotouček G (krok 31). Kde je kolečko i&nbsp;křížek, vyvrtej a&nbsp;kotouček přilepíš až v&nbsp;kroku 60.'),
+        'studF': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#E07B00" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.2" fill="#E07B00"/></svg>', 'oranžové kolečko', '<span style="color:#B85F00;font-weight:800">nevrtá se</span> – jen důlek, sem přilepíš kotouček G (krok 30)'),
         'hinge': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><rect x="3" y="6" width="18" height="12" fill="#e9edf2" stroke="#5d6877" stroke-width="1.6"/><line x1="3" y1="6" x2="3" y2="18" stroke="#C8102E" stroke-width="2.6"/><circle cx="3" cy="12" r="2.4" fill="#C8102E"/></svg>', 'šedý obdélník', 'pant – ťukni hřebíkem do červené značky na levém konci pantu')}
 def legx(kinds, note='Na každou značku přilož hřebík a&nbsp;ťukni kladívkem skrz papír.'):
     return '<div class="leg10">' + ''.join('<div>%s<span><b>%s</b>%s</span></div>' % LEGT[q] for q in kinds) + (

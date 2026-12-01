@@ -121,7 +121,7 @@ for x in (39, 261):
     for y in (80, 140): s.hole(X0 + x, Y0 + y, 4, 'red')
 legend(s, 326, 44, [
     ('corner', 'Rohy šablony přilož|přesně na rohy dna. Přilep páskou.'),
-    ('red', 'Červený křížek: vrták ø4.|2 řady po 5 křížcích = odtok vody.'),
+    ('red', 'Červený křížek: VRTÁ SE – vrták ø4.|2 řady po 5 křížcích = odtok vody.'),
     ('lath', 'Čárkovaný pruh:|poloha lišt B a C.'),
     ('nail', 'Do všech křížků hřebíkem|udělej důlek skrz papír.'),
 ])
@@ -139,8 +139,8 @@ for x in (39, 261):
     for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', label=False, bg=True)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('red', 'Červený křížek: vrták ø4|(krok 15).'),
-    ('stud', 'Oranžové kolečko (kotouček G):|do jeho středu udělej hřebíkem důlek,|v kroku 31 na něj přilepíš kotouček.|Na křížky až na konci (krok 60).'),
+    ('red', 'Červený křížek: VRTÁ SE – vrták ø4|(krok 15).'),
+    ('stud', 'Oranžové kolečko: NEVRTÁ SE – jen důlek,|v kroku 31 sem přilepíš kotouček G.|Kolečko s křížkem: vyvrtej, kotouček|přilepíš až na konci (krok 60).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -163,8 +163,8 @@ s.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#0B5CAD" stroke-width=
 s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('blue', 'Modrý křížek: jen důlek – kolík H,|ø8 se vrtá až v kroku 56.'),
-    ('stud', 'Oranžové kolečko (kotouček G):|do jeho středu udělej hřebíkem důlek,|v kroku 30 na něj přilepíš kotouček.'),
+    ('blue', 'Modrý křížek: ZATÍM NEVRTEJ – jen důlek,|díra pro kolík H se vrtá až v kroku 56.'),
+    ('stud', 'Oranžové kolečko: NEVRTÁ SE – jen důlek,|v kroku 30 sem přilepíš kotouček G.'),
     ('hinge', 'Pant (kroky 51–53): u obou pantů|ťukni hřebíkem do červené značky|na levém konci pantu (jen důlek).'),
 ])
 s.ruler(14, 268)
