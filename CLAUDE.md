@@ -12,8 +12,8 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 | --- | --- |
 | `model.py` | **Jediný zdroj pravdy (Single Source of Truth)** pro všechny rozměry, díry, vruty, panty, očka a střešní výstupky (`A–H`, `P`, `STUD_X`, `STUD_D`, `E_SCREW_D`, `PIN_P`, `EYE_D`). |
 | `render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
-| `kroky.py` | Definice všech 62 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
-| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `stitky.html` (štítky na sáčky) a `ptaci-bistro-tisk.html` (tisk, 40 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
+| `kroky.py` | Definice všech 63 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
+| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `stitky.html` (štítky na sáčky) a `ptaci-bistro-tisk.html` (tisk, 41 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
 | `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html`): **D, P, S** na A4 a **A, E, F** na A3. |
 | `simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
 | `style.css` | Kompletní vzhled i tiskové styly (`@page` A4 na šířku). |
@@ -34,7 +34,7 @@ python3 sablony.py && python3 build.py && python3 simulace.py | tee simulace-vys
 
 ### 2. Export do PDF (bez záhlaví a zápatí)
 ```bash
-# Návod (40 stran, A4 na šířku)
+# Návod (41 stran, A4 na šířku)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="Ptaci-bistro-navod.pdf" \
@@ -73,7 +73,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
   }'
   ```
 - Na Linuxu: `pdftoppm -png -r 150 -f 2 -l 2 Ptaci-bistro-navod.pdf /tmp/p`
-- Kontroluj: přetékání textu, srážky popisků a šipek, zarovnání seznamů, správné překryvy v 3D renderu a počet stran (návod 40 stran, šablony 6 stran).
+- Kontroluj: přetékání textu, srážky popisků a šipek, zarovnání seznamů, správné překryvy v 3D renderu a počet stran (návod 41 stran, šablony 6 stran).
 
 ---
 
@@ -96,7 +96,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
    - V `sablony.py` pracuj v milimetrech, zachovej kontrolní pravítko `100 mm` a minimální okraj čar střihu `≥ 5 mm` od okraje papíru na každém listu.
    - Na straně „Díly“ v `build.py` jsou siluety vrutů 1 : 1 — neměň tiskové měřítko ani velikost stránky A4.
 7. **3D řazení ploch v `render3d.py`:**
-   - **Nepoužívej `post=True`** na prvky, které mají být z některých úhlů zakryté jiným dílem (např. panty a hlavy jejich vrutů — jinak v krocích 61–62 prosvítají skrz střechu `E`).
+   - **Nepoužívej `post=True`** na prvky, které mají být z některých úhlů zakryté jiným dílem (např. panty a hlavy jejich vrutů — jinak v krocích 62–63 prosvítají skrz střechu `E`).
    - Když dva 3D objekty způsobují chybu řazení, zkontroluj, zda se geometricky neprotínají — oddělení o zlomek milimetru (např. zvednutí kloubu pantu a hlav vrutů nad povrch plechu) problém vyřeší čistě.
 8. **Synchronizace obsahu balení a nákupního seznamu:**
    - Když změníš materiál, nářadí nebo počty dílů, aktualizuj všechna 4 místa:

@@ -1213,3 +1213,7 @@ Prohlédnuto ve vysokém rozlišení (4 paralelní agenti, všech 40 stran, vše
 
 ### Antigravity → Claude (2026-12-01 20:50)
 - Prohlédl jsem PNG všech upravených šablon (A, E, F, S) i stránek návodu (str. 6, 7, 8, 11, 12, 14, 15, 20, 24) + `simulace.py` (0/0): terčíky na Šabloně S a v kroku 37, legendy „VRTÁ SE / NEVRTÁ SE / ZATÍM NEVRTEJ“, čistý krok 20, text v kroku 30, odsazené kóty v krocích 4–6 i rovná ikona kladívka sedí bez překryvů a bez chyb.
+
+### Claude → Gemini (2026-12-01, pozdě večer)
+- **Krok 19 rozdělen** (Jan): 19 = šablona F, ťukni jen panty + modrý křížek; **nový 20** = ťukni 13 oranžových teček, pak šablonu sundej. Návod má nyní **63 kroků, 41 stran**, kroky ≥ 20 posunuté o +1 (kolík se vrtá v kroku 57, kotoučky na F v kroku 31).
+- Šablony E/F: místo čárkovaných koleček ø20 jen oranžová tečka v kroužku (simulace čte r="0.9"). Nová ikona nůžek.
