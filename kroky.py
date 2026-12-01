@@ -388,14 +388,14 @@ DIA_COL = {'ø2': '#1E8A3A', 'ø4': '#C8102E', 'ø8': '#0B5CAD'}   # jako prouž
 def drillfig(svg, dia, col=None):   # vrtačka vedle obrázku; průměr v barvě vrtáku
     col = col or DIA_COL.get(dia[:2], '#7B3FB5')
     return '<div class="row2">' + svg + '<span class="zdrill" style="position:static">' + icon('drill', 5) + '<b style="color:%s">%s</b></span></div>' % (col, dia)
-f_tA = '<div class="row2">' + tview(300, 220, mA, tape=True) + legx(['r']) + '</div>'
+f_tA = '<div class="row2">' + tview(300, 220, mA, tape=True) + legx([], 'Hřebík přilož na každou značku a&nbsp;ťukni kladívkem skrz papír.') + '</div>'
 f_dA3 = drillfig(tview(300, 220, mA, 'paper', hi={'r'}, under=True, tape=True), 'ø4', MK['r'][0])
-f_tE = '<div class="row2">' + tview(300, 158, mE, top='horní hrana', tape=True) + legx(['rE', 'studE']) + '</div>'
+f_tE = '<div class="row2">' + tview(300, 158, mE, top='horní hrana', tape=True) + legx([], 'Hřebík přilož na každou značku a&nbsp;ťukni kladívkem skrz papír.') + '</div>'
 f_dE = drillfig(tview(300, 158, mE, 'paper', hi={'r'}, top='horní hrana', under=True, tape=True), 'ø4', MK['r'][0])
 f_tF = '<div class="row2">' + tview(300, 140, mF, top='horní hrana (u pantů)', tape=True) + legx(['b', 'studF', 'hinge']) + '</div>'
 mF19 = [q for q in mF if q[0] != 'stud']
-f_tF19 = '<div class="row2">' + tview(300, 140, mF19, top='horní hrana (u pantů)', tape=True) + legx(['hinge', 'bF']) + '</div>'
-f_tF20 = '<div class="row2">' + tview(300, 140, mF, top='horní hrana (u pantů)', tape=True, hi={'stud'}) + legx(['studF']) + '</div>'
+f_tF19 = '<div class="row2">' + tview(300, 140, mF19, top='horní hrana (u pantů)', tape=True) + legx([], 'Ťukni jen do červené značky u&nbsp;každého pantu a&nbsp;do modrého křížku.') + '</div>'
+f_tF20 = '<div class="row2">' + tview(300, 140, mF, top='horní hrana (u pantů)', tape=True, hi={'stud'}) + legx([], 'Ťukni do všech 13 oranžových teček.') + '</div>'
 def dentview(Wd, Ht, marks, top=None, disp=28, name=None, small=False):
     """Deska po sundání šablony: holé dřevo jen s důlky; důlek pro kolík (modrý křížek) zakroužkovaný modře."""
     d = D2(-16, -18 if top else -14, Wd + 32, Ht + (36 if top else 30), disp); kk = d.k
