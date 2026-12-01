@@ -115,7 +115,7 @@ for x0, x1, y0, y1 in [(30, 270, 0, 20), (30, 270, 200, 220), (0, 20, 30, 190), 
 for x in (60, 150, 240):
     for y in (10, 210): s.hole(X0 + x, Y0 + y, 4, 'red')
 for x in (10, 290):
-    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red', dx=12 if x < 150 else -12, dy=1.2)
+    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red', dx=-2, dy=-5.5)
 for x, y in DRAIN: s.hole(X0 + x, Y0 + y, 4, 'red')
 for x in (39, 261):
     for y in (80, 140): s.hole(X0 + x, Y0 + y, 4, 'red')
@@ -140,7 +140,7 @@ for x in (39, 261):
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('red', 'Červený křížek: vrták ø4|(krok 16).'),
-    ('stud', 'Kotoučky G (krok 34):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.|Na křížky až na konci (krok 64).'),
+    ('stud', 'Kotoučky G: teď hřebíkem udělej|důlek do středu, v kroku 34 na něj|přilepíš kotouček. Na křížky až|na konci (krok 64).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -164,8 +164,8 @@ s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('blue', 'Modrý křížek: jen důlek – kolík H,|ø8 se vrtá až v kroku 60.'),
-    ('stud', 'Kotoučky G (krok 33):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.'),
-    ('hinge', 'Pant (krok 55–57): u obou pantů|hřebíkem udělej důlek do levé|červené značky u horní hrany.'),
+    ('stud', 'Kotoučky G: teď hřebíkem udělej|důlek do středu, v kroku 33 na něj|přilepíš kotouček.'),
+    ('hinge', 'Pant (krok 55–57): u obou pantů|ťukni hřebíkem do červené značky|na levém konci pantu (jen důlek).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -201,8 +201,8 @@ sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
 s = Sheet(5, 'Šablona S · poloha štítů D (krok 40)', 297, 210, 'A4')
-s.hpos, s.hscale = (8, 0.5), 0.75   # list S je téměř celý šablona: menší hlavička, celá v tisknutelné ploše
-SX, SY = 18.5, 23.5
+s.hpos, s.hscale = (8, 0.3), 0.65   # list S je téměř celý šablona: menší hlavička, celá v tisknutelné ploše
+SX, SY = 18.5, 20
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
 for gx in (10, 232):
     s.add('<rect x="%g" y="%g" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="0.5" stroke-dasharray="2 1.5"/>' % (SX + gx, SY + 25))

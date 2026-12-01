@@ -162,7 +162,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .pinfo small { display: block; color: var(--muted); font-size: 1.05cqw; font-variant-numeric: tabular-nums; }
 .hwcol { display: flex; flex-direction: column; }
 .ruler-note { display: block; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 1.05cqw; margin-top: .3cqw; }
-.hwgrid { display: flex; flex-direction: column; gap: 1.25cqw; }
+.hwgrid { display: flex; flex-direction: column; gap: .9cqw; }
 .hw { display: grid; grid-template-columns: 18cqw 1fr; align-items: center; gap: 1cqw; border-bottom: .1cqw solid #edf0f3; padding-bottom: 1.0cqw; }
 .hwt { font-size: 1.15cqw; }
 .hwt b { font-weight: 800; }
@@ -227,7 +227,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
   .in { padding-top: 16mm; }
   .p-cover .in { padding-top: 0; }
   .p-cover .cover > div:first-child { padding-top: 16mm; }
-  .intro { gap: 1.5cqw; }
+  .intro { gap: 1.1cqw; }
 }
 
 .check { list-style: none; padding: 0; margin: 1.2cqw 0 0; display: flex; gap: 2.2cqw; justify-content: center; }
@@ -366,5 +366,6 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 @media print {
   .pf { margin-bottom: 1.3mm; }
   .page:has(.done) .done { padding-top: 2.5mm; }
-  .page:has(.parts) .parts { padding-bottom: 1.5mm; }
 }
+/* pojistka: přetečení obsahu stránky nesmí v tisku „sežrat“ celou stránku */
+@media print { .page .in { overflow: hidden; } }

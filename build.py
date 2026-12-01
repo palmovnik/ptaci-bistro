@@ -350,7 +350,7 @@ tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s<
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
 TOOLS_H = 'Nářadí'
 rules = [('dad', 'Pila a vrtačka', 'jen s tátou'), ('twice', 'Měř dvakrát,', 'řež jednou'),
-         ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak dřevo nebo plexi praskne'), ('nail', 'Kde je šablona, neměř', 'přilož, propíchni, vrtej')]
+         ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak dřevo nebo plexi praskne'), ('nail', 'Kde ukazuje šablona, neměř', 'přilož, ťukni, vrtej')]
 rules_html = ''.join('<div class="rule">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 4.6), a, b) for i, a, b in rules)
 bags = [(1, 'Řezání', '2,5–3,5 h'), (2, 'Šablony a vrtání', '1–1,5 h'), (3, 'Barvy a výstupky', '2,5 h + 2 dny schnutí'), (4, 'Dno', '30–40 min'), (5, 'Zásobník', '1,5–2 h'), (6, 'Střecha', '1,5–2 h + noc schnutí'), (7, 'Ptačí menu', '15 min')]
 _arr = '<svg class="ico" viewBox="0 0 40 40" style="width:3.4cqw"><line x1="20" y1="4" x2="20" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M11 25 L29 25 L20 37 Z" fill="#0B5CAD"/></svg>'
@@ -367,7 +367,7 @@ bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(
 page('''
 <div class="intro">
   <div class="intro-top">
-    <div><h2>Než začneš</h2><p class="lead">Krmítko postavíš asi za 10 hodin práce. Počítej se dvěma víkendy: barva musí 2 dny schnout. Všechny díly jsou v&nbsp;krabici – každá fáze má svůj sáček.</p></div>
+    <div><h2>Než začneš</h2><p class="lead">Krmítko postavíš asi za 10–12 hodin práce. Počítej se dvěma víkendy: barva musí 2 dny schnout. Všechny díly jsou v&nbsp;krabici – každá fáze má svůj sáček.</p></div>
   </div>
   <div class="intro-grid">
     <div class="blk"><h3>%s</h3>%s</div>
@@ -507,7 +507,7 @@ ov.insert(0, {'t': 'path', 'pts': [branch_l, (150, 110, RIDGE_TOP + 212), branch
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6)
 tips = [('seeds', 'Jen semínka', 'Žádný chleba, nic soleného ani kořeněného.'),
         ('square', '1,5–2 m vysoko', 'Blízko keře, kam ptáci uletí. Daleko od kočky a&nbsp;velkých oken.'),
-        ('clock', 'Doplňuj a čisti', 'Na dosypání krmítko sundej z&nbsp;větve. Jednou za měsíc vymeť slupky a&nbsp;ucpané odtoky prošťouchni hřebíkem. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
+        ('clock', 'Doplňuj a čisti', 'Na dosypání krmítko sundej z&nbsp;větve (víko by se zachytilo o&nbsp;šňůru). Jednou za měsíc vymeť slupky a&nbsp;ucpané odtoky prošťouchni hřebíkem. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
 tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 3.6), a, b) for i, a, b in tips)
 
 page = _real_page
@@ -515,7 +515,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kroky.py'), 
 
 # ================================================================== PAGE 14 — HOTOVO
 birds = ['Sýkora koňadra', 'Sýkora modřinka', 'Brhlík lesní', 'Strakapoud velký', 'Zvonek zelený', 'Pěnkava obecná',
-         'Vrabec polní', 'Dlask tlustozobý', 'Červenka obecná', 'Kos černý', 'Hýl obecný', 'Čížek lesní']
+         'Vrabec polní', 'Dlask tlustozobý', 'Stehlík obecný', 'Sýkora uhelníček', 'Hýl obecný', 'Čížek lesní']
 blist = ''.join('<li><i></i>%s<span class="ln"></span></li>' % b for b in birds)
 mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=30, max_h=30, pad=6, overlays=_EYO)
 page('''
@@ -544,7 +544,7 @@ labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranole
           (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík ø8 × 60 (1×)', 'Páska (ze sáčku&nbsp;1)']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (10 + 1 navíc)']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3)']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3)']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4 mm (2 m)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d&nbsp;· %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
@@ -597,7 +597,7 @@ SHOP = '''
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>
-    <p>Tiskni na A4 na šířku, měřítko <b>100 %%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 160 g, sešité u hřbetu.</p>
+    <p>Tiskni na A4 na šířku, měřítko <b>100 %%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě nahoře (oboustranně: otáčet po krátké hraně). Štítky z poslední strany vytiskni zvlášť.</p>
   </div>
 </section>''' % shop_html
 

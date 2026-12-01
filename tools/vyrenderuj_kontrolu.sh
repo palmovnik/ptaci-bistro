@@ -16,6 +16,7 @@ import PDFKit; import AppKit
 for (f, dir) in [("Ptaci-bistro-navod.pdf","pg"),("Ptaci-bistro-sablony.pdf","sab")] {
 let doc = PDFDocument(url: URL(fileURLWithPath: f))!
 print(f, doc.pageCount)
+if dir == "pg" { for i in 0..<doc.pageCount { if (doc.page(at: i)!.string ?? "").count < 30 { print("CHYBA: prázdná strana", i + 1) } } }
 for i in 0..<doc.pageCount {
   let page = doc.page(at: i)!; let r = page.bounds(for: .mediaBox); let k: CGFloat = 2.5
   let sz = NSSize(width: r.width*k, height: r.height*k); let img = NSImage(size: sz); img.lockFocus()
