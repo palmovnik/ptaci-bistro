@@ -142,8 +142,8 @@ def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True):
 
 
 def drainsA(z=18):
-    """6 odtokových děr ø8 v horní ploše dna (tenký tmavý kotouček na ploše)."""
-    return [cyl((x, y, z), (0, 0, 1), 4, 0.35, 'dark', n=18) for x, y in DRAIN]
+    """6 odtokových děr ø6 v horní ploše dna (tenký tmavý kotouček na ploše)."""
+    return [cyl((x, y, z), (0, 0, 1), 3, 0.35, 'dark', n=18) for x, y in DRAIN]
 
 
 def plexi_screws():

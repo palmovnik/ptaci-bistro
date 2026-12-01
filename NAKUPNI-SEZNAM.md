@@ -23,7 +23,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 - [ ] **Vrut 3,5 × 35 mm, zápustná hlava, nerez A2, 21 ks** — *≈ 40 Kč*  
   Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní (sáček 4: 11 ks, sáček 5: 5 ks, sáček 6: 5 ks).
 - [ ] **Vrut 3 × 16 mm, půlkulatá hlava, nerez A2, 18 ks** — *≈ 24 Kč*  
-  Plexi (8×) + panty (8×) + 1 náhradní (sáček 5: 8 ks, sáček 6: 9 ks – náhradní k pantům).
+  Plexi (8×) + panty (8×) + 2 náhradní (sáček 5: 9 ks, sáček 6: 9 ks).
 - [ ] **Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks** — *≈ 78 Kč*  
   Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.
 - [ ] **Očko se závitem zavřené, závit 25–30 mm (např. 4 × 40), nerez, 2 ks** — *≈ 24 Kč*  
@@ -32,7 +32,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 ## 4. Lepení, barvy a drobné pomůcky do balení
 
 - [ ] **Lněný olej čistý (bez sikativ), 0,25 l** — *≈ 90 Kč*  
-  Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví, ptákům neškodí.
+  Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví, ptákům neškodí. Pozor: hadřík od oleje se v koši může sám vznítit – namoč ho ve vodě.
 - [ ] **Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba** — *68 Kč*  
   Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku, bez pistole.
 - [ ] **Houba brusná hrubá + jemná, 2 ks** — *2× 22 Kč*
