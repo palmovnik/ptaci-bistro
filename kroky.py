@@ -753,7 +753,7 @@ P2(2, step(16, '', f_tape15, 'Na vrták ø2 nalep pásku 27&nbsp;mm od špičky.
 P2(2, step(18, c([gE()]), f_eyeEx, 'Střechu E postav na úzký konec, táta ji drží. Vrtej v&nbsp;bodě rovně dovnitř, dokud se páska nedotkne dřeva. Mezitím vrták 2–3× vytáhni a&nbsp;vyklep piliny. Totéž na druhém konci, pak pásku z&nbsp;vrtáku sundej. Nakonec šablonu E sundej.', dad=True),
       step(19, c([gF()]), f_tF, 'Šablonu F přilep páskou na víko F. Hřebík přilož na každou značku a&nbsp;lehce ťukni kladívkem – důlek musí být vidět i&nbsp;po natření. Pak šablonu sundej – důlek z&nbsp;modrého křížku je místo pro kolík (vrtá se až v&nbsp;kroku 56).', tpl=['F']))
 
-P1(3, step(20, c([(T_A(3, 2.2), '1×', 'A')]), '<div class="row2 r14">' + f_tapeA + legend3 + '</div>',
+P1(3, step(20, c([(T_A(3, 2.2), '1×', 'A')]), f_tapeA,
            'Horní plochu dna (kde byla šablona) olep po okrajích páskou – zůstane bez barvy, bude na ní zrní.'))
 P2(3, step(21, c([(T_A(3, 2.2, GR), '1×', 'A'), (T_ODR(), '2×', 'odřezek'), (pcan('#4E6E58'), '1×', 'zelená')]), f_pA,
            'Dno otoč páskou dolů a&nbsp;podlož dvěma odřezky. Zelenou natři spodek a&nbsp;hrany. Dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout.'),
