@@ -741,7 +741,7 @@ P2(1, step(6, c([(T_HR(), '1×', 'zbytek hranolku')]), withtool(fig_5, 'saw'), '
       step(7, '', f_tape7, 'Na vrták ø8 nalep pásku 8&nbsp;mm od špičky.'))
 P2(1, step(8, c([(T_ROD(), '1×', 'kulatina ø20')]), fig_7a, 'Kulatinu postav svisle na zem, táta ji drží. Do středu horního konce ťukni hřebíkem a&nbsp;kladívkem – vznikne důlek.', dad=True),
       step(9, c([(T_ROD(), '1×', 'kulatina ø20')]), fig_7, 'Táta drží kulatinu. Vrtej do důlku, dokud se páska nedotkne dřeva – <b>ne skrz</b>. Pak pásku z&nbsp;vrtáku sundej.', dad=True))
-P1(1, step(10, c([(T_ROD(), '1×', 'kulatina ø20')]), rep2(withtool(fig4a, 'saw'), 30), 'V&nbsp;pokosnici nařež 30 kotoučků po 1&nbsp;cm – řež vedle čáry směrem k&nbsp;tyči a&nbsp;každý další 1&nbsp;cm měř od nového konce. První kotouček má díru – dej ho stranou, bude z&nbsp;něj kolík H. Můžeš to rozdělit na dva dny.', dad=True))
+P1(1, step(10, c([(T_ROD(), '1×', 'kulatina ø20')]), rep2(withtool(fig4a, 'saw'), 30), 'V&nbsp;pokosnici nařež 30 kotoučků po 1&nbsp;cm – řež vedle čáry směrem k&nbsp;tyči a&nbsp;každý další 1&nbsp;cm měř od nového konce. První kotouček má díru – dej ho stranou, bude z&nbsp;něj kolík H.', dad=True))
 P1(1, step(11, c([(T_A(2.6, 2), '1×', 'A'), (T_E(2.6, 2), '1×', 'E'), (T_F(2.6, 2), '1×', 'F'), (T_D(1.8, 2.2), '2×', 'D'), (T_B(2.6, 1.4), '2×', 'B'), (T_C(2, 1.4), '2×', 'C'), (T_G(1.6, 1.6), '30×', 'kotouček')]), sand + fig5b, 'Obrus desky, štíty a&nbsp;lišty – nejdřív hrubou, pak jemnou houbičkou. Ostré hrany lehce zabrus. Kotoučky jen otři o&nbsp;houbičku na stole. Pak písmena napiš znovu.'))
 
 P2(2, step(12, c([gA()]), f_tA, 'Šablonu A přilep páskou na dno A. Hřebík přilož na každou značku a&nbsp;lehce ťukni kladívkem – vznikne důlek asi 1&nbsp;mm hluboký.', tpl=['A']),
