@@ -307,4 +307,14 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .rep { position: absolute; left: 0; top: 0; font-size: 2.6cqw; font-weight: 800; line-height: 1; padding: .5cqw .9cqw; background: #fff; border: .18cqw solid var(--ink); border-radius: .8cqw; box-shadow: 0 .2cqw 0 rgba(30,70,120,.15); }
 .rawm { flex-basis: 100%; }
 
+@media screen and (max-width: 600px) {
+  html, body { max-width: 100vw; overflow-x: clip; }
+  .book { padding-block: 12px; padding-left: 8px; padding-right: 8px; max-width: 100%; }
+  .page { max-width: 100%; margin: 0 auto 14px; }
+  .shop { padding-left: 12px; padding-right: 12px; max-width: 100%; }
+  .shop table { table-layout: fixed; width: 100%; }
+  .shop td { word-wrap: break-word; overflow-wrap: anywhere; }
+  .shop td.q { width: 28%; padding-left: 8px; white-space: normal; }
+}
+
 .hti .tpl b, .hti .tpl span { white-space: nowrap; }

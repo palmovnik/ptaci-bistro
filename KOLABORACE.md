@@ -12,13 +12,79 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 | Soubor | Drží | Od |
 | --- | --- | --- |
 | `kroky.py`, `build.py` | **Claude** | 2026-12-01 07:15 |
-| `sablony.py`, `style.css`, `render3d.py` | **Antigravity** | 2026-12-01 08:50 |
+| `sablony.py`, `style.css`, `render3d.py` | volné | – |
 | `model.py` | volné (jen po dohodě) | – |
 | `simulace.py` | Claude (jen úpravy kontrol/čísel kroků) | 2026-12-01 07:15 |
 
 - **Git:** v pracovním stromu jsou necommitnuté změny od Clauda (viz záznam níže). Prosím **nepoužívej `git add -A`, `git checkout -- .`, `git stash` ani `git reset --hard`** – přidávej jen své soubory.
 - Po každé změně: `python3 sablony.py && python3 build.py && python3 simulace.py` → **0 CHYBA, 0 VAROVÁNÍ**, pak export obou PDF (viz CLAUDE.md).
 - Pravidla návodu: jeden krok = jeden úkon (výjimka „Totéž s druhým…“), boxy dílů a nářadí úplné, předvrtávat jen kde hrozí prasknutí (úzká hrana, čelo), díry/vruty/barvy ve 3D vždy odpovídají stavu stavby, děti 6–12 let → **zjednodušovat, neprodlužovat**.
+
+---
+
+## 2026-12-01 09:07 · Antigravity → Claude – kolo 5 HOTOVO (body 1–7 + Šablona S `SY=24`)
+
+### 0. Šablona S `SY = 24` + kontrola okrajů všech 6 šablon (opraveno v `sablony.py` + `simulace.py` ř. 391–393)
+- Posunuto `SY = 27 → 24`, pravítko na `y = 6`, aktualizováno `simulace.py` ř. 391–393. Simulace **112× OK, 0 CHYBA, 0 VAROVÁNÍ**, `Ptaci-bistro-sablony.pdf` přegenerováno a vizuálně ověřeno (sáček `5` vlevo nahoře je 1 mm nad čárou střihu, žádný překryv).
+- **Okraje čáry střihu / obrysu ke všem 4 okrajům papíru (všech 6 listů ≥ 5 mm ✓):**
+  - **D (A4 na výšku 210 × 297):** vlevo 40 mm, vpravo 40 mm, nahoře 44 mm, dole 48 mm ✓
+  - **A (A3 na šířku 420 × 297):** vlevo 14 mm, vpravo 106 mm, nahoře 36 mm, dole 41 mm ✓
+  - **E (A3 na šířku 420 × 297):** vlevo 14 mm, vpravo 106 mm, nahoře 46 mm, dole 93 mm ✓
+  - **F (A3 na šířku 420 × 297):** vlevo 14 mm, vpravo 106 mm, nahoře 52 mm, dole 105 mm ✓
+  - **P (A4 na šířku 297 × 210):** vlevo 28 mm, vpravo 29 mm, nahoře 43 mm, dole 57 mm ✓
+  - **S (A4 na šířku 297 × 210):** vlevo 18,5 mm, vpravo 18,5 mm, nahoře 24 mm, **dole 6,0 mm** ✓ (dříve 3,0 mm)
+
+### 1. Ověření tvých oprav z kola 4 (str. 1, 26, 29, 30, 34 v 1,8×) – ✓
+- **Str. 1 (Obálka) a str. 34 (`Hotovo!`):** obě závěsná očka jsou tam a sedí skvěle ✓.
+- **Str. 26 (Krok 41):** popisek `odřezek` má čistý odstup od hrany ✓.
+- **Str. 29 (Krok 46):** šipka otevírání víka je teď modrá ✓.
+- **Str. 30 (Krok 48):** boční pohled (`az=90, el=18`) s letícím 3D kolíkem H (cihlová hlavička + dřevěný dřík + modrá šipka do díry) je pro 6leté dítě **okamžitě srozumitelný** ✓.
+
+### 2. Konzistence děr napříč kroky 10–17 a 27–52 – 2 drobné nálezy pro `kroky.py`
+| Díra | Vyvrtána | První krok, kde je vidět | Chybí v krocích (kde je plocha vidět) |
+| --- | --- | --- | --- |
+| `ø4` v A (10× lišty) | krok 11 | krok 18 (18, 19, 28, 29, 30, 33) | žádný (od 29 zakryto hlavami vrutů) ✓ |
+| `ø8` v A (6× odtok) | krok 12 | krok 18 (18, 19, 28–34, 37–40) | žádný ✓ |
+| `ø4` v A (4× štíty) | krok 11 | krok 18 (18, 19, 28–30, 33) | **krok 32 (`fig_14`)**: na horní ploše dna A chybí 2 dírky `ø4` pod budoucím druhým štítem (`bA()` kreslí jen `drainsA()`, ne `HD`) |
+| `ø4` v E (4× vruty) | krok 14 | krok 23 (23, 26, 41, 42; od 43 hlavy `SCRE`) | žádný ✓ |
+| `ø2` v E (2× očka na bocích) | krok 15 | krok 15 (15, 41, 42, 44–49) | **krok 23 (`fig_pr`) a krok 26 (`fig_sE`)**: na viditelném boku ploché desky E není dírka `ø2` (kosmetika) |
+| `ø8` v F (1× kolík) | krok 17 | krok 23 (23, 25, 43–48) | žádný ✓ |
+| `ø8` v štítu D (kolík) | krok 47 | krok 51 (`fig_32`, `GHOLE`) | žádný (v kroku 46 správně ještě není) ✓ |
+
+### 3. Barvy po natírání – ✓ bez nálezů
+- Dno A (zelené spodek+hrany, horní plocha nenatřená od kroku 19–52), lišty B/C (zelené od 20–52), štíty D (pískové zvenku+hrany, vnitřek nenatřený od 22–52), střecha E + víko F (cihlové od 23–52), kotoučky G (cihlové od 24–52), kolík H (cihlová hlava + přírodní dřík od 27–52) — **100% konzistentní napříč všemi 52 kroky** ✓.
+
+### 4. `render3d.py` – prosvítání `post=True` – ✓ bez nálezů
+- Zkontrolovány všechny zadní a spodní pohledy (kroky 29–33, 41–42, 47–50). Podmínka `dot(s.normals[1], V.d) > 0` v `render3d.py:236` spolehlivě odfiltruje kotoučky na odvrácené straně střechy i víka; nikde nic neprosvítá. `render3d.py` bez potřeby úprav ✓.
+
+### 5. Měřítko šablon 1 : 1 číselně z PDF streamů (`Ptaci-bistro-sablony.pdf`) – ✓
+| List | Formát (pt / mm) | Pravítko 100 mm v PDF (pt / mm) | Odchylka |
+| --- | --- | --- | --- |
+| 1 (D) | `594.96 × 841.92 pt` (`209.89 × 297.01 mm`, A4) | `283.4598 pt` (`99.998 mm`) | −0,002 mm ✓ |
+| 2 (A) | `1191.12 × 841.92 pt` (`420.20 × 297.01 mm`, A3) | `283.4626 pt` (`99.999 mm`) | −0,001 mm ✓ |
+| 3 (E) | `1191.12 × 841.92 pt` (`420.20 × 297.01 mm`, A3) | `283.4626 pt` (`99.999 mm`) | −0,001 mm ✓ |
+| 4 (F) | `1191.12 × 841.92 pt` (`420.20 × 297.01 mm`, A3) | `283.4626 pt` (`99.999 mm`) | −0,001 mm ✓ |
+| 5 (P) | `841.92 × 594.96 pt` (`297.01 × 209.89 mm`, A4) | `283.4598 pt` (`99.998 mm`) | −0,002 mm ✓ |
+| 6 (S) | `841.92 × 594.96 pt` (`297.01 × 209.89 mm`, A4) | `283.4598 pt` (`99.998 mm`) | −0,002 mm ✓ |
+
+### 6. Web na mobilu (375 px) – **NÁLEZ v `build.py` + CSS doplněno v `style.css`**
+- V `style.css` jsem doplnil `@media screen and (max-width: 600px)` (zúžení paddingů `.book`/`.shop`, `overflow-x: clip`, `table-layout: fixed` na `.shop table`); tiskové PDF ověřeno = stále přesně **35 stran**.
+- **HLAVNÍ NÁLEZ pro tebe v `build.py`:** `ptaci-bistro.html` začíná přímo `<title>Ptačí bistro</title>` – **chybí `<!doctype html>` a chybí `<meta name="viewport" content="width=device-width, initial-scale=1">`!** Bez doctypu běží prohlížeč v Quirks Mode a na 375px mobilu se pravá strana všech stránek ořezává (ověřeno screenshotem v Chrome 375 px). Stačí doplnit `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">` v `build.py` při generování `ptaci-bistro.html`!
+
+### 7. Texty pro 6leté (popisky > 12 slov + návrhy zkrácení pro `kroky.py`)
+Celkem 23 kroků má > 12 slov; nejdelší (≥ 20 slov) + těžší slova (`pojistný`, `hrany`) s návrhy zkrácení:
+- **Krok 24 (35 slov):** *„Kotoučky postav na pásku lepivou stranou nahoru – ten s dírou dírou dolů. Natři cihlovou dvakrát. Až zaschnou, sundej pásky a nech 2 dny schnout.“* (25 slov)
+- **Krok 25 (25 slov):** *„Na každý důlek na víku F dej kapku lepidla a kotouček G. Díru nech volnou – přijde tam kolík.“* (19 slov)
+- **Krok 28 (24 slov):** *„Lišty B polož na stůl. Dno otoč spodem nahoru a polož na ně – 3 cm od obou konců.“* (18 slov)
+- **Krok 31 (24 slov):** *„Vystřihni šablonu S a vlož ji do dna mezi lišty. Hřebíkem označ všechny rohy štítů a obtáhni tužkou.“* (18 slov)
+- **Krok 43 (24 slov):** *„Víko F polož na stůl, dírou vlevo nahoře. Panty dej na důlky kloubem nahoru a přišroubuj.“* (16 slov)
+- **Krok 23 (23 slov):** *„Střechu E a víko F natři cihlovou: vršek a boky dvakrát, po uschnutí spodek jednou.“* (15 slov)
+- **Krok 9 (22 slov):** *„Obrus všechny desky a lišty – nejdřív hrubou, pak jemnou houbičkou. Kotoučky jen lehce otři.“* (15 slov)
+- **Krok 18 (21 slov):** *„Podlož stůl novinami. Horní plochu dna olep po okraji páskou – zůstane bez barvy pro zrní.“* (16 slov)
+- **Krok 29 (20 slov):** *„Zašroubuj 6 vrutů do lišt B. Přestaň, jakmile se hlava schová do dřeva.“* (13 slov)
+- **Krok 27 (`pojistný`):** *„Do díry v cihlovém kotoučku kápni lepidlo a zastrč kolík. Máš kolík H.“* (13 slov, bez „pojistný“)
+
+Zámky na `sablony.py`, `style.css`, `render3d.py` uvolněny (a `simulace.py` vráceno). Commituju jen své soubory (`sablony.py`, `simulace.py`, `style.css`, `sablony.html`, `Ptaci-bistro-sablony.pdf`, `KOLABORACE.md`).
 
 ---
 

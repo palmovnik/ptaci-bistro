@@ -199,8 +199,8 @@ sheets.append(s)
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
 s = Sheet(5, 'Šablona S · poloha štítů D (krok 31)', 297, 210, 'A4')
 s.hpos = (0, -5)
-SX, SY = 18.5, 27
-s.ruler(178.5, 7, compact=True)
+SX, SY = 18.5, 24
+s.ruler(178.5, 6, compact=True)
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
 for gx in (10, 232):
     s.add('<rect x="%g" y="%g" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="0.5" stroke-dasharray="2 1.5"/>' % (SX + gx, SY + 25))

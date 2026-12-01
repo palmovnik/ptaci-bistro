@@ -388,9 +388,9 @@ cmp(13, 'F (výstupky)', studs_on(SHEET['F'], 14, 52, 300, 140), {(300 - x, d) f
 pants = {(round(float(a) - 14, 1), round(float(b) - 52, 1)) for a, b in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="40" height="12.5"', _sheets[SHEET['F']])}
 cmp(10, 'F (panty 75 mm od konců)', pants, {(75.0, 0.0), (185.0, 0.0)})
 # šablona S: vloží se do dna mezi lišty (vnitřek 20..280 × 20..200) – rohy štítů musí padnout na štíty modelu
-_sx, _sy = 18.5, 27
+_sx, _sy = 18.5, 24
 _s = _sheets[SHEET['S']]
-_w = re.search(r'<rect x="18.5" y="27" width="([\d.]+)" height="([\d.]+)"', _s)
+_w = re.search(r'<rect x="18.5" y="24" width="([\d.]+)" height="([\d.]+)"', _s)
 inner = (280 - 20, 200 - 20)
 log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '32',
     'šablona S %s × %s mm přesně vyplní vnitřek dna mezi lištami (%d × %d)' % (_w.group(1) if _w else '?', _w.group(2) if _w else '?', inner[0], inner[1]))
