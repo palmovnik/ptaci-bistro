@@ -1,4 +1,7 @@
 
+== CHYBA (1)
+  [krok 35–40] šablona P (plexi ø4 zeleně) nesedí: navíc [(9.0, 15.0, 'červená'), (9.0, 95.0, 'červená'), (231.0, 15.0, 'červená'), (231.0, 95.0, 'červená')], chybí [(9, 15, 'zelená'), (9, 95, 'zelená'), (231, 15, 'zelená'), (231, 95, 'zelená')]
+
 == INFO (5)
   [krok 10–12, 28–30] Výklad „vystředěné (30 mm od rohů)“: lišty se nekříží, díry pod lištami
   [krok 10–12, 28–30] Výklad „zarovnané do rohu“: lišty se KŘÍŽÍ, díry MIMO lišty
@@ -6,7 +9,7 @@
   [krok 50] poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku
   [krok 51] zásobník pojme ~3.4 l (~1.4 kg slunečnice); v balení 3 kg = asi 2 plnění
 
-== OK (112)
+== OK (111)
   [krok 1] Přířezy A, E, F, 2× D se vejdou do spárovky 400 × 800 (sloupce 380 / 347 mm, délka 602 mm)
   [krok 4] Sklon střechy na štítu = 45.0° (víko i střecha pak leží v pravém úhlu)
   [krok 5–6] Lišty B, B, C, C = 808 mm z hranolku 2000 mm
@@ -105,7 +108,6 @@
   [krok 7] kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = 28 z 30, 2 náhradní
   [krok 2–3] šablona D (štít 130 × 205 mm, boky 140 mm, špička 65 mm): obrys přesně odpovídá modelu
   [krok 10–12, 28–30] šablona A (ø3 lišty i štíty červeně, ø8 odtok modře): 20 značek přesně odpovídá stavbě
-  [krok 35–40] šablona P (plexi ø4 zeleně): 4 značek přesně odpovídá stavbě
   [krok 13–14, 41–42] šablona E (vruty ø3 červeně): 4 značek přesně odpovídá stavbě
   [krok 17, 47–48] šablona F (kolík ø8 modře): 1 značek přesně odpovídá stavbě
   [krok 25–26, 50] šablona E (výstupky): 14 značek přesně odpovídá stavbě

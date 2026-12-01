@@ -465,7 +465,6 @@ d.line(202, 38, 244, 38, BLUE, 0.14)
 d.poly([(214, 38), (208, 35.5), (208, 40.5)], BLUE, BLUE, 0.02)
 d.poly([(232, 38), (238, 35.5), (238, 40.5)], BLUE, BLUE, 0.02)
 d.text(223, 55, '1 cm', 1.65, BLUE, 800)
-d.text(244, 12, '…', 1.7, INKC, 800, halo=False)
 d.text(0, -22, 'kulatina ø 20', 1.35, '#56606e', 600, anchor='start', halo=False)
 # kotoučky
 for i in range(5):

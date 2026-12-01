@@ -35,7 +35,6 @@ fig_2 = '<div class="row2">' + d.svg() + icon('pencil', 5) + '</div>'
 def lath_fig(L, name, start=0, note=''):
     d = D2(-20, -50, 1100 - start, 150, 38 * (1100 - start) / 1100 + 8); k = d.k
     d.rect(0, 0, 1020 - start, 34, '#FBEBD0', INKC, 0.15); d.grain(0, 0, 1020 - start, 34, 9, '#EDD3A6')
-    d.text(1020 - start + 8, 22, '…', 2, '#8a7a62', 800, anchor='start', halo=False)
     x = 0
     for i in range(2):
         d.rect(x, 0, L, 34, '#F4D7A6', INKC, 0.18)
@@ -81,10 +80,9 @@ def tapebit(depth, disp=15):
     return d.svg()
 
 # 7: díra do kotoučku
-disc = render([box(-45, 45, -35, 35, -18, 0, 'wood2'), cyl((0, 0, 0), (0, 0, 1), 10, 120, 'wood2')], az=35, el=24, max_w=10, max_h=16, pad=6,
-              overlays=[arrow((0, 0, 165), (0, 0, 122), RED), {'t': 'dot', 'pts': [(0, 0, 120)], 'col': BLUE, 'r': 0.6},
-                        {'t': 'text', 'pts': [(45, 0, 0)], 'text': 'odřezek', 'size': 1.0, 'col': '#56606e', 'anchor': 'start', 'dx': 1}])
-fig_7 = ('<div class="subasm"><span class="subn">H</span><div class="row2">' + disc + '<span class="zdrill" style="position:static">' + icon('drill', 5) + '<b>ø8</b></span></div>'
+disc = render([cyl((0, 0, 0), (0, 0, 1), 10, 120, 'wood2')], az=35, el=24, max_w=10, max_h=16, pad=6,
+              overlays=[arrow((0, 0, 165), (0, 0, 122), RED), {'t': 'dot', 'pts': [(0, 0, 120)], 'col': BLUE, 'r': 0.6}])
+fig_7 = ('<div class="subasm"><span class="subn">H</span><div class="row2">' + disc + '<span class="zdrill" style="position:static">' + icon('drill', 5) + '<b style="color:#0B5CAD">ø8</b></span></div>'
          + tapebit(6, 16) + '<small>kulatina svisle · táta drží · jen 6 mm</small></div>')
 fig_8 = '<div class="subasm"><span class="subn">H</span>' + pinfig + '<small>kapka lepidla do díry</small></div>'
 # 10: šablona A na dně – stejné značky jako na šabloně + legenda
@@ -421,12 +419,12 @@ f_cutD = '<div class="row2">' + d.svg() + icon('scissors', 5) + '</div>'
 # důlky pro očka na bocích E (deska leží na stole)
 EB = box(0, 300, 0, 158, 0, 18)
 f_eyeE = render([EB, box(0, 300, 0, 158, 18, 18.3, 'paper')] + [cyl((x, d, 18.3), (0, 0, 1), 2.2, 0.3, 'dark', n=14) for x in (39, 261) for d in E_SCREW_D], az=62, el=26, max_w=W2, max_h=H2, pad=10,
-                overlays=[{'t': 'dot', 'pts': [(300, 15, 9)], 'col': '#5d6877', 'r': 0.75}, arrow((360, 15, 9), (302, 15, 9), RED),
+                overlays=[{'t': 'dot', 'pts': [(300, 15, 9)], 'col': '#5d6877', 'r': 0.75}, arrow((360, 15, 9), (302, 15, 9), RED), arrow((-60, 15, 9), (-2, 15, 9), RED),
                           {'t': 'text', 'pts': [(300, 15, 60)], 'text': '1,5 cm od horní hrany', 'size': 1.2, 'col': '#56606e', 'dx': 3},
                           {'t': 'text', 'pts': [(150, 79, 18)], 'text': 'E', 'size': 2, 'col': INKC},
                           {'t': 'text', 'pts': [(150, 0, 18)], 'text': 'horní hrana', 'size': 1.1, 'col': '#56606e', 'dy': -1.2}],
-                extra_pts=[(380, 15, 40)])
-f_eyeE = drillfig(f_eyeE, 'ø2')
+                extra_pts=[(380, 15, 40), (-80, 15, 40)])
+f_eyeE = drillfig(f_eyeE, 'ø2', '#1E8A3A')
 # lišty: šrouby nad dírami
 def vscrews(pts, z0, L=30):
     out, ov = [], []
@@ -635,7 +633,7 @@ P2(1, step(2, '', f_cutD, 'Šablonu D vystřihni po tlusté čáře.', tpl=['D']
 P2(1, step(4, c([(T_DB(3, 3), '2×', 'D')]), rep2(withtool(fig2, 'saw')), 'Červené rohy uřízni. Pak oba štíty přilož k&nbsp;sobě – musí být stejné.', dad=True),
       step(5, c([(T_HR(), '1×', 'hranolek')]), withtool(fig_4, 'saw', side='left'), 'Metrem odměř 240 mm, označ tužkou a&nbsp;v&nbsp;pokosnici uřízni. Dvakrát – to jsou lišty B.', dad=True))
 P2(1, step(6, c([(T_HR(), '1×', 'hranolek')]), withtool(fig_5, 'saw', side='left'), 'Teď odměř 160 mm, označ tužkou a&nbsp;v&nbsp;pokosnici uřízni. Dvakrát – lišty C.', dad=True),
-      step(7, c([(T_ROD(), '1×', 'kulatina ø20'), (T_ODR(), '1×', 'odřezek')]), fig_7, 'Kulatinu postav svisle na odřezek, táta ji pevně drží. Do středu horního konce vyvrtej díru ø8 – jen po pásku (6&nbsp;mm), <b>ne skrz</b>.', dad=True))
+      step(7, c([(T_ROD(), '1×', 'kulatina ø20')]), fig_7, 'Kulatinu postav svisle na stůl, táta ji pevně drží. Do středu horního konce vyvrtej díru ø8 – jen po pásku (6&nbsp;mm), <b>ne skrz</b>.', dad=True))
 P2(1, step(8, c([(T_ROD(), '1×', 'kulatina ø20')]), rep2(withtool(fig4a, 'saw', side='left'), 30), 'V&nbsp;pokosnici nařež 30 kotoučků po 1&nbsp;cm. První kotouček má díru – dej ho stranou, bude z&nbsp;něj kolík H. Klidně ve dvou dnech.', dad=True),
       step(9, c([(icon('sponge', 3), '2×', 'houbička')]), sand + fig5b, 'Obrus desky, štíty a&nbsp;lišty – nejdřív hrubou, pak jemnou houbičkou. Ostré hrany lehce zabrus. Kotoučky jen otři o&nbsp;houbičku na stole.'))
 
@@ -644,7 +642,7 @@ P2(2, step(10, c([gA()]), f_tA, 'Šablonu A přilep páskou na dno A&nbsp;a&nbsp
 P2(2, step(12, c([gA(), (T_ODR(), '1×', 'odřezek pod desku')]), f_dA8, 'Modré křížky vyvrtej ø8 – s&nbsp;odřezkem pod deskou. Tudy z&nbsp;krmítka odteče voda. Pak šablonu sundej.', dad=True),
       step(13, c([gE()]), f_tE, 'Šablonu E přilep na střechu E&nbsp;a&nbsp;hřebíkem pořádně propíchni všechny značky – důlky musí být vidět i&nbsp;po natření.', tpl=['E']))
 P2(2, step(14, c([gE(), (T_ODR(), '1×', 'odřezek pod desku')]), f_dE, 'Šablonu nech na desce. Červené křížky vyvrtej ø4 – pod desku dej odřezek, ať nevrtáš do stolu.', dad=True),
-      step(15, c([gE()]), rep2(f_eyeE), 'Na obou bocích střechy E označ tužkou bod podle obrázku a&nbsp;vyvrtej dírku ø2 (asi 1,5&nbsp;cm hluboko) pro očka. Pak šablonu sundej.', dad=True))
+      step(15, c([gE()]), f_eyeE, 'Na obou bocích střechy E označ tužkou bod podle obrázku a&nbsp;vyvrtej dírku ø2 (asi 1,5&nbsp;cm hluboko) pro očka. Pak šablonu sundej.', dad=True))
 P2(2, step(16, c([gF()]), f_tF, 'Šablonu F přilep na víko F&nbsp;a&nbsp;hřebíkem pořádně propíchni všechny značky – důlky musí být vidět i&nbsp;po natření.', tpl=['F']),
       step(17, c([gF(), (T_ODR(), '1×', 'odřezek pod víko')]), f_dF, 'Vyvrtej jednu díru ø8 na modrém křížku – s&nbsp;odřezkem pod víkem. Pak šablonu sundej.', dad=True))
 
