@@ -231,6 +231,50 @@ def bird(scale=1.0, flip=False):
             '</g></svg>' % (scale * 6, t, I, I, I, I, I, I, I))
 
 
+# ------------------------------------------------------------------ ptáci (nauka o ptácích)
+# jeden stylizovaný tvar ptáčka z boku, barvy podle druhu (zjednodušeně, aby se dal poznat)
+from birds import birdsp, LEN as BIRD_LEN   # ptáci: vlastní tvar, znaky a velikost podle skutečnosti
+
+
+# ptačí kartička na první stránce každé fáze (jedna zajímavost, nic víc)
+CARDS = {   # druh, jméno, krátké jméno, (jak ho poznáš, zajímavost, u krmítka)
+    1: ('konadra', 'Sýkora koňadra', 'koňadra', ('Černá hlava, bílé tváře a černá „kravata“ na žlutém bříšku. Sameček ji má širší.',
+        'Je to nejčastější host krmítek u nás.',
+        'Vezme jedno semínko, odletí na větev, přidrží ho nožkou a rozklove.')),
+    2: ('strakapoud', 'Strakapoud velký', 'strakapoud', ('Černobílý, pod ocasem červený. Sameček má červenou skvrnu i vzadu na hlavě.',
+        'Na jaře bubnuje zobákem do suché větve – tak dává ostatním vědět, že tu bydlí.',
+        'Je plachý: přiletí, vezme si a hned zase zmizí.')),
+    3: ('hyl', 'Hýl obecný', 'hýl', ('Sameček má červenou hruď a černou čepičku, samička šedohnědou hruď.',
+        'V zimě chodí často v páru. Volá tichým hvízdnutím „fíí“.',
+        'Semínka loupe v klidu jedno po druhém.')),
+    4: ('kos', 'Kos černý', 'kos', ('Sameček je celý černý se žlutým zobákem, samička je hnědá.',
+        'Zpívá z prvních ptáků ráno, často ještě za šera.',
+        'Do krmítka se moc nevejde – sbírá dole semínka, která ostatní shodí.')),
+    5: ('brhlik', 'Brhlík lesní', 'brhlík', ('Modrošedý hřbet, černý proužek přes oko a oranžové bříško.',
+        'Jako jediný náš pták leze po kmeni i hlavou dolů.',
+        'Semínka si odnáší a schovává do škvír v kůře – má svůj vlastní zásobník.')),
+    6: ('modrinka', 'Sýkora modřinka', 'modřinka', ('Modrá čepička a křídla, žluté bříško. Je menší než koňadra.',
+        'Váží asi 11 gramů a umí viset hlavou dolů na tenké větvičce.',
+        'Je hbitá: přiletí, chňapne semínko a už je pryč.')),
+    7: ('zvonek', 'Zvonek zelený', 'zvonek', ('Zelenožlutý, se žlutými proužky na křídlech a silným světlým zobákem.',
+        'Silným zobákem rozlouskne i tvrdou slupku – černá slunečnice je jeho oblíbená.',
+        'Chodí často ve skupince a u krmítka se rád zdrží dlouho.')),
+}
+
+
+BIRD_SIZE = {'konadra': '14 cm – velká jako vrabec.', 'strakapoud': '23 cm – skoro jako kos.', 'hyl': '16 cm – o kousek větší než vrabec a hodně kulatý.', 'kos': '25 cm – největší z naší sedmičky.', 'brhlik': '14 cm – jako vrabec, ale s krátkým ocasem a dlouhým zobákem.', 'modrinka': '11,5 cm – menší než vrabec, nejmenší z naší sedmičky.', 'zvonek': '15 cm – jako vrabec, jen zavalitější.'}
+
+
+def cardpage(phase):
+    sp, name, short, (look, fact, feeder) = CARDS[phase]
+    rows = ''.join('<div class="bc-row"><b>%s</b><p>%s</p></div>' % (h, nbsp(t)) for h, t in
+                   (('Velikost', BIRD_SIZE[sp]), ('Jak ho poznáš', look), ('Zajímavost', fact), ('U krmítka', feeder)))
+    return ('<div class="bcard"><div class="bc-art"><div class="bc-sky"></div>%s</div>'
+            '<div class="bc-txt"><span class="bc-kick">Ptačí přestávka · před fází %d</span><h2>%s</h2>%s'
+            '<p class="bc-tip">Až bude krmítko viset, zkus ho zahlédnout – na poslední stránce si ho zaškrtneš.</p></div></div>'
+            % (birdsp(sp, 34, rel=False), phase, name, rows))
+
+
 # ------------------------------------------------------------------ page scaffolding
 pages = []
 
@@ -245,6 +289,9 @@ def page(body, phase=None, title=None, bagn=None, time=None, cls=''):
         first = phase not in SEEN_PHASE
         SEEN_PHASE.add(phase)
         openbag = ('<span class="openbag">%s Otevři sáček %s!</span>' % (bag(bagn, 2.4), bagn)) if (first and bagn) else ''
+        if first and phase in CARDS:   # ptačí přestávka: samostatná stránka před začátkem fáze
+            page(cardpage(phase), cls='p-bird')
+            n = len(pages) + 1
         head = ('<header class="ph">%s<div class="pht"><span class="phase">Fáze %s</span><span class="ptitle">%s</span>%s</div>'
                 '<div class="phr">%s<span>%s</span></div></header>'
                 % (bag(bagn, 3.6) if bagn else '', phase, title, openbag, icon('clock', 2.2) if time else '', time or ''))
@@ -339,6 +386,33 @@ page('''
     <div class="cv-bird2">%s</div>
   </div>
 </div>''' % (parts_total, cover, bird(1.25), bird(0.8, flip=True)), cls='p-cover')
+
+# ================================================================== PAGE 2 — PROČ STAVÍME (nauka o ptácích, krátce)
+_mon = 'LÚBDKČČSZŘLP'
+_feed = {0, 1, 2, 10, 11}   # listopad–březen
+_ms = ''.join('<g><rect x="%d" y="0" width="22" height="22" rx="4" fill="%s" stroke="#1d2430" stroke-width="1.2"/>'
+              '<text x="%d" y="15.5" text-anchor="middle" font-size="11" font-weight="800" fill="%s">%s</text></g>'
+              % (i * 25, '#0B5CAD' if i in _feed else '#fff', i * 25 + 11, '#fff' if i in _feed else '#64748b', m) for i, m in enumerate(_mon))
+months = '<svg viewBox="-1 -1 302 24" style="width:24cqw" xmlns="http://www.w3.org/2000/svg">%s</svg>' % _ms
+_row = ''.join('<div class="ib-b">%s<small>%s</small><i>%s cm</i></div>' % (birdsp(sp, 10.5), nm.replace(' ', '<br>', 1), str(BIRD_LEN[sp]).replace('.', ',')) for sp, nm, short, _ in CARDS.values())
+_intro = """
+<div class="intro">
+  <h2>Proč stavíme Ptačí bistro</h2>
+  <div class="ib ib-why"><div class="ib-h"><h3>Neměli by si ptáci poradit sami?</h3></div>
+    <p>Poradili by si líp, kdyby lidé tolik nezměnili krajinu. Kolem domů a polí ubylo keřů, plevelů se semínky i starých stromů – a v zimě je proto jídla málo. Krmítko vrací kousek toho, co ptákům chybí. Přírodu nenahradí, jen pomůže, když je mráz a sníh.</p></div>
+  <div class="ib-grid">
+    <div class="ib"><div class="ib-h">%s<h3>Zima je těžká</h3></div>
+      <p>Sýkora koňadra váží asi 18 gramů – jako čtyři pětikoruny. Za mrazivou noc může zhubnout až o desetinu. Ráno musí rychle najít jídlo.</p></div>
+    <div class="ib"><div class="ib-h">%s<h3>Kdy krmit</h3></div>
+      <p>Od listopadu do března, hlavně v mrazu a sněhu. Sypej pravidelně – ptáci si zvyknou. Na jaře přestaň pomalu.</p>%s</div>
+    <div class="ib"><div class="ib-h">%s<h3>Čím krmit</h3></div>
+      <p>Do zásobníku černou slunečnici nebo směs semínek, klidně i sušené červíky. Lojovou kouli pověs zvlášť na větev – bez síťky. Chleba ani nic soleného nedávej, škodí jim.</p></div>
+  </div>
+  <div class="ib ib-who"><div class="ib-h"><h3>Kdo přiletí</h3><p>Velikosti jsou ve správném poměru. Mezi fázemi stavby poznáš na ptačí přestávce vždy jednoho z nich, na konci si zaškrtáš, kdo k vám chodí.</p></div>
+    <div class="ib-row">%s</div></div>
+</div>"""
+page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), months, icon('seeds', 3.2), _row), cls='p-intro')
+
 
 # ================================================================== PAGE 2 — NEŽ ZAČNETE
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
@@ -505,7 +579,7 @@ ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, (eyeL[0], eyeL[1], RIDGE_TOP + 2
              {'t': 'path', 'pts': [eyeR, (eyeR[0], eyeR[1], RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28}]
 ov.insert(0, {'t': 'path', 'pts': [(eyeL[0] - 120, eyeL[1], RIDGE_TOP + 212), (150, eyeL[1], RIDGE_TOP + 208), (eyeR[0] + 120, eyeR[1], RIDGE_TOP + 212)], 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6)
-tips = [('seeds', 'Jen semínka', 'Žádný chleba, nic soleného ani kořeněného.'),
+tips = [('seeds', 'Co do bistra', 'Černá slunečnice, směs semínek, sušení červíci. Lojovou kouli pověs zvlášť (bez síťky). Žádný chleba ani nic soleného.'),
         ('square', '1,5–2 m vysoko', 'Blízko keře, kam ptáci uletí. Daleko od kočky a&nbsp;velkých oken.'),
         ('clock', 'Doplňuj a čisti', 'Krmítko nech viset: vytáhni kolík, odklop víko a&nbsp;dosyp. Jednou za měsíc vymeť slupky a&nbsp;ucpané odtoky prošťouchni hřebíkem. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
 tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 3.6), a, b) for i, a, b in tips)
@@ -543,9 +617,9 @@ labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranole
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (bude se hodit i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku&nbsp;1), odřezky (z krabice)']),
           (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík ø8 × 60 (1×)', 'Páska (ze sáčku&nbsp;1)']),
-          (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (10 + 1 navíc)']),
-          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Páska (ze sáčku&nbsp;1), odřezek (z&nbsp;krabice)']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3), páska (ze sáčku&nbsp;1), dlouhý odřezek (z&nbsp;krabice)']),
+          (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (10 + 1 navíc)']),
+          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Páska (ze sáčku&nbsp;1), odřezek (z&nbsp;krabice)']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3), páska (ze sáčku&nbsp;1), dlouhý odřezek (z&nbsp;krabice)']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4 mm (2 m)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d&nbsp;· %s' % (n, t.replace(' ', '&nbsp;') if len(t) <= 12 else t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''

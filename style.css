@@ -385,3 +385,33 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .warn span { display: block; font-size: 1.2cqw; line-height: 1.35; color: #1d2430; }
 .warn i { flex: none; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: #C8102E; color: #fff; font-style: normal; font-weight: 900; font-size: 2.4cqw; display: flex; align-items: center; justify-content: center; }
 .warncol { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; }
+
+/* ptačí přestávka mezi fázemi */
+.bcard { display: grid; grid-template-columns: 42cqw 1fr; gap: 4cqw; align-items: center; height: 100%; }
+.bc-art { position: relative; display: flex; align-items: center; justify-content: center; height: 40cqw; }
+.bc-sky { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ffffff 0%, #cfe3f7 70%); border: .2cqw solid var(--sheet-line); }
+.bc-art svg { position: relative; }
+.bc-kick { display: block; font-size: 1.3cqw; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #0B5CAD; margin-bottom: .6cqw; }
+.bc-txt h2 { font-size: 4.4cqw; margin: 0 0 2cqw; }
+.bc-row { background: #fff; border: .16cqw solid var(--sheet-line); border-radius: 1.2cqw; padding: 1.1cqw 1.6cqw; margin-bottom: 1.2cqw; }
+.bc-row b { display: block; font-size: 1.15cqw; letter-spacing: .08em; text-transform: uppercase; color: #64748b; margin-bottom: .3cqw; }
+.bc-row p { margin: 0; font-size: 1.6cqw; line-height: 1.4; }
+.bc-tip { font-size: 1.2cqw; color: #475569; margin: .6cqw 0 0; }
+
+/* úvodní strana Proč stavíme */
+.intro { display: flex; flex-direction: column; gap: 1.5cqw; width: 100%; }
+.intro h2 { font-size: 3.8cqw; line-height: 1.05; margin: 0; }
+.ib-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5cqw; }
+.ib { background: #fff; border: .16cqw solid var(--sheet-line); border-radius: 1.4cqw; padding: 1.2cqw 1.6cqw; display: flex; flex-direction: column; gap: .7cqw; }
+.ib-h { display: flex; align-items: center; gap: 1cqw; }
+.ib-h h3 { font-size: 1.7cqw; margin: 0; white-space: nowrap; }
+.ib p { font-size: 1.35cqw; line-height: 1.42; margin: 0; }
+.ib-why { border-color: #0B5CAD; border-width: .22cqw; }
+.ib-why p { font-size: 1.5cqw; }
+.ib-who .ib-h p { color: #475569; }
+.ib-row { display: flex; justify-content: space-between; align-items: flex-end; }
+.ib-b { display: flex; flex-direction: column; align-items: center; gap: .3cqw; }
+.ib-b small { font-size: 1.1cqw; color: #1d2430; text-align: center; line-height: 1.2; font-weight: 600; }
+.ib-b i { font-style: normal; font-size: .95cqw; color: #64748b; }
+.bc-row { padding: .8cqw 1.5cqw; margin-bottom: .9cqw; }
+.bc-row p { font-size: 1.5cqw; }
