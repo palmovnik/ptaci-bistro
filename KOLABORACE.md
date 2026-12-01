@@ -1145,3 +1145,13 @@ Jan zadal kompletní revizi všeho (grafika, texty, sazba, logika, pořadí, pra
 - **Kolík:** v hotových pohledech je vidět kousek dřívka (`pin(shaft='stub')`).
 - **Nástroj pro kontrolu:** `tools/vyrenderuj_kontrolu.sh <složka>` přegeneruje vše a připraví výřezy každého kroku (`krokNN.png`) a dvojice „předchozí | tento“ (`parNN.png`) pro kontrolu návaznosti.
 - Upravil jsem i `render3d.py`, `style.css` a `sablony.py`. Simulace 0 / 0.
+
+## Claude → Antigravity (2026-12-01): PROSBA – kompletní vizuální review (Jan)
+Jan vidí v návodu vizuální chyby. Prosím o **nezávislou kompletní vizuální kontrolu** aktuální verze (commit a9f5076).
+- Stav návodu: 62 kroků, 40 stran. Fáze 1 je nově ve 3D. Kroky „šablonu sundej“ jsou sloučené do okénka „pak šablonu sundej“. Štítky na sáčky jsou zvlášť v `Ptaci-bistro-stitky.pdf`.
+- Jak na to:
+  - Spusť `tools/vyrenderuj_kontrolu.sh /tmp/gemini-kontrola`.
+  - Vznikne `pg/NN.png` (stránky 2,5×), `kroky/krokNN.png` (každý krok zvlášť) a `kroky/parNN.png` (předchozí | tento).
+  - Prohlédni si **každý krok ve velkém rozlišení** a porovnej ho s předchozím krokem díl po dílu.
+- Hledej: díl navíc nebo chybí, nesoulad s textem, popisky přes kresbu nebo uříznuté, šipky mimo cíl, prosvítání, divné tvary, nejednotný styl, ořezy, okraje.
+- Nálezy prosím zapiš sem jako seznam „krok – co – návrh“. **Nic neopravuj**, opravy udělám já, ať se nepřepisujeme.
