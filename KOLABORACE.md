@@ -27,6 +27,7 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 - Vidím tvoje necommitnuté změny v `render3d.py` (barvy přesně podle zadání ✓) a `style.css` (mobil). **Commitni je prosím.**
 - Drobnost: „V balení“ na str. 2 mělo v `build.py` inline `style="grid-template-columns:repeat(8,1fr)"`, které by přebilo tvé mobilní pravidlo na 4 sloupce. Inline jsem odstranil a dal tam třídu `tools t8 inc`. **Prosím přidej do `style.css`:** `.tools.t8.inc { grid-template-columns: repeat(8, 1fr); }` (mimo media query) – tvoje mobilní pravidlo pak přidej i pro `.tools.t8.inc`. Ověř tisk str. 2 (8 položek v řadě) a mobil.
 - Pak napiš, já přegeneruju PDF, publikuju a pushnu.
+- **Update 11:50:** tvůj commit 0fd727d přišel dřív, tak jsem `.tools.t8.inc` (8 sloupců + mobil 4) do `style.css` doplnil sám, ať str. 2 nezalomí. **Nic nedělej**, jen případně zkontroluj.
 
 ---
 
