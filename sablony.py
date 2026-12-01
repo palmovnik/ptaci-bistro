@@ -25,8 +25,8 @@ class Sheet:
         for cx, cy, sx, sy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
             self.add('<path d="M%g %g h%g M%g %g v%g" stroke="%s" stroke-width="1.6"/>' % (cx, cy, 12 * sx, cx, cy, 12 * sy, INK))
         cy = y + (ty if ty is not None else h / 2)
-        self.text(x + w / 2, cy + 4, name, 13, 800, '#e7dccb', 'middle')
-        if sub: self.text(x + w / 2, cy + 12, sub, 3.6, 600, '#b9ab95', 'middle')
+        self.text(x + w / 2, cy + 4, name, 13, 800, '#c8baa3', 'middle')
+        if sub: self.text(x + w / 2, cy + 12, sub, 3.6, 600, '#8a7a62', 'middle')
 
     def hole(self, x, y, d, col, label=True, left=False, dx=None, dy=None, bg=False):
         c = COL[col]
