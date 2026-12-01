@@ -180,14 +180,16 @@ def icon(name, w=5):
                  '<path d="M18.5 4 L20.8 9 V35 H16.2 V9 Z" fill="#D5D9DF"/><path d="M16.5 12 L20.5 16 M16.5 17 L20.5 21 M16.5 22 L20.5 26" stroke="#5d6877" stroke-width="1.1"/>'
                  '<path d="M30 4 L33.2 9.5 V35 H26.8 V9.5 Z" fill="#D5D9DF"/><path d="M27.2 12 L32.8 16.5 M27.2 17.5 L32.8 22 M27.2 23 L32.8 27.5" stroke="#5d6877" stroke-width="1.2"/>'
                  '</g>') % I,
-        'bits28': ('<g stroke="%s" stroke-width="1.1" stroke-linejoin="round">'   # šířky v měřítku 1,1 jedn./mm: ø2 = 2,2 · ø8 = 8,8
-                   '<path d="M12 6 L13.1 9.5 V35 H10.9 V9.5 Z" fill="#D5D9DF"/><rect x="10.9" y="27" width="2.2" height="5" fill="#1E8A3A" stroke="none"/>'
-                   '<path d="M27 3 L31.4 10 V35 H22.6 V10 Z" fill="#D5D9DF"/><rect x="22.6" y="27" width="8.8" height="5" fill="#0B5CAD" stroke="none"/><path d="M23 12.5 L31 17.5 M23 18 L31 23 M23 23.5 L31 27" stroke="#5d6877" stroke-width="1.2"/>'
+        'bits28': ('<g stroke="%s" stroke-width="1.1" stroke-linejoin="round">'   # šířky v měřítku 1,1 jedn./mm: ø2 = 2,2 · ø6 = 6,6 · ø8 = 8,8
+                   '<path d="M7 6 L8.1 9.5 V35 H5.9 V9.5 Z" fill="#D5D9DF"/><rect x="5.9" y="27" width="2.2" height="5" fill="#1E8A3A" stroke="none"/>'
+                   '<path d="M17 4 L20.3 10 V35 H13.7 V10 Z" fill="#D5D9DF"/><rect x="13.7" y="27" width="6.6" height="5" fill="#7B3FB5" stroke="none"/><path d="M14 13 L20 17.5 M14 18.5 L20 23" stroke="#5d6877" stroke-width="1.1"/>'
+                   '<path d="M30 3 L34.4 10 V35 H25.6 V10 Z" fill="#D5D9DF"/><rect x="25.6" y="27" width="8.8" height="5" fill="#0B5CAD" stroke="none"/><path d="M26 12.5 L34 17.5 M26 18 L34 23 M26 23.5 L34 27" stroke="#5d6877" stroke-width="1.2"/>'
                    '</g>') % I,
         'bits4': ('<g stroke="%s" stroke-width="1.2" stroke-linejoin="round">'   # ø4 = 4,4 (stejné měřítko jako bits28)
                   '<path d="M20 5 L22.2 9.5 V35 H17.8 V9.5 Z" fill="#9ea6b2"/><rect x="17.8" y="26" width="4.4" height="6" fill="#C8102E" stroke="none"/>'
                   '<path d="M18 12.5 L22 15.5 M18 18 L22 21 M18 23 L22 25.5" stroke="#3b4250" stroke-width="1.1"/>'
                   '</g>') % I,
+        'hammer': '<path d="M18 14 L33 36" stroke="#A0522D" stroke-width="4.5" stroke-linecap="round"/><path d="M8 9 L22 3 L26 11 L12 17 Z" fill="#8A94A3" stroke="%s" stroke-width="2" stroke-linejoin="round"/>' % I,
         'clock': '<circle cx="20" cy="20" r="14" fill="#fff" stroke="%s" stroke-width="2.4"/><path d="M20 11 V20 L26 24" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (I, I),
         'dad': '<circle cx="20" cy="12" r="6.5" fill="#F7D117" stroke="%s" stroke-width="2"/><path d="M8 36 a12 12 0 0 1 24 0 Z" fill="#0A6CC4" stroke="%s" stroke-width="2"/><path d="M16.5 14.5 q3.5 2.4 7 0" fill="none" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
         'twice': '<path d="M6 28 h28" stroke="%s" stroke-width="2"/><path d="M8 28 v-6 M14 28 v-4 M20 28 v-6 M26 28 v-4 M32 28 v-6" stroke="%s" stroke-width="1.6"/><path d="M8 14 h24 M8 19 h24" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
@@ -339,7 +341,7 @@ page('''
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint'}
 tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'),
-         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('bits4', 'Vrták ø4 do kovu (dřevo i plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
+         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø6, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu (dřevo i plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
@@ -381,7 +383,7 @@ wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
 hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (z toho 3 náhradní)', 'lišty, štíty a střecha'),
-      (screw_svg(16, 3, 1.0, 'pan'), '17×', 'Vrut 3 × 16 (z toho 1 náhradní)', 'plexi a panty'),
+      (screw_svg(16, 3, 1.0, 'pan'), '18×', 'Vrut 3 × 16 (z toho 2 náhradní)', 'plexi a panty'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % h for h in hw)
@@ -541,9 +543,9 @@ page('''
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', '3 odřezky desky']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku&nbsp;1), odřezky (z krabice)']),
-          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku&nbsp;1)']),
+          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík 8 × 40', 'Páska (ze sáčku&nbsp;1)']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (11×)']),
-          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8×)', 'Šablona P (A4)', 'Šablona S (A4)']),
+          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (9×)', 'Šablona P (A4)', 'Šablona S (A4)']),
           (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3)']),
           (7, 'Ptačí menu', ['Černá slunečnice 3 kg', 'Šňůra PP 3 mm (2 m)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček %d · %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % i for i in items)) for n, t, items in labels)
@@ -561,10 +563,11 @@ shop = [
                ('Kolíky dřevěné ø8 × 40 mm (20–40 ks)', '45 Kč', 'Potřeba je 1 ks na zajišťovací kolík víka.')]),
     ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm', '199 Kč', 'Čiré nebo kouřově šedé. Akrylát venku nežloutne. Nařízni nožem podle pravítka na 2× 240 × 110 a zlom (z 1 tabule vyjdou 2 krmítka).')]),
     ('Kování – nerez A2 (jen 2 druhy vrutů!)', [('Vrut 3,5 × 35 zápustná, nerez A2, 21 ks', '≈ 40 Kč', 'Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
-                ('Vrut 3 × 16 půlkulatá, nerez A2, 17 ks', '≈ 22 Kč', 'Plexi (8×) i panty (8×) + 1 náhradní. Delší vrut by u pantu prošel víkem skrz.'),
+                ('Vrut 3 × 16 půlkulatá, nerez A2, 18 ks', '≈ 24 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
                 ('Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks', '≈ 78 Kč', 'Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.'),
-                ('Očko se závitem zavřené 30, mosazné nebo nerez, 2 ks', '≈ 20 Kč', 'Kusově na váhu v železářství / hobbymarketu.')]),
-    ('Lepení, barvy a pomůcky', [('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
+                ('Očko se závitem zavřené, závit 25–30 mm (např. 4 × 40), nerez, 2 ks', '≈ 24 Kč', 'Delší závit drží v čele desky jistěji – krmítko na očkách visí.')]),
+    ('Lepení, barvy a pomůcky', [('Lněný olej čistý (bez sikativ), 0,25 l', '≈ 90 Kč', 'Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví a ptákům neškodí.'),
+                                 ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),
                  ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pilu si půjčí od táty.'),
                  ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
@@ -591,7 +594,7 @@ SHOP = '''
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a železářství. Materiál rozděl do 7 sáčků podle štítků na poslední stránce. Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>≈ 1 900 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 200 Kč)</span></div>
+    <div class="total"><b>≈ 2 000 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 200 Kč)</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na dětech.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s

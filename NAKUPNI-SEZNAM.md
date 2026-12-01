@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro
 
-Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35kg barev a metrážové šňůry (při nákupu celých krabiček a 0,75l plechovek cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
+Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35kg barev a metrážové šňůry (při nákupu celých krabiček a 0,75l plechovek cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
 
 ## 1. Dřevo (hobbymarket s přířezem)
 
@@ -22,15 +22,17 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 
 - [ ] **Vrut 3,5 × 35 mm, zápustná hlava, nerez A2, 21 ks** — *≈ 40 Kč*  
   Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní (sáček 4: 11 ks, sáček 5: 5 ks, sáček 6: 5 ks).
-- [ ] **Vrut 3 × 16 mm, půlkulatá hlava, nerez A2, 17 ks** — *≈ 22 Kč*  
+- [ ] **Vrut 3 × 16 mm, půlkulatá hlava, nerez A2, 18 ks** — *≈ 24 Kč*  
   Plexi (8×) + panty (8×) + 1 náhradní (sáček 5: 8 ks, sáček 6: 9 ks – náhradní k pantům).
 - [ ] **Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks** — *≈ 78 Kč*  
   Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.
-- [ ] **Očko se závitem zavřené 30, mosazné nebo nerez, 2 ks** — *≈ 20 Kč*  
+- [ ] **Očko se závitem zavřené, závit 25–30 mm (např. 4 × 40), nerez, 2 ks** — *≈ 24 Kč*  
   Kusově v železářství / na váhu v hobbymarketu.
 
 ## 4. Lepení, barvy a drobné pomůcky do balení
 
+- [ ] **Lněný olej čistý (bez sikativ), 0,25 l** — *≈ 90 Kč*  
+  Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví, ptákům neškodí.
 - [ ] **Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba** — *68 Kč*  
   Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku, bez pistole.
 - [ ] **Houba brusná hrubá + jemná, 2 ks** — *2× 22 Kč*
@@ -63,7 +65,8 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 - Ruční pila (do pokosnice)
 - Svinovací metr
 - Akuvrtačka / vrtačka
-- Vrtáky do dřeva **ø2, ø8 mm**
+- Vrtáky do dřeva **ø2, ø6, ø8 mm**
+- Kladívko
 - Vrták do kovu **ø4 mm** (na průchozí díry ve dřevě i na plexi — vrták do dřeva by plexi mohl prasknout)
 - Šroubovák **PH2**
 - Nůžky
@@ -77,8 +80,8 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 - **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), 3 odřezky desky, pokosnice.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
 - **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík a páska ze sáčku 1, odřezky z krabice.)*
-- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), kolík 8 × 40. *(Páska ze sáčku 1.)*
+- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), lněný olej + hadřík, kolík 8 × 40. *(Páska ze sáčku 1.)*
 - **Sáček 4 · Dno (malý zip):** vrut 3,5 × 35 nerez (11×).
-- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (8×).
+- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (9×).
 - **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (9×). *(Lepidlo ze sáčku 3.)*
 - **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PP šňůry.

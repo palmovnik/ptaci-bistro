@@ -125,7 +125,7 @@ def screw(step, name, head, direction, length, want):
 
 # ================================================================= KROK 1–5: díly
 INV = {  # sáčky / nákupní seznam (jen 2 druhy nerez vrutů: 3,5×35 a 3×16)
-    'vrut 3,5x35': 21, 'vrut 3x16': 17, 'pant 25x40': 2, 'očko 30': 2,
+    'vrut 3,5x35': 21, 'vrut 3x16': 18, 'pant 25x40': 2, 'očko 30': 2,
     'kotouček G': 0, 'kolík 8x40': 20}
 USED = {k: 0 for k in INV}
 
@@ -297,14 +297,14 @@ EYE_D = 15   # krok 15: díra ø2 1,5 cm od horní hrany E, uprostřed tloušťk
 for x in (39, 261):
     xs, sgn = (300.5, -1) if x > 150 else (-0.5, 1)
     p = add(add(add(E_top, mul(uE, EYE_D)), mul(nE, 9)), (xs, 0, 0))
-    lens = screw(12, 'očko vodorovně do boku střechy E [%s], závit 15 mm' % ('vpravo' if x > 150 else 'vlevo'), p, (sgn, 0, 0), 15.5, 'střecha E')
+    lens = screw(12, 'očko vodorovně do boku střechy E [%s], závit 25 mm' % ('vpravo' if x > 150 else 'vlevo'), p, (sgn, 0, 0), 25.5, 'střecha E')
     USED['očko 30'] += 1
 eye_y = add(add(E_top, mul(uE, EYE_D)), mul(nE, 9))[1]
 vol_cm = None
 # těžiště krmítka (přibližně: dno + lišty + štíty + střecha + zrní) leží nad y = 110; náklon = atan(posun / výška)
 tilt = math.degrees(math.atan2(110 - eye_y, (18 + H + 25) - 90))
 log('OK' if abs(tilt) < 5 else 'VAROVÁNÍ', 12, 'očka jsou %.1f mm za středem → krmítko visí nakloněné asi o %.1f° (pod 5° nepoznáš)' % (110 - eye_y, abs(tilt)))
-log('OK' if 15 < 75 - 5 else 'CHYBA', 12, 'závit očka (15 mm od konce E) nekoliduje s panty (od 75 mm)')
+log('OK' if 27 < 75 - 5 else 'CHYBA', 12, 'závit očka (díra 27 mm od konce E) nekoliduje s panty (od 75 mm)')
 
 # ================================================================= KROK 13: výstupky
 G_used = 0
@@ -359,7 +359,7 @@ import re, os
 _h = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablony.html')).read()
 _sheets = re.split(r'<section class="sheet[^"]*">', _h)[1:]
 COLD = {'#C8102E': 'červená', '#1E8A3A': 'zelená', '#0B5CAD': 'modrá', '#7B3FB5': 'fialová'}
-# barva značky = průměr vrtáku: červená ø4 (dřevo i plexi), modrá ø8
+# barva značky = průměr vrtáku: červená ø4 (dřevo i plexi), fialová ø6 (odtoky), modrá ø8
 SHEET = {'D': 0, 'A': 1, 'E': 2, 'F': 3, 'P': 4, 'S': 5}
 _dm = re.search(r'<path d="M([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) L([\d.]+) ([\d.]+) Z" fill="#FFF8EC"', _sheets[SHEET['D']])
 _dpts = [(round(float(_dm.group(i)) - 40, 1), round(float(_dm.group(i + 1)) - 44, 1)) for i in range(1, 11, 2)] if _dm else []
@@ -377,8 +377,8 @@ def studs_on(sheet_i, ox, oy, w, h):
 def cmp(step, name, got, want):
     if got == want: log('OK', step, 'šablona %s: %d značek přesně odpovídá stavbě' % (name, len(want)))
     else: log('CHYBA', step, 'šablona %s nesedí: navíc %s, chybí %s' % (name, sorted(got - want), sorted(want - got)))
-cmp(6, 'A (ø4 lišty i štíty červeně, ø8 odtok modře)', holes(SHEET['A'], 14, 36, 300, 220),
-    {(x, y, 'červená') for x, y in red} | {(x, y, 'modrá') for x, y in blue} | {(x, y, 'červená') for x in (39, 261) for y in (80, 140)})
+cmp(6, 'A (ø4 lišty i štíty červeně, ø6 odtok fialově)', holes(SHEET['A'], 14, 36, 300, 220),
+    {(x, y, 'červená') for x, y in red} | {(x, y, 'fialová') for x, y in blue} | {(x, y, 'červená') for x in (39, 261) for y in (80, 140)})
 cmp(8, 'P (plexi ø4 červeně)', holes(SHEET['P'], 28, 43, 240, 110), {(x, y, 'červená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
 cmp(9, 'E (vruty ø4 červeně)', holes(SHEET['E'], 14, 46, 300, 158), {(x, d, 'červená') for x in (39, 261) for d in (58, 95)})
 # šablona F je kreslená zepředu (zrcadlově k ose x modelu): kolík x=261 je na šabloně 39 od levého okraje
@@ -388,9 +388,10 @@ cmp(13, 'F (výstupky)', studs_on(SHEET['F'], 14, 52, 300, 140), {(300 - x, d) f
 pants = {(round(float(a) - 14, 1), round(float(b) - 52, 1)) for a, b in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="40" height="12.5"', _sheets[SHEET['F']])}
 cmp(10, 'F (panty 75 mm od konců)', pants, {(75.0, 0.0), (185.0, 0.0)})
 # šablona S: vloží se do dna mezi lišty (vnitřek 20..280 × 20..200) – rohy štítů musí padnout na štíty modelu
-_sx, _sy = 18.5, 24
+import re as _re2
+_sx, _sy = 18.5, float(_re2.search(r'SX, SY = ([\d.]+), ([\d.]+)', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablony.py'), encoding='utf-8').read()).group(2))   # poloha šablony S na listu (ze sablony.py)
 _s = _sheets[SHEET['S']]
-_w = re.search(r'<rect x="18.5" y="24" width="([\d.]+)" height="([\d.]+)"', _s)
+_w = re.search(r'<rect x="18.5" y="%g" width' % _sy + r'="([\d.]+)" height="([\d.]+)"', _s)
 inner = (280 - 20, 200 - 20)
 log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '31',
     'šablona S %s × %s mm přesně vyplní vnitřek dna mezi lištami (%d × %d)' % (_w.group(1) if _w else '?', _w.group(2) if _w else '?', inner[0], inner[1]))

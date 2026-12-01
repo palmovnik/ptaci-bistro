@@ -129,13 +129,13 @@ for x in (60, 150, 240):
     for y in (10, 210): s.hole(X0 + x, Y0 + y, 4, 'red')
 for x in (10, 290):
     for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red', left=x > 150)
-for x, y in DRAIN: s.hole(X0 + x, Y0 + y, 8, 'blue')
+for x, y in DRAIN: s.hole(X0 + x, Y0 + y, 6, 'purple')
 for x in (39, 261):
     for y in (80, 140): s.hole(X0 + x, Y0 + y, 4, 'red')
 legend(s, 326, 44, [
     ('corner', 'Rohy šablony přilož|přesně na rohy dna. Přilep páskou.'),
     ('red', 'Červený křížek:|vrták ø4.'),
-    ('blue', 'Modrý křížek:|vrták ø8.'),
+    ('purple', 'Fialový křížek:|vrták ø6 (odtok vody).'),
     ('lath', 'Čárkovaný pruh:|poloha lišt B a C.'),
     ('nail', 'Do všech křížků hřebíkem|udělej důlek skrz papír.'),
 ])
