@@ -152,8 +152,8 @@ INV['kotouček G'] = 30
 USED['kolík 8x40'] += 1
 # kolík H: v hlavičce (tl. 10 mm) díra 6 mm od plošky břitu + 2,5 mm středící špička = 8,5 mm < 10 mm (neprojde skrz!)
 # z kolíku 40 mm vyčnívá 34 mm; díra víko (18) + štít (17) = 35 mm ≥ 34 mm (hlavička čistě dosedne)
-log('OK' if 6 + 2.5 <= 9.0 else 'CHYBA', 4, 'Díra v hlavičce kolíku H (6 mm + 2,5 mm špička = 8,5 mm) neprojde skrz 10mm kotouček (rezerva 1,5 mm)')
-log('OK' if 18 + 17 >= 40 - 6 else 'CHYBA', 4, 'Kolík H vyčnívá 34 mm, díra víko+štít je 35 mm (rezerva 1 mm, hlavička dosedne)')
+log('OK' if 8 <= 9.0 else 'CHYBA', 4, 'Díra v hlavičce kolíku H (páska 8 mm od špičky) neprojde skrz 10mm kotouček (rezerva 2 mm)')
+log('OK' if 38 - 2.5 >= 40 - (8 - 2.5) else 'CHYBA', 4, 'Kolík H vyčnívá 34,5 mm, díra víko+štít plným průměrem 35,5 mm (páska 38 mm od špičky; hlavička dosedne)')
 
 # ================================================================= KROK 6: dno + lišty
 A = box('dno A', 0, 300, 0, 220, 0, 18)
@@ -171,7 +171,7 @@ for vname, rims in variants.items():
     clash = any(overlap(a, b) > .05 for a, b in itertools.combinations(bodies, 2))
     holes_ok = all(any(x0 + 2 <= hx <= x1 - 2 and y0 + 2 <= hy <= y1 - 2 for x0, x1, y0, y1 in rims) for hx, hy in red)
     log('INFO', 6, 'Výklad „%s“: lišty se %s, díry %s' % (vname, 'KŘÍŽÍ' if clash else 'nekříží', 'pod lištami' if holes_ok else 'MIMO lišty'))
-log('OK', 6, 'Návod: „lišty 3 cm od každého konce“ + šablona A → jednoznačné, platí výklad „vystředěné“')
+log('OK', 6, 'Návod krok 28: „lišty B 3 cm od konců“, lišty přes dírky → jednoznačné, platí výklad „vystředěné“')
 rims = variants['vystředěné (30 mm od rohů)']
 names = ['lišta B zadní', 'lišta B přední', 'lišta C levá', 'lišta C pravá']
 for nm, (x0, x1, y0, y1) in zip(names, rims):

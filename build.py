@@ -190,7 +190,7 @@ def icon(name, w=5):
                   '</g>') % I,
         'clock': '<circle cx="20" cy="20" r="14" fill="#fff" stroke="%s" stroke-width="2.4"/><path d="M20 11 V20 L26 24" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (I, I),
         'dad': '<circle cx="20" cy="12" r="6.5" fill="#F7D117" stroke="%s" stroke-width="2"/><path d="M8 36 a12 12 0 0 1 24 0 Z" fill="#0A6CC4" stroke="%s" stroke-width="2"/><path d="M16.5 14.5 q3.5 2.4 7 0" fill="none" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
-        'twice': '<path d="M6 28 h28" stroke="%s" stroke-width="2"/><path d="M8 28 v-6 M14 28 v-4 M20 28 v-6 M26 28 v-4 M32 28 v-6" stroke="%s" stroke-width="1.6"/><text x="20" y="15" font-size="11" font-weight="800" text-anchor="middle" font-family="Rubik,sans-serif" fill="%s">2×</text>' % (I, I, I),
+        'twice': '<path d="M6 28 h28" stroke="%s" stroke-width="2"/><path d="M8 28 v-6 M14 28 v-4 M20 28 v-6 M26 28 v-4 M32 28 v-6" stroke="%s" stroke-width="1.6"/><path d="M8 14 h24 M8 19 h24" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
         'predrill': '<rect x="5" y="22" width="30" height="13" fill="#F4D7A6" stroke="%s" stroke-width="2"/><rect x="18" y="22" width="4" height="9" fill="#fff" stroke="%s" stroke-width="1.6"/><path d="M20 4 v15" stroke="%s" stroke-width="3"/><path d="M17 19 h6 l-3 3 Z" fill="%s"/>' % (I, I, I, I),
         'gluescrew': '<rect x="5" y="24" width="30" height="11" fill="#F4D7A6" stroke="%s" stroke-width="2"/><rect x="11" y="13" width="18" height="11" fill="#F4D7A6" stroke="%s" stroke-width="2"/><path d="M11 24 h18" stroke="%s" stroke-width="2.4"/><path d="M20 8 v24" stroke="%s" stroke-width="2.2"/><path d="M15 6 h10" stroke="%s" stroke-width="3"/>' % (I, I, BLUE, I, I),
     }[name]
@@ -289,8 +289,8 @@ T_C = lambda w=4.5, h=3, m='wood': thumb([box(0, 160, 0, 20, 0, 20, m)], w, h)
 T_D = lambda w=4, h=5, m='wood': thumb([gable(0, m)], w, h)
 T_E = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, 158, 0, 18, m)], w, h)
 T_F = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, 140, 0, 18, m)], w, h)
-T_G = lambda w=2.2, h=2.2, m='wood': thumb([cyl((0, 0, 0), (0, 0, 1), 10, 8, m)], w, h)
-T_H = lambda w=2.6, h=4, m='wood': thumb([cyl((0, 0, -33), (0, 0, 1), 4, 39, 'wood2'), cyl((0, 0, 0), (0, 0, 1), 10, 8, m)], w, h)
+T_G = lambda w=2.2, h=2.2, m='wood': thumb([cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
+T_H = lambda w=2.6, h=4, m='wood': thumb([cyl((0, 0, -33), (0, 0, 1), 4, 39, 'wood2'), cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
 T_P = lambda w=6, h=4: thumb([box(0, 240, 0, 3, 0, 116, 'plexi')], w, h, az=20)
 
 # ================================================================== PAGE 1 — COVER
