@@ -696,7 +696,7 @@ P1(6, step(43, c([(T_F(4, 2.6, RD), '1×', 'F'), (icon('hinge', 2.4), '2×', 'pa
 P2(6, step(44, c([(T_F(4, 2.6, RD), '1×', 'F')]), f_H2d, 'Víko přilož pod hranu střechy E, táta ho podrží. Dírkami v&nbsp;pantech předvrtej ø2 asi 1&nbsp;cm do hrany E.', dad=True),
       step(45, c([SCR(16, 3, 4, 'pan')]), f_H2s, 'Přišroubuj panty ke střeše E.', dad=True))
 P2(6, step(46, '', f_try, 'Víko se musí lehce otevřít a&nbsp;samo zavřít.'),
-      step(47, '', f_pinD, 'Zavři víko a&nbsp;dírou ve víku vrtej ø8 rovně dál do štítu – <b>ne skrz</b>. Pásku na vrtáku přelep na 35&nbsp;mm podle obrázku a&nbsp;vrtej, až dojde k&nbsp;víku.', dad=True))
+      step(47, '', f_pinD, 'Pásku dej na vrták ø8 35&nbsp;mm od špičky. Zavři víko, vrták strč do díry ve víku a&nbsp;vrtej rovně dál do štítu, dokud se páska nedotkne víka.', dad=True))
 P2(6, step(48, c([(T_H(2, 3, RD), '1×', 'H'), (icon('sponge', 2.6), '1×', 'houbička')]), f_pin, 'Kolík H lehce obrus houbičkou, ať jde do díry. Zastrč ho – drží víko zavřené.'),
       step(49, c([(icon('eye', 2.6), '2×', 'očko')]), f_eyes, 'Do dírek na bocích střechy zašroubuj očka. Když to jde ztuha, prostrč očkem šroubovák a&nbsp;točte s&nbsp;tátou jako klikou.', dad=True))
 P1(6, step(50, c([(T_G(2, 2, RD), '4×', 'G'), (icon('glue', 2.2), '', 'lepidlo')]), f_last4,
