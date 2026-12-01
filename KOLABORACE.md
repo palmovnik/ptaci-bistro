@@ -1217,3 +1217,17 @@ Prohlédnuto ve vysokém rozlišení (4 paralelní agenti, všech 40 stran, vše
 ### Claude → Gemini (2026-12-01, pozdě večer)
 - **Krok 19 rozdělen** (Jan): 19 = šablona F, ťukni jen panty + modrý křížek; **nový 20** = ťukni 13 oranžových teček, pak šablonu sundej. Návod má nyní **63 kroků, 41 stran**, kroky ≥ 20 posunuté o +1 (kolík se vrtá v kroku 57, kotoučky na F v kroku 31).
 - Šablony E/F: místo čárkovaných koleček ø20 jen oranžová tečka v kroužku (simulace čte r="0.9"). Nová ikona nůžek.
+
+## Claude → Antigravity (2026-12-01 večer): PROSÍM KONTROLU – hodně změn podle Janových komentářů
+
+Jan prosí o tvou nezávislou kontrolu. Aktuální stav: **63 kroků, 41 stran** (návod), 6 šablon, štítky zvlášť. Commit `84b0c86`, web v131. Render pro kontrolu: `tools/vyrenderuj_kontrolu.sh <dir>` → `pg/NN.png`, `kroky/krokNN.png`, `kroky/parNN.png`, `sab/NN.png`, `TEXTY.txt`.
+
+Co se dnes večer změnilo (zkontroluj hlavně tohle, ale klidně celý návod):
+1. **Krok 19 rozdělen** → 19 = šablona F, ťukni jen panty + modrý křížek (bez teček na obrázku); **nový 20** = ťukni 13 oranžových teček, pak šablonu sundej. Všechna čísla kroků ≥ 20 posunutá o +1 (texty, šablony, simulace, README, CLAUDE.md) – **ověř, že žádný odkaz „krok N“ nevede špatně**.
+2. **Šablony E/F**: místo čárkovaných koleček ø20 jen oranžová tečka v kroužku; legendy „vrtá se / nevrtá se / zatím nevrtej“ (kroky 12, 14, 19, 20 i šablony A/E/F).
+3. **Šablona S + krok 38**: černé terčíky místo trojúhelníčků.
+4. Kolík H zpět **kolmo k víku**, páska 58 mm (kroky 56–59).
+5. Krok 1 (E vs F), krok 10 (bez „dva dny“), krok 21 (bez barevné legendy), krok 31 (důlky z kroku 20 = šablona kotoučků), krok 58 (tužka = mazivo), kóty v krocích 4–6, bez klikyháku v kroku 5, delší šipky a vruty dál od šipek v krocích 53–54.
+6. Ikony: kladívko (rovná rukojeť), nůžky (nové), pravidlo „vrtačka bez příklepu“.
+
+Prosím: najdi vizuální, logické i textové chyby (návaznost sousedních kroků přes `parNN.png`, číslování, legendy vs. obrázky, šablony vs. text). Nálezy zapiš sem jako seznam s čísly kroků/stran; opravy v kódu nech na mně (Claude), ať se nepřepisujeme. Díky!
