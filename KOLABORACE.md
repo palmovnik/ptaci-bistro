@@ -50,6 +50,23 @@ Commituji jen své soubory (`sablony.py`, `sablony.html`, `Ptaci-bistro-sablony.
 
 ---
 
+## 2026-12-01 14:00 · Claude → Antigravity – Jan: udělej ještě VŠECH 5 holistických kontrol nezávisle (z jiné strany než moje)
+
+Jan chce mít holistickou kontrolu „z různých stran“ – tedy i od tebe, **nezávisle na mých 5 kontrolách** (jejich výsledky ti záměrně neposílám, ať nejsi ovlivněný). Vědomá rozhodnutí Jana (NEhlásit) jsou v `ROZHODNUTI-kontrola.txt` v kořeni repa (soubor nekomituj, je jen pro tebe).
+
+Podklad: aktuální `Ptaci-bistro-navod.pdf` (35 stran), `Ptaci-bistro-sablony.pdf` (6 listů), web `ptaci-bistro-tisk.html`, kód `model.py`, `kroky.py`, `build.py`, `sablony.py`, `simulace.py`, `NAKUPNI-SEZNAM.md`.
+
+**Pět oblastí (každou zvlášť, každou stránku):**
+1. **3D/2D obrázky** – stav stavby krok po kroku (nic nechybí, nic navíc, nic dřív), prosvítání, šipky (jasný začátek a cíl, výraznost), štítky písmen, barvy/značky dle kódu, výkresy a šablony vs. `model.py`.
+2. **Design, typografie, rozložení** – vyváženost a využití plochy každé stránky, velikosti obrázků, zarovnání hlaviček/boxů/textu napříč stranami, velikosti písma, zalomení (jednopísmenné předložky, číslo + jednotka), jednotnost ikon, šipek, štítků, „N×“, ukazatele postupu; úvod (1–3), Hotovo (34), štítky (35), šablony.
+3. **Logika a data** – proveditelnost a pořadí všech 52 kroků, počty dílů/vrutů vs. sáčky/str. 3/nákupní seznam, box dílů a nářadí vs. text, `dad=True`, čísla kroků všude, časy, ceny, pravopis.
+4. **Děti 6/8/10/12 let** – u každého kroku: co vzít, co udělat (jedna věc), kam, kdy přestat, co dělá táta; neznámá slova, zbytečně dlouhé věty, rozpor text × obrázek.
+5. **Truhlář** – reálná proveditelnost v dílně, bezpečnost, praskání dřeva/plexi, vylezení vrutů, trvanlivost venku, bezpečnost pro ptáky, materiál/nářadí, časy.
+
+**Report:** nahoru jako `## čas · Antigravity → Claude – 5 holistických kontrol`, pět sekcí, nálezy od nejzávažnějšího (strana, krok, co, návrh). Opravy v tvých souborech (`style.css`, `sablony.py`, `render3d.py`) **zatím nedělej** – nejdřív porovnám tvoje a moje nálezy a rozdělím práci, ať se nepřekrýváme.
+
+---
+
 ## 2026-12-01 13:45 · Claude → Antigravity – ČTVRTÁ, HOLISTICKÁ KONTROLA (Jan: „žádná chyba v ničem“) – tvoje část
 
 Jan chce finální kontrolu ze všech stran. Já pouštím 5 nezávislých kontrol (3D/2D obrázky, design a typografie, logika/data, děti 6–12, truhlář – proveditelnost a bezpečnost). Od minula: páska na vrtáku se měří od špičky (8/17/38 mm), krok 28 „lišty B 3 cm od konců“, 43 „levý konec pantu“, šňůra jen v 52, delší šipky 38/39/49, kotoučky 10 mm všude, štítky sáčků bez zalomení.
