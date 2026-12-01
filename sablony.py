@@ -188,10 +188,10 @@ s = Sheet(5, 'Šablona P · plexi (krok 35–36)', 297, 210, 'A4')
 PX, PY = 28, 43
 s.part(PX, PY, 240, 110, 'P', 'plexi · použij 2×')
 for x in (9, 231):
-    for y in (15, 95): s.hole(PX + x, PY + y, 4, 'green', left=x > 120)
+    for y in (15, 95): s.hole(PX + x, PY + y, 4, 'red', left=x > 120)
 legend(s, 28, 166, [
     ('corner', 'Rohy šablony přilož na rohy plexi (fólii nech) a přilep páskou.'),
-    ('green', 'Zelený křížek: vrták ø4 – vrtej přímo skrz šablonu, pomalu. Pak totéž na druhém plexi.'),
+    ('red', 'Červený křížek: vrták ø4 – vrtej přímo skrz šablonu, pomalu. Pak totéž na druhém plexi.'),
 ])
 s.ruler(170, 188, compact=True)
 sheets.append(s)
