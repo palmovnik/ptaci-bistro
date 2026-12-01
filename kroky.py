@@ -462,7 +462,7 @@ f_pin = render(base24_side + _pinfly,
 f_eyes = render(base24 + pin(m=RD) + eyes27, az=145, el=24, max_w=W2, max_h=H2, pad=8, overlays=ov27,
                 extra_pts=[add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (sg, 0, 0)) for sg in (-60, 360)])
 f_last4 = render(base24 + pin(m=RD) + EYES_IN + [cyl(Ept(x, d, 0.05), nE, 10, 0.5, 'mark', n=24) for x in (39, 261) for d in E_SCREW_D] + [q.moved((0, 0, 125)) for q in SE4], az=128, el=24, max_w=54, max_h=37, pad=8,
-                 overlays=RINGS_IN + [arrow(add(Ept(x, d, 2), (0, 0, 120)), add(Ept(x, d, 2), (0, 0, 6))) for x in (39, 261) for d in E_SCREW_D])   # kotoučky výš nad střechou, ať se nepřekrývají s přilepenými
+                 overlays=RINGS_IN[:1] + [arrow(add(Ept(x, d, 2), (0, 0, 120)), add(Ept(x, d, 2), (0, 0, 6))) for x in (39, 261) for d in E_SCREW_D])   # kotoučky výš nad střechou, ať se nepřekrývají s přilepenými
 f_try = '<div class="try big"><div class="try-h">Vyzkoušej!</div>' + render(BODY + RE + SCRE + hinges() + [q.rotx(AX[1], AX[2], 1.75) for q in RF], az=35, el=28, max_w=26, max_h=26, pad=8,
         overlays=[{'t': 'curvearrow', 'pts': [add(Fpt(150, 115), sc(nF, 20)), add(Fpt(150, 40), sc(nF, 150)), add(AX, add((150, 0, 0), sc(nF, 120)))], 'col': BLUE}]) + '</div>'
 
