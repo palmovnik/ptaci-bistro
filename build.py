@@ -519,7 +519,7 @@ birds = ['Sýkora koňadra', 'Sýkora modřinka', 'Brhlík lesní', 'Strakapoud 
          'Vrabec polní', 'Dlask tlustozobý', 'Stehlík obecný', 'Sýkora uhelníček', 'Hýl obecný', 'Čížek lesní']
 blist = ''.join('<li><i></i>%s<span class="ln"></span></li>' % b for b in birds)
 mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=30, max_h=30, pad=6, overlays=_EYO)
-mini = mini + '<span class="donebird">' + bird(0.9) + '</span>'   # sýkorka přiletěla na hotové krmítko
+mini = mini + '<span class="donebird">' + bird(0.45) + '</span>'   # sýkorka přiletěla na hotové krmítko
 page('''
 <div class="done">
   <div class="done-l">
@@ -548,7 +548,7 @@ labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranole
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Páska (ze sáčku&nbsp;1), odřezek (z&nbsp;krabice)']),
           (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3), páska (ze sáčku&nbsp;1), dlouhý odřezek (z&nbsp;krabice)']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4 mm (2 m)'])]
-lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d&nbsp;· %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
+lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d&nbsp;· %s' % (n, t.replace(' ', '&nbsp;') if len(t) <= 12 else t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
 <div class="labels-pg">
   <div class="lab-h"><h2>Štítky na sáčky</h2><p class="lead">Pro dárce. Vystřihni a nalep na sáčky.</p></div>

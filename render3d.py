@@ -324,7 +324,13 @@ def render(solids, az=35, el=30, overlays=(), max_w=40, max_h=40, pad=6, extra_p
         else:
             out.append('<g>%s</g>' % ''.join(g))
     for o in overlays:
-        if o.get('hide_if_occluded') and o.get('pts') and _occluded(o['pts'][0], V, solids):
+        if o['t'] == 'ring3d' and o.get('hide_if_occluded'):   # kroužek: skrýt každý zakrytý bod obvodu zvlášť
+            c, u, v, R = o['pts'][0], o['u'], o['v'], o['R']
+            P3 = [add(c, add(sc(u, R * math.cos(2 * math.pi * i / 48)), sc(v, R * math.sin(2 * math.pi * i / 48)))) for i in range(48)]
+            vis = [not _occluded(p3, V, solids, eps=1.0) for p3 in P3]
+            if not any(vis): continue
+            o = dict(o, vis=vis)
+        elif o.get('hide_if_occluded') and o.get('pts') and _occluded(o['pts'][0], V, solids):
             continue
         out.append(_overlay(o, V, k))
     svg = ('<svg class="r3" viewBox="%.1f %.1f %.1f %.1f" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg">%s</svg>'
@@ -402,8 +408,23 @@ def _overlay(o, V, k):
                    mx + o.get('dx', 0) * k, my + o.get('dy', 0) * k, 1.35 * k, col, 0.45 * k, o['text']))
     if t == 'ring3d':   # kroužek očka: skutečná kružnice v 3D (rovina u–v), drát o průměru w mm
         c, u, v, R, w = o['pts'][0], o['u'], o['v'], o['R'], o.get('w', 2.4)
-        q = [V.p(add(c, add(sc(u, R * math.cos(2 * math.pi * i / 48)), sc(v, R * math.sin(2 * math.pi * i / 48))))) for i in range(48)]
-        d = 'M' + ' L'.join('%.2f %.2f' % (x, y) for x, y in q) + ' Z'
+        P3 = [add(c, add(sc(u, R * math.cos(2 * math.pi * i / 48)), sc(v, R * math.sin(2 * math.pi * i / 48)))) for i in range(48)]
+        q = [V.p(p3) for p3 in P3]
+        if o.get('front') or o.get('vis'):   # jen viditelná část kružnice
+            vis = o.get('vis') or [dot(sub(p3, c), V.d) >= -1e-6 for p3 in P3]
+            if all(vis):
+                d = 'M' + ' L'.join('%.2f %.2f' % (x, y) for x, y in q) + ' Z'
+                return ('<g fill="none"><path d="%s" stroke="%s" stroke-width="%.3f"/><path d="%s" stroke="%s" stroke-width="%.3f"/></g>' % (d, INK, w + 0.3 * k, d, o.get('col', '#C3C8CF'), w)) if not o.get('plain') else '<path d="%s" fill="none" stroke="%s" stroke-width="%.3f" stroke-dasharray="%.2f %.2f"/>' % (d, o.get('col', INK), w, 3 * w, 2 * w)
+            k0 = next((i for i in range(48) if vis[i] and not vis[i - 1]), 0)
+            d, pen = '', False
+            for j in range(49):
+                i = (k0 + j) % 48
+                if vis[i]:
+                    d += ('L' if pen else 'M') + '%.2f %.2f ' % q[i]; pen = True
+                else:
+                    pen = False
+        else:
+            d = 'M' + ' L'.join('%.2f %.2f' % (x, y) for x, y in q) + ' Z'
         if o.get('plain'):   # tenký čárkovaný obrys (značka na šabloně)
             return '<path d="%s" fill="none" stroke="%s" stroke-width="%.3f" stroke-dasharray="%.2f %.2f"/>' % (d, o.get('col', INK), w, 3 * w, 2 * w)
         return ('<g fill="none"><path d="%s" stroke="%s" stroke-width="%.3f"/><path d="%s" stroke="%s" stroke-width="%.3f"/></g>'
