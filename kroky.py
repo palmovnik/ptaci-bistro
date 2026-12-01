@@ -244,7 +244,7 @@ def flatboard(L, pts, hole_pts, rr, m=RD, idx=None):
     return out
 PIN_F = PIN_P   # při az=35 leží x=261 vlevo u horní hrany (y=0), přesně shodně se Šablonou F i krokem 62
 ptsF = [(x, d) for d in STUD_D for x in STUD_X if (x, d) != PIN_F]
-fig_sF = render(flatboard(140, ptsF, [PIN_F] + [(300 - hx, HINGE_LEAF / 2) for hx in HINGE_X], 1.5), az=35, el=40, max_w=W2, max_h=H2, pad=8,
+fig_sF = render(flatboard(140, ptsF, [PIN_F] + [(300 - hx, HINGE_LEAF / 2) for hx in HINGE_X], 1.5), az=35, el=40, max_w=W2, max_h=H2, pad=8, extra_pts=[(305, 200, 18), (230, 200, 18)],
                 overlays=[arrow(ptsF[len(ptsF) // 2] + (18 + LIFT - 2,), ptsF[len(ptsF) // 2] + (20,)), tag3((150, 140, 30), 'F'),
                           {'t': 'ring3d', 'pts': [(PIN_F[0], PIN_F[1], 18.6)], 'u': (1, 0, 0), 'v': (0, 1, 0), 'R': 5, 'w': 1.2, 'col': '#0B5CAD', 'plain': True},
                           {'t': 'path', 'pts': [(305, 160, 18.6), (PIN_F[0] + 3, PIN_F[1] + 4, 18.6)], 'col': '#0B5CAD', 'w': 0.15},
