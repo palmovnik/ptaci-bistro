@@ -318,3 +318,9 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 }
 
 .hti .tpl b, .hti .tpl span { white-space: nowrap; }
+
+/* Na obrazovce smí stránka narůst do výšky, když prohlížeč zvětší písmo (minimální velikost písma) – obsah se pak neusekne. Tisk zůstává přesně A4. */
+@media screen {
+  .page { overflow-x: clip; overflow-y: visible; }
+  .in { position: relative; inset: auto; min-height: calc(100cqw * 210 / 297); box-sizing: border-box; }
+}
