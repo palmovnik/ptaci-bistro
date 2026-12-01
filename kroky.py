@@ -395,7 +395,7 @@ def dentview(Wd, Ht, marks, top=None, disp=28, name=None):
     """Deska po sundání šablony: holé dřevo jen s důlky; důlek pro kolík (modrý křížek) zakroužkovaný modře."""
     d = D2(-16, -18 if top else -14, Wd + 32, Ht + (36 if top else 30), disp); kk = d.k
     d.rect(0, 0, Wd, Ht, '#F4D7A6', INKC, 0.18); d.grain(0, 0, Wd, Ht, 14, '#E6C08A')
-    if name: d.text(Wd / 2, Ht * (0.55 if name == 'A' else 0.86), name, 3.2, '#c9a877', 800, halo=False)   # písmeno napsané tužkou
+    if name: d.text(Wd / 2, Ht * (0.55 if name == 'A' else 0.5), name, 3.2 if Ht > 150 else 2.4, '#c9a877', 800, halo=False)   # písmeno napsané tužkou
     if top: d.text(Wd / 2, -9, top, 1.05, '#56606e', 600, halo=False)
     for kind, x, y in marks:
         if kind == 'hinge': x, y = x, y + HINGE_LEAF / 2
@@ -430,7 +430,7 @@ def _eyeE(drill):
     tape = [box(cx - 8, cx + 8, cy - 8, cy + 8, 18.25, 18.5, 'tape') for cx in (0, 300) for cy in (0, 158)]
     return render([EB, box(0, 300, 0, 158, 18, 18.25, 'paper')] + marks + tape + [cyl((x, d, 18.3), (0, 0, 1), 2.2, 0.3, 'dark', n=14) for x in (39, 261) for d in E_SCREW_D],
                   az=62, el=26, max_w=W2, max_h=H2, pad=10, overlays=ov, extra_pts=[(600, 15, -10), (-90, 15, 30), (150, -70, 18)])
-f_markE = _eyeE(False)   # šablona E je pořád na desce (sundá se až v kroku 20)
+f_markE = _eyeE(False)   # šablona E je pořád na desce (sundá se až v kroku 18)
 _ES = [box(0, 18, 0, 158, 0, 300, 'wood'), box(18, 18.25, 0, 158, 0, 300, 'paper'), cyl((9, 15, 300.05), (0, 0, 1), 1.2, 0.3, 'dark', n=12)] + \
       [cyl((18.3, d, z), (1, 0, 0), 2.2, 0.3, 'dark', n=14) for z in (39, 261) for d in E_SCREW_D] + [cyl((18.3, d + 18, z), (1, 0, 0), 1.2, 0.2, 'orange', n=10) for d in STUD_D for z in STUD_X[1:-1]]
 _ES += [box(18.25, 18.5, cy - 8, cy + 8, cz - 8, cz + 8, 'tape') for cy in (0, 158) for cz in (0, 300)]
@@ -701,23 +701,24 @@ fig2 = render([prism([(u, v, 0) for u, v in _DPROF], (0, 0, 18), 'wood'), prism(
 _LEXT = [(0, -40, 0), (560, 60, 60)]
 def _lath3d(start, L, name, note):
     sol, ov, x = [], [], 0
-    sol.append(box(0, 560 if start == 0 else 514, 0, 20, 0, 20, 'wood2'))   # krok 5: začátek hranolku (dál pokračuje), krok 6: celý zbytek 514 mm
+    sol.append(box(0, 560 if start == 0 else 514, 0, 20, 0, 20, 'wood2'))
+    if start == 0: ov.append({'t': 'path', 'pts': [(570, 10, 30), (585, 10, 10), (575, 10, -5)], 'col': '#56606e', 'w': 0.25})   # hranolek pokračuje   # krok 5: začátek hranolku (dál pokračuje), krok 6: celý zbytek 514 mm
     for i in range(2):
         ov += [tag3((x + L / 2, 10, 20), name), _dimx(x, x + L, -18, 0, str(L)),
                {'t': 'path', 'pts': [(x + L, -6, 26), (x + L, -6, -2)], 'col': RED, 'w': 0.3}, {'t': 'path', 'pts': [(x + L, 26, 26), (x + L, 26, -2)], 'col': RED, 'w': 0.3},
                {'t': 'path', 'pts': [(x + L, -6, 26), (x + L, 26, 26)], 'col': RED, 'w': 0.3}]
         x += L + 3
-    ov.append({'t': 'text', 'pts': [(540, 10, 60)], 'text': note, 'size': 1.15, 'col': '#56606e', 'anchor': 'end'})
+    ov.append({'t': 'text', 'pts': [(560 if start == 0 else 514, 10, 60)], 'text': note, 'size': 1.15, 'col': '#56606e', 'anchor': 'end'})
     return render(sol, az=190, el=35, max_w=W2, max_h=H2, pad=8, overlays=ov, extra_pts=_LEXT)
 fig_4 = _lath3d(0, 240, 'B', 'zbytek schovej – krok 6')
 fig_5 = _lath3d(486, 160, 'C', 'zbytek z kroku 5')
 # krok 10: kulatina ø20 – řezy po 1 cm, první kotouček má díru
 _rod = [cyl((0, 0, 0), (1, 0, 0), 10, 260, 'wood2', n=24), cyl((260.05, 0, 0), (1, 0, 0), 4, 0.3, 'dark', n=16)]
-_discs = [cyl((60 + i * 34, 0, -70), (1, 0, 0), 10, 10, 'wood2', n=24) for i in range(5)] + [cyl((70.05, 0, -70), (1, 0, 0), 4, 0.3, 'dark', n=16), cyl((59.95, 0, -70), (-1, 0, 0), 4, 0.3, 'dark', n=16)]
+_discs = [cyl((60 + i * 34, 0, -70), (1, 0, 0), 10, 10, 'wood2', n=24) for i in range(5)] + [cyl((206.05, 0, -70), (1, 0, 0), 4, 0.3, 'dark', n=16)]   # H (s dírou) je nejblíž vyvrtanému konci
 fig4a = render(_rod + _discs, az=160, el=22, max_w=W2, max_h=H2, pad=8,
                overlays=[{'t': 'ring3d', 'pts': [(260 - i * 11.5, 0, 0)], 'u': (0, 1, 0), 'v': (0, 0, 1), 'R': 12, 'w': 0.5, 'col': RED, 'plain': True} for i in range(1, 8)] +
                         [{'t': 'dim', 'pts': [(248.5, 0, -22), (260, 0, -22)], 'text': '1 cm', 'col': BLUE, 'dy': 1.8},
-                         {'t': 'text', 'pts': [(100, 0, 30)], 'text': 'kulatina ø20', 'size': 1.2, 'col': '#56606e'}, tag3((70, 0, -48), 'H')])
+                         {'t': 'text', 'pts': [(100, 0, 30)], 'text': 'kulatina ø20', 'size': 1.2, 'col': '#56606e'}, tag3((196, 0, -48), 'H')])
 
 # „šablonu sundej“ jako malé okénko „pak:“ u předchozího kroku
 def _then(fig, inset, note): return '<div class="row2">' + fig + '<div class="pinbox">' + inset + '<small>%s</small></div></div>' % note
