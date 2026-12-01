@@ -355,7 +355,7 @@ HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>
     ('<span class="ltrb">D</span>', 'Písmeno dílu'),
     ('<svg class="ico" viewBox="0 0 60 30" style="width:5cqw"><rect x="4" y="6" width="52" height="18" rx="2" fill="#2F86E8" fill-opacity=".55" stroke="#0B5CAD" stroke-width="2.4" stroke-dasharray="5 3"/></svg>', 'Modré místo – sem díl přijde'),
     ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6), 'S tátou: pila, vrtačka nebo podržet'),
-    (tplchip(['A']), 'Šablona 1 : 1 – přilož a propíchni hřebíkem'),
+    (tplchip(['A']), 'Šablona 1 : 1 – přilož a&nbsp;propíchni hřebíkem'),
     ('<span class="rep" style="position:static;font-size:2cqw">2×</span>', 'Celý krok udělej 2×'),
     ('<svg class="ico" viewBox="0 0 60 40" style="width:5cqw"><line x1="12" y1="4" x2="12" y2="26" stroke="#C8102E" stroke-width="4.4" stroke-linecap="round"/><path d="M3 25 L21 25 L12 37 Z" fill="#C8102E"/><line x1="46" y1="4" x2="46" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M37 25 L55 25 L46 37 Z" fill="#0B5CAD"/></svg>', 'Červená šipka = vrtej, modrá = polož nebo šroubuj')])
 bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(n, 4.4), t, tm) for n, t, tm in bags)
@@ -539,8 +539,8 @@ page('''
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', '3 odřezky desky']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
-          (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku 1), odřezky (z krabice)']),
-          (3, 'Barvy a výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku 1)']),
+          (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku 1), odřezky (z krabice)']),
+          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku 1)']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (11×)']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8×)', 'Šablona P (A4)', 'Šablona S (A4)']),
           (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 3)']),
