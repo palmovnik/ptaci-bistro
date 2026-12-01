@@ -92,7 +92,7 @@ DRAIN = [(x, y) for x in (70, 110, 150, 190, 230) for y in (31, 189)]   # 10 odt
 
 
 PIN_LIFT = 10          # kolík svisle: spodek hlavičky ø20 je 10 mm nad bodem na víku (horní okraj hlavičky dosedne na šikmé víko)
-PIN_LEN = 60           # kolík ø8 × 60: 8 mm v hlavičce, 52 mm pod ní
+PIN_LEN = 60           # kolík ø8 × 60: v hlavičce plným průměrem jen ~5,5 mm (páska 8 mm minus špička vrtáku)
 
 
 def slope_hole(p, r=4, out=0.05, m='dark', n=16):

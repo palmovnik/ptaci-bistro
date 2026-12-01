@@ -30,6 +30,7 @@ class D2:
         self.add('<line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="%s" stroke-width="%.3f" stroke-linecap="%s"%s/>' % (x1, y1, x2, y2, col, sw * self.k, cap, da))
 
     def text(self, x, y, s, size=1.4, col=INKC, w=700, anchor='middle', halo=True, rot=0):
+        size = max(size, 1.15)   # nejmenší popisek ve 2D obrázcích
         tr = ' transform="rotate(%.1f %.2f %.2f)"' % (rot, x, y) if rot else ''
         halo_s = ' paint-order="stroke" stroke="#fff" stroke-width="%.2f"' % (0.4 * self.k) if halo else ''
         self.add('<text x="%.2f" y="%.2f" font-size="%.2f" font-family="%s" font-weight="%s" fill="%s" text-anchor="%s" dominant-baseline="central"%s%s>%s</text>'
@@ -518,6 +519,7 @@ birds = ['Sýkora koňadra', 'Sýkora modřinka', 'Brhlík lesní', 'Strakapoud 
          'Vrabec polní', 'Dlask tlustozobý', 'Stehlík obecný', 'Sýkora uhelníček', 'Hýl obecný', 'Čížek lesní']
 blist = ''.join('<li><i></i>%s<span class="ln"></span></li>' % b for b in birds)
 mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=30, max_h=30, pad=6, overlays=_EYO)
+mini = mini + '<span class="donebird">' + bird(0.9) + '</span>'   # sýkorka přiletěla na hotové krmítko
 page('''
 <div class="done">
   <div class="done-l">

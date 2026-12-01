@@ -388,7 +388,7 @@ def _overlay(o, V, k):
     if t == 'text':
         p = V.p(o['pts'][0])
         return ('<text x="%.2f" y="%.2f" font-size="%.2f" text-anchor="%s" dominant-baseline="central" fill="%s" font-weight="%s" font-family="Rubik, sans-serif" paint-order="stroke" stroke="#fff" stroke-width="%.2f">%s</text>'
-                % (p[0] + o.get('dx', 0) * k, p[1] + o.get('dy', 0) * k, o.get('size', 1.5) * k, o.get('anchor', 'middle'), o.get('col', INK), o.get('w', 700), 0.35 * k, o['text']))
+                % (p[0] + o.get('dx', 0) * k, p[1] + o.get('dy', 0) * k, max(o.get('size', 1.5), 1.3) * k, o.get('anchor', 'middle'), o.get('col', INK), o.get('w', 700), 0.35 * k, o['text']))   # popisek v obrázku min. 1,3 (čitelné pro dítě)
     if t == 'dim':
         a, b = V.p(o['pts'][0]), V.p(o['pts'][1])
         mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2

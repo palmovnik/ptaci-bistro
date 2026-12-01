@@ -369,3 +369,5 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 }
 /* pojistka: přetečení obsahu stránky nesmí v tisku „sežrat“ celou stránku */
 @media print { .page .in { overflow: hidden; } }
+.done .mini { position: relative; }
+.donebird { position: absolute; right: 4%; bottom: 8%; }
