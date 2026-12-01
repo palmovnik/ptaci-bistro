@@ -173,7 +173,7 @@ def icon(name, w=5):
         'tape': '<rect x="5" y="9" width="22" height="22" rx="5" fill="#F7D117" stroke="%s" stroke-width="2"/><circle cx="16" cy="20" r="5" fill="#fff" stroke="%s" stroke-width="2"/><path d="M27 26 h9 v5 h-9" fill="#fff" stroke="%s" stroke-width="2"/>' % (I, I, I),
         'pencil': '<path d="M8 32 L10 25 L28 7 L33 12 L15 30 Z" fill="#F7D117" stroke="%s" stroke-width="2" stroke-linejoin="round"/><path d="M8 32 L10 25 L15 30 Z" fill="#F4D7A6" stroke="%s" stroke-width="2" stroke-linejoin="round"/><path d="M28 7 L33 12" stroke="#DA291C" stroke-width="3"/>' % (I, I),
         'clamp': '<path d="M9 6 h22 v6 h-16 v16 h16 v6 h-22 Z" fill="#0A6CC4" stroke="%s" stroke-width="2" stroke-linejoin="round"/><rect x="24" y="12" width="4" height="12" fill="#C3C8CF" stroke="%s" stroke-width="1.6"/><rect x="21" y="24" width="10" height="4" fill="#C3C8CF" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
-        'drill': '<path d="M6 12 h20 a4 4 0 0 1 4 4 v2 a4 4 0 0 1 -4 4 h-20 Z" fill="#58AB41" stroke="%s" stroke-width="2"/><path d="M12 22 h7 l2 10 h-9 Z" fill="#3b4250" stroke="%s" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="32" width="13" height="5" rx="1.5" fill="#3b4250" stroke="%s" stroke-width="2"/><path d="M30 17 h8" stroke="%s" stroke-width="2.4"/>' % (I, I, I, I),
+        'drill': '<path d="M6 12 h20 a4 4 0 0 1 4 4 v2 a4 4 0 0 1 -4 4 h-20 Z" fill="#F28C28" stroke="%s" stroke-width="2"/><path d="M12 22 h7 l2 10 h-9 Z" fill="#3b4250" stroke="%s" stroke-width="2" stroke-linejoin="round"/><rect x="10" y="32" width="13" height="5" rx="1.5" fill="#3b4250" stroke="%s" stroke-width="2"/><path d="M30 17 h8" stroke="%s" stroke-width="2.4"/>' % (I, I, I, I),
         'driver': '<rect x="4" y="15" width="15" height="10" rx="4" fill="#DA291C" stroke="%s" stroke-width="2"/><rect x="19" y="18.5" width="15" height="3" fill="#C3C8CF" stroke="%s" stroke-width="1.4"/><path d="M34 18.5 l3 1.5 l-3 1.5" fill="#C3C8CF" stroke="%s" stroke-width="1.4"/>' % (I, I, I),
         'bits': ('<g stroke="%s" stroke-width="1.3" stroke-linejoin="round">'
                  '<path d="M9 5 L10.6 9 V35 H7.4 V9 Z" fill="#D5D9DF"/><path d="M7.6 13 L10.4 16 M7.6 18 L10.4 21 M7.6 23 L10.4 26" stroke="#5d6877" stroke-width="1"/>'
@@ -337,9 +337,9 @@ tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8" style="
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
 TOOLS_H = 'Nářadí'
 rules = [('dad', 'Pila a vrtačka', 'jen s tátou'), ('twice', 'Měř dvakrát', 'řež jednou'),
-         ('predrill', 'Do úzké hrany předvrtej', 'jinak dřevo praskne – návod řekne kde'), ('nail', 'Kde je šablona, neměř', 'přilož, propíchni, vrtej')]
+         ('predrill', 'Předvrtej, kde to návod ukáže', 'jinak dřevo nebo plexi praskne'), ('nail', 'Kde je šablona, neměř', 'přilož, propíchni, vrtej')]
 rules_html = ''.join('<div class="rule">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 4.6), a, b) for i, a, b in rules)
-bags = [(1, 'Řezání', '2,5 h'), (2, 'Šablony a vrtání', '1 h'), (3, 'Barvy a výstupky', '2 dny + 2 dny schnutí'), (4, 'Dno', '20 min'), (5, 'Zásobník', '1–1,5 h'), (6, 'Střecha', '1,5–2 h'), (7, 'Ptačí menu', '15 min')]
+bags = [(1, 'Řezání', '2,5 h'), (2, 'Šablony a vrtání', '1 h'), (3, 'Barvy a výstupky', '1,5 h + 2 dny schnutí'), (4, 'Dno', '20 min'), (5, 'Zásobník', '1–1,5 h'), (6, 'Střecha', '1,5–2 h'), (7, 'Ptačí menu', '15 min')]
 _arr = '<svg class="ico" viewBox="0 0 40 40" style="width:3.4cqw"><line x1="20" y1="4" x2="20" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M11 25 L29 25 L20 37 Z" fill="#0B5CAD"/></svg>'
 HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>' % x for x in [
     ('<div class="sn" style="font-size:4cqw">7</div>', 'Číslo kroku'),
@@ -354,7 +354,7 @@ bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(
 page('''
 <div class="intro">
   <div class="intro-top">
-    <div><h2>Než začnete</h2><p class="lead">Krmítko postavíte asi za 9 hodin práce. Počítejte se třemi víkendovými dny: barvení jde po vrstvách a&nbsp;barva musí schnout. Všechno je v&nbsp;krabici – každá fáze má svůj sáček.</p></div>
+    <div><h2>Než začnete</h2><p class="lead">Krmítko postavíte asi za 9 hodin práce. Počítejte se dvěma víkendy: barva musí 2 dny schnout. Všechno je v&nbsp;krabici – každá fáze má svůj sáček.</p></div>
   </div>
   <div class="intro-grid">
     <div class="blk"><h3>%s</h3>%s</div>
@@ -581,9 +581,9 @@ SHOP = '''
   <div class="shop-in">
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
-    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a železářství. Materiál rozděl do 7 sáčků podle štítků na poslední stránce, desky můžou být ve sáčku 1 nebo zvlášť vedle něj. Vrutů je vždy o jeden víc – jako náhradní díl u stavebnice.</p>
+    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a železářství. Materiál rozděl do 7 sáčků podle štítků na poslední stránce, desky, hranolek a kulatina jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
     <div class="total"><b>≈ 1 900 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 200 Kč)</span></div>
-    <p>Desky mu nařežeš na obdélníky (nebo v prodejně). Řezat budou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé jejich.</p>
+    <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé jejich.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>

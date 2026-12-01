@@ -377,10 +377,10 @@ def studs_on(sheet_i, ox, oy, w, h):
 def cmp(step, name, got, want):
     if got == want: log('OK', step, 'šablona %s: %d značek přesně odpovídá stavbě' % (name, len(want)))
     else: log('CHYBA', step, 'šablona %s nesedí: navíc %s, chybí %s' % (name, sorted(got - want), sorted(want - got)))
-cmp(6, 'A (ø3 lišty i štíty červeně, ø8 odtok modře)', holes(SHEET['A'], 14, 36, 300, 220),
+cmp(6, 'A (ø4 lišty i štíty červeně, ø8 odtok modře)', holes(SHEET['A'], 14, 36, 300, 220),
     {(x, y, 'červená') for x, y in red} | {(x, y, 'modrá') for x, y in blue} | {(x, y, 'červená') for x in (39, 261) for y in (80, 140)})
 cmp(8, 'P (plexi ø4 červeně)', holes(SHEET['P'], 28, 43, 240, 110), {(x, y, 'červená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
-cmp(9, 'E (vruty ø3 červeně)', holes(SHEET['E'], 14, 46, 300, 158), {(x, d, 'červená') for x in (39, 261) for d in (58, 95)})
+cmp(9, 'E (vruty ø4 červeně)', holes(SHEET['E'], 14, 46, 300, 158), {(x, d, 'červená') for x in (39, 261) for d in (58, 95)})
 # šablona F je kreslená zepředu (zrcadlově k ose x modelu): kolík x=261 je na šabloně 39 od levého okraje
 cmp(11, 'F (kolík ø8 modře)', holes(SHEET['F'], 14, 52, 300, 140), {(300 - 261, 40, 'modrá')})
 cmp(13, 'E (výstupky)', studs_on(SHEET['E'], 14, 46, 300, 158), {(x, d) for x in COLS for d in (58, 95)})
