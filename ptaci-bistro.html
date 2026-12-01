@@ -98,8 +98,8 @@ svg { display: block; max-width: 100%; height: auto; }
 .finalwrap { position: relative; }
 .fbird { position: absolute; right: 4cqw; bottom: 3.2cqw; }
 .tips { display: flex; flex-direction: column; gap: 1.1cqw; }
-.tip { display: flex; gap: 1cqw; align-items: center; font-size: 1.15cqw; line-height: 1.35; }
-.tip b { display: block; font-size: 1.3cqw; font-weight: 800; }
+.tip { display: flex; gap: 1cqw; align-items: center; font-size: 1.15cqw; line-height: 1.35; color: #475569; }
+.tip b { display: block; font-size: 1.3cqw; font-weight: 800; color: var(--ink); }
 
 /* obálka */
 .p-cover .in { padding: 0; }
@@ -152,7 +152,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .ltrb { width: 2.8cqw; height: 2.8cqw; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 1.5cqw; display: grid; place-items: center; }
 .mm { font-size: 2.6cqw; font-weight: 800; color: var(--blue); }
 .pinbox { display: flex; flex-direction: column; align-items: center; gap: .6cqw; }
-.pinbox small { font-size: 1.05cqw; color: var(--muted); text-align: center; line-height: 1.35; }
+.pinbox small { font-size: 1.1cqw; color: #475569; text-align: center; line-height: 1.35; }
 
 /* díly */
 .parts { flex: 1; display: grid; grid-template-columns: 1.45fr 1fr; gap: 3cqw; min-height: 0; }
@@ -183,14 +183,14 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .mini svg { width: 34cqw !important; max-width: 100%; height: auto; }
 .done-r h3 { grid-column: 2; grid-row: 1; }
 .done-r .lead { grid-column: 2; grid-row: 2; margin-top: .4cqw; }
-.birds { grid-column: 2; grid-row: 3; list-style: none; padding: 0; margin: 1.4cqw 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.35cqw 2.4cqw; align-content: start; }
+.birds { grid-column: 2; grid-row: 3; list-style: none; padding: 0; margin: 1.8cqw 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8cqw 2.4cqw; align-content: start; }
 .birds li { display: flex; align-items: flex-end; gap: .8cqw; font-size: 1.35cqw; font-weight: 600; }
 .birds li i { width: 1.9cqw; height: 1.9cqw; border: .18cqw solid var(--ink); border-radius: .4cqw; flex: none; }
 .birds .ln { flex: 1; border-bottom: .1cqw dashed #9aa3ad; min-width: 4cqw; margin-bottom: .3cqw; }
-.sign { grid-column: 2; grid-row: 4; margin-top: 2cqw; display: flex; flex-direction: column; gap: 1.5cqw; }
-.sign div { display: flex; flex-direction: column; gap: 2.2cqw; }
+.sign { grid-column: 2; grid-row: 4; margin: auto 0 1.8cqw; display: flex; flex-direction: column; gap: 2.1cqw; }
+.sign div { display: flex; flex-direction: column; gap: 2.4cqw; }
 .sign div:first-child i:last-child { display: none; }
-.sign span { font-size: 1.05cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sign span { font-size: 1.08cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #475569; }
 .sign i { display: block; border-bottom: .14cqw solid var(--ink); height: 0; }
 
 /* štítky */
@@ -262,7 +262,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .ph { border-bottom-color: #1d3b5c; }
 .s-two > .step + .step { border-left-color: #a9c7e4; }
 .subasm { position: relative; display: flex; flex-direction: column; align-items: center; gap: .6cqw; background: #fff; border: .14cqw solid var(--sheet-line); border-radius: 1cqw; padding: 1cqw 1.2cqw .8cqw; }
-.subasm small { font-size: 1.05cqw; color: var(--muted); text-align: center; line-height: 1.35; }
+.subasm small { font-size: 1.1cqw; color: #475569; text-align: center; line-height: 1.35; }
 .subn { position: absolute; top: .6cqw; left: .7cqw; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 1.2cqw; display: grid; place-items: center; }
 .try { border: .22cqw solid var(--red); border-style: solid; background: #fff; }
 .openbag { display: inline-flex; align-items: center; gap: .55cqw; margin-left: 1.4cqw; background: #F7D117; border: .18cqw solid var(--ink); color: var(--ink); border-radius: .9cqw; padding: .32cqw 1.15cqw .32cqw .55cqw; font-size: 1.45cqw; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; box-shadow: 0 .22cqw 0 rgba(29,36,48,.2); align-self: center; }
@@ -315,7 +315,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .leg10 .leg10n { font-weight: 700; color: var(--blue); }
 
 .zoomp.col { flex-direction: column; gap: .5cqw; padding-top: 2.4cqw; }
-.zoomp.col small { font-size: 1.05cqw; color: var(--muted); text-align: center; }
+.zoomp.col small { font-size: 1.1cqw; color: #475569; text-align: center; }
 .zoomp .figtool { top: .5cqw; right: .6cqw; }
 
 .tgrp { margin-bottom: 1cqw; }
