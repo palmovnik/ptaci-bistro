@@ -370,7 +370,7 @@ def _leg_xh(col):
 LEGT = {'r': (_leg_xh('#C8102E'), 'červený křížek', '<span style="color:#C8102E;font-weight:800">vrtá se</span> – vrták ø4'),
         'b': (_leg_xh('#0B5CAD'), 'modrý křížek', '<span style="color:#0B5CAD;font-weight:800">zatím nevrtej</span> – díra pro kolík H, vrtá se až v&nbsp;kroku 56'),
         'g': (_leg_xh('#C8102E'), 'červený křížek', 'vrták ø4 – skrz šablonu'),
-        'tri': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><path d="M12 4L20 19H4Z" fill="#1d2430"/></svg>', 'trojúhelníček', 'roh štítu (krok 38)'),
+        'tri': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><path d="M12 4L20 19H4Z" fill="#1d2430"/></svg>', 'terčík', 'roh štítu (krok 38)'),
         'studE': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#E07B00" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.2" fill="#E07B00"/></svg>', 'oranžové kolečko', '<span style="color:#B85F00;font-weight:800">nevrtá se</span> – jen důlek, sem přilepíš kotouček G (krok 31). Kde je kolečko i&nbsp;křížek, vyvrtej a&nbsp;kotouček přilepíš až v&nbsp;kroku 60.'),
         'studF': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><circle cx="12" cy="12" r="9" fill="#fff" stroke="#E07B00" stroke-width="2" stroke-dasharray="3.2 2.2"/><circle cx="12" cy="12" r="2.2" fill="#E07B00"/></svg>', 'oranžové kolečko', '<span style="color:#B85F00;font-weight:800">nevrtá se</span> – jen důlek, sem přilepíš kotouček G (krok 30)'),
         'hinge': ('<svg viewBox="0 0 24 24" style="width:1.6cqw;height:1.6cqw;flex:none"><rect x="3" y="6" width="18" height="12" fill="#e9edf2" stroke="#5d6877" stroke-width="1.6"/><line x1="3" y1="6" x2="3" y2="18" stroke="#C8102E" stroke-width="2.6"/><circle cx="3" cy="12" r="2.4" fill="#C8102E"/></svg>', 'šedý obdélník', 'pant – ťukni hřebíkem do červené značky na levém konci pantu')}
@@ -597,7 +597,7 @@ f_H2s = render(BODY + RE + SCRE + RF + hinges(heads='F') + HSE_HOLES + [q for p 
 GHOLE = pin_hole(top=False, out=0.0)        # díra pro kolík v šikmé hraně štítu (kolmo k ní)
 fig_32 = render(bA() + R + G + plexi() + plexi_screws() + RE + SE4 + hinges_open() + EYES_IN + [GHOLE] + [q.moved((0, 0, 230)) for q in pin(m=RD, shaft=True)] + [q.rotx(AX[1], AX[2], 1.75) for q in RF + _RF_DRILLED] + seeds(),
                 az=35, el=30, max_w=54, max_h=37, pad=8, overlays=EYES_OV + [arrow((150, 140, 300), (150, 120, 190)), arrow(add(PINPT, (0, 30, 190)), add(PINPT, (0, 30, 265)), '#5d6877')])   # šňůra je až v kroku 62 (zavěšené krmítko)
-# 32: šablona S vložená do dna mezi lišty – trojúhelníčky = rohy štítů
+# 32: šablona S vložená do dna mezi lišty – terčíky = rohy štítů
 d = D2(-12, -12, 324, 244, 28)
 d.rect(0, 0, 300, 220, '#F4D7A6', INKC, 0.18)
 for x0, x1, y0, y1 in [(30, 270, 0, 20), (30, 270, 200, 220), (0, 20, 30, 190), (280, 300, 30, 190)]:
@@ -607,7 +607,8 @@ for gx in (30, 252):
     d.add('<rect x="%g" y="45" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="%.2f" stroke-dasharray="%.2f %.2f"/>' % (gx, 0.1 * d.k, 0.5 * d.k, 0.35 * d.k))
     for cx in (gx, gx + 18):
         for cy in (45, 175):
-            d.poly([(cx, cy - 4.5), (cx + 4.5, cy + 4), (cx - 4.5, cy + 4)], INKC, INKC, 0.02)
+            d.add('<circle cx="%g" cy="%g" r="5.5" fill="#fff" stroke="%s" stroke-width="%.2f"/><path d="M%g %gh16M%g %gv16" stroke="%s" stroke-width="%.2f"/>'
+                  % (cx, cy, INKC, 0.12 * d.k, cx - 8, cy, cx, cy - 8, INKC, 0.07 * d.k))
 d.text(150, 108, 'šablona S', 1.5, '#b9ab95', 800, halo=False)
 f_tplS = '<div class="row2">' + d.svg() + icon('nail', 4.5) + '</div>'
 
@@ -785,7 +786,7 @@ P2(4, step(35, c([SCR(35, 3.5, 4)]), f_C, 'Stejně 4 vruty do lišt C.', dad=Tru
       step(36, c([(T_A(4, 2.6, GR), '1×', 'A')]), f_flipA, 'Dno otoč zpátky a&nbsp;pásky sundej.'))
 
 P2(5, step(37, c([(T_A(4, 2.6, GR), '1×', 'A')]), f_tplS,
-           'Vystřihni šablonu S a&nbsp;polož ji na dno mezi lišty. Do 8 černých trojúhelníčků ťukni hřebíkem a&nbsp;kladívkem, pak šablonu vyndej.', tpl=['S']),
+           'Vystřihni šablonu S a&nbsp;polož ji na dno mezi lišty. Do středu 8 černých terčíků ťukni hřebíkem a&nbsp;kladívkem, pak šablonu vyndej.', tpl=['S']),
       step(38, c([(T_D(2.6, 3.4, YE), '1×', 'D')]), fig_14,
            'Postav štít D rohy na značky, nenatřenou stranou dovnitř. Táta ho podrží.', dad=True))
 P2(5, step(39, c([SCR(35, 3.5, 2)]), f_scG, 'Táta pořád drží štít a&nbsp;tlačí ho ke dnu. Dno vysuň přes hranu stolu jen tolik, aby byly vidět 2 dírky, a&nbsp;zespodu zašroubuj 2 vruty do štítu (obrázek ukazuje dno zespodu). Přestaň, jakmile se hlava schová do dřeva.', dad=True),

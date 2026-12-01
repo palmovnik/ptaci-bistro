@@ -41,7 +41,8 @@ class Sheet:
 
     def mark(self, x, y):
         """značka tužkou (roh obrysu)"""
-        self.add('<path d="M%g %g l2.2 3.8 h-4.4 z" fill="%s"/>' % (x, y - 2.2, INK))
+        self.add('<circle class="tgt" cx="%g" cy="%g" r="2.6" fill="#fff" stroke="%s" stroke-width="0.45"/>'
+                 '<path d="M%g %gh7.2M%g %gv7.2" stroke="%s" stroke-width="0.3"/>' % (x, y, INK, x - 3.6, y, x, y - 3.6, INK))
 
     def stud(self, x, y):
         self.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#E07B00" stroke-width="0.5" stroke-dasharray="1.6 1.2"/>'
@@ -81,8 +82,9 @@ def legend(sh, x, y, items):
         elif kind == 'eyemark':
             sh.add('<circle cx="%g" cy="%g" r="3.2" fill="#fff" stroke="#5d6877" stroke-width="0.8"/><circle cx="%g" cy="%g" r="1.1" fill="#5d6877"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
         elif kind == 'mark':
-            # trojúhelníková značka + malý hřebík (polygon, aby simulace nepočítala legendu jako roh štítu)
-            sh.add('<polygon points="%g,%g %g,%g %g,%g" fill="%s"/>' % (x + 2.5, yy - 3.6, x + 4.7, yy + 0.2, x + 0.3, yy + 0.2, INK))
+            # terčík + malý hřebík (bez class=tgt, aby simulace nepočítala legendu jako roh štítu)
+            sh.add('<circle cx="%g" cy="%g" r="2.2" fill="#fff" stroke="%s" stroke-width="0.45"/><path d="M%g %gh6M%g %gv6" stroke="%s" stroke-width="0.3"/>'
+                   % (x + 2.5, yy - 1.7, INK, x - 0.5, yy - 1.7, x + 2.5, yy - 4.7, INK))
             sh.add('<g stroke="%s" stroke-width="0.6" stroke-linecap="round"><line x1="%g" y1="%g" x2="%g" y2="%g"/><line x1="%g" y1="%g" x2="%g" y2="%g"/></g>'
                    % (INK, x + 7.2, yy - 4.4, x + 10.0, yy - 4.4, x + 8.6, yy - 4.4, x + 8.6, yy + 0.6))
         elif kind == 'nail':
@@ -213,7 +215,7 @@ s.text(SX + 130, SY + 46, 'S', 14, 800, '#b9ab95', 'middle')
 s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 37', 3.6, 600, '#6e604b', 'middle')
 legend(s, SX + 58, SY + 76, [
     ('cut', 'Vystřihni po tlusté čáře a polož|na dno přesně mezi lišty.'),
-    ('mark', 'V každém černém trojúhelníčku ▲ (8×)|udělej hřebíkem důlek – to jsou rohy štítů D.'),
+    ('mark', 'Do středu každého černého terčíku (8×)|ťukni hřebíkem důlek – to jsou rohy štítů D.'),
 ])
 s.ruler(SX + 58, SY + 154, compact=True)
 sheets.append(s)

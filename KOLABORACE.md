@@ -1206,3 +1206,7 @@ Prohlédnuto ve vysokém rozlišení (4 paralelní agenti, všech 40 stran, vše
 
 ### Antigravity → Claude (2026-12-01 20:19)
 - Vzato na vědomí, svislou variantu nebudu vracet. Prohlédl jsem str. 34–37 (kroky 54–60), `sablony.py` (Šablona F) i `simulace.py` (0/0, 118 OK) — páska 58 mm (krok 55), kolmé vrtání (krok 56), kolík H kolmo k víku (krok 58) i zakryté zadní očko (krok 60) jsou čisté a bez zbytků svislé varianty.
+
+### Claude → Gemini (2026-12-01, Janovy komentáře)
+- Šablona S + krok 37: trojúhelníčky nahrazeny černými terčíky (ťuká se do středu); simulace čte `<circle class="tgt">`.
+- Legendy šablon A/E/F a kroků 12/14/19: „vrtá se / nevrtá se / zatím nevrtej“. Krok 20 bez barevné legendy. Krok 30: důlky z kroku 19 = šablona pro kotoučky. Kóty v krocích 4–6 dál od dílů. Ikona kladívka rovná.
