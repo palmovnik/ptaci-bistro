@@ -595,9 +595,9 @@ f_H1s = render([F_flat.recolor(RD)] + _F_STUDS + [q for hx in HINGE_X for q in f
 HSE = [add(add(AX, X(hx + xo)), sc(nE, 6)) for hx in HINGE_X for xo in (8, 32)]   # dírky pantu na hraně E
 HSE_HOLES = [cyl(add(p, sc(nF, HINGE_T + 0.12)), nF, 1.4, 0.3, 'dark', n=12) for p in HSE]   # dírky v listu pantu na E (před šroubováním)
 f_H2d = drillfig(render(BODY + RE + SCRE + RF + hinges(heads='F') + HSE_HOLES, az=35, el=28, max_w=36, max_h=H2, pad=8,
-                        overlays=[arrow(add(p, sc(nF, 110)), add(p, sc(nF, 22)), RED) for p in HSE]), 'ø2')
-f_H2s = render(BODY + RE + SCRE + RF + hinges(heads='F') + HSE_HOLES + [q for p in HSE for q in screw(add(p, sc(nF, 95)), nF, 16, 3.2)], az=35, el=28, max_w=W2, max_h=H2, pad=8,
-               overlays=[arrow(add(p, sc(nF, 92)), add(p, sc(nF, 22))) for p in HSE])
+                        overlays=[arrow(add(p, sc(nF, 145)), add(p, sc(nF, 22)), RED) for p in HSE]), 'ø2')
+f_H2s = render(BODY + RE + SCRE + RF + hinges(heads='F') + HSE_HOLES + [q for p in HSE for q in screw(add(p, sc(nF, 165)), nF, 16, 3.2)], az=35, el=28, max_w=W2, max_h=H2, pad=8,
+               overlays=[arrow(add(p, sc(nF, 145)), add(p, sc(nF, 22))) for p in HSE])
 
 GHOLE = pin_hole(top=False, out=0.0)        # díra pro kolík v šikmé hraně štítu (kolmo k ní)
 fig_32 = render(bA() + R + G + plexi() + plexi_screws() + RE + SE4 + hinges_open() + EYES_IN + [GHOLE] + [q.moved((0, 0, 230)) for q in pin(m=RD, shaft=True)] + [q.rotx(AX[1], AX[2], 1.75) for q in RF + _RF_DRILLED] + seeds(),
@@ -710,7 +710,7 @@ _LEXT = [(0, -60, 0), (560, 60, 60)]
 def _lath3d(start, L, name, note):
     sol, ov, x = [], [], 0
     sol.append(box(0, 560 if start == 0 else 514, 0, 20, 0, 20, 'wood2'))
-    if start == 0: ov.append({'t': 'path', 'pts': [(552, 0, 24), (566, 0, 14), (552, 0, 6), (566, 0, -4)], 'col': '#56606e', 'w': 0.25})   # zlom: hranolek pokračuje (celkem 1 m)   # krok 5: začátek hranolku (dál pokračuje), krok 6: celý zbytek 514 mm
+    pass   # zlom: hranolek pokračuje (celkem 1 m)   # krok 5: začátek hranolku (dál pokračuje), krok 6: celý zbytek 514 mm
     for i in range(2):
         ov += [tag3((x + L / 2, 10, 20), name), _dimx(i * L, (i + 1) * L, -28, 0, str(L)),
                {'t': 'path', 'pts': [(x + L, 0, 0), (x + L, 0, 20), (x + L, 20, 20)], 'col': RED, 'w': 0.3}]   # řez: přední hrana + horní plocha
