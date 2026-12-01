@@ -386,7 +386,7 @@ mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 �
 mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % m for m in mat)
 page('''
 <div class="parts">
-  <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ si vyrobíš s&nbsp;tátou podle návodu.</p>
+  <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ uděláš s&nbsp;tátou podle návodu.</p>
     <div class="pgrid">%s</div></div>
   <div class="hwcol"><h3>Kování – nerez <span class="ruler-note">vruty jsou ve skutečné velikosti – polož je na obrázek</span></h3>
     <div class="hwgrid">%s</div>
@@ -530,13 +530,13 @@ page('''
 </div>''' % (mini, blist))
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 (1 m stačí)', 'Kulatina ø20 (50 cm stačí)', 'Pokosnice', '3 odřezky desky']),
+labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', '3 odřezky desky']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
           (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku 1), odřezky (z krabice)']),
           (3, 'Barvy a výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku 1)']),
-          (4, 'Dno', ['Vrut 3,5 × 35, nerez (11×)']),
-          (5, 'Zásobník', ['Vrut 3,5 × 35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3 × 16, nerez (8×)', 'Šablona P (A4)', 'Šablona S (A4)']),
-          (6, 'Střecha', ['Vrut 3,5 × 35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3 × 16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 3)']),
+          (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (11×)']),
+          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8×)', 'Šablona P (A4)', 'Šablona S (A4)']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 3)']),
           (7, 'Ptačí menu', ['Černá slunečnice 3 kg', 'Šňůra PP 3 mm (2 m)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček %d · %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % i for i in items)) for n, t, items in labels)
 page('''
