@@ -338,7 +338,7 @@ after_paint = [('47', 'skrz díru ve víku do štítu (ø8 pro kolík)')]
 after_paint += [('37, 39', 'skrz díru v plexi do hran štítů (ø2)'), ('44', 'skrz díru v pantu do hrany E (ø2)')]
 for st, what in after_paint:
     log('OK', st, 'vrtání po barvení jen %s – na viditelné barvě vrták ani páska nejsou' % what)
-log('INFO', '25–26', '27 výstupků se lepí nenatřeným spodkem na natřenou střechu – drží jen tak, jak drží barva na dřevě; lepidlo na natřené plochy (MS polymer) je jistější')
+log('INFO', '25–26', '27 kotoučků G se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku')
 d_min = min(abs(sx - x) for x in (39, 261) for sx in COLS[1:-1]) - 10
 log('OK' if d_min >= 15 else 'VAROVÁNÍ', '42', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
 log('INFO', '50', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
