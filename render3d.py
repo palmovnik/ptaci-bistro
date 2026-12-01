@@ -29,6 +29,7 @@ MATS = {
     'hi':     ('#FFE27A', 1.0),
     'tape':   ('#EFE3C4', 1.0),
     'paper':  ('#FFF8EC', 1.0),   # papírová šablona na desce
+    'waste':  ('#F4B9B2', 1.0),   # odpad – uříznout
     'orange': ('#E07B00', 1.0),   # značka kotoučku na šabloně
     'paper':  ('#FFF8EC', 1.0),
     'mark':   ('#2F86E8', 0.55),   # místo přistání dílu

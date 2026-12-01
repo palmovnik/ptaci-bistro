@@ -329,7 +329,7 @@ page('''
     <div class="cv-badges">
       <div class="cvb"><b>%d</b><span>dílů</span></div>
       <div class="cvb"><b>7</b><span>sáčků</span></div>
-      <div class="cvb"><b>66</b><span>kroků</span></div>
+      <div class="cvb"><b>62</b><span>kroků</span></div>
     </div>
   </div>
   <div class="cv-r">
@@ -593,13 +593,13 @@ SHOP = '''
   <div class="shop-in">
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
-    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků na poslední stránce. Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
+    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků (soubor Ptaci-bistro-stitky.pdf). Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
     <div class="total"><b>≈ 2 000 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35 kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 200 Kč)</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>
-    <p>Tiskni na A4 na šířku, měřítko <b>100 %%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě nahoře (oboustranně: otáčet po krátké hraně). Štítky z poslední strany vytiskni zvlášť.</p>
+    <p>Tiskni na A4 na šířku, měřítko <b>100 %%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě nahoře (oboustranně: otáčet po krátké hraně). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf.</p>
   </div>
 </section>''' % shop_html
 
@@ -630,6 +630,11 @@ html = '''<title>Ptačí bistro</title>
 ''' % (CSS, ''.join(pages), SHOP)
 open(OUT, 'w').write(html)
 # standalone (pro tisk/PDF) — s hlavičkou dokumentu
-_tisk = '<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>' + html + '</body></html>'
-open(OUT.replace('.html', '-tisk.html'), 'w').write(_tisk)
+_lab = [pg for pg in pages if 'p-labels' in pg]
+_book = [pg for pg in pages if 'p-labels' not in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
+def _doc(pp, extra=''):
+    return ('<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'
+            + html.replace(''.join(pages), ''.join(pp)).replace(SHOP, extra) + '</body></html>')
+open(OUT.replace('.html', '-tisk.html'), 'w').write(_doc(_book))
+open(OUT.replace('ptaci-bistro.html', 'stitky.html'), 'w').write(_doc(_lab))
 print('pages', len(pages), 'parts', parts_total)

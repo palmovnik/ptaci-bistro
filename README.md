@@ -8,12 +8,12 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 2. **Vytiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně přes **kratší stranu** (hezký je matný papír 160 g).
    - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: listy **D, P, S** na **A4** a listy **A, E, F** na **A3** (na každém listu je kontrolní pruh 100 mm).
-3. **Rozděl do 7 sáčků:** z poslední strany návodu (str. 43) vystřihni štítky, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.
+3. **Rozděl do 7 sáčků:** vytiskni štítky ([Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)), vystřihni je, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.
 4. **Daruj (nebo rovnou stavěj):** vlož sáčky, nařezané desky a návod do krabice. Všechno potřebné je uvnitř — ze základního domácího nářadí stačí metr, pila, vrtačka s vrtáky (ø2, ø4 do kovu, ø8), kladívko, křížový šroubovák PH2 a nůžky.
 
 ## Hotové soubory k použití
 
-- **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (43 stran, 66 kroků, seznam dílů 1 : 1, štítky na 7 sáčků).
+- **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (40 stran, 62 kroků, seznam dílů 1 : 1, štítky na 7 sáčků).
 - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
 - **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
 - **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu.
@@ -23,7 +23,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **Rozměry:** základna 300 × 220 mm, střecha 300 × 158 mm (E) + 300 × 140 mm (F) s přesahem mimo podestu, výška cca 250 mm.
 - **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 400 × 800 mm, jednoho hranolku 20 × 20 × 2000 mm (1 m stačí), kulatiny ø20 × 1000 mm (50 cm stačí), akrylátového plexi 3 mm a nerezových vrutů A2.
 - **Zásobník:** objem cca 3,4 l (~1,4 kg slunečnice), snadné dosypávání otevíracím víkem na pantech zajištěným bukovým kolíkem H.
-- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 66 kroků, 85 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce přes dva víkendy).
+- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 62 kroků, 85 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce přes dva víkendy).
 
 ## Jak projekt funguje
 
@@ -33,7 +33,7 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 | --- | --- |
 | `model.py` | Jediný zdroj pravdy pro všechny rozměry, díry, vruty, panty a výstupky |
 | `render3d.py` | 3D SVG renderer s řazením ploch a viditelným řešením průniků |
-| `kroky.py` | Definice všech 66 stavebních kroků, 3D i 2D obrázků a piktogramů |
+| `kroky.py` | Definice všech 62 stavebních kroků, 3D i 2D obrázků a piktogramů |
 | `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) |
 | `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html`) |
 | `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (119× OK) |

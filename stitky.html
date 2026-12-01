@@ -1,0 +1,393 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>Ptačí bistro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap">
+<style>/* Layout: stránky A4 na šířku jako v návodu ke stavebnici; vše v cqw, aby se stránka škálovala celá. */
+:root {
+  --desk: #DCE3EA;
+  --desk-ink: #2a3340;
+  --paper: #FFFFFF;
+  --ink: #1d2430;
+  --muted: #5d6877;
+  --callout: #DCEBF8;
+  --callout-line: #b7d3ee;
+  --blue: #0B5CAD;
+  --red: #C8102E;
+  --yellow: #F7D117;
+  --green: #58AB41;
+  --display: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --desk: #161b22; --desk-ink: #dfe6ee; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --desk: #161b22; --desk-ink: #dfe6ee; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--desk); color: var(--ink); font-family: var(--display); margin: 0; }
+.book { padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.page { position: relative; width: 100%; max-width: 1180px; margin: 0 auto 28px; aspect-ratio: 297 / 210; background: var(--paper);
+  container-type: inline-size; overflow: hidden; border-radius: 6px; box-shadow: 0 2px 4px rgba(20,30,45,.08), 0 12px 32px rgba(20,30,45,.12); color: var(--ink); }
+.in { position: absolute; inset: 0; padding: 2.6cqw 3.2cqw 1.6cqw; display: flex; flex-direction: column; }
+.body { flex: 1; min-height: 0; display: flex; }
+
+/* hlavička fáze */
+.ph { display: flex; align-items: center; gap: 1.2cqw; height: 5.2cqw; box-sizing: border-box; padding-bottom: 1cqw; margin-bottom: 1.4cqw; border-bottom: .18cqw solid var(--ink); }
+.pht { display: flex; align-items: baseline; gap: 1.1cqw; flex: 1; }
+.phase { font-size: 1.25cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+.ptitle { font-size: 2.4cqw; font-weight: 800; letter-spacing: -.01em; }
+.phr { display: flex; align-items: center; gap: .5cqw; font-size: 1.25cqw; font-weight: 600; color: var(--muted); }
+.pf { display: flex; justify-content: space-between; align-items: center; font-size: 1cqw; color: var(--muted); padding-top: .8cqw; }
+.pn { font-size: 1.6cqw; font-weight: 800; color: var(--ink); min-width: 2.4cqw; text-align: right; flex: none; }
+
+svg { display: block; max-width: 100%; height: auto; }
+.ico { flex: none; }
+
+/* kroky */
+.s-one, .s-two { flex: 1; display: grid; gap: 2.4cqw; min-height: 0; }
+.s-two { grid-template-columns: 1fr 1fr; }
+.s-two > .step + .step { border-left: .12cqw solid #e3e8ee; padding-left: 2.4cqw; }
+.step { display: flex; flex-direction: column; min-height: 0; position: relative; }
+.sh { display: flex; align-items: flex-start; gap: 1.4cqw; }
+.sn { font-size: 5.4cqw; font-weight: 800; line-height: .82; letter-spacing: -.04em; min-width: 7.4cqw; flex: none; }
+.callout { display: inline-flex; align-items: flex-end; gap: 1.6cqw; background: var(--callout); border: .12cqw solid var(--callout-line);
+  border-radius: 1cqw; padding: .8cqw 1.3cqw .7cqw; flex-wrap: wrap; max-width: 100%; }
+.part { display: flex; flex-direction: column; align-items: center; gap: .35cqw; }
+.pc { font-size: 1.15cqw; display: flex; gap: .4cqw; align-items: baseline; white-space: nowrap; }
+.pc b { font-weight: 800; font-size: 1.35cqw; }
+.pc i { font-style: normal; font-weight: 600; color: #475569; }
+.fig { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 1cqw 0; position: relative; }
+.cap { margin: 0; font-size: 1.42cqw; line-height: 1.42; max-width: 46cqw; text-wrap: pretty; min-height: 4.5cqw; }
+.cap:has(> .dad) { position: relative; padding-left: 8.6cqw; }
+.cap b { font-weight: 800; }
+.cap b.r { color: var(--red); }
+.dad { display: inline-flex; align-items: center; gap: .35cqw; background: var(--yellow); border-radius: 2cqw; padding: .15cqw .8cqw .15cqw .3cqw;
+  font-size: 1cqw; font-weight: 800; letter-spacing: .06em; margin-right: .7cqw; vertical-align: .12cqw; }
+.cap > .dad { position: absolute; left: 0; top: .15cqw; margin-right: 0; }
+
+.s-split .step { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; column-gap: 2.6cqw; }
+.s-split .sh { grid-column: 1 / -1; }
+.s-split .fig { grid-column: 1; grid-row: 2; }
+.s-split .inset { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+.s-split .cap { grid-column: 1; grid-row: 3; }
+.inset { background: #f6f8fa; border: .12cqw solid #e1e6ec; border-radius: 1cqw; padding: 1cqw 1.2cqw; }
+.inset-h { font-size: 1.05cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .4cqw; }
+
+.row2 { display: flex; align-items: center; gap: 1.6cqw; justify-content: center; }
+.pinbox { background: #f6f8fa; border-radius: 1cqw; padding: .8cqw; }
+.try { display: flex; flex-direction: column; align-items: center; border: .16cqw dashed var(--red); border-radius: 1cqw; padding: .6cqw .8cqw; }
+.try-h { font-size: 1.15cqw; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: .08em; }
+.sandrow { display: flex; align-items: center; gap: .8cqw; font-size: 1.8cqw; font-weight: 800; margin-bottom: 1.6cqw; }
+.sandrow .arr { color: #5d6877; margin: 0 .6cqw; }
+.step:has(.sandrow) .fig { flex-direction: column; }
+.sub13 { margin-top: .5cqw; }
+.step:has(.sub13) .fig { flex-direction: column; }
+.r14 { gap: 2cqw; }
+.legend { display: flex; flex-direction: column; gap: .8cqw; }
+.sw { display: flex; align-items: center; gap: .7cqw; font-size: 1.15cqw; line-height: 1.25; max-width: 15cqw; }
+.sw i { width: 2cqw; height: 2cqw; border-radius: .4cqw; border: .12cqw solid var(--ink); flex: none; }
+.sw b { font-weight: 800; display: block; }
+.sw.no i { background: repeating-linear-gradient(45deg, #fff 0 .3cqw, #f4d7a6 .3cqw .6cqw); }
+.sw.no b { color: var(--red); }
+
+.s-final .step { display: grid; grid-template-columns: 1fr 31cqw; grid-template-rows: auto 1fr auto; column-gap: 3cqw; }
+.s-final .sh { grid-column: 1 / -1; }
+.s-final .fig { grid-column: 1; grid-row: 2; }
+.s-final .cap { grid-column: 1; grid-row: 3; align-self: start; margin-bottom: 0; max-width: none; }
+.s-final .tips { grid-column: 2; grid-row: 2 / 4; align-self: center; }
+.finalwrap { position: relative; }
+.fbird { position: absolute; right: 4cqw; bottom: 3.2cqw; }
+.tips { display: flex; flex-direction: column; gap: 1.1cqw; }
+.tip { display: flex; gap: 1cqw; align-items: center; font-size: 1.15cqw; line-height: 1.35; color: #475569; }
+.tip b { display: block; font-size: 1.3cqw; font-weight: 800; color: var(--ink); }
+
+/* obálka */
+.p-cover .in { padding: 0; }
+.p-cover .pf { display: none; }
+.cover { flex: 1; display: grid; grid-template-columns: 40% 60%; }
+.cv-l { padding: 4.6cqw 3.2cqw 3.2cqw 4.4cqw; display: flex; flex-direction: column; }
+.eyebrow { font-size: 1.15cqw; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+.cover h1 { font-size: 8.6cqw; line-height: .9; font-weight: 900; letter-spacing: -.035em; margin: 2cqw 0 2cqw; text-wrap: balance; }
+.sub { font-size: 1.7cqw; line-height: 1.35; color: var(--muted); margin: 0; font-weight: 500; }
+.cv-badges { margin-top: auto; display: flex; gap: 1.2cqw; align-items: stretch; }
+.age { background: var(--red); color: #fff; border-radius: 1cqw; padding: .8cqw 1.4cqw; display: flex; flex-direction: column; justify-content: center; }
+.age b { font-size: 4.6cqw; font-weight: 900; line-height: .9; letter-spacing: -.03em; }
+.age span { font-size: 1.2cqw; font-weight: 700; }
+.cvb { border: .18cqw solid var(--ink); border-radius: 1cqw; padding: .8cqw 1.2cqw; display: flex; flex-direction: column; justify-content: center; }
+.cvb b { font-size: 2.6cqw; font-weight: 800; line-height: 1; }
+.cvb span { font-size: 1.1cqw; font-weight: 600; color: var(--muted); }
+.cv-r { position: relative; background: #0B5CAD; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cv-sky { position: absolute; inset: 0; background:
+  radial-gradient(circle at 80% 18%, rgba(255,255,255,.14) 0 14cqw, transparent 14.2cqw),
+  linear-gradient(160deg, #1368bc 0%, #094d92 100%); }
+.cv-art { position: relative; filter: drop-shadow(0 1.2cqw 0 rgba(0,0,0,.18)); }
+.cv-art .r3 { background: none; }
+.cv-bird { position: absolute; right: 5.5cqw; bottom: 10.2cqw; }
+.cv-bird2 { position: absolute; left: 6cqw; top: 6cqw; transform: rotate(-12deg); }
+
+/* úvod */
+.intro { flex: 1; display: flex; flex-direction: column; gap: 2.2cqw; }
+h2 { font-size: 3.4cqw; font-weight: 800; letter-spacing: -.02em; margin: 0; line-height: 1; }
+h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); margin: 0 0 1cqw; }
+.lead { font-size: 1.45cqw; line-height: 1.45; color: var(--muted); margin: .9cqw 0 0; max-width: 62cqw; }
+.intro-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3cqw; }
+.tools { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2cqw .8cqw; }
+.tool { display: flex; flex-direction: column; align-items: center; gap: .4cqw; font-size: 1.1cqw; font-weight: 600; text-align: center; line-height: 1.2; }
+.rules { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; }
+.rule { display: flex; gap: 1cqw; align-items: center; background: var(--callout); border-radius: 1cqw; padding: 1cqw; }
+.rule b { display: block; font-size: 1.35cqw; font-weight: 800; }
+.rule span { font-size: 1.15cqw; color: var(--muted); }
+.bags { display: grid; grid-template-columns: repeat(7, 1fr); gap: .8cqw; }
+.bagc { display: flex; flex-direction: column; align-items: center; gap: .3cqw; text-align: center; }
+.bagc b { font-size: 1.3cqw; font-weight: 800; }
+.bagc span { font-size: 1.1cqw; color: var(--muted); }
+.intro { justify-content: space-between; }
+.howto { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8cqw 1cqw; }
+.hti { display: flex; flex-direction: row; align-items: center; gap: 1cqw; text-align: left; font-size: 1.1cqw; line-height: 1.3; color: var(--ink); font-weight: 600;
+  background: #EAF3FC; border-radius: .9cqw; padding: .6cqw 1cqw; min-height: 5.2cqw; }
+.htv { flex: none; width: 8cqw; height: 4.4cqw; display: flex; align-items: center; justify-content: center; }
+.htv .callout { transform: scale(.78); transform-origin: center; }
+.htv .dad { white-space: nowrap; }
+.htv .tpl { transform: scale(.82); transform-origin: center; }
+.ltrb { width: 2.8cqw; height: 2.8cqw; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 1.5cqw; display: grid; place-items: center; }
+.mm { font-size: 2.6cqw; font-weight: 800; color: var(--blue); }
+.pinbox { display: flex; flex-direction: column; align-items: center; gap: .6cqw; }
+.pinbox small { font-size: 1.1cqw; color: #475569; text-align: center; line-height: 1.35; }
+
+/* díly */
+.parts { flex: 1; display: grid; grid-template-columns: 1.45fr 1fr; gap: 3cqw; min-height: 0; }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; margin-top: 1.6cqw; }
+.pcard { position: relative; border: .12cqw solid #e1e6ec; border-radius: 1cqw; padding: .8cqw; display: flex; flex-direction: column; align-items: center; gap: .4cqw; min-height: 15.5cqw; }
+.pimg { flex: 1; display: flex; align-items: center; }
+.ltr { position: absolute; top: .6cqw; left: .6cqw; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 1.25cqw; display: grid; place-items: center; }
+.pmake { position: absolute; top: .65cqw; right: .65cqw; background: #FFF4CC; border: .12cqw solid #E2B93B; color: #6b5a1e; border-radius: 1cqw; padding: .15cqw .6cqw; font-size: .9cqw; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.pinfo { font-size: 1.15cqw; text-align: center; line-height: 1.25; }
+.pinfo b { font-weight: 800; }
+.pinfo small { display: block; color: var(--muted); font-size: 1.05cqw; font-variant-numeric: tabular-nums; }
+.hwcol { display: flex; flex-direction: column; }
+.ruler-note { display: block; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 1.05cqw; margin-top: .3cqw; }
+.hwgrid { display: flex; flex-direction: column; gap: .9cqw; }
+.hw { display: grid; grid-template-columns: 18cqw 1fr; align-items: center; gap: 1cqw; border-bottom: .1cqw solid #edf0f3; padding-bottom: 1.0cqw; }
+.hwt { font-size: 1.15cqw; }
+.hwt b { font-weight: 800; }
+.hwt small { display: block; color: var(--muted); font-size: 1cqw; }
+.extra { display: flex; align-items: center; gap: .5cqw; margin-top: 1.2cqw; font-size: 1.05cqw; color: var(--muted); flex-wrap: wrap; }
+.extra span { margin-right: 1cqw; }
+
+/* hotovo */
+.done { flex: 1; display: grid; grid-template-columns: 1fr 1.15fr; grid-template-rows: auto auto 1fr auto; column-gap: 4cqw; }
+.done-l, .done-r { display: contents; }
+.done-l .eyebrow { grid-column: 1; grid-row: 1; }
+.big { font-size: 7cqw; font-weight: 900; letter-spacing: -.035em; margin: .8cqw 0 0; color: var(--red); grid-column: 1; grid-row: 2; }
+.mini { grid-column: 1; grid-row: 3 / 5; display: flex; align-items: center; justify-content: center; margin: 0; }
+.mini svg { width: 34cqw !important; max-width: 100%; height: auto; }
+.done-r h3 { grid-column: 2; grid-row: 1; }
+.done-r .lead { grid-column: 2; grid-row: 2; margin-top: .4cqw; }
+.birds { grid-column: 2; grid-row: 3; list-style: none; padding: 0; margin: 1.8cqw 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.8cqw 2.4cqw; align-content: start; }
+.birds li { display: flex; align-items: flex-end; gap: .8cqw; font-size: 1.35cqw; font-weight: 600; }
+.birds li i { width: 1.9cqw; height: 1.9cqw; border: .18cqw solid var(--ink); border-radius: .4cqw; flex: none; }
+.birds .ln { flex: 1; border-bottom: .1cqw dashed #9aa3ad; min-width: 4cqw; margin-bottom: .3cqw; }
+.sign { grid-column: 2; grid-row: 4; margin: auto 0 1.8cqw; display: flex; flex-direction: column; gap: 2.1cqw; }
+.sign div { display: flex; flex-direction: column; gap: 2.4cqw; }
+.sign div:first-child i:last-child { display: none; }
+.sign span { font-size: 1.08cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #475569; }
+.sign i { display: block; border-bottom: .14cqw solid var(--ink); height: 0; }
+
+/* štítky */
+.labels-pg { flex: 1; display: flex; flex-direction: column; gap: 1.6cqw; }
+.labels { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 1.2cqw; }
+.label { border: .16cqw dashed #9aa3ad; border-radius: 1.2cqw; padding: 1.1cqw; display: flex; gap: .8cqw; align-items: flex-start; min-height: 0; overflow: hidden; }
+.label b { font-size: 1.42cqw; font-weight: 800; line-height: 1.2; min-height: 3.4cqw; display: block; margin-bottom: .5cqw; }
+.label ul { margin: 0; padding-left: 1.2cqw; font-size: 1.26cqw; line-height: 1.42; }
+
+/* nákup (jen obrazovka) */
+.shop { padding-block: 8px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); color: var(--desk-ink); }
+.shop-in { max-width: 760px; margin: 0 auto; }
+.shop h2 { font-size: 30px; margin: 8px 0 0; }
+.shop .eyebrow { font-size: 12px; }
+.shop .lead { font-size: 16px; max-width: 65ch; color: inherit; opacity: .8; }
+.shop h3 { font-size: 13px; margin: 28px 0 8px; }
+.shop p { font-size: 15px; line-height: 1.55; max-width: 65ch; }
+.shop table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.shop td { padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--desk-ink) 15%, transparent); vertical-align: top; }
+.shop td small { display: block; opacity: .7; font-size: 13px; margin-top: 2px; line-height: 1.45; }
+.shop td.q { text-align: right; white-space: nowrap; padding-left: 16px; font-weight: 600; }
+@media (max-width: 520px) { .shop td.q { white-space: normal; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .shop h3, :root:not([data-theme="light"]) .shop .eyebrow { color: #7fb6ee; } }
+:root[data-theme="dark"] .shop h3, :root[data-theme="dark"] .shop .eyebrow { color: #7fb6ee; }
+
+.solo .page:not(.on), .solo .shop { display: none; }
+.solo .book { padding: 0; }
+.solo .page.on { margin: 0; max-width: none; border-radius: 0; box-shadow: none; }
+
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .book { padding: 0; }
+  .page { width: 297mm; height: 210mm; max-width: none; margin: 0; border-radius: 0; box-shadow: none; break-after: page; aspect-ratio: auto; }
+  .no-print { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* kroužková vazba na horní dlouhé straně: nahoře 16 mm bez obsahu */
+  .in { padding-top: 16mm; }
+  .p-cover .in { padding-top: 0; }
+  .p-cover .cover > div:first-child { padding-top: 16mm; }
+  .intro { gap: 1.1cqw; }
+}
+
+.check { list-style: none; padding: 0; margin: 1.2cqw 0 0; display: flex; gap: 2.2cqw; justify-content: center; }
+.check li { display: flex; align-items: center; gap: .6cqw; font-size: 1.3cqw; }
+.check li i { width: 1.8cqw; height: 1.8cqw; border: .18cqw solid var(--ink); border-radius: .4cqw; }
+.check li b { font-weight: 800; }
+.step:has(.check) .fig { flex-direction: column; }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 20px 0 8px; padding: 14px 16px; border-radius: 10px; background: color-mix(in srgb, var(--desk-ink) 8%, transparent); }
+.total b { font-size: 24px; font-weight: 800; }
+.total span { font-size: 14px; opacity: .75; }
+
+.hnote { text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 1.05cqw; }
+.tool { position: relative; }
+.tool em { font-style: normal; font-size: .9cqw; font-weight: 800; background: var(--green); color: #fff; border-radius: 1cqw; padding: .1cqw .6cqw; }
+.tpl { display: inline-flex; align-items: center; gap: .6cqw; border: .14cqw dashed var(--ink); border-radius: 1cqw; padding: .5cqw .9cqw; align-self: center; }
+.tpl b { display: block; font-size: 1.2cqw; font-weight: 800; }
+.tpl span { display: block; font-size: 1cqw; color: var(--muted); }
+.sh { flex-wrap: wrap; }
+
+/* --- styl stavebnicového návodu: světle modré stránky, postup, podsestava --- */
+:root { --sheet: #D6E9F8; --sheet-line: #8DB4DA; }
+.page { background: var(--sheet); }
+.p-cover, .p-labels { background: var(--paper); }
+.callout { background: #EAF4FD; border: .16cqw solid var(--sheet-line); box-shadow: 0 .15cqw 0 rgba(30,70,120,.12); }
+.inset, .pinbox { background: #fff; border: .12cqw solid var(--sheet-line); }
+.rule { background: #EAF4FD; }
+.pcard { background: #fff; border-color: var(--sheet-line); }
+.ph { border-bottom-color: #1d3b5c; }
+.s-two > .step + .step { border-left-color: #a9c7e4; }
+.subasm { position: relative; display: flex; flex-direction: column; align-items: center; gap: .6cqw; background: #fff; border: .14cqw solid var(--sheet-line); border-radius: 1cqw; padding: 1cqw 1.2cqw .8cqw; }
+.subasm small { font-size: 1.1cqw; color: #475569; text-align: center; line-height: 1.35; }
+.subn { position: absolute; top: .6cqw; left: .7cqw; width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 1.2cqw; display: grid; place-items: center; }
+.try { border: .22cqw solid var(--red); border-style: solid; background: #fff; }
+.openbag { display: inline-flex; align-items: center; gap: .55cqw; margin-left: 1.4cqw; background: #F7D117; border: .18cqw solid var(--ink); color: var(--ink); border-radius: .9cqw; padding: .32cqw 1.15cqw .32cqw .55cqw; font-size: 1.45cqw; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; box-shadow: 0 .22cqw 0 rgba(29,36,48,.2); align-self: center; }
+.pf { position: relative; gap: 1.6cqw; }
+.prog { position: relative; flex: 1; height: .5cqw; background: #b9d3ea; border-radius: .3cqw; margin: 1.2cqw 0 0; }
+.prog i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); border-radius: .3cqw; }
+.walker { position: absolute; bottom: .1cqw; transform: translateX(-50%); }
+.p-cover .pf { display: none; }
+
+.zooms { display: flex; gap: 1.4cqw; align-items: stretch; }
+.zoomp { position: relative; background: #fff; border: .16cqw solid var(--sheet-line); border-radius: 1.2cqw; padding: 1cqw; overflow: hidden; display: flex; align-items: center; }
+
+.prog-off { visibility: hidden; }
+
+.zdrill { position: absolute; top: .6cqw; right: .6cqw; display: flex; flex-direction: column; align-items: center; }
+.zdrill svg { transform: scaleX(-1); }
+.zdrill b { font-size: 1.5cqw; font-weight: 800; color: #7B3FB5; margin-top: -.4cqw; white-space: nowrap; text-align: center; }
+.try.big { padding: 1cqw 1.6cqw 1.2cqw; }
+.try.big .try-h { font-size: 1.6cqw; }
+
+/* dva kroky vedle sebe: společná mřížka, aby číslo, obrázek i text byly ve stejné výšce */
+.s-two { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; grid-auto-flow: column; column-gap: 4.8cqw; position: relative; }
+.s-two > .step { display: contents; }
+.s-two > .step > .sh { grid-row: 1; align-self: start; }
+.s-two > .step > .fig { grid-row: 2; min-height: 0; }
+.s-two > .step > .cap { grid-row: 3; align-self: start; min-height: 4.2cqw; }
+.s-two::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .12cqw solid #a9c7e4; }
+
+.toolsbox { display: inline-flex; flex-direction: column; justify-content: space-between; gap: .35cqw; background: #F7FBFE; border: .16cqw solid var(--sheet-line); box-shadow: 0 .15cqw 0 rgba(30,70,120,.12); border-radius: 1cqw; padding: .5cqw 1.1cqw .7cqw; }
+.toolsbox .tbh { font-size: 1.08cqw; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #475569; line-height: 1; }
+.toolsbox .tbi { display: flex; gap: 1.2cqw; align-items: flex-end; }
+.sh { gap: 1.1cqw; align-items: stretch; min-height: 6.4cqw; }
+.sh .callout, .sh .toolsbox, .sh .tpl { min-height: 6.4cqw; box-sizing: border-box; }
+.sh .sn { align-self: center; }
+.sh .callout { align-items: flex-end; }
+.sh .tpl { background: #fff; border: .16cqw dashed var(--sheet-line); align-items: center; }
+.sh .tpl span { color: #475569; }
+
+.figwrap { position: relative; display: inline-block; padding-top: 5cqw; }
+.figwrap > .figwrap:not(:has(> .figtool.left)) { padding-top: 0; }
+.figtool { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+.figtool b { font-size: 1.4cqw; font-weight: 800; color: var(--red); }
+
+.figtool.left { right: auto; left: 0; }
+
+.leg10 { display: flex; flex-direction: column; gap: .7cqw; max-width: 13cqw; }
+.leg10 > div { display: flex; gap: .6cqw; align-items: center; font-size: 1.05cqw; line-height: 1.25; }
+.leg10 i { width: 1.4cqw; height: 1.4cqw; flex: none; display: inline-block; }
+.leg10 b { display: block; font-weight: 800; }
+.leg10 .leg10n { font-weight: 700; color: var(--blue); }
+
+.zoomp.col { flex-direction: column; gap: .5cqw; padding-top: 2.4cqw; }
+.zoomp.col small { font-size: 1.1cqw; color: #475569; text-align: center; }
+.zoomp .figtool { top: .5cqw; right: .6cqw; }
+
+.tgrp { margin-bottom: 1cqw; }
+.tgrp h4 { margin: 0 0 .6cqw; font-size: 1.05cqw; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+.tgrp.borrow h4 { color: var(--blue); }
+.tools.t8 { grid-template-columns: repeat(6, 1fr); gap: .8cqw .5cqw; }
+.tools.t8 .tool { font-size: 1cqw; }
+.tgrp.borrow .tools.t8 { grid-template-columns: repeat(8, 1fr); }
+.tools.t8.inc { grid-template-columns: repeat(8, 1fr); }
+
+.rep { position: absolute; left: 0; top: 1cqw; font-size: 2.6cqw; font-weight: 800; line-height: 1; padding: .5cqw .9cqw; background: #fff; border: .18cqw solid var(--ink); border-radius: .8cqw; box-shadow: 0 .2cqw 0 rgba(30,70,120,.15); z-index: 2; }
+.figwrap:has(> .rep) { position: static; padding-top: 0; }
+.rawm { flex-basis: 100%; }
+
+@media screen and (max-width: 600px) {
+  html, body { max-width: 100vw; overflow-x: clip; }
+  .book { padding-block: 12px; padding-left: 8px; padding-right: 8px; max-width: 100%; }
+  .page { max-width: 100%; margin: 0 auto 14px; }
+  .ph { height: auto; }
+  .sn { min-width: auto; }
+  .cap:has(> .dad) { padding-left: 0; }
+  .cap > .dad { position: static; display: inline-flex; margin-right: .5em; }
+  .done { display: flex; flex-direction: column; gap: 14px; }
+  .done-l, .done-r { display: flex; flex-direction: column; }
+  .intro-grid { grid-template-columns: 1fr; }
+  .tools.t8, .tools.t8.inc, .tgrp.borrow .tools.t8, .bags { grid-template-columns: repeat(4, 1fr); }
+  .howto { grid-template-columns: repeat(2, 1fr); }
+  .hti { flex-direction: column; text-align: center; padding: 8px 6px; gap: 6px; min-height: 0; }
+  .htv { width: auto; height: auto; min-height: 28px; }
+  .htv .callout, .htv .tpl { transform: none; }
+  .ltrb { min-width: 24px; min-height: 24px; }
+  .shop { padding-left: 12px; padding-right: 12px; max-width: 100%; }
+  .shop table { table-layout: fixed; width: 100%; }
+  .shop td { word-wrap: break-word; overflow-wrap: anywhere; }
+  .shop td.q { width: 28%; padding-left: 8px; white-space: normal; }
+}
+
+.hti .tpl b, .hti .tpl span { white-space: nowrap; }
+
+/* Na obrazovce smí stránka narůst do výšky, když prohlížeč zvětší písmo (minimální velikost písma) – obsah se pak neusekne. Tisk zůstává přesně A4. */
+@media screen {
+  .page { overflow-x: clip; overflow-y: visible; }
+  .in { position: relative; inset: auto; min-height: calc(100cqw * 210 / 297); box-sizing: border-box; }
+}
+/* krok s 5 nástroji (krok 7): užší mezery, ať se řádek nezalomí a obrázek nepřekryje text */
+.sh:has(.tbi > :nth-child(5)) { gap: .8cqw; }
+.sh:has(.tbi > :nth-child(5)) .tbi { gap: .45cqw; }
+.sh:has(.tbi > :nth-child(5)) .toolsbox { padding-left: .8cqw; padding-right: .8cqw; }
+/* str. Štítky: háček nad „Š“ nesmí do 16 mm vazby */
+@media print { .p-labels .lab-h { padding-top: 2.5mm; } }
+/* tiskové okraje: lišta postupu a spodek strany ≥ 5 mm od hrany, Hotovo pod 16 mm vazby */
+@media print {
+  .pf { margin-bottom: 1.3mm; }
+  .page:has(.done) .done { padding-top: 2.5mm; }
+}
+/* pojistka: přetečení obsahu stránky nesmí v tisku „sežrat“ celou stránku */
+@media print { .page .in { overflow: hidden; } }
+.done .mini { position: relative; }
+.donebird { position: absolute; right: 4%; bottom: 8%; }
+/* krok se 3 díly a 3 nástroji (krok 51): užší mezery, ať se hlavička nezalomí */
+.sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) { gap: .8cqw; }
+.sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) .tbi { gap: .5cqw; }
+.sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) .toolsbox { padding-left: .8cqw; padding-right: .8cqw; }
+.p-labels .pf { display: none; }
+</style>
+<main class="book"><section class="page p-labels" id="p41"><div class="in"><div class="body">
+<div class="labels-pg">
+  <div class="lab-h"><h2>Štítky na sáčky</h2><p class="lead">Pro dárce. Vystřihni a nalep na sáčky.</p></div>
+  <div class="labels"><div class="label"><svg class="r3" viewBox="-102.3 -56.0 157.9 131.2" style="width:5.40cqw" xmlns="http://www.w3.org/2000/svg"><g><path d="M0.00 -51.96 L-98.30 -17.55 L-46.68 19.31 L51.62 -15.10Z" fill="#e9c68c" stroke="#1d2430" stroke-width="2.193" stroke-linejoin="round"/><path d="M-98.30 34.41 L-46.68 71.28 L-46.68 19.31 L-98.30 -17.55Z" fill="#c6a877" stroke="#1d2430" stroke-width="2.193" stroke-linejoin="round"/><path d="M51.62 36.86 L-46.68 71.28 L-46.68 19.31 L51.62 -15.10Z" fill="#b0956a" stroke="#1d2430" stroke-width="2.193" stroke-linejoin="round"/><path d="M-98.30 -17.55 L0.00 -51.96 L51.62 -15.10 L51.62 36.86 L-46.68 71.28 L-98.30 34.41Z" fill="none" stroke="#1d2430" stroke-width="4.387" stroke-linejoin="round"/></g></svg><div><b>Volně v krabici</b><ul><li>Desky A, E, F, 2×&nbsp;D (nařezané)</li><li>Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)</li><li>Kulatina ø20 (50&nbsp;cm&nbsp;stačí)</li><li>Pokosnice</li><li>Odřezky desky (co&nbsp;zbyde)</li></ul></div></div><div class="label"><svg class="ico bag" viewBox="0 0 40 46" style="width:5.40cqw" xmlns="http://www.w3.org/2000/svg"><path d="M6 9 h28 l3 31 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 Z" fill="#0B5CAD" stroke="#1d2430" stroke-width="2" stroke-linejoin="round"/><path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="#1d2430" stroke-width="2"/><path d="M8 6 h24" stroke="#1d2430" stroke-width="1" stroke-dasharray="2 1.5"/><text x="20" y="29" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" fill="#fff">1</text></svg><div><b>Sáček&nbsp;1&nbsp;· Řezání</b><ul><li>2&nbsp;brusné houbičky (hrubá +&nbsp;jemná)</li><li>Šablona D&nbsp;(A4)</li><li>3&nbsp;tesařské&nbsp;tužky</li><li>Hřebík (důlčík na šablony, nech na&nbsp;stole)</li><li>Maskovací páska (bude se hodit i&nbsp;dál)</li></ul></div></div><div class="label"><svg class="ico bag" viewBox="0 0 40 46" style="width:5.40cqw" xmlns="http://www.w3.org/2000/svg"><path d="M6 9 h28 l3 31 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 Z" fill="#0B5CAD" stroke="#1d2430" stroke-width="2" stroke-linejoin="round"/><path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="#1d2430" stroke-width="2"/><path d="M8 6 h24" stroke="#1d2430" stroke-width="1" stroke-dasharray="2 1.5"/><text x="20" y="29" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" fill="#fff">2</text></svg><div><b>Sáček&nbsp;2&nbsp;· Šablony a&nbsp;vrtání</b><ul><li>Šablona A&nbsp;(A3)</li><li>Šablona E&nbsp;(A3)</li><li>Šablona F&nbsp;(A3)</li><li>Hřebík a&nbsp;páska (ze&nbsp;sáčku&nbsp;1), odřezky (z&nbsp;krabice)</li></ul></div></div><div class="label"><svg class="ico bag" viewBox="0 0 40 46" style="width:5.40cqw" xmlns="http://www.w3.org/2000/svg"><path d="M6 9 h28 l3 31 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 Z" fill="#0B5CAD" stroke="#1d2430" stroke-width="2" stroke-linejoin="round"/><path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="#1d2430" stroke-width="2"/><path d="M8 6 h24" stroke="#1d2430" stroke-width="1" stroke-dasharray="2 1.5"/><text x="20" y="29" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" fill="#fff">3</text></svg><div><b>Sáček&nbsp;3&nbsp;· Barvy a&nbsp;výstupky</b><ul><li>Barva zelená, žlutá,&nbsp;červená</li><li>Sada 3&nbsp;štětců</li><li>Lepidlo Mamut, 1&nbsp;tuba</li><li>Lněný olej +&nbsp;hadřík</li><li>Kolík ø8 × 60&nbsp;(1×)</li><li>Páska (ze&nbsp;sáčku&nbsp;1)</li></ul></div></div><div class="label"><svg class="ico bag" viewBox="0 0 40 46" style="width:5.40cqw" xmlns="http://www.w3.org/2000/svg"><path d="M6 9 h28 l3 31 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 Z" fill="#0B5CAD" stroke="#1d2430" stroke-width="2" stroke-linejoin="round"/><path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="#1d2430" stroke-width="2"/><path d="M8 6 h24" stroke="#1d2430" stroke-width="1" stroke-dasharray="2 1.5"/><text x="20" y="29" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" fill="#fff">4</text></svg><div><b>Sáček&nbsp;4&nbsp;· Dno</b><ul><li>Vrut 3,5&nbsp;×&nbsp;35, nerez (10&nbsp;+&nbsp;1&nbsp;navíc)</li></ul></div></div><div class="label"><svg class="ico bag" viewBox="0 0 40 46" style="width:5.40cqw" xmlns="http://www.w3.org/2000/svg"><path d="M6 9 h28 l3 31 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 Z" fill="#0B5CAD" stroke="#1d2430" stroke-width="2" stroke-linejoin="round"/><path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="#1d2430" stroke-width="2"/><path d="M8 6 h24" stroke="#1d2430" stroke-width="1" stroke-dasharray="2 1.5"/><text x="20" y="29" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" fill="#fff">5</text></svg><div><b>Sáček&nbsp;5&nbsp;· Zásobník</b><ul><li>Vrut 3,5&nbsp;×&nbsp;35, nerez (4&nbsp;+&nbsp;1&nbsp;navíc)</li><li>Plexi 240 × 110&nbsp;(2×)</li><li>Vrut 3&nbsp;×&nbsp;16, nerez (8&nbsp;+&nbsp;1&nbsp;navíc)</li><li>Šablona P&nbsp;(A4)</li><li>Šablona S&nbsp;(A4)</li><li>Páska (ze&nbsp;sáčku&nbsp;1), odřezek (z&nbsp;krabice)</li></ul></div></div><div class="label"><svg class="ico bag" viewBox="0 0 40 46" style="width:5.40cqw" xmlns="http://www.w3.org/2000/svg"><path d="M6 9 h28 l3 31 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 Z" fill="#0B5CAD" stroke="#1d2430" stroke-width="2" stroke-linejoin="round"/><path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="#1d2430" stroke-width="2"/><path d="M8 6 h24" stroke="#1d2430" stroke-width="1" stroke-dasharray="2 1.5"/><text x="20" y="29" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" fill="#fff">6</text></svg><div><b>Sáček&nbsp;6&nbsp;· Střecha</b><ul><li>Vrut 3,5&nbsp;×&nbsp;35, nerez (4&nbsp;+&nbsp;1&nbsp;navíc)</li><li>Pant 25 × 40&nbsp;(2×)</li><li>Vrut 3&nbsp;×&nbsp;16, nerez (8&nbsp;+&nbsp;1&nbsp;navíc)</li><li>Očko se závitem&nbsp;(2×)</li><li>Lepidlo (ze&nbsp;sáčku&nbsp;3), páska (ze&nbsp;sáčku&nbsp;1), dlouhý odřezek (z&nbsp;krabice)</li></ul></div></div><div class="label"><svg class="ico bag" viewBox="0 0 40 46" style="width:5.40cqw" xmlns="http://www.w3.org/2000/svg"><path d="M6 9 h28 l3 31 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 Z" fill="#0B5CAD" stroke="#1d2430" stroke-width="2" stroke-linejoin="round"/><path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="#1d2430" stroke-width="2"/><path d="M8 6 h24" stroke="#1d2430" stroke-width="1" stroke-dasharray="2 1.5"/><text x="20" y="29" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" fill="#fff">7</text></svg><div><b>Sáček&nbsp;7&nbsp;· Ptačí&nbsp;menu</b><ul><li>Černá slunečnice 3&nbsp;kg</li><li>Šňůra PES <span style="white-space:nowrap">3–4</span>&nbsp;mm (2&nbsp;m)</li></ul></div></div></div>
+</div></div><footer class="pf"><div class="prog prog-off"></div><span class="pn">41</span></footer></div></section></main>
+
+<script>
+(function(){var h=location.hash;if(/^#p\d+$/.test(h)){var el=document.querySelector(h);if(el){document.documentElement.classList.add('solo');el.classList.add('on');}}})();
+</script>
+</body></html>

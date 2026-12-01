@@ -75,7 +75,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 
 ## Rozdělení do 7 sáčků (pro dárce)
 
-Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 43). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako sáček 7 sám o sobě:
+Štítky k vystřižení jsou v samostatném souboru [Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf) (do návodu nepatří, ať je dítě nenajde). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako sáček 7 sám o sobě:
 
 - **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), odřezky desky (co zbyde po řezání), pokosnice.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*

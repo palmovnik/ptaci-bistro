@@ -10,6 +10,7 @@ grep -q "== CHYBA\|== VAROVÁNÍ" simulace-vysledek.txt && { echo "SIMULACE MÁ 
 mkdir -p "$OUT/chr"
 timeout 150 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-navod.pdf" "file://$PWD/ptaci-bistro-tisk.html" 2>/dev/null
 timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-sablony.pdf" "file://$PWD/sablony.html" 2>/dev/null
+timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-stitky.pdf" "file://$PWD/stitky.html" 2>/dev/null
 rm -rf "$OUT/pg" "$OUT/kroky" "$OUT/sab"; mkdir -p "$OUT/pg" "$OUT/sab"
 swift -e '
 import PDFKit; import AppKit

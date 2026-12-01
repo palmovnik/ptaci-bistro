@@ -375,3 +375,4 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) { gap: .8cqw; }
 .sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) .tbi { gap: .5cqw; }
 .sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) .toolsbox { padding-left: .8cqw; padding-right: .8cqw; }
+.p-labels .pf { display: none; }
