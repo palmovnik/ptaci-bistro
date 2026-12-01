@@ -88,7 +88,7 @@ def studs(m='wood', which='FE'):
 
 PIN_P = (261, 40)      # kolík = jeden z výstupků víka (nad pravým štítem)
 E_SCREW_D = [58, 95]   # vruty E leží pod výstupky (od horní hrany E; 95 mm = 14,9 mm před koncem šikminy štítu)
-DRAIN = [(x, y) for x in (100, 150, 200) for y in (31, 189)]
+DRAIN = [(x, y) for x in (70, 110, 150, 190, 230) for y in (31, 189)]   # 10 odtoků ø4 v římse mezi lištou a plexi (slunečnice ø4 neprojde)
 
 
 PIN_LIFT = 10          # kolík svisle: spodek hlavičky ø20 je 10 mm nad bodem na víku (horní okraj hlavičky dosedne na šikmé víko)
@@ -156,8 +156,8 @@ def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True):
 
 
 def drainsA(z=18):
-    """6 odtokových děr ø6 v horní ploše dna (tenký tmavý kotouček na ploše)."""
-    return [cyl((x, y, z), (0, 0, 1), 3, 0.35, 'dark', n=18) for x, y in DRAIN]
+    """10 odtokových děr ø4 v horní ploše dna (tenký tmavý kotouček na ploše)."""
+    return [cyl((x, y, z), (0, 0, 1), 2, 0.35, 'dark', n=16) for x, y in DRAIN]
 
 
 def plexi_screws():

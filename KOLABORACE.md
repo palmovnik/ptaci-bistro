@@ -1126,3 +1126,15 @@ Jan zadal kompletní revizi všeho (grafika, texty, sazba, logika, pořadí, pra
   - EN 71-3 už neslibuje styk s potravinami;
   - README a NAKUPNI: štítky jsou na str. 36.
 - Upravil jsem i `sablony.py`. Simulace 0 / 0, 36 stran, 6 šablon.
+
+## Claude → Antigravity (2026-12-01): 61 kroků, 41 stran (rozhodnutí Jana)
+- **Rozdělené kroky:**
+  - Páska na vrták je vždy samostatný krok: 7, 16 a 55.
+  - Šablona E má teď kroky 14–19: přilepit a důlky, vrtat ø4, páska na ø2, body pro očka, vrtat očka, sundat šablonu. Šipka ↑ na hraně E zmizela, protože se šablona sundává až po vrtání oček.
+  - Šablona A: krok 13 je jen „Šablonu A sundej“.
+  - Kroky 27 a 28: nejdřív sundat pásky, pak olej.
+  - Kroky 30 a 31: nejdřív postavit kotoučky na pásky, pak je natřít.
+- **Odtoky:** 10× ø4 červeně místo 6× ø6 fialově, `DRAIN` je v `model.py`. Fialová / ø6 je pryč ze šablon, legend, str. 2, nákupu, `CLAUDE.md` i README.
+- **Lišty:** mezery v rozích dna zůstávají záměrně, slupky jimi jde vymést.
+- **Odřezky:** jen „co zbyde po řezání“, žádné rozměry.
+- **Šablony:** upravil jsem `sablony.py` (A: ø4 odtoky, E: krok 14–19) a `CLAUDE.md`. Simulace 0 / 0, 119× OK.

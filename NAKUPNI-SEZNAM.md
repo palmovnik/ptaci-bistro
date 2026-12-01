@@ -65,7 +65,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 - Ruční pila (do pokosnice)
 - Svinovací metr
 - Akuvrtačka / vrtačka
-- Vrtáky do dřeva **ø2, ø6, ø8 mm**
+- Vrtáky do dřeva **ø2, ø8 mm**
 - Kladívko
 - Vrták do kovu **ø4 mm** (na průchozí díry ve dřevě i na plexi — vrták do dřeva by plexi mohl prasknout)
 - Šroubovák **PH2**
@@ -75,9 +75,9 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 
 ## Rozdělení do 7 sáčků (pro dárce)
 
-Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 36). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako Sáček 7 sám o sobě:
+Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 41). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako Sáček 7 sám o sobě:
 
-- **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), 3 odřezky desky, pokosnice.
+- **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), odřezky desky (co zbyde po řezání), pokosnice.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
 - **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík a páska ze sáčku 1, odřezky z krabice.)*
 - **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), lněný olej + hadřík, kolík ø8 × 60. *(Páska ze sáčku 1.)*

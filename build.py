@@ -180,9 +180,8 @@ def icon(name, w=5):
                  '<path d="M18.5 4 L20.8 9 V35 H16.2 V9 Z" fill="#D5D9DF"/><path d="M16.5 12 L20.5 16 M16.5 17 L20.5 21 M16.5 22 L20.5 26" stroke="#5d6877" stroke-width="1.1"/>'
                  '<path d="M30 4 L33.2 9.5 V35 H26.8 V9.5 Z" fill="#D5D9DF"/><path d="M27.2 12 L32.8 16.5 M27.2 17.5 L32.8 22 M27.2 23 L32.8 27.5" stroke="#5d6877" stroke-width="1.2"/>'
                  '</g>') % I,
-        'bits28': ('<g stroke="%s" stroke-width="1.1" stroke-linejoin="round">'   # šířky v měřítku 1,1 jedn./mm: ø2 = 2,2 · ø6 = 6,6 · ø8 = 8,8
+        'bits28': ('<g stroke="%s" stroke-width="1.1" stroke-linejoin="round">'   # šířky v měřítku 1,1 jedn./mm: ø2 = 2,2 · ø8 = 8,8
                    '<path d="M7 6 L8.1 9.5 V35 H5.9 V9.5 Z" fill="#D5D9DF"/><rect x="5.9" y="27" width="2.2" height="5" fill="#1E8A3A" stroke="none"/>'
-                   '<path d="M17 4 L20.3 10 V35 H13.7 V10 Z" fill="#D5D9DF"/><rect x="13.7" y="27" width="6.6" height="5" fill="#7B3FB5" stroke="none"/><path d="M14 13 L20 17.5 M14 18.5 L20 23" stroke="#5d6877" stroke-width="1.1"/>'
                    '<path d="M30 3 L34.4 10 V35 H25.6 V10 Z" fill="#D5D9DF"/><rect x="25.6" y="27" width="8.8" height="5" fill="#0B5CAD" stroke="none"/><path d="M26 12.5 L34 17.5 M26 18 L34 23 M26 23.5 L34 27" stroke="#5d6877" stroke-width="1.2"/>'
                    '</g>') % I,
         'bits4': ('<g stroke="%s" stroke-width="1.2" stroke-linejoin="round">'   # ø4 = 4,4 (stejné měřítko jako bits28)
@@ -329,7 +328,7 @@ page('''
     <div class="cv-badges">
       <div class="cvb"><b>%d</b><span>dílů</span></div>
       <div class="cvb"><b>7</b><span>sáčků</span></div>
-      <div class="cvb"><b>54</b><span>kroků</span></div>
+      <div class="cvb"><b>61</b><span>kroků</span></div>
     </div>
   </div>
   <div class="cv-r">
@@ -344,7 +343,7 @@ page('''
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint'}
 tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy + olej'), ('glue', 'Lepidlo'),
-         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø6, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu (dřevo i&nbsp;plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
+         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu (dřevo i&nbsp;plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
@@ -393,7 +392,7 @@ hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><
 mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 × 20, 1 m', 'z něj uřežeš lišty B a C'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '1×', 'Kolík ø8 × 60', 'na kolík H'),
-       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '3×', 'Odřezky desky', 'podložka při vrtání a doraz pro střechu'),
+       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '', 'Odřezky desky', 'co zbyde po řezání – podložka při vrtání'),
        (icon('string', 3), '1×', 'Šňůra 2 m', 'zavěšení'),
        (icon('oil', 3), '1×', 'Lněný olej', 'na holá místa dna a štítů'),
        (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu')]
@@ -488,7 +487,7 @@ sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jem
 
 
 # ================================================================== PAGE 11 — STEPS 11,12
-# krok 11 jako dvě přiblížení (jako zoom v návodech stavebnic)
+# krok 12 jako dvě přiblížení (jako zoom v návodech stavebnic)
 # 1: kde vrtat – celé krmítko, fialová značka + šipka (vrtačka je ikona v rohu)
 # 2: kolík H do díry + provázek k očku na čele štítu
 
@@ -542,7 +541,7 @@ page('''
 </div>''' % (mini, blist))
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', '3 odřezky desky']),
+labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', 'Odřezky desky (co zbyde)']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku&nbsp;1), odřezky (z krabice)']),
           (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík ø8 × 60', 'Páska (ze sáčku&nbsp;1)']),
@@ -582,7 +581,7 @@ shop = [
     ('Nářadí od táty (není v balení)', [
         ('Ruční pila do pokosnice', '—', ''),
         ('Svinovací metr', '—', ''),
-        ('Vrtáky do dřeva ø2, ø6, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
+        ('Vrtáky do dřeva ø2, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
         ('Šroubovák PH2, nůžky, kladívko', '—', ''),
         ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 3,5 × 35 budou dřina.')]),
 ]
