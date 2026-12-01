@@ -338,7 +338,7 @@ page('''
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint'}
 tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'),
-         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('bits4', 'Vrták ø4 do kovu'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
+         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('bits4', 'Vrták ø4 (dřevo i plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
@@ -354,7 +354,7 @@ HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>
     ('<div class="callout" style="padding:.5cqw .8cqw">' + '<div class="part">%s<div class="pc"><b>2×</b> <i>D</i></div></div>' % T_D(2, 2.6) + '</div>', 'Co v kroku potřebuješ'),
     ('<span class="ltrb">D</span>', 'Písmeno dílu'),
     ('<svg class="ico" viewBox="0 0 60 30" style="width:5cqw"><rect x="4" y="6" width="52" height="18" rx="2" fill="#2F86E8" fill-opacity=".55" stroke="#0B5CAD" stroke-width="2.4" stroke-dasharray="5 3"/></svg>', 'Modré místo – sem díl přijde'),
-    ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6), 'S tátou: pila, vrtačka nebo podržet'),
+    ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6), 'S tátou: pila, vrtačka, šroubování nebo podržet'),
     (tplchip(['A']), 'Šablona 1 : 1 – přilož a&nbsp;propíchni hřebíkem'),
     ('<span class="rep" style="position:static;font-size:2cqw">2×</span>', 'Celý krok udělej 2×'),
     ('<svg class="ico" viewBox="0 0 60 40" style="width:5cqw"><line x1="12" y1="4" x2="12" y2="26" stroke="#C8102E" stroke-width="4.4" stroke-linecap="round"/><path d="M3 25 L21 25 L12 37 Z" fill="#C8102E"/><line x1="46" y1="4" x2="46" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M37 25 L55 25 L46 37 Z" fill="#0B5CAD"/></svg>', 'Červená šipka = vrtej, modrá = polož nebo šroubuj')])
@@ -362,7 +362,7 @@ bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(
 page('''
 <div class="intro">
   <div class="intro-top">
-    <div><h2>Než začnete</h2><p class="lead">Krmítko postavíte asi za 9 hodin práce. Počítejte se dvěma víkendy: barva musí 2 dny schnout. Všechno je v&nbsp;krabici – každá fáze má svůj sáček.</p></div>
+    <div><h2>Než začneš</h2><p class="lead">Krmítko postavíš asi za 9 hodin práce. Počítej se dvěma víkendy: barva musí 2 dny schnout. Všechny díly jsou v&nbsp;krabici – každá fáze má svůj sáček.</p></div>
   </div>
   <div class="intro-grid">
     <div class="blk"><h3>%s</h3>%s</div>
@@ -379,8 +379,8 @@ wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø 20 × 10 mm', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø 8 × 40 mm + kotouček', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
-hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (+3 náhradní)', 'lišty, štíty a střecha'),
-      (screw_svg(16, 3, 1.0, 'pan'), '17×', 'Vrut 3 × 16 (+1 náhradní)', 'plexi a panty'),
+hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (z toho 3 náhradní)', 'lišty, štíty a střecha'),
+      (screw_svg(16, 3, 1.0, 'pan'), '17×', 'Vrut 3 × 16 (z toho 1 náhradní)', 'plexi a panty'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % h for h in hw)
@@ -403,7 +403,7 @@ page('''
 
 _real_page = page
 # ================================================================== PAGE 4 — STEP 1 cutting plan
-d = D2(-30, -30, 1150, 480, 76)
+d = D2(-30, -30, 1250, 480, 76)
 k = d.k
 blanks = [('A', 0, 0, 300, 220), ('E', 390, 0, 300, 158), ('F', 390, 250, 300, 140), ('D', 780, 0, 130, 205), ('D', 980, 0, 130, 205)]   # desky s odstupem (Jan: ať to dýchá)
 for L, x, y, w, h in blanks:
@@ -411,7 +411,7 @@ for L, x, y, w, h in blanks:
     d.circle(x + w / 2, y + h / 2, 1.8 * k, INKC, '#fff', 0.2)
     d.text(x + w / 2, y + h / 2 + 1, L, 2.2, '#fff', 800, halo=False)
     d.dim(x, y + h, x + w, y + h, str(w), off=16)
-    d.dim(x + w, y, x + w, y + h, str(h), off=-22, tside=1)
+    d.dim(x + w, y, x + w, y + h, str(h), off=-22, tside=-1)   # číslo vpravo od kótovací čáry, ne přes desku
 fig1 = d.svg()
 chk = ''.join('<li><i></i><b>%s</b> %s</li>' % (a, b) for a, b in
               [('A', '300 × 220'), ('E', '300 × 158'), ('F', '300 × 140'), ('D', '130 × 205'), ('D', '130 × 205')])
@@ -506,7 +506,7 @@ ov.insert(0, {'t': 'path', 'pts': [branch_l, (150, 110, RIDGE_TOP + 212), branch
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=46, max_h=48, pad=6)
 tips = [('seeds', 'Jen semínka', 'Žádný chleba, nic soleného ani kořeněného.'),
         ('square', '1,5–2 m vysoko', 'Blízko keře, kam ptáci uletí. Daleko od kočky a&nbsp;velkých oken.'),
-        ('clock', 'Doplňuj a čisti', 'Jednou za měsíc vymeť slupky. Každé jaro zkontroluj barvu a&nbsp;oprav, co se olouplo.')]
+        ('clock', 'Doplňuj a čisti', 'Jednou za měsíc vymeť slupky. Každé jaro zkontroluj barvu a&nbsp;oprav, co se loupe.')]
 tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 3.6), a, b) for i, a, b in tips)
 
 page = _real_page
@@ -554,7 +554,7 @@ page('''
 
 # ================================================================== SHOPPING (screen only)
 shop = [
-    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 400 × 800 mm', '325 Kč', 'Nařezat na A 300 × 220 · E 300 × 158 · F 300 × 140 · 2× D 205 × 130. Premium má méně suků než Standard.'),
+    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 400 × 800 mm', '325 Kč', 'Nařezat na A 300 × 220 · E 300 × 158 · F 300 × 140 · 2× D 130 × 205. Premium má méně suků než Standard.'),
                ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde 1 m.'),
                ('Tyč kulatá 20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Kolíky dřevěné ø8 × 40 mm (20–40 ks)', '45 Kč', 'Potřeba je 1 ks na zajišťovací kolík víka.')]),

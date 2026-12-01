@@ -55,7 +55,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
   swift -e '
   import PDFKit; import AppKit
   let doc = PDFDocument(url: URL(fileURLWithPath: "Ptaci-bistro-navod.pdf"))!
-  for p in [2, 36] {
+  for p in [2, 35] {
       let page = doc.page(at: p - 1)!; let r = page.bounds(for: .mediaBox)
       let sz = NSSize(width: r.width * 1.6, height: r.height * 1.6)
       let img = NSImage(size: sz); img.lockFocus()
