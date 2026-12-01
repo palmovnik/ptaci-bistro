@@ -91,8 +91,9 @@ E_SCREW_D = [58, 95]   # vruty E leží pod výstupky (od horní hrany E; 95 mm 
 DRAIN = [(x, y) for x in (70, 110, 150, 190, 230) for y in (31, 189)]   # 10 odtoků ø4 v římse mezi lištou a plexi (slunečnice ø4 neprojde)
 
 
-PIN_LIFT = 10          # kolík svisle: spodek hlavičky ø20 je 10 mm nad bodem na víku (horní okraj hlavičky dosedne na šikmé víko)
+PIN_LIFT = 0           # kolík kolmo k víku: hlavička ø20 leží celou plochou na víku
 PIN_LEN = 60           # kolík ø8 × 60: v hlavičce plným průměrem jen ~5,5 mm (páska 8 mm minus špička vrtáku)
+PIN_TAPE = 58          # páska na vrtáku ø8 v kroku 56 (měřeno od špičky, kolmo k víku)
 
 
 def slope_hole(p, r=4, out=0.05, m='dark', n=16):
@@ -105,14 +106,21 @@ def slope_hole(p, r=4, out=0.05, m='dark', n=16):
 
 
 def pin(off=0, m='wood', shaft=False):
-    p = add(Fpt(PIN_P[0], PIN_P[1]), (0, 0, PIN_LIFT + off))
-    out = [cyl(p, (0, 0, 1), 10, 10, m)]
+    """Kolík H kolmo k víku F: hlavička ø20 × 10 leží na víku, dřívko ø8 jde kolmo přes víko do štítu."""
+    p = Fpt(PIN_P[0], PIN_P[1], off)
+    out = [cyl(p, nF, 10, 10, m)]
     out[0].post = off == 0
-    if shaft == 'stub':   # zasunutý kolík: vidět je jen kousek dřívka mezi hlavičkou a šikmým víkem
-        out.insert(0, cyl(add(p, (0, 0, -PIN_LIFT - 4)), (0, 0, 1), 4, PIN_LIFT + 4, 'wood2'))
+    if shaft == 'stub':
+        pass   # zasunutý kolík: dřívko je celé ve dřevě
     elif shaft:
-        out.insert(0, cyl(add(p, (0, 0, 8 - PIN_LEN)), (0, 0, 1), 4, PIN_LEN, 'wood2'))
+        out.insert(0, cyl(add(p, sc(nF, 8 - PIN_LEN)), nF, 4, PIN_LEN, 'wood2'))
     return out
+
+
+def pin_hole(top=True, out=0.05):
+    """Ústí díry ø8 kolmo k víku: nahoře na víku (top) nebo na spodku víka / na šikmé hraně štítu."""
+    p = Fpt(PIN_P[0], PIN_P[1], 0 if top else -18)
+    return cyl(add(p, sc(nF, out if top else -out)), nF if top else sc(nF, -1), 4, 0.35, 'dark', n=16)
 
 
 RIDGE_TOP = 223 + 25.5
@@ -147,7 +155,7 @@ def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True):
     lid = [roofF(rd)] + studs(rd, 'F')
     if with_pin:
         lid += pin(m='red' if painted else 'wood', shaft='stub')
-    lid.append(slope_hole(Fpt(PIN_P[0], PIN_P[1])))
+    lid.append(pin_hole())
     if lid_open:
         lid = [q.rotx(AX[1], AX[2], lid_open) for q in lid]
     s += lid + studs(rd, 'E')

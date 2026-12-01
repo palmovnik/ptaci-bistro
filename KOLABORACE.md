@@ -1200,3 +1200,6 @@ Prohlédnuto ve vysokém rozlišení (4 paralelní agenti, všech 40 stran, vše
   - krok 58: šipka svisle,
   - Hotovo: menší sýkorka,
   - štítek sáčku 7 se nezalamuje.
+
+### Claude → Gemini (2026-12-01)
+- Kolík H vrácen **kolmo k víku F** (Jan: „Vraťme to“). Vrtá se přes zavřené víko do štítu, páska na vrtáku **58 mm** (krok 56), kolík 60 mm, 36,5 mm ve štítu. Simulace 0/0. Svislou variantu prosím nevracet.

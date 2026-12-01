@@ -6,7 +6,7 @@
   [krok 60] poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku
   [krok 61] zásobník pojme ~3.4 l (~1.4 kg slunečnice); v balení 3 kg = asi 2 plnění
 
-== OK (119)
+== OK (118)
   [krok 1] Přířezy A, E, F, 2× D se vejdou do spárovky 400 × 800 (sloupce 380 / 347 mm, délka 602 mm)
   [krok 4] Sklon střechy na štítu = 45.0° (víko i střecha pak leží v pravém úhlu)
   [krok 5–6] Lišty B, B, C, C = 808 mm z hranolku 1000 mm
@@ -85,12 +85,11 @@
   [krok 19, 51–54] vrut 3×16 pantem do víka F [x=217]: vzduch 1 mm → víko F 15 mm → špička v „víko F“
   [krok 19, 51–54] vrut 3×16 pantem do hrany E [x=217]: vzduch 1 mm → střecha E 15 mm → špička v „střecha E“
   [krok 19, 51–54] víko se otevře bez nárazu do 180°
-  [krok 19, 55–58] vrták ø8 pro kolík svisle: vzduch 1 mm → víko F 25 mm → štít D pravý 26 mm → špička v „štít D pravý“
-  [krok 19, 55–58] kolík ø8 × 60 (5,5 mm v hlavičce): špička 44.5 mm pod víkem, díra plným průměrem 48.5 mm (páska 55 mm) – hlavička dosedne
-  [krok 19, 55–58] kolík H zasahuje 19.0 mm do štítu
-  [krok 19, 55–58] svislá díra ø8 leží v hloubce štítu (y 147–155 mm, štít 45–175 mm)
+  [krok 19, 55–58] vrták ø8 pro kolík kolmo k víku: vzduch 1 mm → víko F 18 mm → vzduch 1 mm → štít D pravý 40 mm → špička v „štít D pravý“
+  [krok 19, 55–58] kolík ø8 × 60: pod hlavičkou 54.5 mm, díra plným průměrem 55.5 mm (páska 58 mm) – hlavička dosedne na víko
+  [krok 19, 55–58] kolík H zasahuje 36.5 mm do štítu
+  [krok 19, 55–58] špička vrtáku ø8 zůstává uvnitř štítu (y 110, z 166 mm)
   [krok 19, 55–58] díra ø8 ve štítu 18 mm: stěna 5 mm na každé straně
-  [krok 19, 55–58] hlavička kolíku sedí okrajem na šikmém víku (mezera 0.0 mm)
   [krok 19, 55–58] hlavička kolíku ø20 nekoliduje s výstupky
   [krok 19, 55–58] kolík H bez provázku – očko na štítu ani provázek nejsou potřeba
   [krok 16–18, 59] očko vodorovně do boku střechy E [vlevo], závit 25 mm: vzduch 1 mm → střecha E 25 mm → špička v „střecha E“
@@ -102,7 +101,7 @@
   [krok 30–31, 60] hlava vrutu E [261,58] je přesně pod výstupkem (zakrytá)
   [krok 30–31, 60] hlava vrutu E [261,95] je přesně pod výstupkem (zakrytá)
   [krok 30–31, 60] 27 výstupků na střeše bez kolize; kotoučků: vyrobeno 30, použito 27 + 1 hlavička
-  [krok 56] vrtání po barvení jen svisle skrz zavřené víko do štítu (ø8 pro kolík) – na viditelné barvě vrták ani páska nejsou
+  [krok 56] vrtání po barvení jen kolmo skrz zavřené víko do štítu (ø8 pro kolík) – na viditelné barvě vrták ani páska nejsou
   [krok 45, 47] vrtání po barvení jen skrz díru v plexi do hran štítů (ø2) – na viditelné barvě vrták ani páska nejsou
   [krok 52] vrtání po barvení jen skrz díru v pantu do hrany E (ø2) – na viditelné barvě vrták ani páska nejsou
   [krok 50] od díry pro vrut E k nejbližšímu nalepenému výstupku je 27 mm volno – šroubovák se vejde

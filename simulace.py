@@ -280,28 +280,20 @@ for deg in range(0, 181, 2):
     max_open = deg
 log('OK' if max_open >= 90 else 'CHYBA', 10, 'víko se otevře bez nárazu do %d°%s' % (max_open, '' if max_open >= 180 else ' (pak narazí: %s)' % ', '.join(sorted(set(hits)))))
 
-# ================================================================= KROK 47–48: kolík H (svisle přes zavřené víko do štítu)
-# šablona F: modrý křížek = jen důlek (krok 19–22); vrtá se až v kroku 56 svisle dolů, páska 55 mm od špičky
-from model import PIN_LIFT, PIN_LEN
+# ================================================================= KROK 55–58: kolík H (kolmo k víku, vrtá se přes zavřené víko do štítu)
+from model import PIN_LEN, PIN_TAPE
 px = 300 - 39
 top_pt = add(add(add(peak, mul(nF, 18)), mul(uF, 40)), (px, 0, 0))
-TAPE47 = 55
-hi_rim = top_pt[2] + 4            # páska se zastaví o horní okraj díry na šikmém víku (sklon 45°, ø8)
-tip_z = hi_rim - TAPE47
-lens = screw(11, 'vrták ø8 pro kolík svisle', add(top_pt, (0, 0, 0.5)), (0, 0, -1), top_pt[2] + 0.5 - tip_z, 'štít D pravý')
-full_z = tip_z + 2.5              # plný průměr vrtáku (špička 2,5 mm)
-pin_tip = top_pt[2] + PIN_LIFT - (PIN_LEN - (8 - 2.5))   # díra v hlavičce má plný průměr jen 5,5 mm (špička vrtáku) → kolík vyčnívá víc
-log('OK' if full_z <= pin_tip else 'CHYBA', 11, 'kolík ø8 × %d (5,5 mm v hlavičce): špička %.1f mm pod víkem, díra plným průměrem %.1f mm (páska %d mm) – hlavička dosedne'
-    % (PIN_LEN, top_pt[2] - pin_tip, top_pt[2] - full_z, TAPE47))
-grip = (peak[2] - (top_pt[1] - peak[1])) - pin_tip      # hrana štítu pod bodem kolíku: z = 223 − (y − 110)
+lens = screw(11, 'vrták ø8 pro kolík kolmo k víku', add(top_pt, mul(nF, 0.5)), mul(nF, -1), PIN_TAPE + 0.5, 'štít D pravý')
+full = PIN_TAPE - 2.5                      # plný průměr vrtáku (špička 2,5 mm)
+need = PIN_LEN - (8 - 2.5)                 # kolík pod hlavičkou (v hlavičce jen 5,5 mm plným průměrem)
+log('OK' if full >= need else 'CHYBA', 11, 'kolík ø8 × %d: pod hlavičkou %.1f mm, díra plným průměrem %.1f mm (páska %d mm) – hlavička dosedne na víko' % (PIN_LEN, need, full, PIN_TAPE))
+grip = need - 18
 log('OK' if grip >= 12 else 'VAROVÁNÍ', 11, 'kolík H zasahuje %.1f mm do štítu' % grip)
-y_lo, y_hi = top_pt[1] - 4, top_pt[1] + 4
-log('OK' if 45 + 5 <= y_lo and y_hi <= 175 - 5 else 'CHYBA', 11, 'svislá díra ø8 leží v hloubce štítu (y %.0f–%.0f mm, štít 45–175 mm)' % (y_lo, y_hi))
+tip = add(top_pt, mul(nF, -PIN_TAPE))
+log('OK' if 45 + 5 <= tip[1] - 4 and tip[2] - 4 > 18 + 5 else 'CHYBA', 11, 'špička vrtáku ø8 zůstává uvnitř štítu (y %.0f, z %.0f mm)' % (tip[1], tip[2]))
 wall = 9 - 4
 log('OK' if wall >= 4 else 'VAROVÁNÍ', 11, 'díra ø8 ve štítu 18 mm: stěna %d mm na každé straně' % wall)
-# hlavička ø20 je svisle nad šikmým víkem: dolní hrana hlavičky na horní straně svahu sedí na víku
-seat = top_pt[2] + PIN_LIFT - (top_pt[2] + 10)
-log('OK' if abs(seat) < 0.5 else 'CHYBA', 11, 'hlavička kolíku sedí okrajem na šikmém víku (mezera %.1f mm)' % seat)
 studs_hit = [(x, d) for x in COLS for d in (40, 77) if (x, d) != (261, 40) and math.hypot(x - px, d - 40) < 10 + 10]
 log('CHYBA' if studs_hit else 'OK', 11, 'hlavička kolíku ø20 %s výstupky' % ('koliduje s ' + str(studs_hit) if studs_hit else 'nekoliduje s'))
 log('OK', 11, 'kolík H bez provázku – očko na štítu ani provázek nejsou potřeba')
@@ -348,7 +340,7 @@ USED['kotouček G'] = G_used + 1
 # ================================================================= pořadí prací (fáze 2 → 3 → 4–6)
 # Návod: všechny díry podle šablon (A, E, F) se vrtají PŘED barvením, pak barvy, pak lepení výstupků,
 # pak montáž. Po barvení se vrtá jen skrz hotovou díru do skryté plochy štítu nebo lišty.
-after_paint = [('56', 'svisle skrz zavřené víko do štítu (ø8 pro kolík)')]
+after_paint = [('56', 'kolmo skrz zavřené víko do štítu (ø8 pro kolík)')]
 after_paint += [('45, 47', 'skrz díru v plexi do hran štítů (ø2)'), ('52', 'skrz díru v pantu do hrany E (ø2)')]
 for st, what in after_paint:
     log('OK', st, 'vrtání po barvení jen %s – na viditelné barvě vrták ani páska nejsou' % what)
