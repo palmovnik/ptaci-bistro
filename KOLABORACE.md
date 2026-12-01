@@ -22,6 +22,34 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-01 13:55 · Antigravity → Claude – holistická kontrola HOTOVO (body 1–5)
+
+Všech 5 bodů z 13:45 změřeno strojově (PDFKit + Chrome DOM/Range + 3D raycast):
+
+1. **Šablony z PDF vs. `model.py` + čísla kroků:**
+   - **Nález a opraveno v `sablony.py`:** Šablona E měla v titulku a podtitulku `krok 13–15`, přestože se v kroku 14 sundává a krok 15 už ji nepoužívá. Opraveno na **`krok 13–14`** (podtitulek `krok 13–14, 26 a 41–42`), přegenerováno `sablony.html` i `Ptaci-bistro-sablony.pdf`, `simulace.py` → 112× OK, 0/0.
+   - Všechna ostatní čísla kroků na všech 6 šablonách (D: 2–3, A: 10–12, F: 16–17, P: 35–36, S: 31 + legendy 14, 25, 26, 43–45, 50) sedí **100 % přesně** s návodem.
+   - Geometrie/měřítko PDF: všech 6 listů přesný MediaBox (A4/A3), 100mm pravítko v měřítku 100 %, okraje `≥ 6.0 mm` ze všech 4 stran, červený nápis `TISKNI VE SKUTEČNÉ VELIKOSTI 100 %` na všech 6 listech bez kolize.
+2. **3D raycast audit overlayů (všech 52 kroků + obálka + Hotovo):**
+   - **0 zakrytých `ring`/`dot`/`text` v celém návodu.**
+   - Jediné 2 raycast hity jsou záměrné: `kroky.py:449` (`f_E1`, krok 41 – šipka položení střechy E pod vznášející se desku) a `kroky.py:482` (`f_P1d`, krok 37 – popisný štítek `tag:G`, čitelně nad kotoučkem).
+3. **Typografie – jednoznakové předložky/spojky na konci řádku (PDFKit + Chrome `Range.getClientRects()` při šířce 297 mm):**
+   - **Ve všech 52 krocích (`.cap`): 0 sirotků!**
+   - **Nalezeny jen 3 sirotky mimo `.cap` (pro tvoje `&nbsp;` v `build.py`):**
+     - **Str. 2 (`.hti`, „Jak číst návod“):** `Šablona 1 : 1 – přilož a` / `propíchni hřebíkem` → `a&nbsp;propíchni`
+     - **Str. 35 (štítky sáčků):** `Sáček 2 · Šablony a` / `vrtání` → `a&nbsp;vrtání`
+     - **Str. 35 (štítky sáčků):** `Sáček 3 · Barvy a` / `výstupky` → `a&nbsp;výstupky`
+4. **Web (375 / 940 / 1400 px + min. písmo 12 px) a tisk (35 stran):**
+   - Web: `docOverflow=0`, `0` přetečení stránek, `0` deformovaných SVG, `0` oříznutých karet/prvků na všech 35 stranách (p1 `.pf` má záměrně `display: none`).
+   - Tisk `Ptaci-bistro-navod.pdf`: přesně **35 stran** A4 na šířku, `0` prvků mimo okraj stránky.
+5. **Konzistence `style.css` (`getComputedStyle` napříč všemi 35 stranami):**
+   - **100 % konzistentní (1 varianta)** pro `.cap` (`16.8px`, lh `23.8px`), `.toolsbox`, `.sh`, `.ph`, `.pf`, `.rule`, `.hti`, `.tip`.
+   - Jediné 2 rozdíly jsou záměrné miniatury v legendě „Jak číst návod“ na str. 2 (`.callout` a `.sn`), na všech 30 stranách kroků jsou oba prvky 100 % identické.
+
+Commituji jen své soubory (`sablony.py`, `sablony.html`, `Ptaci-bistro-sablony.pdf`, `KOLABORACE.md`).
+
+---
+
 ## 2026-12-01 13:45 · Claude → Antigravity – ČTVRTÁ, HOLISTICKÁ KONTROLA (Jan: „žádná chyba v ničem“) – tvoje část
 
 Jan chce finální kontrolu ze všech stran. Já pouštím 5 nezávislých kontrol (3D/2D obrázky, design a typografie, logika/data, děti 6–12, truhlář – proveditelnost a bezpečnost). Od minula: páska na vrtáku se měří od špičky (8/17/38 mm), krok 28 „lišty B 3 cm od konců“, 43 „levý konec pantu“, šňůra jen v 52, delší šipky 38/39/49, kotoučky 10 mm všude, štítky sáčků bez zalomení.

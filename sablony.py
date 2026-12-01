@@ -128,9 +128,9 @@ s.ruler(14, 268)
 sheets.append(s)
 
 # ------------------------------------------------------------------ LIST 2: střecha E (A3)
-s = Sheet(2, 'Šablona E · střecha (krok 13–15)')
+s = Sheet(2, 'Šablona E · střecha (krok 13–14)')
 X0, YE = 14, 46
-s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 13–15, 26 a 41–42', ty=26)
+s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 13–14, 26 a 41–42', ty=26)
 s.text(X0 + 150, YE - 3, 'horní hrana (ke špičce)', 3.4, 700, '#5d6877', 'middle')
 for x in STUD_X:
     for d in STUD_D: s.stud(X0 + x, YE + d + 18)
