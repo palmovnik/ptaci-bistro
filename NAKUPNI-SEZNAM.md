@@ -40,7 +40,7 @@ Orientační cena celého materiálu je cca **1 900 Kč** při nákupu sypaných
 - [ ] **Maskovací páska 48 mm** — *69 Kč*  
   Na přilepení šablon a držení kotoučků při barvení.
 - [ ] **Hřebík 3 × 80 mm (důlčík), 1 ks** — *≈ 2 Kč*  
-  Na důlky skrz šablony 1 : 1 (pevnější než špendlík, důlek je vidět i po 2 vrstvách barvy).
+  Na důlky skrz šablony 1 : 1 (důlek je vidět i po 2 vrstvách barvy).
 - [ ] **Venkovní krycí barva Balakryl UNI mat 0,35 kg (nebo tónovaná v míchacím centru), 3 odstíny** — *≈ 3× 135 Kč*  
   Moderní přírodní paleta:
   - **šalvějová zelená** (RAL 6011) — dno A + lišty B, C

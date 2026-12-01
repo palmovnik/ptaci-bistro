@@ -281,7 +281,7 @@ for deg in range(0, 181, 2):
     max_open = deg
 log('OK' if max_open >= 90 else 'CHYBA', 10, 'víko se otevře bez nárazu do %d°%s' % (max_open, '' if max_open >= 180 else ' (pak narazí: %s)' % ', '.join(sorted(set(hits)))))
 
-# ================================================================= KROK 11: pojistný kolík
+# ================================================================= KROK 47–48: kolík H
 # šablona F: modrý křížek 39 mm od konce, 40 mm od horní hrany; ø8 skrz víko (18) + 19 mm do štítu = 37 mm
 px = 300 - 39
 top_pt = add(add(add(peak, mul(nF, 18)), mul(uF, 40)), (px, 0, 0))
@@ -348,7 +348,7 @@ log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '29–30', 'vrut 3,5×35 v
 hinge_margin = 18 - (16 - 1)
 log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '43', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
 G_need = 13 + 10 + 4 + 1
-log('OK' if G_need <= 30 else 'CHYBA', '7', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
+log('OK' if G_need <= 30 else 'CHYBA', '8, 25–26, 50', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
 
 # ================================================================= KROK 15: zrní
 vol = (252 - 48) * (175 - 45) * (zt - 18) / 1e6
@@ -392,10 +392,10 @@ _sx, _sy = 18.5, 24
 _s = _sheets[SHEET['S']]
 _w = re.search(r'<rect x="18.5" y="24" width="([\d.]+)" height="([\d.]+)"', _s)
 inner = (280 - 20, 200 - 20)
-log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '32',
+log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '31',
     'šablona S %s × %s mm přesně vyplní vnitřek dna mezi lištami (%d × %d)' % (_w.group(1) if _w else '?', _w.group(2) if _w else '?', inner[0], inner[1]))
 marks = {(round(float(a) - _sx + 20, 1), round(float(b) + 2.2 - _sy + 20, 1)) for a, b in re.findall(r'<path d="M([\d.]+) ([\d.]+) l2.2 3.8 h-4.4 z"', _s)}
-cmp('32', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
+cmp('31', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
 
 # ================================================================= spotřeba vs. balení
 for k in INV:
@@ -406,7 +406,7 @@ for k in INV:
     log('OK' if ok else 'CHYBA', 'Σ', '%s: použito %d, v balení %d' % (k, USED[k], INV[k]))
 
 # ================================================================= výpis
-# simulace vznikla podle 15 velkých kroků; návod je teď rozdělený na 55 malých – převod čísel kroků
+# simulace vznikla podle 15 velkých kroků; návod je teď rozdělený na 52 malých – převod čísel kroků
 NOVE = {1: '1', 2: '4', 3: '5–6', 4: '7–8, 27', 6: '10–12, 28–30', 7: '31–34', 8: '35–40', 9: '13–14, 41–42', 10: '16, 43–46', 11: '17, 47–48', 12: '15, 49', 13: '25–26, 50', 15: '51', 'Σ': 'Σ'}
 REPORT[:] = [(l, NOVE.get(st, st), m) for l, st, m in REPORT]
 order = {'CHYBA': 0, 'MEZERA': 1, 'VAROVÁNÍ': 2, 'INFO': 3, 'OK': 4}

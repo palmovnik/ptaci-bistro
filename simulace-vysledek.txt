@@ -102,7 +102,7 @@
   [krok 37, 39, 44] předvrtání ø2 jen tam, kde vrut jde do úzké hrany (plexi → hrana štítu, pant → hrana E) a u oček (krok 15); do plochy desky a do lišt se nepředvrtává
   [krok 29–30] vrut 3,5×35 v liště 20 mm: s hlavou v rovině dna zbývá 3 mm do horní plochy lišty, i při přetažení o 1 mm 2 mm – nevyleze
   [krok 43] vrut 3×16 pantem do víka F 18 mm: zbývá 3 mm – nevyleze na spodní straně
-  [krok 7] kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = 28 z 30, 2 náhradní
+  [krok 8, 25–26, 50] kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = 28 z 30, 2 náhradní
   [krok 2–3] šablona D (štít 130 × 205 mm, boky 140 mm, špička 65 mm): obrys přesně odpovídá modelu
   [krok 10–12, 28–30] šablona A (ø4 lišty i štíty červeně, ø8 odtok modře): 20 značek přesně odpovídá stavbě
   [krok 35–40] šablona P (plexi ø4 červeně): 4 značek přesně odpovídá stavbě
@@ -111,8 +111,8 @@
   [krok 25–26, 50] šablona E (výstupky): 14 značek přesně odpovídá stavbě
   [krok 25–26, 50] šablona F (výstupky): 13 značek přesně odpovídá stavbě
   [krok 16, 43–46] šablona F (panty 75 mm od konců): 2 značek přesně odpovídá stavbě
-  [krok 32] šablona S 260 × 180 mm přesně vyplní vnitřek dna mezi lištami (260 × 180)
-  [krok 32] šablona S (rohy štítů): 8 značek přesně odpovídá stavbě
+  [krok 31] šablona S 260 × 180 mm přesně vyplní vnitřek dna mezi lištami (260 × 180)
+  [krok 31] šablona S (rohy štítů): 8 značek přesně odpovídá stavbě
   [krok Σ] vrut 3,5x35: použito 18, v balení 21
   [krok Σ] vrut 3x16: použito 16, v balení 17
   [krok Σ] pant 25x40: použito 2, v balení 2

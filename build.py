@@ -386,7 +386,7 @@ mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 �
 mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % m for m in mat)
 page('''
 <div class="parts">
-  <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ si v&nbsp;1. fázi vyřežeš s&nbsp;tátou.</p>
+  <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ si vyrobíš s&nbsp;tátou podle návodu.</p>
     <div class="pgrid">%s</div></div>
   <div class="hwcol"><h3>Kování – nerez <span class="ruler-note">vruty jsou ve skutečné velikosti – polož je na obrázek</span></h3>
     <div class="hwgrid">%s</div>
@@ -561,7 +561,7 @@ shop = [
                  ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pilu si půjčí od táty.'),
                  ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
-                 ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (drží se líp než špendlík a důlek je vidět i po 2 vrstvách barvy).'),
+                 ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
                  ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002), cihlová (RAL 8004). Atest EN 71-3 na hračky a styk s potravinami; spotřeba pod 0,1 l na barvu.'),
                  ('Set štětců 25 / 35 / 50 mm', '69 Kč', '')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
