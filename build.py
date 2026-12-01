@@ -385,7 +385,7 @@ wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
-hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (z toho 3 náhradní)', 'lišty, štíty a střecha'),
+hw = [(screw_svg(30, 3.5), '21×', 'Vrut 3,5 × 30 (z toho 3 náhradní)', 'lišty, štíty a střecha'),
       (screw_svg(16, 3, 1.0, 'pan'), '18×', 'Vrut 3 × 16 (z toho 2 náhradní)', 'plexi a panty'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
@@ -402,7 +402,7 @@ page('''
 <div class="parts">
   <div><h2>Díly</h2><p class="lead">Rozměry dílů jsou v&nbsp;milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ uděláš s&nbsp;tátou podle návodu.</p>
     <div class="pgrid">%s</div></div>
-  <div class="hwcol"><h3>Kování – nerez <span class="ruler-note">vruty jsou ve skutečné velikosti – polož je na obrázek</span></h3>
+  <div class="hwcol"><h3>Kování <span class="ruler-note">vruty jsou ve skutečné velikosti – polož je na obrázek</span></h3>
     <div class="hwgrid">%s</div>
     <h3 style="margin-top:1.6cqw">Materiál v krabici</h3>
     <div class="hwgrid">%s</div></div>
@@ -559,13 +559,13 @@ shop = [
     ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 400 × 800 mm', '325 Kč', 'Nařezat na A 300 × 220 · E 300 × 158 · F 300 × 140 · 2× D 130 × 205. Premium má méně suků než Standard.'),
                ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde cca 1 m.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
-               ('Kolíky dřevěné ø8 × 60 mm (balení 10–40 ks)', '45 Kč', 'Potřeba je 1 ks na zajišťovací kolík víka.')]),
+               ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 60 mm na zajišťovací kolík víka (z 1 m je 16 kolíků).')]),
     ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm', '199 Kč', 'Čiré nebo kouřově šedé. Akrylát venku nežloutne. Nařízni nožem podle pravítka na 2× 240 × 110 a zlom (z 1 tabule vyjdou 2 krmítka).')]),
-    ('Kování – nerez A2 (jen 2 druhy vrutů!)', [('Vrut 3,5 × 35, zápustná hlava, nerez A2, 21 ks', '≈ 40 Kč', 'Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
+    ('Kování (jen 2 druhy vrutů – nerez A2)', [('Vrut 3,5 × 30, zápustná hlava, nerez A2, 21 ks (balení 100 ks)', '100 Kč', 'Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
                 ('Vrut 3 × 16, půlkulatá hlava, nerez A2, 18 ks', '≈ 24 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
-                ('Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks', '≈ 78 Kč', 'Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.'),
-                ('Očko se závitem zavřené, závit cca 25 mm (max. 27 mm), nerez, 2 ks', '≈ 24 Kč', 'Díra je předvrtaná 27 mm hluboko – delší závit by se nedotáhl. Krmítko na očkách visí.')]),
-    ('Lepení, barvy a pomůcky', [('Lněný olej čistý (bez sikativ), 0,25 l + starý bavlněný hadřík', '≈ 90 Kč', 'Jednou hadříkem na holá místa (horní plocha dna, vnitřní strana štítů) – nezplesniví a ptákům neškodí.'),
+                ('Kloubový závěs (pant) 25 × 40 mm, pozinkovaný, 2 ks', '2× 13 Kč', 'Užší pant se vejde na 18mm hranu střechy; v nerezu je až 35 × 50.'),
+                ('Očko se závitem zavřené 30, pomosazené, 2 ks (balení 10 ks)', '27 Kč', 'Díra je předvrtaná 27 mm hluboko – delší závit by se nedotáhl. Krmítko na očkách visí.')]),
+    ('Lepení, barvy a pomůcky', [('Lněný olej na ochranu dřeva (1 l stačí na víc sad) + starý bavlněný hadřík', '279 Kč', 'Jednou hadříkem na holá místa (horní plocha dna, vnitřní strana štítů) – nezplesniví a ptákům neškodí.'),
                                  ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),
                  ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pila se půjčí od táty.'),
@@ -573,7 +573,7 @@ shop = [
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
                  ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 (bezpečnost hraček); spotřeba pod 0,1 l na barvu.'),
-                 ('Set štětců 25 / 35 / 50 mm', '69 Kč', '')]),
+                 ('Sada štětců univerzálních, 3 ks', '90 Kč', '')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
                     ('Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)', '≈ 20 Kč', 'Koupíš na metry v hobbymarketu; PES na slunci nekřehne jako PP, venku neshnije.')]),
     ('Nářadí od táty (není v balení)', [
@@ -581,7 +581,7 @@ shop = [
         ('Svinovací metr', '—', ''),
         ('Vrtáky do dřeva ø2, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
         ('Šroubovák PH2, nůžky, kladívko', '—', ''),
-        ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 3,5 × 35 budou dřina.')]),
+        ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 3,5 × 30 budou dřina.')]),
 ]
 shop_html = ''
 for grp, rows in shop:

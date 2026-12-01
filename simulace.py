@@ -124,8 +124,8 @@ def screw(step, name, head, direction, length, want):
 
 
 # ================================================================= KROK 1–5: díly
-INV = {  # sáčky / nákupní seznam (jen 2 druhy nerez vrutů: 3,5×35 a 3×16)
-    'vrut 3,5x35': 21, 'vrut 3x16': 18, 'pant 25x40': 2, 'očko 30': 2,
+INV = {  # sáčky / nákupní seznam (jen 2 druhy nerez vrutů: 3,5×30 a 3×16)
+    'vrut 3,5x30': 21, 'vrut 3x16': 18, 'pant 25x40': 2, 'očko 30': 2,
     'kotouček G': 0, 'kolík 8x60': 10}
 USED = {k: 0 for k in INV}
 
@@ -176,9 +176,9 @@ names = ['lišta B zadní', 'lišta B přední', 'lišta C levá', 'lišta C pra
 for nm, (x0, x1, y0, y1) in zip(names, rims):
     place(6, box(nm, x0, x1, y0, y1, 18, 38))
 for hx, hy in red:
-    screw(6, 'vrut 3,5×35 zespodu v [%d,%d]' % (hx, hy), (hx, hy, 0.0), (0, 0, 1), 35,
+    screw(6, 'vrut 3,5×30 zespodu v [%d,%d]' % (hx, hy), (hx, hy, 0.0), (0, 0, 1), 30,
           next(n for n, (x0, x1, y0, y1) in zip(names, rims) if x0 <= hx <= x1 and y0 <= hy <= y1))
-    USED['vrut 3,5x35'] += 1
+    USED['vrut 3,5x30'] += 1
 
 # ================================================================= KROK 7: štíty
 def gable(name, x0):
@@ -190,8 +190,8 @@ for hx, hy in [(39, 80), (39, 140), (261, 80), (261, 140)]:   # kóty 39 / 80 / 
     tgt = 'štít D levý' if hx < 150 else 'štít D pravý'
     gx = 39 if hx < 150 else 261
     log('OK' if abs(hx - gx) < .01 else 'CHYBA', 7, 'díra x=%d je ve středu tloušťky štítu (%.1f mm od stěny)' % (hx, 9 - abs(hx - gx)))
-    screw(7, 'vrut 3,5×35 zespodu v [%d,%d]' % (hx, hy), (hx, hy, -2.0), (0, 0, 1), 35, tgt)
-    USED['vrut 3,5x35'] += 1
+    screw(7, 'vrut 3,5×30 zespodu v [%d,%d]' % (hx, hy), (hx, hy, -2.0), (0, 0, 1), 30, tgt)
+    USED['vrut 3,5x30'] += 1
 for x, y in blue:
     covered = sorted({b.name for b in WORLD for a in range(0, 360, 30) if b.inside((x + 2 * math.cos(math.radians(a)), y + 2 * math.sin(math.radians(a)), 18.5), 0.01)})
     log('CHYBA' if covered else 'OK', 7, 'odtoková díra [%d,%d] %s' % (x, y, ('zakrytá: ' + ', '.join(covered)) if covered else 'volná'))
@@ -231,12 +231,12 @@ log('OK' if -d_under >= 2 else 'VAROVÁNÍ', 9, 'vůle mezi zadním plexi a stř
 for x in (39, 261):                             # díry E: 39 od konce, 58 a 95 od horní hrany
     for dd in (58, 95):  # šablona E: vruty pod výstupky
         head = add(add(add(E_top, (x, 0, 0)), mul(uE, dd)), mul(nE, 18.5))
-        screw(9, 'vrut 3,5×35 střechou E [x=%d, %d mm od hrany]' % (x, dd), head, mul(nE, -1), 35,
+        screw(9, 'vrut 3,5×30 střechou E [x=%d, %d mm od hrany]' % (x, dd), head, mul(nE, -1), 30,
               'štít D levý' if x < 150 else 'štít D pravý')
         entry = add(add(E_top, (x, 0, 0)), mul(uE, dd))
         margin_y = entry[1] - 45.0
         log('OK' if margin_y >= 8.0 else 'CHYBA', 9, 'okrajová vzdálenost vrutu E [%d,%d] od zadní hrany štítu = %.1f mm (≥ 8 mm)' % (x, dd, margin_y))
-        USED['vrut 3,5x35'] += 1
+        USED['vrut 3,5x30'] += 1
 eave = 30  # přesah na koncích
 log('OK', 9, 'přesah E na koncích = %d mm na obou stranách (300 − 240)/2' % ((300 - 240) // 2))
 e_drip_y = min(v[1] for v in E.verts)
@@ -349,8 +349,8 @@ d_min = min(abs(sx - x) for x in (39, 261) for sx in COLS[1:-1]) - 10
 log('OK' if d_min >= 15 else 'VAROVÁNÍ', '51', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
 log('INFO', '61', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
 log('OK', '46, 48, 53', 'předvrtání ø2 jen tam, kde vrut jde do úzké hrany (plexi → hrana štítu, pant → hrana E) a u oček (krok 18); do plochy desky a do lišt se nepředvrtává')
-lath_margin = 20 - (35 - 18)
-log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '35–36', 'vrut 3,5×35 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
+lath_margin = 20 - (30 - 18)
+log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '35–36', 'vrut 3,5×30 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
 hinge_margin = 18 - (16 - 1)
 log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '52', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
 G_need = 13 + 10 + 4 + 1

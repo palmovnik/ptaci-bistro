@@ -10,28 +10,28 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
   Na lišty dna (2× 240 mm + 2× 160 mm; zbyde cca 1 m).
 - [ ] **Tyč kulatá ø20 × 1000 mm, buk** — *75 Kč*  
   Na 30 kotoučků tl. 10 mm (1 cm) — 27 výstupků + 1 hlavička kolíku + 2 náhradní.
-- [ ] **Kolíky dřevěné ø8 × 60 mm (balení 10–40 ks)** — *45 Kč*  
-  Potřeba je 1 ks na zajišťovací kolík víka.
+- [ ] **Tyč kulatá ø8 × 1000 mm, buk** — *21 Kč*  
+  Uřízni 60 mm na zajišťovací kolík víka (z 1 m je 16 kolíků).
 
 ## 2. Plexi (hobbymarket / plexi e-shop)
 
 - [ ] **Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm (čiré nebo kouřově šedé)** — *199 Kč*  
   Akrylát venku nežloutne. Nařízni nožem podle pravítka na **2× 240 × 110 mm** a zlom přes hranu (z 1 tabule vyjdou 2 krmítka).
 
-## 3. Kování – nerez A2 (jen 2 druhy vrutů!)
+## 3. Kování (jen 2 druhy vrutů – nerez A2)
 
-- [ ] **Vrut 3,5 × 35 mm, zápustná hlava, nerez A2, 21 ks** — *≈ 40 Kč*  
+- [ ] **Vrut 3,5 × 30 mm, zápustná hlava, nerez A2, 21 ks** — *100 Kč / 100 ks*  
   Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní (sáček 4: 11 ks, sáček 5: 5 ks, sáček 6: 5 ks).
 - [ ] **Vrut 3 × 16 mm, půlkulatá hlava, nerez A2, 18 ks** — *≈ 24 Kč*  
   Plexi (8×) + panty (8×) + 2 náhradní (sáček 5: 9 ks, sáček 6: 9 ks).
-- [ ] **Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks** — *≈ 78 Kč*  
-  Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.
-- [ ] **Očko se závitem zavřené, závit cca 25 mm (max. 27 mm), nerez, 2 ks** — *≈ 24 Kč*  
-  Kusově v železářství / na váhu v hobbymarketu.
+- [ ] **Kloubový závěs (pant) 25 × 40 mm, pozinkovaný, 2 ks** — *2× 13 Kč*  
+  Užší pant se vejde na 18mm hranu střechy (v nerezu Hornbach má až 35 × 50).
+- [ ] **Očko se závitem zavřené 30, pomosazené, 2 ks** — *27 Kč / 10 ks*  
+  Balení 10 ks vystačí na 5 krmítek.
 
 ## 4. Lepení, barvy a drobné pomůcky do balení
 
-- [ ] **Lněný olej čistý (bez sikativ), 0,25 l + starý bavlněný hadřík** — *≈ 90 Kč*  
+- [ ] **Lněný olej na ochranu dřeva BALtech 1 l + starý bavlněný hadřík** — *279 Kč* (stačí na víc sad – rozlij do skleniček)  
   Jednou hadříkem na holá místa (horní plocha dna, vnitřní strana štítů) – nezplesniví, ptákům neškodí. Pozor: hadřík od oleje se v koši může sám vznítit – namoč ho ve vodě.
 - [ ] **Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba** — *68 Kč*  
   Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku, bez pistole.
@@ -49,7 +49,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
   - **písková** (RAL 1002, v návodu „žlutá“) — štíty D
   - **cihlová / terakota** (RAL 8004, v návodu „červená“) — střecha E, víko F, výstupky G + kotouček kolíku H  
   *(Atest EN 71-3 (bezpečnost hraček); spotřeba je pod 0,1 l na barvu.)*
-- [ ] **Set štětců 25 / 35 / 50 mm** — *69 Kč*
+- [ ] **Sada štětců univerzálních, 3 ks** — *90 Kč*
 
 ## 5. Ptačí menu
 
@@ -81,7 +81,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
 - **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík a páska ze sáčku 1, odřezky z krabice.)*
 - **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), lněný olej + hadřík, kolík ø8 × 60. *(Páska ze sáčku 1.)*
-- **Sáček 4 · Dno (malý zip):** vrut 3,5 × 35 nerez (11× = 10 + 1 navíc).
-- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 35 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc).
-- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 35 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3.)*
+- **Sáček 4 · Dno (malý zip):** vrut 3,5 × 30 nerez (11× = 10 + 1 navíc).
+- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc).
+- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3.)*
 - **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PES šňůry.
