@@ -180,9 +180,13 @@ def icon(name, w=5):
                  '<path d="M18.5 4 L20.8 9 V35 H16.2 V9 Z" fill="#D5D9DF"/><path d="M16.5 12 L20.5 16 M16.5 17 L20.5 21 M16.5 22 L20.5 26" stroke="#5d6877" stroke-width="1.1"/>'
                  '<path d="M30 4 L33.2 9.5 V35 H26.8 V9.5 Z" fill="#D5D9DF"/><path d="M27.2 12 L32.8 16.5 M27.2 17.5 L32.8 22 M27.2 23 L32.8 27.5" stroke="#5d6877" stroke-width="1.2"/>'
                  '</g>') % I,
+        'bits28': ('<g stroke="%s" stroke-width="1.3" stroke-linejoin="round">'
+                   '<path d="M13 5 L14.8 9.5 V35 H11.2 V9.5 Z" fill="#D5D9DF"/><rect x="11.2" y="27" width="3.6" height="5" fill="#1E8A3A" stroke="none"/><path d="M11.4 13 L14.6 16 M11.4 18 L14.6 21 M11.4 23 L14.6 26" stroke="#5d6877" stroke-width="1.1"/>'
+                   '<path d="M27 4 L30.2 9.5 V35 H23.8 V9.5 Z" fill="#D5D9DF"/><rect x="23.8" y="27" width="6.4" height="5" fill="#0B5CAD" stroke="none"/><path d="M24.2 12 L29.8 16.5 M24.2 17.5 L29.8 22 M24.2 23 L29.8 27.5" stroke="#5d6877" stroke-width="1.2"/>'
+                   '</g>') % I,
         'bits4': ('<g stroke="%s" stroke-width="1.4" stroke-linejoin="round">'
-                  '<path d="M20 4 L23.5 9.5 V35 H16.5 V9.5 Z" fill="#9ea6b2"/>'
-                  '<path d="M17 12 L23 16.5 M17 17.5 L23 22 M17 23 L23 27.5" stroke="#3b4250" stroke-width="1.3"/>'
+                  '<path d="M20 4 L23.5 9.5 V35 H16.5 V9.5 Z" fill="#9ea6b2"/><rect x="16.5" y="26" width="7" height="6" fill="#C8102E" stroke="none"/>'
+                  '<path d="M17 12 L23 16.5 M17 17.5 L23 22 M17 23 L23 26.5" stroke="#3b4250" stroke-width="1.3"/>'
                   '</g>') % I,
         'clock': '<circle cx="20" cy="20" r="14" fill="#fff" stroke="%s" stroke-width="2.4"/><path d="M20 11 V20 L26 24" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (I, I),
         'dad': '<circle cx="20" cy="12" r="6.5" fill="#F7D117" stroke="%s" stroke-width="2"/><path d="M8 36 a12 12 0 0 1 24 0 Z" fill="#0A6CC4" stroke="%s" stroke-width="2"/><path d="M16.5 14.5 q3.5 2.4 7 0" fill="none" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
@@ -315,18 +319,18 @@ page('''
 
 # ================================================================== PAGE 2 — NEŽ ZAČNETE
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
-TOOLS_INCLUDED = {'nail', 'pencil', 'tape', 'mitre', 'brush', 'mask'}
-tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'),
-         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits', 'Vrtáky do dřeva ø2, ø8'), ('bits4', 'Vrták do kovu ø4'), ('driver', 'Šroubovák PH2'), ('scissors', 'Nůžky')]
+TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge'}
+tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'),
+         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('bits4', 'Vrták ø4 (do kovu – na dřevo i plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
 TOOLS_H = 'Nářadí'
 rules = [('dad', 'Pila a vrtačka', 'jen s tátou'), ('twice', 'Měř dvakrát', 'řež jednou'),
-         ('predrill', 'Nejdřív předvrtej', 'pak šroubuj – dřevo nepraskne'), ('nail', 'Šablona místo metru', 'přilož, propíchni, vrtej')]
+         ('predrill', 'Do úzké hrany předvrtej', 'jinak dřevo praskne – návod řekne kde'), ('nail', 'Kde je šablona, neměř', 'přilož, propíchni, vrtej')]
 rules_html = ''.join('<div class="rule">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 4.6), a, b) for i, a, b in rules)
-bags = [(1, 'Řezání', '2,5 h'), (2, 'Šablony a vrtání', '45 min'), (3, 'Barvy a výstupky', '1,5 h + 2 dny'), (4, 'Dno', '20 min'), (5, 'Zásobník', '1–1,5 h'), (6, 'Střecha', '1,5–2 h'), (7, 'Ptačí menu', '15 min')]
+bags = [(1, 'Řezání', '2,5 h'), (2, 'Šablony a vrtání', '1 h'), (3, 'Barvy a výstupky', '2 dny + 2 dny schnutí'), (4, 'Dno', '20 min'), (5, 'Zásobník', '1–1,5 h'), (6, 'Střecha', '1,5–2 h'), (7, 'Ptačí menu', '15 min')]
 _arr = '<svg class="ico" viewBox="0 0 40 40" style="width:3.4cqw"><line x1="20" y1="4" x2="20" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M11 25 L29 25 L20 37 Z" fill="#0B5CAD"/></svg>'
 HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>' % x for x in [
     ('<div class="sn" style="font-size:4cqw">7</div>', 'Číslo kroku'),
@@ -334,12 +338,14 @@ HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>
     ('<span class="ltrb">D</span>', 'Písmeno dílu'),
     ('<svg class="ico" viewBox="0 0 60 30" style="width:5cqw"><rect x="4" y="6" width="52" height="18" rx="2" fill="#2F86E8" fill-opacity=".55" stroke="#0B5CAD" stroke-width="2.4" stroke-dasharray="5 3"/></svg>', 'Modré místo – sem díl přijde'),
     ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6), 'S tátou: pila, vrtačka nebo podržet'),
-    (tplchip(['A']), 'Šablona 1 : 1 – přilož a propíchni hřebíkem')])
+    (tplchip(['A']), 'Šablona 1 : 1 – přilož a propíchni hřebíkem'),
+    ('<span class="rep" style="position:static;font-size:2cqw">2×</span>', 'Celý krok udělej 2×'),
+    ('<svg class="ico" viewBox="0 0 60 40" style="width:5cqw"><line x1="12" y1="4" x2="12" y2="26" stroke="#C8102E" stroke-width="4.4" stroke-linecap="round"/><path d="M3 25 L21 25 L12 37 Z" fill="#C8102E"/><line x1="46" y1="4" x2="46" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M37 25 L55 25 L46 37 Z" fill="#0B5CAD"/></svg>', 'Červená šipka = vrtej, modrá = polož nebo šroubuj')])
 bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(n, 4.4), t, tm) for n, t, tm in bags)
 page('''
 <div class="intro">
   <div class="intro-top">
-    <div><h2>Než začnete</h2><p class="lead">Krmítko postavíte asi za 8 hodin práce – nejlépe přes dva víkendy, barva potřebuje čas. Všechen materiál je v&nbsp;balení – každá fáze má svůj sáček.</p></div>
+    <div><h2>Než začnete</h2><p class="lead">Krmítko postavíte asi za 9 hodin práce. Počítejte se třemi víkendovými dny: barvení jde po vrstvách a&nbsp;barva musí schnout. Všechno je v&nbsp;krabici – každá fáze má svůj sáček.</p></div>
   </div>
   <div class="intro-grid">
     <div class="blk"><h3>%s</h3>%s</div>
@@ -350,20 +356,20 @@ page('''
 </div>''' % (TOOLS_H, tools_html, rules_html, bags_html, HOWTO))
 
 # ================================================================== PAGE 3 — DÍLY
-wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20', True),
-        ('C', T_C(8, 4), 2, 'Krátká lišta', '160 × 20 × 20', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205', True),
-        ('E', T_E(12, 7), 1, 'Pevná střecha', '300 × 158', False), ('F', T_F(12, 7), 1, 'Víko', '300 × 140', False),
-        ('G', T_G(4, 4), 30, 'Výstupek', 'ø 20 × 10', True), ('H', T_H(4, 7), 1, 'Pojistný kolík', 'kolík ø 8 × 40 + hlavička ø 20 × 10', True),
-        ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110', False)]
-wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s mm</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
-hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35', 'lišty, štíty a střecha'),
-      (screw_svg(16, 3, 1.0, 'pan'), '17×', 'Vrut 3 × 16, půlkulatá hlava', 'plexi a panty'),
+wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
+        ('C', T_C(8, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
+        ('E', T_E(12, 7), 1, 'Střecha', '300 × 158 mm', False), ('F', T_F(12, 7), 1, 'Víko', '300 × 140 mm', False),
+        ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø 20 × 10 mm', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø 8 × 40 mm + kotouček', True),
+        ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
+wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
+hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (+3 náhradní)', 'lišty, štíty a střecha'),
+      (screw_svg(16, 3, 1.0, 'pan'), '17×', 'Vrut 3 × 16 (+1 náhradní)', 'plexi a panty'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % h for h in hw)
 page('''
 <div class="parts">
-  <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ si v&nbsp;1. fázi sám vyřežeš z&nbsp;připraveného dřeva.</p>
+  <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ si v&nbsp;1. fázi vyřežeš s&nbsp;tátou.</p>
     <div class="pgrid">%s</div></div>
   <div class="hwcol"><h3>Kování – nerez <span class="ruler-note">vruty jsou ve skutečné velikosti – polož je na obrázek</span></h3>
     <div class="hwgrid">%s</div>
@@ -373,7 +379,7 @@ page('''
 _real_page = page
 page = lambda *a, **k: None   # staré skládání stránek 4–13 se jen počítá (obrázky), stránky skládá sekce NOVÉ KROKY
 # ================================================================== PAGE 4 — STEP 1 cutting plan
-d = D2(-30, -30, 1000, 415, 76)
+d = D2(-30, -30, 1020, 415, 76)
 k = d.k
 blanks = [('A', 0, 0, 300, 220), ('E', 330, 0, 300, 158), ('F', 330, 210, 300, 140), ('D', 660, 0, 130, 205), ('D', 820, 0, 130, 205)]
 for L, x, y, w, h in blanks:
@@ -381,7 +387,7 @@ for L, x, y, w, h in blanks:
     d.circle(x + w / 2, y + h / 2, 1.8 * k, INKC, '#fff', 0.2)
     d.text(x + w / 2, y + h / 2 + 1, L, 2.2, '#fff', 800, halo=False)
     d.dim(x, y + h, x + w, y + h, str(w), off=16)
-    d.dim(x + w, y, x + w, y + h, str(h), off=-16, tside=1)
+    d.dim(x + w, y, x + w, y + h, str(h), off=-22, tside=1)
 fig1 = d.svg()
 chk = ''.join('<li><i></i><b>%s</b> %s</li>' % (a, b) for a, b in
               [('A', '300 × 220'), ('E', '300 × 158'), ('F', '300 × 140'), ('D', '130 × 205'), ('D', '130 × 205')])
@@ -669,7 +675,7 @@ apex = (150, 110, RIDGE_TOP + 150)
 ov = rope + [{'t': 'path', 'pts': [eyeL, apex], 'col': '#8B5A2B', 'w': 0.28},
              {'t': 'path', 'pts': [eyeR, apex], 'col': '#8B5A2B', 'w': 0.28},
              {'t': 'path', 'pts': [apex, (150, 110, RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28}]
-branch_l, branch_r = (-180, 110, RIDGE_TOP + 205), (480, 110, RIDGE_TOP + 225)
+branch_l, branch_r = (-120, 110, RIDGE_TOP + 205), (420, 110, RIDGE_TOP + 222)
 ov.insert(0, {'t': 'path', 'pts': [branch_l, (150, 110, RIDGE_TOP + 212), branch_r], 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=46, max_h=48, pad=6)
 tips = [('seeds', 'Jen semínka', 'Žádný chleba, nic soleného ani kořeněného.'),
@@ -711,14 +717,15 @@ page('''
 </div>''' % (mini, blist))
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(1, 'Řezání', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 × 2000', 'Kulatina ø20 × 1000', '2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Svinovací metr', 'Pokosnice', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)', '3 odřezky desky (zbytky po řezání)']),
-          (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík, páska a odřezky (ze sáčku 1)']),
-          (3, 'Barvy a výstupky', ['Barva šalvějová, písková, cihlová', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska a odřezky (ze sáčku 1)']),
+labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 (1 m stačí)', 'Kulatina ø20 (50 cm stačí)', 'Pokosnice', '3 odřezky desky']),
+          (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
+          (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku 1), odřezky (z krabice)']),
+          (3, 'Barvy a výstupky', ['Barva šalvějová, písková, cihlová', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku 1), odřezky (z krabice)']),
           (4, 'Dno', ['Vrut 3,5 × 35, nerez (11×)']),
-          (5, 'Zásobník', ['Vrut 3,5 × 35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3 × 16, nerez (9×)', 'Šablona P (A4)', 'Šablona S (A4)']),
-          (6, 'Střecha', ['Vrut 3,5 × 35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3 × 16 (8×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 3)']),
+          (5, 'Zásobník', ['Vrut 3,5 × 35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3 × 16, nerez (8×)', 'Šablona P (A4)', 'Šablona S (A4)']),
+          (6, 'Střecha', ['Vrut 3,5 × 35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3 × 16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 3)']),
           (7, 'Ptačí menu', ['Černá slunečnice 3 kg', 'Šňůra PP 3 mm (2 m)'])]
-lab_html = ''.join('<div class="label">%s<div><b>Sáček %d · %s</b><ul>%s</ul></div></div>' % (bag(n, 5.4), n, t, ''.join('<li>%s</li>' % i for i in items)) for n, t, items in labels)
+lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček %d · %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % i for i in items)) for n, t, items in labels)
 page('''
 <div class="labels-pg">
   <div class="lab-h"><h2>Štítky na sáčky</h2><p class="lead">Pro dárce. Vystřihni a nalep na sáčky.</p></div>
@@ -739,7 +746,6 @@ shop = [
     ('Lepení, barvy a pomůcky', [('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),
                  ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pilu si půjčí od táty.'),
-                 ('Svinovací metr 3–5 m', '52 Kč', 'Obyčejný, ale jeho vlastní.'),
                  ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (drží se líp než špendlík a důlek je vidět i po 2 vrstvách barvy).'),
@@ -749,9 +755,10 @@ shop = [
                     ('Šňůra PP 3 mm, 2 m (v metráži)', '≈ 15 Kč', 'Koupíš na metry v hobbymarketu nebo galanterii; syntetická venku neshnije.')]),
     ('Nářadí od táty (není v balení)', [
         ('Ruční pila do pokosnice', '—', ''),
+        ('Svinovací metr', '—', ''),
         ('Vrtáky do dřeva ø2, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
         ('Šroubovák PH2, nůžky', '—', ''),
-        ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 4,5 × 40 budou dřina.')]),
+        ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 3,5 × 35 budou dřina.')]),
 ]
 shop_html = ''
 for grp, rows in shop:

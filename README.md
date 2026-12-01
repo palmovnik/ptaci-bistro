@@ -33,7 +33,7 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 | --- | --- |
 | `model.py` | Jediný zdroj pravdy pro všechny rozměry, díry, vruty, panty a výstupky |
 | `render3d.py` | 3D SVG renderer s řazením ploch a viditelným řešením průniků |
-| `kroky.py` | Definice všech 56 stavebních kroků, 3D i 2D obrázků a piktogramů |
+| `kroky.py` | Definice všech 52 stavebních kroků, 3D i 2D obrázků a piktogramů |
 | `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) |
 | `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html`) |
 | `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon |

@@ -28,12 +28,16 @@ class Sheet:
         self.text(x + w / 2, cy + 4, name, 13, 800, '#e7dccb', 'middle')
         if sub: self.text(x + w / 2, cy + 12, sub, 3.6, 600, '#b9ab95', 'middle')
 
-    def hole(self, x, y, d, col, label=True, left=False):
+    def hole(self, x, y, d, col, label=True, left=False, dx=None, dy=None, bg=False):
         c = COL[col]
-        self.add('<g><circle cx="%g" cy="%g" r="%g" fill="none" stroke="%s" stroke-width="0.5"/>'
+        fill = '#FFF8EC' if bg else 'none'
+        self.add('<g><circle cx="%g" cy="%g" r="%g" fill="%s" stroke="%s" stroke-width="0.5"/>'
                  '<path d="M%g %g h%g M%g %g v%g" stroke="%s" stroke-width="0.35"/></g>'
-                 % (x, y, d / 2 + 1.5, c, x - 5, y, 10, x, y - 5, 10, c))
-        if label: self.text(x - 4.5 if left else x + 4.5, y - 3, 'ø%d' % d, 3.2, 800, c, 'end' if left else 'start')
+                 % (x, y, d / 2 + 1.5, fill, c, x - 5, y, 10, x, y - 5, 10, c))
+        if label:
+            ox = (-(d / 2 + 3.2) if left else (d / 2 + 3.2)) if dx is None else dx
+            oy = -(d / 2 + 1.8) if dy is None else dy
+            self.text(x + ox, y + oy, 'ø%d' % d, 3.2, 800, c, 'end' if ox < 0 else 'start')
 
     def mark(self, x, y):
         """značka tužkou (roh obrysu)"""
@@ -43,11 +47,12 @@ class Sheet:
         self.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#E07B00" stroke-width="0.5" stroke-dasharray="1.6 1.2"/>'
                  '<circle cx="%g" cy="%g" r="0.9" fill="#E07B00"/>' % (x, y, x, y))
 
-    def ruler(self, x, y):
+    def ruler(self, x, y, compact=False):
         self.add('<rect x="%g" y="%g" width="100" height="6" fill="#fff" stroke="%s" stroke-width="0.4"/>' % (x, y, INK))
         for i in range(0, 101, 10):
             self.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="0.3"/>' % (x + i, y, x + i, y + (6 if i % 50 == 0 else 3.5), INK))
-        self.text(x, y + 11, 'Kontrola tisku: tento pruh musí měřit přesně 100 mm.', 3.2, 600)
+        lbl = 'Kontrola tisku: 100 mm' if compact else 'Kontrola tisku: tento pruh musí měřit přesně 100 mm.'
+        self.text(x, y + (10 if compact else 11), lbl, 3.1 if compact else 3.2, 600)
 
     def svg(self):
         hx, hy = getattr(self, 'hpos', (0, 0))
@@ -74,11 +79,21 @@ def legend(sh, x, y, items):
         elif kind == 'eyemark':
             sh.add('<circle cx="%g" cy="%g" r="3.2" fill="#fff" stroke="#5d6877" stroke-width="0.8"/><circle cx="%g" cy="%g" r="1.1" fill="#5d6877"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
         elif kind == 'mark':
-            sh.mark(x + 5, yy - 1.5)
+            # trojúhelníková značka + malý hřebík (polygon, aby simulace nepočítala legendu jako roh štítu)
+            sh.add('<polygon points="%g,%g %g,%g %g,%g" fill="%s"/>' % (x + 2.5, yy - 3.6, x + 4.7, yy + 0.2, x + 0.3, yy + 0.2, INK))
+            sh.add('<g stroke="%s" stroke-width="0.6" stroke-linecap="round"><line x1="%g" y1="%g" x2="%g" y2="%g"/><line x1="%g" y1="%g" x2="%g" y2="%g"/></g>'
+                   % (INK, x + 7.2, yy - 4.4, x + 10.0, yy - 4.4, x + 8.6, yy - 4.4, x + 8.6, yy + 0.6))
+        elif kind == 'nail':
+            sh.add('<g stroke="%s" stroke-width="0.65" stroke-linecap="round"><line x1="%g" y1="%g" x2="%g" y2="%g"/><line x1="%g" y1="%g" x2="%g" y2="%g"/></g>'
+                   % (INK, x + 3.2, yy - 4.4, x + 6.8, yy - 4.4, x + 5.0, yy - 4.4, x + 5.0, yy + 1.0))
+        elif kind == 'lath':
+            sh.add('<rect x="%g" y="%g" width="9" height="4" fill="none" stroke="#9aa3ad" stroke-width="0.55" stroke-dasharray="1.8 1.2"/>' % (x + 0.5, yy - 3.5))
         elif kind == 'hinge':
             sh.add('<rect x="%g" y="%g" width="9" height="4" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (x + 0.5, yy - 3.5))
         elif kind == 'corner':
             sh.add('<path d="M%g %g h6 M%g %g v6" stroke="%s" stroke-width="1.6"/>' % (x + 2, yy - 4.5, x + 2, yy - 4.5, INK))
+        elif kind == 'cut':
+            sh.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="1.4"/>' % (x + 0.5, yy - 1.5, x + 9.5, yy - 1.5, INK))
         lines = txt.split('|')
         for i, l in enumerate(lines):
             sh.text(x + 13, yy + i * 4.6, l, 3.5, 500)
@@ -98,7 +113,7 @@ for x0, x1, y0, y1 in [(30, 270, 0, 20), (30, 270, 200, 220), (0, 20, 30, 190), 
 for x in (60, 150, 240):
     for y in (10, 210): s.hole(X0 + x, Y0 + y, 4, 'red')
 for x in (10, 290):
-    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red')
+    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red', left=x > 150)
 for x, y in DRAIN: s.hole(X0 + x, Y0 + y, 8, 'blue')
 for x in (39, 261):
     for y in (80, 140): s.hole(X0 + x, Y0 + y, 4, 'red')
@@ -106,7 +121,8 @@ legend(s, 326, 44, [
     ('corner', 'Rohy šablony přilož|přesně na rohy dna. Přilep páskou.'),
     ('red', 'Červený křížek:|vrták ø4.'),
     ('blue', 'Modrý křížek:|vrták ø8.'),
-    ('note', 'Všechno propíchni hřebíkem|skrz papír do dřeva.'),
+    ('lath', 'Čárkovaný pruh:|poloha lišt B a C.'),
+    ('nail', 'Do všech křížků hřebíkem|udělej důlek skrz papír.'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -114,16 +130,16 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 2: střecha E (A3)
 s = Sheet(2, 'Šablona E · střecha (krok 13–15)')
 X0, YE = 14, 46
-s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 13–15, 26 a 40–41', ty=26)
+s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 13–15, 26 a 41–42', ty=26)
 s.text(X0 + 150, YE - 3, 'horní hrana (ke špičce)', 3.4, 700, '#5d6877', 'middle')
-for x in (39, 261):
-    for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', label=False)
 for x in STUD_X:
     for d in STUD_D: s.stud(X0 + x, YE + d + 18)
+for x in (39, 261):
+    for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', label=False, bg=True)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('red', 'Červený křížek: vrták ø4|(krok 14).'),
-    ('stud', 'Výstupky (krok 26):|propíchni střed, kotouček|polož na tečku. Na křížky|až na konci (krok 50).'),
+    ('stud', 'Kotoučky G (krok 26):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.|Na křížky až na konci (krok 50).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -131,24 +147,24 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 3: víko F (A3)
 s = Sheet(2, 'Šablona F · víko (krok 16–17)')
 X0, YF = 14, 52
-s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 25 a 42–45', ty=16)
+s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 25 a 43–45', ty=16)
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
     s.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="#C8102E" stroke-width="1.2"/><circle cx="%g" cy="%g" r="1.8" fill="#C8102E"/><path d="M%g %g h7 M%g %g v7" stroke="#C8102E" stroke-width="0.45"/>'
-          % (X0 + hx, YF, X0 + hx, YF + HINGE_LEAF, X0 + hx, YF + 6, X0 + hx - 3.5, YF + 6, X0 + hx, YF + 2.5))
+          % (X0 + hx, YF + 0.8, X0 + hx, YF + HINGE_LEAF - 0.8, X0 + hx, YF + 6.2, X0 + hx - 3.5, YF + 6.2, X0 + hx, YF + 2.7))
     s.text(X0 + hx + HINGE_L / 2, YF + 8.5, 'pant', 3.4, 700, '#5d6877', 'middle')
 # víko F je kreslené tak, jak ho vidíš zepředu: kolík (x=261 v modelu) je vlevo
 for x in STUD_X:
     for d in STUD_D:
         if (x, d) != PIN_P: s.stud(X0 + 300 - x, YF + d)
-s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue')
 s.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#0B5CAD" stroke-width="0.5" stroke-dasharray="1.6 1.2"/>' % (X0 + 300 - PIN_P[0], YF + PIN_P[1]))
+s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('blue', 'Modrý křížek: vrták ø8 (kolík,|krok 17) – s odřezkem pod víkem.'),
-    ('stud', 'Výstupky (krok 25):|propíchni střed, kotouček|polož na tečku.'),
-    ('hinge', 'Pant (krok 42–45): u obou pantů|propíchni levou červenou značku|na horní hraně.'),
+    ('blue', 'Modrý křížek: vrták ø8 (kolík H,|krok 17) – s kouskem dřeva pod víkem.'),
+    ('stud', 'Kotoučky G (krok 25):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.'),
+    ('hinge', 'Pant (krok 43–45): u obou pantů|hřebíkem udělej důlek do levé|červené značky u horní hrany.'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -157,11 +173,11 @@ sheets.append(s)
 s = Sheet(1, 'Šablona D · štít (krok 2–3)', 210, 297, 'A4')
 X0, Y0 = 40, 44
 s.add('<path d="M%g %g h130 v65 l-65 -65 l-65 65 z" fill="#F6C9C4"/>' % (X0, Y0))
-s.add('<path d="M%g %g L%g %g L%g %g L%g %g L%g %g Z" fill="#FFF8EC" stroke="%s" stroke-width="0.8"/>' % (X0, Y0 + 205, X0 + 130, Y0 + 205, X0 + 130, Y0 + 65, X0 + 65, Y0, X0, Y0 + 65, INK))
 s.add('<rect x="%g" y="%g" width="130" height="205" fill="none" stroke="#9aa3ad" stroke-width="0.4" stroke-dasharray="2 1.5"/>' % (X0, Y0))
-s.text(X0 + 65, Y0 + 130, 'D', 13, 800, '#e7dccb', 'middle')
-s.text(X0 + 65, Y0 + 142, 'vystřihni po tlusté čáře', 3.4, 600, '#8a7a62', 'middle')
-s.text(X0 + 65, Y0 + 148, 'přilož na desku D a obkresli · použij 2×', 3.4, 600, '#8a7a62', 'middle')
+s.add('<path d="M%g %g L%g %g L%g %g L%g %g L%g %g Z" fill="#FFF8EC" stroke="%s" stroke-width="1.4"/>' % (X0, Y0 + 205, X0 + 130, Y0 + 205, X0 + 130, Y0 + 65, X0 + 65, Y0, X0, Y0 + 65, INK))
+s.text(X0 + 65, Y0 + 130, 'D', 14, 800, '#b9ab95', 'middle')
+s.text(X0 + 65, Y0 + 142, 'vystřihni po tlusté čáře', 3.6, 700, '#6e604b', 'middle')
+s.text(X0 + 65, Y0 + 148, 'přilož na desku D a obkresli · použij 2×', 3.4, 600, '#6e604b', 'middle')
 s.text(X0 + 18, Y0 + 20, 'odpad', 3.4, 700, '#C8102E', 'middle')
 s.text(X0 + 112, Y0 + 20, 'odpad', 3.4, 700, '#C8102E', 'middle')
 s.ruler(40, 262)
@@ -173,26 +189,30 @@ PX, PY = 28, 43
 s.part(PX, PY, 240, 110, 'P', 'plexi · použij 2×')
 for x in (9, 231):
     for y in (15, 95): s.hole(PX + x, PY + y, 4, 'green', left=x > 120)
-legend(s, 28, 168, [
-    ('green', 'Zelený křížek: vrták ø4. Šablonu přilep na plexi (fólii nech), středy|ťukni hřebíkem a vrtej rovnou přes šablonu. Pak totéž na druhém plexi.'),
+legend(s, 28, 166, [
+    ('corner', 'Rohy šablony přilož na rohy plexi (fólii nech) a přilep páskou.'),
+    ('green', 'Zelený křížek: vrták ø4 – vrtej přímo skrz šablonu, pomalu. Pak totéž na druhém plexi.'),
 ])
-s.ruler(170, 182)
+s.ruler(170, 188, compact=True)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
 s = Sheet(5, 'Šablona S · poloha štítů D (krok 31)', 297, 210, 'A4')
 s.hpos = (0, -5)
 SX, SY = 18.5, 27
-s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="0.9"/>' % (SX, SY, INK))
+s.ruler(178.5, 7, compact=True)
+s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
 for gx in (10, 232):
     s.add('<rect x="%g" y="%g" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="0.5" stroke-dasharray="2 1.5"/>' % (SX + gx, SY + 25))
     for cx, cy in ((gx, 25), (gx + 18, 25), (gx, 155), (gx + 18, 155)):
         s.mark(SX + cx, SY + cy)
-    s.text(SX + gx + 9, SY + 90, 'štít D', 3.4, 700, '#5d6877', 'middle', -90)
-s.text(SX + 130, SY + 72, 'S', 13, 800, '#e7dccb', 'middle')
-s.text(SX + 130, SY + 86, 'vystřihni po tlusté čáře · vlož do dna mezi lišty', 3.6, 600, '#8a7a62', 'middle')
-s.text(SX + 130, SY + 93, 'hřebíkem označ rohy obou štítů (krok 31)', 3.6, 600, '#8a7a62', 'middle')
-s.ruler(SX + 80, SY + 150)
+    s.text(SX + gx + 9, SY + 90, 'štít D', 6.2, 700, '#5d6877', 'middle', -90)
+s.text(SX + 130, SY + 56, 'S', 14, 800, '#b9ab95', 'middle')
+s.text(SX + 130, SY + 68, 'poloha štítů D na dně · krok 31', 3.6, 600, '#6e604b', 'middle')
+legend(s, SX + 58, SY + 86, [
+    ('cut', 'Vystřihni po tlusté čáře a vlož|dovnitř dna přesně mezi lišty.'),
+    ('mark', 'V každé černé šipce ▲ (8×) udělej|hřebíkem důlek — to jsou rohy štítů D.'),
+])
 sheets.append(s)
 sheets.sort(key=lambda q: q.n)
 

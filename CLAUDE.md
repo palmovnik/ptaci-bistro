@@ -12,8 +12,8 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 | --- | --- |
 | `model.py` | **Jediný zdroj pravdy (Single Source of Truth)** pro všechny rozměry, díry, vruty, panty, očka a střešní výstupky (`A–H`, `P`, `STUD_X`, `STUD_D`, `E_SCREW_D`, `PIN_P`, `EYE_D`). |
 | `render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
-| `kroky.py` | Definice všech 56 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
-| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam) a `ptaci-bistro-tisk.html` (tisk, 36 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
+| `kroky.py` | Definice všech 52 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
+| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam) a `ptaci-bistro-tisk.html` (tisk, 35 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
 | `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html`): **D, P, S** na A4 a **A, E, F** na A3. |
 | `simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
 | `style.css` | Kompletní vzhled i tiskové styly (`@page` A4 na šířku). |
@@ -29,12 +29,12 @@ Každou změnu v kódu **vždy** dotáhni až k přegenerovaným výstupům a ov
 ```bash
 python3 sablony.py && python3 build.py && python3 simulace.py | tee simulace-vysledek.txt
 ```
-- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 100× `OK`).
+- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 112× `OK`).
 - Pokud měníš jakýkoliv rozměr, díru, vrut, výstupek nebo šablonu, přidej/uprav odpovídající kontrolu i v `simulace.py`.
 
 ### 2. Export do PDF (bez záhlaví a zápatí)
 ```bash
-# Návod (36 stran, A4 na šířku)
+# Návod (35 stran, A4 na šířku)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="Ptaci-bistro-navod.pdf" \
@@ -67,7 +67,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
   }'
   ```
 - Na Linuxu: `pdftoppm -png -r 150 -f 2 -l 2 Ptaci-bistro-navod.pdf /tmp/p`
-- Kontroluj: přetékání textu, srážky popisků a šipek, zarovnání seznamů, správné překryvy v 3D renderu a počet stran (návod 36 stran, šablony 6 stran).
+- Kontroluj: přetékání textu, srážky popisků a šipek, zarovnání seznamů, správné překryvy v 3D renderu a počet stran (návod 35 stran, šablony 6 stran).
 
 ---
 
