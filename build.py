@@ -295,7 +295,16 @@ T_P = lambda w=6, h=4: thumb([box(0, 240, 0, 3, 0, 116, 'plexi')], w, h, az=20)
 
 # ================================================================== PAGE 1 — COVER
 cover_overlays = []
-cover = render(full(painted=True, with_seeds=True), az=35, el=27, max_w=50, max_h=52, pad=8)
+
+def _eyes_final():
+    sol, ov = [], []
+    for xs, sg in ((300, 1), (0, -1)):
+        p = add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0))
+        sol.append(cyl(p, (sg, 0, 0), 1.4, 5, 'metal', n=10))
+        ov.append({'t': 'ring', 'pts': [add(p, (sg * 10, 0, 0))], 'r': 0.85})
+    return sol, ov
+_EYS, _EYO = _eyes_final()
+cover = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO)
 parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 1 + 2 + (21 + 17 + 2 + 2)
 page('''
 <div class="cover">
@@ -696,7 +705,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kroky.py'), 
 birds = ['Sýkora koňadra', 'Sýkora modřinka', 'Brhlík lesní', 'Strakapoud velký', 'Zvonek zelený', 'Pěnkava obecná',
          'Vrabec polní', 'Dlask tlustozobý', 'Červenka obecná', 'Kos černý', 'Hýl obecný', 'Čížek lesní']
 blist = ''.join('<li><i></i>%s<span class="ln"></span></li>' % b for b in birds)
-mini = render(full(painted=True, with_seeds=True), az=35, el=27, max_w=30, max_h=30, pad=6)
+mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=30, max_h=30, pad=6, overlays=_EYO)
 page('''
 <div class="done">
   <div class="done-l">

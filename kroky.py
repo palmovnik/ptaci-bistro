@@ -484,7 +484,7 @@ _ep0 = (_pk[0] + 18 * _s2, _pk[1] - 18 * _s2)
 _d.poly([_ep0, (_ep0[0] - 58 * _s2, _ep0[1] + 58 * _s2), (_ep0[0] - 58 * _s2 - 18 * _s2, _ep0[1] + 58 * _s2 - 18 * _s2), (_ep0[0] - 18 * _s2, _ep0[1] - 18 * _s2)], '#B84A39', INKC, 0.16)
 _d.text(70, 72, 'D', 1.3, INKC, 800, halo=False)
 _d.text(43, 35, 'E', 1.2, '#fff', 800, halo=False)
-_d.text(109, 21, 'odřezek', 1.0, '#6b5a1e', 700, halo=True)
+_d.text(113, 21, 'odřezek', 1.0, '#6b5a1e', 700, halo=True)
 f_E1 = ('<div class="row2">' +
         render(BODY + slope_marks + [GAUGE] + [q.moved(sc(nE, UPE)) for q in RE + EH], az=145, el=28, max_w=27, max_h=H2, pad=8,
                overlays=[arrow(add(E_under(x, 70), sc(nE, UPE - 1)), add(E_under(x, 70), sc(nE, 1))) for x in (39, 261)] + [tag3(add(Ept(20, 120), sc(nE, UPE + 10)), 'E')]) +
@@ -510,14 +510,16 @@ f_pinD = ('<div class="row2">' +
           drillfig(render(base24_side, overlays=[arrow(add(PINPT, sc(nF, 70)), add(PINPT, sc(nF, 5)), RED)],
                           extra_pts=[add(PINPT, sc(nF, 80))], az=78, el=14, max_w=26, max_h=H2, pad=10), 'ø8') +
           '<div class="pinbox">' + tapebit(35, 14) + '<small>páska 35 mm</small></div></div>')
-f_pin = render(base24_side + [q.moved(sc(nF, 55)) for q in pin(m=RD, shaft=True)],
-               overlays=[arrow(add(PINPT, sc(nF, 46)), add(PINPT, sc(nF, 4))), tag3(add(PINPT, sc(nF, 75)), 'H')], **SIDE)
+_pinfly = [q.moved(sc(nF, 55)) for q in pin(m=RD, shaft=True)]
+for _q in _pinfly: _q.post = True   # letící kolík je nad víkem – kreslit navrch (z tohoto pohledu je čelo vidět)
+f_pin = render(base24_side + _pinfly,
+               overlays=[arrow(add(PINPT, sc(nF, 19)), add(PINPT, sc(nF, 3))), tag3(add(add(PINPT, sc(nF, 62)), sc(uF, -22)), 'H')], az=90, el=18, max_w=W2, max_h=H2, pad=10)
 f_eyes = render(base24 + pin(m=RD) + eyes27, az=145, el=24, max_w=W2, max_h=H2, pad=8, overlays=ov27,
                 extra_pts=[add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (sg, 0, 0)) for sg in (-60, 360)])
 f_last4 = render(base24 + pin(m=RD) + EYES_IN + [cyl(Ept(x, d, 0.05), nE, 10, 0.5, 'mark', n=24) for x in (39, 261) for d in E_SCREW_D] + [q.moved(sc(nE, UP4)) for q in SE4], az=128, el=24, max_w=54, max_h=37, pad=8,
                  overlays=RINGS_IN + [arrow(add(Ept(x, d, 8), sc(nE, UP4 - 2)), add(Ept(x, d, 8), sc(nE, 2))) for x in (39, 261) for d in E_SCREW_D])
 f_try = '<div class="try big"><div class="try-h">Vyzkoušej!</div>' + render(BODY + RE + SCRE + hinges() + [q.rotx(AX[1], AX[2], 1.75) for q in RF], az=35, el=28, max_w=26, max_h=26, pad=8,
-        overlays=[{'t': 'curvearrow', 'pts': [add(Fpt(150, 115), sc(nF, 20)), add(Fpt(150, 40), sc(nF, 150)), add(AX, add((150, 0, 0), sc(nF, 120)))], 'col': RED}]) + '</div>'
+        overlays=[{'t': 'curvearrow', 'pts': [add(Fpt(150, 115), sc(nF, 20)), add(Fpt(150, 40), sc(nF, 150)), add(AX, add((150, 0, 0), sc(nF, 120)))], 'col': BLUE}]) + '</div>'
 
 # předvrtání ø2 pro vruty 3 mm: do lišt skrz díry v dně, do štítů skrz díry v plexi
 f_dB = drillfig(render([q.recolor(GR) for q in Bt] + [flip(0)] + holes(HB + HC + HD, 18) + holes(DRAIN, 18, 4), az=35, el=32, max_w=36, max_h=H2, pad=8,
