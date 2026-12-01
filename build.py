@@ -328,11 +328,11 @@ page('''
 
 # ================================================================== PAGE 2 — NEŽ ZAČNETE
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
-TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge'}
-tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'),
+TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint'}
+tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'),
          ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('bits4', 'Vrták ø4 (do kovu – na dřevo i plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
-tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8">%s</div></div>'
+tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8" style="grid-template-columns:repeat(8,1fr)">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
 TOOLS_H = 'Nářadí'
@@ -376,14 +376,22 @@ hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (+3 náhradní)', 'lišty, š
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % h for h in hw)
+mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 × 20, 1 m', 'z něj uřežeš lišty B a C'),
+       (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
+       (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 40, 'wood2')], 3, 1.4), '1×', 'Kolík 8 × 40', 'na kolík H'),
+       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '3×', 'Odřezky desky', 'podložka při vrtání'),
+       (icon('string', 3), '1×', 'Šňůra 2 m', 'zavěšení'),
+       (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu')]
+mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % m for m in mat)
 page('''
 <div class="parts">
   <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ si v&nbsp;1. fázi vyřežeš s&nbsp;tátou.</p>
     <div class="pgrid">%s</div></div>
   <div class="hwcol"><h3>Kování – nerez <span class="ruler-note">vruty jsou ve skutečné velikosti – polož je na obrázek</span></h3>
     <div class="hwgrid">%s</div>
-    <div class="extra">%s<span>lepidlo (jen výstupky a kolík)</span>%s<span>brusné houbičky hrubá + jemná</span>%s<span>šňůra na zavěšení</span>%s<span>3 odřezky desky (zbytky po řezání)</span><span class="rawm">a k tomu: hranolek 20 × 20 × 2000 · kulatina ø20 × 1000 · kolík 8 × 40 · 3 barvy · štětce · zrní</span></div></div>
-</div>''' % (wood_html, hw_html, icon('glue', 2.6), icon('sponge', 2.6), icon('string', 2.6), thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 2.6, 2)))
+    <h3 style="margin-top:1.6cqw">Materiál v krabici</h3>
+    <div class="hwgrid">%s</div></div>
+</div>''' % (wood_html, hw_html, mat_html))
 
 _real_page = page
 page = lambda *a, **k: None   # staré skládání stránek 4–13 se jen počítá (obrázky), stránky skládá sekce NOVÉ KROKY
