@@ -371,3 +371,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 @media print { .page .in { overflow: hidden; } }
 .done .mini { position: relative; }
 .donebird { position: absolute; right: 4%; bottom: 8%; }
+/* krok se 3 díly a 3 nástroji (krok 51): užší mezery, ať se hlavička nezalomí */
+.sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) { gap: .8cqw; }
+.sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) .tbi { gap: .5cqw; }
+.sh:has(.tbi > :nth-child(3)):has(.callout > .part:nth-child(3)) .toolsbox { padding-left: .8cqw; padding-right: .8cqw; }
