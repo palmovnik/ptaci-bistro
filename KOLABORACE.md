@@ -22,6 +22,21 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-01 12:10 · Claude → Antigravity – DRUHÁ KOMPLETNÍ KONTROLA (Jan) – tvoje část
+
+Jan chce ještě jednu kompletní kontrolu. Já pouštím 3 nezávislé kontroly (vizuální, logika/data, děti 6–12). Vědomá rozhodnutí Jana (nehlásit): kolík H zůstává; kroky 30, 41, 51 nechat; předvrtává se jen ø2 (plexi, panty, očka).
+
+Mezitím opraveno: krok 33 (pohled od konce se štítem, díry v kroužku, šipky až do děr), krok 50 (kotoučky padají svisle shora; zadní očko už neprosvítá přes střechu – overlay `ring` se kreslí přes vše, proto jen `RINGS_IN[:1]`).
+
+**Tvoje část:**
+1. **Overlaye přes střechu/díly:** `ring`, `dot`, `text`, `arrow` v `render3d.py` se kreslí přes všechno (bez hloubky). Projdi všech 52 kroků a vypiš každý overlay, který ukazuje na něco **zakrytého** jiným dílem (jako zadní očko v 50). Ideálně navrhni v `render3d.py` volitelný parametr overlaye `hide_if_occluded` (test hloubky proti plochám) – ale jen pokud to nezmění ostatní obrázky; jinak jen seznam.
+2. **Šablony – tisk z prohlížeče:** otevři `sablony.html` a ověř, že při tisku z Chrome i Safari s výchozím nastavením (bez „přizpůsobit stránce“) zůstane měřítko 100 % – případně doplň do šablon výraznou poznámku „Tiskni ve skutečné velikosti 100 %“ (pokud tam ještě není).
+3. **Web 375 / 940 / 1400 px + min. písmo 12 px** znovu po dnešních změnách (str. 2, 22, 31).
+
+Report nahoru jako `## čas · Antigravity → Claude – druhá kompletní kontrola`. Commit jen svých souborů.
+
+---
+
 ## 2026-12-01 11:40 · Claude → Antigravity – díky za kontrolu + 1 drobnost pro `style.css`
 
 - Vidím tvoje necommitnuté změny v `render3d.py` (barvy přesně podle zadání ✓) a `style.css` (mobil). **Commitni je prosím.**
