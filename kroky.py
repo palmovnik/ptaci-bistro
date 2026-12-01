@@ -381,7 +381,8 @@ def legx(kinds, note='Na každou značku přilož hřebík a&nbsp;ťukni kladív
         '<div class="leg10n">%s</div>' % note if note else '') + '</div>'
 
 mA = [('r', x, y) for x, y in HB + HC + HD + DRAIN]
-mE = [('stud', x, d + 18) for x in STUD_X for d in STUD_D] + [('r', x, d) for x in (39, 261) for d in E_SCREW_D]
+_rE = [(x, d) for x in (39, 261) for d in E_SCREW_D]
+mE = [('stud', x, d + 18) for x in STUD_X for d in STUD_D if (x, d + 18) not in _rE] + [('r', x, d) for x, d in _rE]   # kde je červený křížek, tečka se nekreslí (jako na šabloně E)
 mF = [('hinge', hx, 0) for hx in HINGE_X] + [('stud', 300 - x, d) for x in STUD_X for d in STUD_D if (x, d) != PIN_P] + [('b', 300 - PIN_P[0], PIN_P[1])]
 mP = [('g', x, y) for x in (9, 231) for y in (15, 95)]
 DIA_COL = {'ø2': '#1E8A3A', 'ø4': '#C8102E', 'ø8': '#0B5CAD'}   # jako proužky vrtáků na str. 2
@@ -617,7 +618,7 @@ for gx in (30, 252):
 d.text(150, 108, 'šablona S', 1.5, '#b9ab95', 800, halo=False)
 f_tplS = '<div class="row2">' + d.svg() + icon('nail', 4.5) + '</div>'
 
-STEP_TOOLS = {1: ['tuzka'], 2: ['nuzky'], 3: ['tuzka'], 4: ['pila'], 5: ['metr', 'tuzka', 'pila', 'pokos'], 6: ['metr', 'tuzka', 'pila', 'pokos'], 7: ['metr', 'paska', 'v8'], 8: ['spendlik', 'kladivo'], 9: ['vrtacka', 'v8'], 10: ['metr', 'tuzka', 'pila', 'pokos'], 11: ['houb', 'tuzka'], 12: ['paska', 'spendlik', 'kladivo'], 13: ['vrtacka', 'v4'], 14: ['paska', 'spendlik', 'kladivo'], 15: ['vrtacka', 'v4'], 16: ['metr', 'paska', 'v2'], 17: ['metr', 'tuzka'], 18: ['vrtacka', 'v2'], 19: ['paska', 'spendlik', 'kladivo'], 20: ['spendlik', 'kladivo'], 21: ['paska'], 22: ['stetec'], 23: ['stetec'], 24: ['paska'], 25: ['stetec'], 28: ['stetec'], 29: ['paska'], 30: ['stetec'], 34: ['metr', 'paska'], 35: ['sroub'], 36: ['sroub'], 38: ['nuzky', 'spendlik', 'kladivo'], 40: ['sroub'], 41: ['sroub'], 42: ['paska'], 43: ['vrtacka', 'v4', 'paska'], 44: ['houb'], 46: ['vrtacka', 'v2'], 47: ['sroub'], 48: ['v2', 'sroub'], 50: ['metr'], 51: ['sroub'], 52: ['sroub'], 53: ['vrtacka', 'v2'], 54: ['sroub'], 55: ['sroub'], 56: ['metr', 'paska', 'v8'], 57: ['vrtacka', 'v8'], 58: ['houb', 'tuzka'], 60: ['sroub', 'spendlik'], 61: ['paska']}
+STEP_TOOLS = {1: ['tuzka'], 2: ['nuzky'], 3: ['tuzka'], 4: ['pila'], 5: ['metr', 'tuzka', 'pila', 'pokos'], 6: ['metr', 'tuzka', 'pila', 'pokos'], 7: ['metr', 'paska', 'v8'], 8: ['spendlik', 'kladivo'], 9: ['vrtacka', 'v8'], 10: ['metr', 'tuzka', 'pila', 'pokos'], 11: ['houb', 'tuzka'], 12: ['paska', 'spendlik', 'kladivo'], 13: ['vrtacka', 'v4'], 14: ['paska', 'spendlik', 'kladivo'], 15: ['vrtacka', 'v4'], 16: ['metr', 'paska', 'v2'], 17: ['metr', 'tuzka'], 18: ['vrtacka', 'v2'], 19: ['paska', 'spendlik', 'kladivo'], 20: ['spendlik', 'kladivo'], 21: ['paska'], 22: ['stetec'], 23: ['stetec'], 24: ['paska'], 25: ['stetec'], 28: ['stetec'], 29: ['paska'], 30: ['stetec'], 34: ['metr', 'paska'], 35: ['sroub'], 36: ['sroub'], 38: ['nuzky', 'spendlik', 'kladivo'], 40: ['sroub'], 41: ['sroub'], 42: ['paska'], 43: ['vrtacka', 'v4', 'paska'], 44: ['houb'], 46: ['vrtacka', 'v2'], 47: ['sroub'], 48: ['vrtacka', 'v2', 'sroub'], 50: ['metr'], 51: ['sroub'], 52: ['sroub'], 53: ['vrtacka', 'v2'], 54: ['sroub'], 55: ['sroub'], 56: ['metr', 'paska', 'v8'], 57: ['vrtacka', 'v8'], 58: ['houb', 'tuzka'], 60: ['sroub', 'spendlik'], 61: ['paska']}
 
 def rep2(fig, n=2):   # jako u Lega: rámeček „2×“ = celý krok udělej dvakrát
     return '<div class="figwrap">' + fig + '<span class="rep">%d×</span></div>' % n
@@ -676,7 +677,7 @@ f_flipA = ('<div class="row2">' + render(bA() + holes(HD, 18) + R + _TP, az=35, 
 f_sandP = ('<div class="row2">' + tview(240, 110, mP, 'foil', disp=26, holes_done=set(mP)) + '<span class="zdrill" style="position:static">' + icon('sponge', 5) + '<b style="color:#1d2430">hrany</b></span></div>')
 # 23: pásky dolů, holá místa (vršek dna, vnitřek štítů) lněným olejem
 fig_oil = render([q.moved((0, -40, 0)) for q in [base(GR)] + holes(HB + HC + HD, 18) + holes(DRAIN, 18)] + [gable(x, YE).recolor(YE, {0: 'wood'}).moved((0, 230, 0)) for x in (40, 200)],
-                 az=215, el=32, max_w=36, max_h=H2, pad=8, overlays=[tag3((150, 70, 40), 'A'), tag3((70, 330, 150), 'D')])
+                 az=215, el=32, max_w=30, max_h=19, pad=8, overlays=[tag3((150, 70, 40), 'A'), tag3((70, 330, 150), 'D')])
 _TAPE_A = [box(0, 300, 0, 12, 18, 18.6, 'tape'), box(0, 300, 208, 220, 18, 18.6, 'tape'), box(0, 12, 12, 208, 18, 18.6, 'tape'), box(288, 300, 12, 208, 18, 18.6, 'tape')]
 _GIN = [(57, 30), (163, 30), (163, 153), (110, 206), (57, 153)]   # vnitřní holá plocha štítu uvnitř pásky (páska ≈ 12 mm)
 def _gable_taped(x0):
@@ -685,8 +686,11 @@ fig_tapeoff = render([q.moved((0, -40, 0)) for q in [base(GR)] + _TAPE_A + holes
                      az=215, el=32, max_w=36, max_h=H2, pad=8, overlays=[tag3((150, 70, 40), 'A'), tag3((70, 330, 150), 'D')])
 f_tapeoff = ('<div class="row2">' + fig_tapeoff + '<span class="zdrill" style="position:static">' + icon('mask', 5) +
              '<b style="color:#1d2430">pásky<br>sundej</b></span></div>')
-f_oil = ('<div class="row2">' + fig_oil + '<span class="zdrill" style="position:static">' + icon('oil', 5) +
-         '<b style="color:#1d2430">olej<br>+ hadřík</b></span></div>')
+f_oil = ('<div class="warncol"><div class="row2">' + fig_oil + '<span class="zdrill" style="position:static">' + icon('oil', 5) +
+         '<b style="color:#1d2430">olej<br>+ hadřík</b></span></div>'
+         + '<div class="warn"><svg viewBox="0 0 40 40"><path d="M20 3 C24 11 31 14 31 24 A11 11 0 0 1 9 24 C9 18 13 15 14 10 C16 14 18 15 19 15 C19 10 18 7 20 3 Z" fill="#E8590C" stroke="#1d2430" stroke-width="2" stroke-linejoin="round"/><path d="M20 20 C22 24 25 25 25 29 A5 5 0 0 1 15 29 C15 26 17 25 18 22 Z" fill="#FFC53D"/></svg>'
+         + '<div><b>POZOR – OHEŇ!</b><span>Hadřík s&nbsp;olejem může sám od sebe začít hořet. Hned po použití ho namoč do vody, zavři do sklenice a&nbsp;dej tátovi. Nikdy ho nenechávej zmačkaný ležet.</span></div>'
+         + '<i>!</i></div></div>')
 
 
 # ---------------------------------------------------------------- fáze 1 ve 3D (stejný styl jako zbytek návodu)
@@ -772,7 +776,7 @@ P2(3, step(24, c([(T_D(2.4, 3), '1×', 'D')]), f_tapeD,
            'Štíty polož páskou dolů na odřezky. Žlutou natři druhou stranu a&nbsp;hrany. Dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout.'))
 P2(3, step(26, c([(T_A(3, 2.2, GR), '1×', 'A'), (T_D(2.4, 3, YE), '2×', 'D')]), f_tapeoff, 'Až barva zaschne, sundej pásky ze štítů i&nbsp;dna.'),
       step(27, c([(T_A(3, 2.2, GR), '1×', 'A'), (T_D(2.4, 3, YE), '2×', 'D'), (icon('oil', 2.6), '1×', 'olej + hadřík')]), f_oil,
-           'Holá místa – horní plochu dna a&nbsp;vnitřní stranu štítů (lišty ne) – potři hadříkem s&nbsp;lněným olejem, po 15 minutách přebytek setři. Hadřík pak namoč ve vodě – jinak by mohl sám od sebe začít hořet.'))
+           'Holá místa – horní plochu dna a&nbsp;vnitřní stranu štítů (lišty ne) – potři hadříkem s&nbsp;lněným olejem, po 15 minutách přebytek setři. Pak hned hadřík – viz červený rámeček!'))
 P2(3, step(28, c([(T_E(3, 2.2, RD), '1×', 'E'), (T_F(3, 2.2, RD), '1×', 'F'), (T_ODR(), '2×', 'odřezek'), (pcan('#B84A39'), '1×', 'červená')]), painttool(fig_pr, 'důlky + hrany 2×<br>spodek 1×'),
            'Střechu E&nbsp;a&nbsp;víko F natři červenou: nejdřív spodní stranu jednou. Po zaschnutí je otoč na odřezky a&nbsp;natři stranu s&nbsp;důlky a&nbsp;hrany dvakrát, mezi vrstvami nech 2–4 hodiny schnout.'),
       step(29, c([(T_G(1.8, 1.8), '30×', 'kotouček')]), fig_pg30w, 'Na stůl dej 3 pásky lepivou stranou nahoru, konce přichyť ke stolu kouskem pásky. Postav na ně kotoučky, ten s&nbsp;dírou postav dírou dolů.'))
