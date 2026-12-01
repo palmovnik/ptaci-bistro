@@ -698,15 +698,15 @@ fig_2 = ('<div class="row2">' + render([box(0, 130, 0, 205, 0, 18, 'wood'), pris
 fig2 = render([prism([(u, v, 0) for u, v in _DPROF], (0, 0, 18), 'wood'), prism([(0, 140, 0), (65, 205, 0), (0, 205, 0)], (0, 0, 18), 'waste'), prism([(130, 140, 0), (130, 205, 0), (65, 205, 0)], (0, 0, 18), 'waste')],
               az=200, el=40, max_w=W2 - 6, max_h=H2, pad=8,
               overlays=[{'t': 'path', 'pts': [(0, 140, 18.2), (65, 205, 18.2), (130, 140, 18.2)], 'col': RED, 'w': 0.3}, tag3((65, 70, 18), 'D'),
-                        _dimx(0, 65, 235, 18, '65'), _dimy(150, 140, 205, 18, '65', dx=2.2), _dimx(0, 130, -22, 18, '130'), _dimy(-22, 0, 205, 18, '205', dx=-2.2)])
+                        _dimx(0, 65, 235, 18, '65'), _dimy(150, 140, 205, 18, '65', dx=2.2), _dimx(0, 130, -40, 0, '130'), _dimy(-22, 0, 205, 18, '205', dx=-2.2)])
 # kroky 5 a 6: hranolek 20 × 20 × 1000 – stejný rám, ať je měřítko v obou krocích stejné
-_LEXT = [(0, -40, 0), (560, 60, 60)]
+_LEXT = [(0, -60, 0), (560, 60, 60)]
 def _lath3d(start, L, name, note):
     sol, ov, x = [], [], 0
     sol.append(box(0, 560 if start == 0 else 514, 0, 20, 0, 20, 'wood2'))
     if start == 0: ov.append({'t': 'path', 'pts': [(552, 0, 24), (566, 0, 14), (552, 0, 6), (566, 0, -4)], 'col': '#56606e', 'w': 0.25})   # zlom: hranolek pokračuje (celkem 1 m)   # krok 5: začátek hranolku (dál pokračuje), krok 6: celý zbytek 514 mm
     for i in range(2):
-        ov += [tag3((x + L / 2, 10, 20), name), _dimx(i * L, (i + 1) * L, -18, 0, str(L)),
+        ov += [tag3((x + L / 2, 10, 20), name), _dimx(i * L, (i + 1) * L, -28, 0, str(L)),
                {'t': 'path', 'pts': [(x + L, 0, 0), (x + L, 0, 20), (x + L, 20, 20)], 'col': RED, 'w': 0.3}]   # řez: přední hrana + horní plocha
         x += L + 3
     ov.append({'t': 'text', 'pts': [(560 if start == 0 else 514, 10, 60)], 'text': note, 'size': 1.15, 'col': '#56606e', 'anchor': 'end'})
