@@ -501,14 +501,13 @@ sol = sol + _EYS
 rope = []
 eyeL, eyeR = eye_top(0, -1), eye_top(300, 1)
 apex = (150, 110, RIDGE_TOP + 150)
-ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, (138, 110, RIDGE_TOP + 210)], 'col': '#8B5A2B', 'w': 0.28},   # oba konce šňůry vedou k větvi a jsou kolem ní omotané
-             {'t': 'path', 'pts': [eyeR, (162, 110, RIDGE_TOP + 213)], 'col': '#8B5A2B', 'w': 0.28}]
-branch_l, branch_r = (-120, 110, RIDGE_TOP + 205), (420, 110, RIDGE_TOP + 222)
-ov.insert(0, {'t': 'path', 'pts': [branch_l, (150, 110, RIDGE_TOP + 212), branch_r], 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
+ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, (eyeL[0], eyeL[1], RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28},   # šňůra visí svisle – víko jde otevřít mezi ní
+             {'t': 'path', 'pts': [eyeR, (eyeR[0], eyeR[1], RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28}]
+ov.insert(0, {'t': 'path', 'pts': [(eyeL[0] - 120, eyeL[1], RIDGE_TOP + 212), (150, eyeL[1], RIDGE_TOP + 208), (eyeR[0] + 120, eyeR[1], RIDGE_TOP + 212)], 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6)
 tips = [('seeds', 'Jen semínka', 'Žádný chleba, nic soleného ani kořeněného.'),
         ('square', '1,5–2 m vysoko', 'Blízko keře, kam ptáci uletí. Daleko od kočky a&nbsp;velkých oken.'),
-        ('clock', 'Doplňuj a čisti', 'Na dosypání krmítko sundej z&nbsp;větve (víko by se zachytilo o&nbsp;šňůru). Jednou za měsíc vymeť slupky a&nbsp;ucpané odtoky prošťouchni hřebíkem. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
+        ('clock', 'Doplňuj a čisti', 'Krmítko nech viset: vytáhni kolík, odklop víko a&nbsp;dosyp. Jednou za měsíc vymeť slupky a&nbsp;ucpané odtoky prošťouchni hřebíkem. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
 tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 3.6), a, b) for i, a, b in tips)
 
 page = _real_page

@@ -465,7 +465,7 @@ _TP = [box(x0, x0 + 14, y0, y1, 38, 38.6, 'tape') for x0 in (60, 226) for (y0, y
       [box(x0, x1, y0, y0 + 14, 38, 38.6, 'tape') for (x0, x1) in ((-1, 28), (272, 301)) for y0 in (100,)] + \
       [box(x0, x0 + 14, -1.6, -1, 6, 38.6, 'tape') for x0 in (60, 226)] + [box(x0, x0 + 14, 221, 221.6, 6, 38.6, 'tape') for x0 in (60, 226)] + \
       [box(-1.6, -1, 100, 114, 6, 38.6, 'tape'), box(301, 301.6, 100, 114, 6, 38.6, 'tape')]   # páska přes vnější hranu lišty až na bok dna
-_f28 = render(bA() + holes(HD, 18) + R + _TP, az=35, el=34, max_w=42, max_h=H2, pad=15,
+_f28 = render(bA() + holes(HD, 18) + R + _TP, az=35, el=34, max_w=W2 + 14, max_h=H2, pad=15,
               overlays=[tag3((150, 10, 60), 'B'), tag3((290, 110, 60), 'C'),
                         {'t': 'dim', 'pts': [(0, -14, 18), (30, -14, 18)], 'text': '3 cm', 'col': BLUE, 'dy': 1.8}, {'t': 'dim', 'pts': [(270, -14, 18), (300, -14, 18)], 'text': '3 cm', 'col': BLUE, 'dy': 1.8}])
 _d = D2(-12, -16, 120, 70, 24); _k = _d.k
@@ -475,7 +475,7 @@ _d.line(0, -8, 0, 52, BLUE, 0.14, (0.8, 0.5))
 _d.text(26, 4, 'stejně s hranou', 1.6, BLUE, 800, anchor='start', halo=False)
 _d.text(60, 41, 'dno', 1.6, '#fff', 700, halo=False)
 _d.text(10, 21, 'lišta', 1.45, '#fff', 700, halo=False)
-fig_12 = ('<div class="row2">' + _f28 + '<div class="pinbox">' + _d.svg() + '<small>pohled z boku</small></div></div>')
+fig_12 = _f28   # boční pohled už není potřeba (Jan)
 # štít: šroubování zespodu (dno přes hranu stolu)
 def under(x, extra=(), ov=(), az=35):
     return render(bA() + R + [G[0]] + ([G[1]] if x > 150 else []) + [cyl((xx, yy, -0.05), (0, 0, -1), 2.2, 0.35, 'dark', n=14) for xx, yy in HD] + [cyl((xx, yy, -0.05), (0, 0, -1), 2, 0.35, 'dark', n=16) for xx, yy in DRAIN] +
@@ -831,4 +831,4 @@ P1(7, step(62, c([(icon('seeds', 3), '1×', 'slunečnice')]), fig_32, 'Vytáhni 
 
 P1(7, '<div class="s-final" style="display:contents">' + step(63, c([(icon('string', 2.4), '2 m', 'šňůra')]),
        '<div class="finalwrap">' + fig15 + '<div class="fbird">' + bird(1.0) + '</div></div>',
-       'Konce šňůry uvaž do oček dvojitým uzlem. Táta krmítko pověsí: šňůru 2× omotá kolem větve a&nbsp;uváže. Ptačí bistro je otevřené!', extra='<div class="tips">' + tips_html + '</div>', dad=True) + '</div>')
+       'Konce šňůry uvaž do oček dvojitým uzlem. Táta šňůru přehodí přes větev a&nbsp;roztáhne ji, aby obě části visely rovně nahoru jako na obrázku – pak jde víko otevřít. Na obou místech ji 2× omotá kolem větve. Ptačí bistro je otevřené!', extra='<div class="tips">' + tips_html + '</div>', dad=True) + '</div>')
