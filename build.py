@@ -668,7 +668,7 @@ fig13 = d.svg()
 studs_exp = [s.moved(sc(nF, 26)) for s in studs('wood', 'F')]
 fig13b = render([roofF()] + studs_exp, az=25, el=38, max_w=26, max_h=15, pad=6)
 fig14 = render(full(painted=True), az=35, el=27, max_w=27, max_h=38, pad=8)
-sw = [('#4E6E58', 'šalvějová zelená', 'dno A + lišty B, C'), ('#E6C27A', 'písková', 'štíty D'), ('#B84A39', 'cihlová', 'střecha E, F, výstupky G + kolík H')]
+sw = [('#4E6E58', 'zelená', 'dno A + lišty B, C'), ('#E6C27A', 'žlutá', 'štíty D'), ('#B84A39', 'červená', 'střecha E, F, výstupky G + kolík H')]
 legend = '<div class="legend">%s<div class="sw no"><i></i><span><b>Nebarvi</b> plochu se zrním a&nbsp;vnitřek zásobníku</span></div></div>' % ''.join(
     '<div class="sw"><i style="background:%s"></i><span><b>%s</b> %s</span></div>' % s for s in sw)
 page('<div class="s-two">' +
@@ -736,7 +736,7 @@ page('''
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20 × 20 (1 m stačí)', 'Kulatina ø20 (50 cm stačí)', 'Pokosnice', '3 odřezky desky']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
           (2, 'Šablony a vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku 1), odřezky (z krabice)']),
-          (3, 'Barvy a výstupky', ['Barva šalvějová, písková, cihlová', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku 1)']),
+          (3, 'Barvy a výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku 1)']),
           (4, 'Dno', ['Vrut 3,5 × 35, nerez (11×)']),
           (5, 'Zásobník', ['Vrut 3,5 × 35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3 × 16, nerez (8×)', 'Šablona P (A4)', 'Šablona S (A4)']),
           (6, 'Střecha', ['Vrut 3,5 × 35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3 × 16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 3)']),

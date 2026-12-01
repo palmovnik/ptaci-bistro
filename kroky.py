@@ -306,7 +306,7 @@ fig_pg30 = render(tapes + discs,
                   az=35, el=40, max_w=W2, max_h=H2, pad=8,
                   overlays=[tag3((18, 24, 30), 'G'), {'t': 'text', 'pts': [(138, 222, 0)], 'text': '3 pruhy pásky lepivou stranou nahoru', 'size': 1.05, 'col': '#56606e', 'dy': 3}],
                   extra_pts=[(-15, 212, 0), (290, 212, 0)])
-sw3 = [('#4E6E58', 'šalvějová zelená', 'dno A + lišty B, C'), ('#E6C27A', 'písková', 'štíty D'), ('#B84A39', 'cihlová', 'střecha, víko, kotoučky')]
+sw3 = [('#4E6E58', 'zelená', 'dno A + lišty B, C'), ('#E6C27A', 'žlutá', 'štíty D'), ('#B84A39', 'červená', 'střecha, víko, kotoučky')]
 legend3 = '<div class="legend">%s<div class="sw no"><i></i><span><b>Nebarvi</b> horní plochu dna a&nbsp;vnitřní stranu štítů – tam je zrní</span></div></div>' % ''.join(
     '<div class="sw"><i style="background:%s"></i><span><b>%s</b> %s</span></div>' % q for q in sw3)
 # 32: nasypat zrní
@@ -650,24 +650,24 @@ P2(2, step(16, c([gF()]), f_tF, 'Šablonu F přilep na víko F&nbsp;a&nbsp;hřeb
 
 P1(3, step(18, c([(T_A(3, 2.2), '1×', 'A')]), '<div class="row2 r14">' + f_tapeA + legend3 + '</div>',
            'Podlož stůl novinami. Horní plochu dna (kde byla šablona) olep po okraji páskou – zůstane bez barvy, bude na ní zrní.'))
-P2(3, step(19, c([(T_A(3, 2.2, GR), '1×', 'A'), (pcan('#4E6E58'), '1×', 'šalvějová')]), f_pA,
-           'Dno otoč páskou dolů. Šalvějovou zelenou natři spodek a&nbsp;hrany. Dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout.'),
-      step(20, c([(T_B(3, 1.4, GR), '2×', 'B'), (T_C(2.2, 1.4, GR), '2×', 'C'), (pcan('#4E6E58'), '1×', 'šalvějová')]), f_pBC,
-           'Šalvějovou zelenou natři lišty ze 3 stran – čtvrtá leží na dně a&nbsp;není vidět. Dvě tenké vrstvy.'))
+P2(3, step(19, c([(T_A(3, 2.2, GR), '1×', 'A'), (pcan('#4E6E58'), '1×', 'zelená')]), f_pA,
+           'Dno otoč páskou dolů. Zelenou natři spodek a&nbsp;hrany. Dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout.'),
+      step(20, c([(T_B(3, 1.4, GR), '2×', 'B'), (T_C(2.2, 1.4, GR), '2×', 'C'), (pcan('#4E6E58'), '1×', 'zelená')]), f_pBC,
+           'Zelenou natři lišty ze 3 stran – čtvrtá leží na dně a&nbsp;není vidět. Dvě tenké vrstvy.'))
 P2(3, step(21, c([(T_D(2.4, 3), '2×', 'D')]), f_tapeD,
            'Na jedné straně štítu olep okraje páskou. Tahle strana bude uvnitř u&nbsp;zrní – zůstane bez barvy.'),
-      step(22, c([(T_D(2.4, 3, YE), '2×', 'D'), (pcan('#E6C27A'), '1×', 'písková')]), f_pD,
-           'Pískovou barvou natři druhou stranu štítů a&nbsp;všechny hrany. Dvě tenké vrstvy.'))
-P2(3, step(23, c([(T_E(3, 2.2, RD), '1×', 'E'), (T_F(3, 2.2, RD), '1×', 'F'), (pcan('#B84A39'), '1×', 'cihlová')]), painttool(fig_pr),
-           'Cihlovou natři střechu E&nbsp;a&nbsp;víko F: vršek a&nbsp;hrany dvakrát. Po uschnutí je polož na kotoučky, otoč a&nbsp;spodek natři jednou.'),
-      step(24, c([(T_G(1.8, 1.8, RD), '30×', 'G'), (pcan('#B84A39'), '1×', 'cihlová')]), painttool(fig_pg30),
-           'Kotoučky postav na pásku lepivou stranou nahoru – ten s&nbsp;dírou dírou dolů. Natři je cihlovou dvakrát, tence. Až zaschnou, sundej pásky a&nbsp;nech je 2 dny schnout.'))
+      step(22, c([(T_D(2.4, 3, YE), '2×', 'D'), (pcan('#E6C27A'), '1×', 'žlutá')]), f_pD,
+           'Žlutou barvou natři druhou stranu štítů a&nbsp;všechny hrany. Dvě tenké vrstvy.'))
+P2(3, step(23, c([(T_E(3, 2.2, RD), '1×', 'E'), (T_F(3, 2.2, RD), '1×', 'F'), (pcan('#B84A39'), '1×', 'červená')]), painttool(fig_pr),
+           'Červenou natři střechu E&nbsp;a&nbsp;víko F: vršek a&nbsp;hrany dvakrát. Po uschnutí je polož na kotoučky, otoč a&nbsp;spodek natři jednou.'),
+      step(24, c([(T_G(1.8, 1.8, RD), '30×', 'G'), (pcan('#B84A39'), '1×', 'červená')]), painttool(fig_pg30),
+           'Kotoučky postav na pásku lepivou stranou nahoru – ten s&nbsp;dírou dírou dolů. Natři je červenou dvakrát, tence. Až zaschnou, sundej pásky a&nbsp;nech je 2 dny schnout.'))
 P2(3, step(25, c([(T_F(4, 2.6, RD), '1×', 'F'), (T_G(2, 2, RD), '13×', 'G'), (icon('glue', 2.2), '', 'lepidlo')]), rep2(fig_sF, 13),
            'Na každý důlek na víku F&nbsp;dej kapku lepidla a&nbsp;kotouček G – nenatřeným spodkem dolů. Díru nech volnou, tam bude kolík.'),
       step(26, c([(T_E(4, 2.6, RD), '1×', 'E'), (T_G(2, 2, RD), '10×', 'G'), (icon('glue', 2.2), '', 'lepidlo')]), rep2(fig_sE, 10),
            'Stejně na střechu E. 4 tmavé dírky nech prázdné – půjdou do nich vruty. Zbylých 7 kotoučků schovej.'))
 P1(3, step(27, c([(T_G(2, 2, RD), '1×', 'G s dírou'), (T_PEG(), '1×', 'kolík 8 × 40'), (icon('glue', 2.2), '', 'lepidlo')]), f_pinH,
-           'Do díry v&nbsp;cihlovém kotoučku kápni lepidlo a&nbsp;zastrč kolík. Máš kolík H.'))
+           'Do díry v&nbsp;červeném kotoučku kápni lepidlo a&nbsp;zastrč kolík. Máš kolík H.'))
 
 P2(4, step(28, c([(T_A(4, 2.6, GR), '1×', 'A'), (T_B(4, 2, GR), '2×', 'B')]), fig_12,
            'Lišty B polož na stůl. Dno otoč spodem nahoru a&nbsp;polož na ně – lišty pod dírkami, 3&nbsp;cm od obou konců.'),
