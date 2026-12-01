@@ -201,9 +201,6 @@ p23a = render([F_flat] + [box(hx, hx + HINGE_L, 0, HINGE_LEAF, 18, 18.5, 'mark')
               overlays=[arrow((hx + 20, 6, 46), (hx + 20, 6, 20)) for hx in HINGE_X] + [tag3((150, 70, 18), 'F')])
 lid_unit = RF + hinges()
 OUTF = 45
-p23b = render(bA() + R + G + plexi() + RE + [para(add(AX, X(hx)), (HINGE_L, 0, 0), sc(nE, 12.5), sc(nF, 0.6), 'mark') for hx in HINGE_X] +
-              [q.moved(sc(uF, -0) if False else sc(nF, OUTF)) for q in lid_unit], az=35, el=28, max_w=20, max_h=26, pad=6,
-              overlays=[arrow(add(Fpt(hx + 20, 2), sc(nF, OUTF - 2)), add(Fpt(hx + 20, 2), sc(nF, 2))) for hx in HINGE_X])
 hinge_marks = [q.recolor('mark') for q in hinges() if len(q.verts) == 8]
 UPH = 34
 lidopen = render(bA() + R + G + plexi() + RE + hinges() + [q.rotx(AX[1], AX[2], 1.75) for q in RF], az=35, el=28, max_w=26, max_h=26, pad=8,
@@ -218,7 +215,7 @@ for xs, sgn in ((300, 1), (0, -1)):
     p = add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0))
     eyes27.append(cyl(add(p, (sgn * 26, 0, 0)), (sgn, 0, 0), 1.6, 14, 'metal', n=10))
     ov27 += [arrow(add(p, (sgn * 24, 0, 0)), add(p, (sgn * 7, 0, 0))), {'t': 'ring', 'pts': [add(p, (sgn * 48, 0, 0))], 'r': 0.85},
-             {'t': 'dot', 'pts': [p], 'col': '#1d2430', 'r': 0.7}]
+             {'t': 'dot', 'pts': [p], 'col': '#1d2430', 'r': 0.7, 'hide_if_occluded': True}]
 SCRE = [q for x in (39, 261) for dd in E_SCREW_D for q in [cyl(Ept(x, dd, 0.02), nE, 4, 0.4, 'metal', n=18)] + [c.moved(sc(nE, 0.4)) for c in screw(Ept(x, dd, -40), nE, 40, 4)[3:]]]
 EYES_IN, RINGS_IN = [], []
 for xs, sgn in ((300, 1), (0, -1)):
