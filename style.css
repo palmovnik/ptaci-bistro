@@ -74,7 +74,7 @@ svg { display: block; max-width: 100%; height: auto; }
 .try { display: flex; flex-direction: column; align-items: center; border: .16cqw dashed var(--red); border-radius: 1cqw; padding: .6cqw .8cqw; }
 .try-h { font-size: 1.15cqw; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: .08em; }
 .sandrow { display: flex; align-items: center; gap: .8cqw; font-size: 1.8cqw; font-weight: 800; margin-bottom: 1.6cqw; }
-.sandrow .arr { color: var(--blue); margin: 0 .6cqw; }
+.sandrow .arr { color: #5d6877; margin: 0 .6cqw; }
 .step:has(.sandrow) .fig { flex-direction: column; }
 .sub13 { margin-top: .5cqw; }
 .step:has(.sub13) .fig { flex-direction: column; }
@@ -362,3 +362,9 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .sh:has(.tbi > :nth-child(5)) .toolsbox { padding-left: .8cqw; padding-right: .8cqw; }
 /* str. Štítky: háček nad „Š“ nesmí do 16 mm vazby */
 @media print { .p-labels .lab-h { padding-top: 2.5mm; } }
+/* tiskové okraje: lišta postupu a spodek strany ≥ 5 mm od hrany, Hotovo pod 16 mm vazby */
+@media print {
+  .pf { margin-bottom: 1.3mm; }
+  .page:has(.done) .done { padding-top: 2.5mm; }
+  .page:has(.parts) .parts { padding-bottom: 1.5mm; }
+}

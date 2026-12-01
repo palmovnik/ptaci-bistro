@@ -188,6 +188,9 @@ def icon(name, w=5):
                   '<path d="M20 5 L22.2 9.5 V35 H17.8 V9.5 Z" fill="#9ea6b2"/><rect x="17.8" y="26" width="4.4" height="6" fill="#C8102E" stroke="none"/>'
                   '<path d="M18 12.5 L22 15.5 M18 18 L22 21 M18 23 L22 25.5" stroke="#3b4250" stroke-width="1.1"/>'
                   '</g>') % I,
+        'bit2': ('<g stroke="%s" stroke-width="1.2" stroke-linejoin="round" transform="rotate(35 20 20)"><path d="M20 3 L21.5 7 V37 H18.5 V7 Z" fill="#D5D9DF"/><rect x="18.5" y="27" width="3" height="7" fill="#1E8A3A" stroke="none"/></g>') % I,
+        'bit4': ('<g stroke="%s" stroke-width="1.2" stroke-linejoin="round" transform="rotate(35 20 20)"><path d="M20 3 L22.2 8 V37 H17.8 V8 Z" fill="#9ea6b2"/><rect x="17.8" y="27" width="4.4" height="7" fill="#C8102E" stroke="none"/></g>') % I,
+        'bit8': ('<g stroke="%s" stroke-width="1.2" stroke-linejoin="round" transform="rotate(35 20 20)"><path d="M20 2 L24 9 V37 H16 V9 Z" fill="#D5D9DF"/><rect x="16" y="27" width="8" height="7" fill="#0B5CAD" stroke="none"/></g>') % I,
         'hammer': '<path d="M18 14 L33 36" stroke="#A0522D" stroke-width="4.5" stroke-linecap="round"/><path d="M8 9 L22 3 L26 11 L12 17 Z" fill="#8A94A3" stroke="%s" stroke-width="2" stroke-linejoin="round"/>' % I,
         'oil': '<path d="M16 4 h8 v6 l4 5 v19 a3 3 0 0 1 -3 3 h-10 a3 3 0 0 1 -3 -3 v-19 l4 -5 Z" fill="#E7C873" stroke="%s" stroke-width="2" stroke-linejoin="round"/><path d="M13 22 h14" stroke="%s" stroke-width="1.4"/>' % (I, I),
         'clock': '<circle cx="20" cy="20" r="14" fill="#fff" stroke="%s" stroke-width="2.4"/><path d="M20 11 V20 L26 24" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (I, I),
@@ -276,7 +279,10 @@ def nbsp(t):
     t = _re_nb.sub(r'(?<![\w&;])([vkszouaiVKSZOUAI]) (?=\S)', r'\1&nbsp;', t)
     t = t.replace(' – ', '&nbsp;– ')
     t = _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?×?) (?=[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])', r'\1&nbsp;', t)
-    return _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?–\d+(?:,\d+)?)', r'<span style="white-space:nowrap">\1</span>', t)   # rozsah „2–4“ se nezalomí
+    t = _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?–\d+(?:,\d+)?)', r'<span style="white-space:nowrap">\1</span>', t)   # rozsah „2–4“ se nezalomí
+    t = _re_nb.sub(r'(\d) \+ (\d)', r'\1&nbsp;+&nbsp;\2', t)
+    t = _re_nb.sub(r'\((ze|co|na|do) ', r'(\1&nbsp;', t)
+    return _re_nb.sub(r' ([^\s<>&]{1,9}[.!?]?(?:</b>)?[.!?]?)$', r'&nbsp;\1', t)   # poslední slovo nezůstane samo na řádku
 
 
 def step(n, cal='', fig='', cap='', dad=False, cls='', extra='', tpl=None):
@@ -355,8 +361,8 @@ HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>
     ('<svg class="ico" viewBox="0 0 60 30" style="width:5cqw"><rect x="4" y="6" width="52" height="18" rx="2" fill="#2F86E8" fill-opacity=".55" stroke="#0B5CAD" stroke-width="2.4" stroke-dasharray="5 3"/></svg>', 'Modré místo – sem díl přijde'),
     ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6), 'S tátou: pila, vrtačka, šroubování nebo podržet'),
     (tplchip(['A']), 'Šablona 1 : 1 – přilož a&nbsp;propíchni hřebíkem'),
-    ('<span class="rep" style="position:static;font-size:2cqw">2×</span>', 'Celý krok udělej 2×'),
-    ('<svg class="ico" viewBox="0 0 60 40" style="width:5cqw"><line x1="12" y1="4" x2="12" y2="26" stroke="#C8102E" stroke-width="4.4" stroke-linecap="round"/><path d="M3 25 L21 25 L12 37 Z" fill="#C8102E"/><line x1="46" y1="4" x2="46" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M37 25 L55 25 L46 37 Z" fill="#0B5CAD"/></svg>', 'Červená šipka = vrtej, modrá = polož nebo šroubuj')])
+    ('<span class="rep" style="position:static;font-size:2cqw">2×</span>', 'Opakuj tolikrát'),
+    ('<svg class="ico" viewBox="0 0 94 40" style="width:6.5cqw"><line x1="12" y1="4" x2="12" y2="26" stroke="#C8102E" stroke-width="4.4" stroke-linecap="round"/><path d="M3 25 L21 25 L12 37 Z" fill="#C8102E"/><line x1="46" y1="4" x2="46" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M37 25 L55 25 L46 37 Z" fill="#0B5CAD"/><line x1="80" y1="4" x2="80" y2="26" stroke="#5d6877" stroke-width="4.4" stroke-linecap="round"/><path d="M71 25 L89 25 L80 37 Z" fill="#5d6877"/></svg>', 'Červená šipka = vrtej, modrá = polož nebo šroubuj, šedá = jen ukazuje')])
 bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(n, 4.4), t, tm) for n, t, tm in bags)
 page('''
 <div class="intro">
@@ -440,15 +446,15 @@ d = D2(-16, -38, 280, 146, 32)
 k = d.k
 d.rect(0, 0, 232, 24, '#F4D7A6', INKC, 0.18)
 for i in range(1, 8):
-    x = 232 - i * 18
+    x = 232 - i * 12   # měřítko 1,2 jednotky/mm: kulatina ø20 = 24, kotouček 10 mm = 12
     d.line(x, -5, x, 29, RED, 0.18, (0.8, 0.45))
 # velká jasná kóta 1 cm (10 mm) na prvním kotoučku
-d.line(214, 26, 214, 44, BLUE, 0.1)
+d.line(220, 26, 220, 44, BLUE, 0.1)
 d.line(232, 26, 232, 44, BLUE, 0.1)
-d.line(202, 38, 244, 38, BLUE, 0.14)
-d.poly([(214, 38), (208, 35.5), (208, 40.5)], BLUE, BLUE, 0.02)
+d.line(208, 38, 244, 38, BLUE, 0.14)
+d.poly([(220, 38), (214, 35.5), (214, 40.5)], BLUE, BLUE, 0.02)
 d.poly([(232, 38), (238, 35.5), (238, 40.5)], BLUE, BLUE, 0.02)
-d.text(223, 55, '1 cm', 1.65, BLUE, 800)
+d.text(226, 55, '1 cm', 1.65, BLUE, 800)
 d.text(0, -22, 'kulatina ø20', 1.35, '#56606e', 600, anchor='start', halo=False)
 # kotoučky
 for i in range(5):
@@ -457,7 +463,7 @@ for i in range(5):
     d.add('<path d="M%.1f 86 m-7.5 0 a7.5 7.5 0 0 1 15 0" fill="none" stroke="#E6C08A" stroke-width="%.2f"/>' % (cx, 0.06 * k))
 d.add('<circle cx="22" cy="86" r="3.6" fill="#3b4250"/>')
 d.circle(22, 66, 0.9 * k, INKC, '#fff', 0.12); d.text(22, 66.6, 'H', 1.0, '#fff', 800, halo=False)
-d.add('<rect x="224" y="7" width="8" height="10" fill="#3b4250"/>')
+d.add('<rect x="222.4" y="7.2" width="9.6" height="9.6" fill="#3b4250"/>')
 fig4a = d.svg()
 
 d = D2(-10, -10, 200, 100, 30)
@@ -465,8 +471,8 @@ k = d.k
 d.poly([(0, 20), (60, 20), (60, 80), (0, 80)], '#F4D7A6', INKC, 0.15)
 d.poly([(110, 20), (162, 20), (170, 28), (170, 80), (110, 80)], '#F4D7A6', INKC, 0.15)
 d.add('<path d="M162 20 Q170 20 170 28" fill="none" stroke="%s" stroke-width="%.2f"/>' % (BLUE, 0.4 * k))
-d.line(70, 50, 98, 50, BLUE, 0.3)
-d.poly([(100, 50), (95, 46), (95, 54)], BLUE, BLUE, 0.05)
+d.line(70, 50, 98, 50, '#5d6877', 0.3)
+d.poly([(100, 50), (95, 46), (95, 54)], '#5d6877', '#5d6877', 0.05)
 fig5b = d.svg()
 sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jemná</b></div>' % (icon('sponge', 5.5), icon('sponge', 5.5))
 
@@ -604,11 +610,11 @@ LAST = DONE - 1   # poslední stavební krok = krmítko hotové
 FIRST = next(i for i, pg in enumerate(pages) if 'class="ph"' in pg)   # první stránka s fází = krok 1 = start
 import re as _re
 def _prog(i, pg):
-    if i == DONE:
-        return pg.replace('__P%d__' % (i + 1), '100')
-    if i > DONE or i < FIRST:   # příprava (úvod, díly) a štítky se do postupu nepočítají
+    if i >= DONE or i < FIRST:   # příprava (úvod, díly), Hotovo a štítky se do postupu nepočítají
         return _re.sub(r'<div class="prog">.*?</div>', '<div class="prog prog-off"></div>', pg, flags=_re.S)
-    return pg.replace('__P%d__' % (i + 1), '%.1f' % (100 * (i - FIRST) / (LAST - FIRST)))
+    v = 100 * (i - FIRST) / (LAST - FIRST)
+    pg = pg.replace('width:__P%d__%%' % (i + 1), 'width:%.1f%%' % v)
+    return pg.replace('left:__P%d__%%' % (i + 1), 'left:%.1f%%' % min(v, 97.5))   # sýkorka na konci nesmí vypadnout z lišty
 pages = [_prog(i, pg) for i, pg in enumerate(pages)]
 html = '''<title>Ptačí bistro</title>
 <meta name="claude:viewport-fit-sides" content="cover">

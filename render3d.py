@@ -28,6 +28,7 @@ MATS = {
     'ghost':  ('#E9EEF3', 1.0),
     'hi':     ('#FFE27A', 1.0),
     'tape':   ('#EFE3C4', 1.0),
+    'paper':  ('#FFF8EC', 1.0),   # papírová šablona na desce
     'paper':  ('#FFF8EC', 1.0),
     'mark':   ('#2F86E8', 0.55),   # místo přistání dílu
 }
@@ -401,8 +402,8 @@ def _overlay(o, V, k):
         c, u, v, R, w = o['pts'][0], o['u'], o['v'], o['R'], o.get('w', 2.4)
         q = [V.p(add(c, add(sc(u, R * math.cos(2 * math.pi * i / 48)), sc(v, R * math.sin(2 * math.pi * i / 48))))) for i in range(48)]
         d = 'M' + ' L'.join('%.2f %.2f' % (x, y) for x, y in q) + ' Z'
-        return ('<g fill="none"><path d="%s" stroke="%s" stroke-width="%.3f"/><path d="%s" stroke="#C3C8CF" stroke-width="%.3f"/></g>'
-                % (d, INK, w + 0.3 * k, d, w))
+        return ('<g fill="none"><path d="%s" stroke="%s" stroke-width="%.3f"/><path d="%s" stroke="%s" stroke-width="%.3f"/></g>'
+                % (d, INK, w + 0.3 * k, d, o.get('col', '#C3C8CF'), w))
     if t == 'ring':
         p = V.p(o['pts'][0])
         return ('<g><ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="none" stroke="%s" stroke-width="%.3f"/>'
