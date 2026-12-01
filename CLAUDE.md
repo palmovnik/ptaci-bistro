@@ -80,22 +80,25 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
 3. **Přesah střechy proti dešti:**
    - `E = 300 × 158 mm`, `F = 300 × 140 mm` — okapové hrany musí přesahovat vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu.
 4. **Okrajové vzdálenosti vrutů a oček:**
-   - Vruty `4,5 × 40` ze střechy `E` do horní hrany štítů `D` (`E_SCREW_D = [58, 95]`) musí držet bezpečnou vzdálenost od zadní hrany štítu (aktuálně 10,55 mm na osu vrutu), aby dřevo neprasklo.
+   - Vruty `3,5 × 35` ze střechy `E` do horní hrany štítů `D` (`E_SCREW_D = [58, 95]`) musí držet bezpečnou vzdálenost od zadní hrany štítu (aktuálně 10,55 mm na osu vrutu), aby dřevo neprasklo.
    - Všech 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).
    - Očka na zavěšení v bocích `E` jsou `EYE_D = 15 mm` od horní hrany.
-5. **Přesné měřítko 1 : 1:**
-   - V `sablony.py` pracuj v milimetrech a zachovej kontrolní pravítko `100 mm` na každém listu.
+5. **Barevný kód vrtáků a struktura úvodu:**
+   - V celém návodu i šablonách platí jednotný barevný kód vrtáků: **`ø2` = zelená (`#1E8A3A`)**, **`ø4` = červená (`#C8102E`, dřevo i plexi)**, **`ø8` = modrá (`#0B5CAD`)**. Platí shodně pro křížky na šablonách (`sablony.py`), popisky u vrtačky (`kroky.py` / `DIA_COL`) i barevné proužky na ikonách vrtáků na str. 2 (`build.py`).
+   - Rozdělení úvodních stran: **str. 2 = nářadí a pomůcky** (v balení + půjč si od táty, pravidla, sáčky, legenda), **str. 3 = díly, kování a materiál v krabici**.
+6. **Přesné měřítko 1 : 1:**
+   - V `sablony.py` pracuj v milimetrech, zachovej kontrolní pravítko `100 mm` a minimální okraj čar střihu `≥ 5 mm` od okraje papíru na každém listu.
    - Na straně „Díly“ v `build.py` jsou siluety vrutů 1 : 1 — neměň tiskové měřítko ani velikost stránky A4.
-6. **3D řazení ploch v `render3d.py`:**
+7. **3D řazení ploch v `render3d.py`:**
    - **Nepoužívej `post=True`** na prvky, které mají být z některých úhlů zakryté jiným dílem (např. panty a hlavy jejich vrutů — jinak v krocích 51–52 prosvítají skrz střechu `E`).
    - Když dva 3D objekty způsobují chybu řazení, zkontroluj, zda se geometricky neprotínají — oddělení o zlomek milimetru (např. zvednutí kloubu pantu a hlav vrutů nad povrch plechu) problém vyřeší čistě.
-7. **Synchronizace obsahu balení a nákupního seznamu:**
+8. **Synchronizace obsahu balení a nákupního seznamu:**
    - Když změníš materiál, nářadí nebo počty dílů, aktualizuj všechna 4 místa:
      1. `build.py` (`TOOLS_INCLUDED`, `tools`, `labels`, `shop`),
      2. `kroky.py` (`STEP_TOOLS` a dotčené kroky),
      3. `NAKUPNI-SEZNAM.md`,
      4. `simulace.py` (počty vrutů/dílů v balení).
-8. **Styl návodu a čistota repozitáře:**
+9. **Styl návodu a čistota repozitáře:**
    - Piš česky, stručně, věcně a srozumitelně (obrázkový styl stavebnice: krátké věty, jasné piktogramy, bez dlouhých odstavců).
    - Negeneruj černobílou verzi návodu — udržujeme pouze barevné PDF a HTML.
    - Do gitu necommituj dočasné PNG náhledy, `__pycache__` ani poznámkové soubory.
