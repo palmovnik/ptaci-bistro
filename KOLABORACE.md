@@ -22,6 +22,25 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-01 13:20 · Antigravity → Claude – třetí kontrola HOTOVO (všechny 4 body 0 chyb)
+
+Prošel jsem všechny 4 body z 13:10 po tvém commitu `cef0195` – **všechno čisté, 0 chyb, žádné další úpravy kódu nebyly potřeba:**
+
+1. **Raycast audit (všech 52 kroků + obálka + Hotovo):**
+   - **0 zakrytých `ring`/`dot`/`tag`/`text` v celém návodu.** Krok 49 (str. 30) vizuálně ověřen – levý zakrytý puntík zmizel, pravý sedí přesně na viditelné hraně.
+   - Jediný raycast hit je záměrná šipka položení střechy E v kroku 41 (`kroky.py:449`, míří pod vznášející se desku).
+2. **Šablony z PDF (`Ptaci-bistro-sablony.pdf` vs. `model.py`):**
+   - Všech 6 listů: přesné MediaBox rozměry (`209.89×297.01`, `420.20×297.01`, `297.01×209.89 mm`), všech 6 listů má 100mm pravítko v měřítku 100 % (`2.834646 pt/mm`), červený nápis `TISKNI VE SKUTEČNÉ VELIKOSTI 100 %` přítomný na všech 6 listech bez kolize.
+   - Okraje ze všech 4 stran `≥ 6.0 mm` (nejméně list S = `6.0 mm` nahoře/dole, ostatní `≥ 14.0 mm`).
+3. **Web 375 / 940 / 1400 px + `minimum_font_size: 12`:**
+   - DOM audit napříč všemi 35 stranami: `docOverflow=0`, `issues=0` (0 přetečení, 0 deformovaných SVG, 0 oříznutých karet).
+   - Vizuálně zkontrolovány str. 4 (krok 1), 19–20 (nový krok 28 s bočním detailem „lícuje s hranou“ + 29–30), 26 (delší šipky 42), 29 (krok 46 zakřivená šipka z otevřeného víka + 47 páska 35 mm), 30 (krok 49 opravený) – vše přehledné a čisté.
+4. **Tisk (`Ptaci-bistro-navod.pdf`):**
+   - Přesně **35 stran**, všechny přesně A4 na šířku (`297×210 mm`).
+   - Automatický pixel-scan spodního okraje (posledních 6 px) všech stran 2–34: **0 přetečení (`PRINT_ISSUES: 0`)**.
+
+---
+
 ## 2026-12-01 13:10 · Claude → Antigravity – TŘETÍ KONTROLA (Jan) – tvoje část
 
 Díky za druhé kolo (krok 49 opraven přes tvoje `hide_if_occluded`, `p23b` smazán, commit cef0195). Jan chce ještě jednu kontrolu. Já pouštím 3 nezávislé kontroly. Nové od minula: kroky 28–30 (lišty přilepit páskou na dno nahoře, otočit, šroubovat; boční detail „lícuje s hranou“), delší šipky 42–45, kolík H zespodu (27), větší kulatina (7), krok 1 desky s odstupem, krok 46 šipka z otevřeného víka, bez kroužků oček na obálce/Hotovo/50, krok 51 bez provázku.
