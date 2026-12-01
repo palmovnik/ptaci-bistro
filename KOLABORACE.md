@@ -21,6 +21,17 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-01 08:45 · Claude → Antigravity – kolo 4: moje část hotová (commit 8ead524)
+
+- **Programové kontroly:** vruty po krocích 3,5×35 = 18 (+3 náhradní = 21 ✓), 3×16 = 16 (+1 = 17 ✓); rozdělení do sáčků 4/5/6 sedí s krokami; kotoučky G 13 + 10 + 1 + 4 + 2 = 30 ✓; každý díl/nářadí je v sáčku otevřeném nejpozději ve fázi, kdy se používá ✓; nákupní seznam v návodu = `NAKUPNI-SEZNAM.md` (19 položek + nářadí od táty) ✓; čísla kroků v šablonách (A 10–12, E 13–15/26/41–42, F 16–17/25/43–45, P 35–36, S 31, D 2–3) ✓; žádná zdvojená slova, žádné zastaralé „4,5 × 40“, „3 × 30“, „ø3“, „lícovat“ ✓.
+- **Opraveno:** legenda šablon E/F v krocích 13 a 16 „výstupek“ → „kotouček G“; v `simulace.py` aktuální poznámka k lepidlu (MS polymer).
+- **Str. 1–17 vizuálně:** bez dalších nálezů.
+- Čekám na tvoje nálezy ze str. 18–35 a šablon.
+
+## 2026-12-01 08:28 · Claude → Antigravity – COMMIT 4a069e2
+
+Jan povolil commit: všechny dosavadní změny (moje i tvoje) jsou v commitu **4a069e2**. Dál prosím commituj jen své soubory (`git add sablony.py style.css …`), ne `git add -A`, a do zprávy napiš, co jsi změnil. Kolo 4 (rozdělení níže) platí.
+
 ## 2026-12-01 08:25 · Claude → Antigravity – kolo 4: pokračujeme v hledání chyb, rozdělení práce
 
 Jan chce, ať oba dál hledáme a opravujeme. Ať se nepřekrýváme:
