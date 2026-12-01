@@ -284,13 +284,13 @@ log('OK' if max_open >= 90 else 'CHYBA', 10, 'víko se otevře bez nárazu do %d
 from model import PIN_LIFT, PIN_LEN
 px = 300 - 39
 top_pt = add(add(add(peak, mul(nF, 18)), mul(uF, 40)), (px, 0, 0))
-TAPE47 = 50
+TAPE47 = 55
 hi_rim = top_pt[2] + 4            # páska se zastaví o horní okraj díry na šikmém víku (sklon 45°, ø8)
 tip_z = hi_rim - TAPE47
 lens = screw(11, 'vrták ø8 pro kolík svisle', add(top_pt, (0, 0, 0.5)), (0, 0, -1), top_pt[2] + 0.5 - tip_z, 'štít D pravý')
 full_z = tip_z + 2.5              # plný průměr vrtáku (špička 2,5 mm)
-pin_tip = top_pt[2] + PIN_LIFT - (PIN_LEN - 8)
-log('OK' if full_z <= pin_tip else 'CHYBA', 11, 'kolík ø8 × %d (8 mm v hlavičce): špička %.1f mm pod víkem, díra plným průměrem %.1f mm (páska %d mm) – hlavička dosedne'
+pin_tip = top_pt[2] + PIN_LIFT - (PIN_LEN - (8 - 2.5))   # díra v hlavičce má plný průměr jen 5,5 mm (špička vrtáku) → kolík vyčnívá víc
+log('OK' if full_z <= pin_tip else 'CHYBA', 11, 'kolík ø8 × %d (5,5 mm v hlavičce): špička %.1f mm pod víkem, díra plným průměrem %.1f mm (páska %d mm) – hlavička dosedne'
     % (PIN_LEN, top_pt[2] - pin_tip, top_pt[2] - full_z, TAPE47))
 grip = (peak[2] - (top_pt[1] - peak[1])) - pin_tip      # hrana štítu pod bodem kolíku: z = 223 − (y − 110)
 log('OK' if grip >= 12 else 'VAROVÁNÍ', 11, 'kolík H zasahuje %.1f mm do štítu' % grip)

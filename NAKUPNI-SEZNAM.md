@@ -31,7 +31,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 
 ## 4. Lepení, barvy a drobné pomůcky do balení
 
-- [ ] **Lněný olej čistý (bez sikativ), 0,25 l** — *≈ 90 Kč*  
+- [ ] **Lněný olej čistý (bez sikativ), 0,25 l + starý bavlněný hadřík** — *≈ 90 Kč*  
   Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví, ptákům neškodí. Pozor: hadřík od oleje se v koši může sám vznítit – namoč ho ve vodě.
 - [ ] **Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba** — *68 Kč*  
   Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku, bez pistole.
@@ -46,8 +46,8 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 - [ ] **Venkovní krycí barva Balakryl UNI mat 0,35 kg (nebo tónovaná v míchacím centru), 3 odstíny** — *≈ 3× 135 Kč*  
   Moderní přírodní paleta:
   - **šalvějová zelená** (RAL 6011) — dno A + lišty B, C
-  - **písková** (RAL 1002) — štíty D
-  - **cihlová / terakota** (RAL 8004) — střecha E, víko F, výstupky G + kolík H  
+  - **písková** (RAL 1002, v návodu „žlutá“) — štíty D
+  - **cihlová / terakota** (RAL 8004, v návodu „červená“) — střecha E, víko F, výstupky G + kotouček kolíku H  
   *(Atest EN 71-3 na hračky a styk s potravinami; spotřeba je pod 0,1 l na barvu.)*
 - [ ] **Set štětců 25 / 35 / 50 mm** — *69 Kč*
 
@@ -80,8 +80,8 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 - **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), 3 odřezky desky, pokosnice.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
 - **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík a páska ze sáčku 1, odřezky z krabice.)*
-- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), lněný olej + hadřík, kolík 8 × 60. *(Páska ze sáčku 1.)*
+- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), lněný olej + hadřík, kolík ø8 × 60. *(Páska ze sáčku 1.)*
 - **Sáček 4 · Dno (malý zip):** vrut 3,5 × 35 nerez (11×).
 - **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (9×).
 - **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (9×). *(Lepidlo ze sáčku 3.)*
-- **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PP šňůry.
+- **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PES šňůry.

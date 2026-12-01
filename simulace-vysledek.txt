@@ -81,9 +81,9 @@
   [krok 16, 43–46] vrut 3×16 pantem do víka F [x=217]: vzduch 1 mm → víko F 15 mm → špička v „víko F“
   [krok 16, 43–46] vrut 3×16 pantem do hrany E [x=217]: vzduch 1 mm → střecha E 15 mm → špička v „střecha E“
   [krok 16, 43–46] víko se otevře bez nárazu do 180°
-  [krok 17, 47–48] vrták ø8 pro kolík svisle: vzduch 1 mm → víko F 25 mm → štít D pravý 21 mm → špička v „štít D pravý“
-  [krok 17, 47–48] kolík ø8 × 60 (8 mm v hlavičce): špička 42.0 mm pod víkem, díra plným průměrem 43.5 mm (páska 50 mm) – hlavička dosedne
-  [krok 17, 47–48] kolík H zasahuje 16.5 mm do štítu
+  [krok 17, 47–48] vrták ø8 pro kolík svisle: vzduch 1 mm → víko F 25 mm → štít D pravý 26 mm → špička v „štít D pravý“
+  [krok 17, 47–48] kolík ø8 × 60 (5,5 mm v hlavičce): špička 44.5 mm pod víkem, díra plným průměrem 48.5 mm (páska 55 mm) – hlavička dosedne
+  [krok 17, 47–48] kolík H zasahuje 19.0 mm do štítu
   [krok 17, 47–48] svislá díra ø8 leží v hloubce štítu (y 147–155 mm, štít 45–175 mm)
   [krok 17, 47–48] díra ø8 ve štítu 18 mm: stěna 5 mm na každé straně
   [krok 17, 47–48] hlavička kolíku sedí okrajem na šikmém víku (mezera 0.0 mm)

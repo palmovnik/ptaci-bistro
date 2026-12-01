@@ -55,9 +55,9 @@ class Sheet:
         self.text(x, y + (10 if compact else 11), lbl, 3.1 if compact else 3.2, 600)
 
     def svg(self):
-        hx, hy = getattr(self, 'hpos', (0, 0))
+        hx, hy = getattr(self, 'hpos', (0, 0)); hs = getattr(self, 'hscale', 1)
         # hlavička: sáček s číslem (stejný jako v návodu) + název + výrazný rámeček 100 %
-        head = ('<g transform="translate(%g %g)">' % (hx, hy)) + (
+        head = ('<g transform="translate(%g %g) scale(%g)">' % (hx, hy, hs)) + (
             '<path d="M12 12 h14 l1.5 14 a2 2 0 0 1 -2 2 h-13 a2 2 0 0 1 -2 -2 Z" fill="#0B5CAD" stroke="%s" stroke-width="0.8"/>'
             '<path d="M12 12 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="0.8"/>'
             '<text x="19" y="23.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text>'
@@ -202,8 +202,8 @@ sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
 s = Sheet(5, 'Šablona S · poloha štítů D (krok 31)', 297, 210, 'A4')
-s.hpos = (6.5, -9)
-SX, SY = 18.5, 20
+s.hpos, s.hscale = (8, 1.5), 0.75   # list S je téměř celý šablona: menší hlavička, celá v tisknutelné ploše
+SX, SY = 18.5, 24.5
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
 for gx in (10, 232):
     s.add('<rect x="%g" y="%g" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="0.5" stroke-dasharray="2 1.5"/>' % (SX + gx, SY + 25))

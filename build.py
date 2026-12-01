@@ -276,7 +276,8 @@ def nbsp(t):
     """Česká typografie: jednopísmenné předložky/spojky nesmí zůstat na konci řádku."""
     t = _re_nb.sub(r'(?<![\w&;])([vkszouaiVKSZOUAI]) (?=\S)', r'\1&nbsp;', t)
     t = t.replace(' – ', '&nbsp;– ')
-    return _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?×?) (?=[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])', r'\1&nbsp;', t)
+    t = _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?×?) (?=[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])', r'\1&nbsp;', t)
+    return _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?–\d+(?:,\d+)?)', r'<span style="white-space:nowrap">\1</span>', t)   # rozsah „2–4“ se nezalomí
 
 
 def step(n, cal='', fig='', cap='', dad=False, cls='', extra='', tpl=None):
@@ -349,8 +350,8 @@ tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s<
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
 TOOLS_H = 'Nářadí'
-rules = [('dad', 'Pila a vrtačka', 'jen s tátou'), ('twice', 'Měř dvakrát', 'řež jednou'),
-         ('predrill', 'Předvrtej, kde to návod ukáže', 'jinak dřevo nebo plexi praskne'), ('nail', 'Kde je šablona, neměř', 'přilož, propíchni, vrtej')]
+rules = [('dad', 'Pila a vrtačka', 'jen s tátou'), ('twice', 'Měř dvakrát,', 'řež jednou'),
+         ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak dřevo nebo plexi praskne'), ('nail', 'Kde je šablona, neměř', 'přilož, propíchni, vrtej')]
 rules_html = ''.join('<div class="rule">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 4.6), a, b) for i, a, b in rules)
 bags = [(1, 'Řezání', '2,5–3,5 h'), (2, 'Šablony a vrtání', '1–1,5 h'), (3, 'Barvy a výstupky', '1,5 h + 2 dny schnutí'), (4, 'Dno', '30–40 min'), (5, 'Zásobník', '1,5–2 h'), (6, 'Střecha', '1,5–2 h + noc schnutí'), (7, 'Ptačí menu', '15 min')]
 _arr = '<svg class="ico" viewBox="0 0 40 40" style="width:3.4cqw"><line x1="20" y1="4" x2="20" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M11 25 L29 25 L20 37 Z" fill="#0B5CAD"/></svg>'
@@ -391,7 +392,7 @@ hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (z toho 3 náhradní)', 'liš
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in h) for h in hw)
 mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 × 20, 1 m', 'z něj uřežeš lišty B a C'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
-       (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '1×', 'Kolík 8 × 60', 'na kolík H'),
+       (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '1×', 'Kolík ø8 × 60', 'na kolík H'),
        (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '3×', 'Odřezky desky', 'podložka při vrtání a doraz pro střechu'),
        (icon('string', 3), '1×', 'Šňůra 2 m', 'zavěšení'),
        (icon('oil', 3), '1×', 'Lněný olej', 'na holá místa dna a štítů'),
@@ -535,7 +536,7 @@ page('''
   </div>
   <div class="done-r">
     <h3>Kdo k nám chodí na oběd</h3>
-    <p class="lead">Zaškrtni a napiš datum, kdy jsi ho viděl poprvé.</p>
+    <p class="lead">Zaškrtni a napiš datum, kdy se ukázal poprvé.</p>
     <ul class="birds">%s</ul>
   </div>
 </div>''' % (mini, blist))
@@ -544,12 +545,12 @@ page('''
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', '3 odřezky desky']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku&nbsp;1), odřezky (z krabice)']),
-          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík 8 × 60', 'Páska (ze sáčku&nbsp;1)']),
+          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík ø8 × 60', 'Páska (ze sáčku&nbsp;1)']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (11×)']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (9×)', 'Šablona P (A4)', 'Šablona S (A4)']),
           (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3)']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4 mm (2 m)'])]
-lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček %d · %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
+lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d&nbsp;· %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
 <div class="labels-pg">
   <div class="lab-h"><h2>Štítky na sáčky</h2><p class="lead">Pro dárce. Vystřihni a nalep na sáčky.</p></div>
@@ -567,14 +568,14 @@ shop = [
                 ('Vrut 3 × 16 půlkulatá, nerez A2, 18 ks', '≈ 24 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
                 ('Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks', '≈ 78 Kč', 'Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.'),
                 ('Očko se závitem zavřené, závit 25–30 mm (např. 4 × 40), nerez, 2 ks', '≈ 24 Kč', 'Delší závit drží v čele desky jistěji – krmítko na očkách visí.')]),
-    ('Lepení, barvy a pomůcky', [('Lněný olej čistý (bez sikativ), 0,25 l', '≈ 90 Kč', 'Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví a ptákům neškodí.'),
+    ('Lepení, barvy a pomůcky', [('Lněný olej čistý (bez sikativ), 0,25 l + starý bavlněný hadřík', '≈ 90 Kč', 'Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví a ptákům neškodí.'),
                                  ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),
                  ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pilu si půjčí od táty.'),
                  ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
-                 ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002), cihlová (RAL 8004). Atest EN 71-3 na hračky a styk s potravinami; spotřeba pod 0,1 l na barvu.'),
+                 ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 na hračky a styk s potravinami; spotřeba pod 0,1 l na barvu.'),
                  ('Set štětců 25 / 35 / 50 mm', '69 Kč', '')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
                     ('Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)', '≈ 20 Kč', 'Koupíš na metry v hobbymarketu; PES na slunci nekřehne jako PP, venku neshnije.')]),

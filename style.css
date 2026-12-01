@@ -356,3 +356,9 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
   .page { overflow-x: clip; overflow-y: visible; }
   .in { position: relative; inset: auto; min-height: calc(100cqw * 210 / 297); box-sizing: border-box; }
 }
+/* krok s 5 nástroji (krok 7): užší mezery, ať se řádek nezalomí a obrázek nepřekryje text */
+.sh:has(.tbi > :nth-child(5)) { gap: .8cqw; }
+.sh:has(.tbi > :nth-child(5)) .tbi { gap: .45cqw; }
+.sh:has(.tbi > :nth-child(5)) .toolsbox { padding-left: .8cqw; padding-right: .8cqw; }
+/* str. Štítky: háček nad „Š“ nesmí do 16 mm vazby */
+@media print { .p-labels .lab-h { padding-top: 2.5mm; } }
