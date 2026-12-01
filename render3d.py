@@ -22,12 +22,12 @@ MATS = {
     'seed':   ('#4A4038', 1.0),
     'dark':   ('#3b4250', 1.0),
     'green':  ('#4E6E58', 1.0),   # šalvějová zelená (RAL 6011)
-    'yellow': ('#E6C27A', 1.0),   # písková / okrová (RAL 1002)
+    'yellow': ('#F0C74E', 1.0),   # žlutá / okrová (RAL 1002)
     'red':    ('#B84A39', 1.0),   # cihlová / terakota (RAL 8004)
     'blue':   ('#0A6CC4', 1.0),
     'ghost':  ('#E9EEF3', 1.0),
     'hi':     ('#FFE27A', 1.0),
-    'tape':   ('#EDCB6B', 1.0),
+    'tape':   ('#EFE3C4', 1.0),
     'paper':  ('#FFF8EC', 1.0),
     'mark':   ('#2F86E8', 0.55),   # místo přistání dílu
 }

@@ -311,6 +311,8 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
   html, body { max-width: 100vw; overflow-x: clip; }
   .book { padding-block: 12px; padding-left: 8px; padding-right: 8px; max-width: 100%; }
   .page { max-width: 100%; margin: 0 auto 14px; }
+  .intro-grid { grid-template-columns: 1fr; }
+  .tools.t8, .tgrp.borrow .tools.t8, .bags, .howto { grid-template-columns: repeat(4, 1fr); }
   .shop { padding-left: 12px; padding-right: 12px; max-width: 100%; }
   .shop table { table-layout: fixed; width: 100%; }
   .shop td { word-wrap: break-word; overflow-wrap: anywhere; }
