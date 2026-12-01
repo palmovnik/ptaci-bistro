@@ -106,9 +106,9 @@ def legend(sh, x, y, items):
 sheets = []
 
 # ------------------------------------------------------------------ LIST 1: dno A
-s = Sheet(2, 'Šablona A · dno (krok 12–14)')
+s = Sheet(2, 'Šablona A · dno (kroky 12–14)')
 X0, Y0 = 14, 36
-s.part(X0, Y0, 300, 220, 'A', 'dno · pohled shora · krok 12–14')
+s.part(X0, Y0, 300, 220, 'A', 'dno · pohled shora · kroky 12–14')
 # lišty (obrys) – 30 mm od rohů
 for x0, x1, y0, y1 in [(30, 270, 0, 20), (30, 270, 200, 220), (0, 20, 30, 190), (280, 300, 30, 190)]:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="none" stroke="#9aa3ad" stroke-width="0.4" stroke-dasharray="2 1.5"/>' % (X0 + x0, Y0 + y0, x1 - x0, y1 - y0))
@@ -129,10 +129,10 @@ s.ruler(14, 268)
 sheets.append(s)
 
 # ------------------------------------------------------------------ LIST 2: střecha E (A3)
-s = Sheet(2, 'Šablona E · střecha (krok 15–20)')
+s = Sheet(2, 'Šablona E · střecha (kroky 15–20)')
 X0, YE = 14, 46
-s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · krok 15–20, 34 a 53–54', ty=26)
-s.text(X0 + 150, YE - 3, 'horní hrana (ke špičce)', 3.4, 700, '#5d6877', 'middle')
+s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · kroky 15–20, 34 a 53–54', ty=26)
+s.text(X0 + 150, YE - 3, 'horní hrana (u hřebene)', 3.4, 700, '#5d6877', 'middle')
 for x in STUD_X:
     for d in STUD_D: s.stud(X0 + x, YE + d + 18)
 for x in (39, 261):
@@ -140,15 +140,15 @@ for x in (39, 261):
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('red', 'Červený křížek: vrták ø4|(krok 16).'),
-    ('stud', 'Kotoučky G: teď hřebíkem udělej|důlek do středu, v kroku 34 na něj|přilepíš kotouček. Na křížky až|na konci (krok 64).'),
+    ('stud', 'Oranžové kolečko (kotouček G):|do jeho středu udělej hřebíkem důlek,|v kroku 34 na něj přilepíš kotouček.|Na křížky až na konci (krok 64).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
 
 # ------------------------------------------------------------------ LIST 3: víko F (A3)
-s = Sheet(2, 'Šablona F · víko (krok 21–22)')
+s = Sheet(2, 'Šablona F · víko (kroky 21–22)')
 X0, YF = 14, 52
-s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 21, 22, 33, 55–57 a 60', ty=16)
+s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · kroky 21, 22, 33, 55–57 a 60', ty=16)
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
@@ -164,14 +164,14 @@ s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('blue', 'Modrý křížek: jen důlek – kolík H,|ø8 se vrtá až v kroku 60.'),
-    ('stud', 'Kotoučky G: teď hřebíkem udělej|důlek do středu, v kroku 33 na něj|přilepíš kotouček.'),
-    ('hinge', 'Pant (krok 55–57): u obou pantů|ťukni hřebíkem do červené značky|na levém konci pantu (jen důlek).'),
+    ('stud', 'Oranžové kolečko (kotouček G):|do jeho středu udělej hřebíkem důlek,|v kroku 33 na něj přilepíš kotouček.'),
+    ('hinge', 'Pant (kroky 55–57): u obou pantů|ťukni hřebíkem do červené značky|na levém konci pantu (jen důlek).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 1: štít D (A4 na výšku)
-s = Sheet(1, 'Šablona D · štít (krok 2–3)', 210, 297, 'A4')
+s = Sheet(1, 'Šablona D · štít (kroky 2–3)', 210, 297, 'A4')
 X0, Y0 = 40, 44
 s.add('<path d="M%g %g h130 v65 l-65 -65 l-65 65 z" fill="#F6C9C4"/>' % (X0, Y0))
 s.add('<rect x="%g" y="%g" width="130" height="205" fill="none" stroke="#9aa3ad" stroke-width="0.4" stroke-dasharray="2 1.5"/>' % (X0, Y0))
@@ -187,7 +187,7 @@ s.ruler(40, 262)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: plexi P (A4 na šířku)
-s = Sheet(5, 'Šablona P · plexi (krok 44–46)', 297, 210, 'A4')
+s = Sheet(5, 'Šablona P · plexi (kroky 44–46)', 297, 210, 'A4')
 PX, PY = 28, 43
 s.part(PX, PY, 240, 110, 'P', 'plexi · použij 2×')
 for x in (9, 231):
@@ -212,7 +212,7 @@ for gx in (10, 232):
 s.text(SX + 130, SY + 46, 'S', 14, 800, '#b9ab95', 'middle')
 s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 40', 3.6, 600, '#6e604b', 'middle')
 legend(s, SX + 58, SY + 76, [
-    ('cut', 'Vystřihni po tlusté čáře a vlož|dovnitř dna přesně mezi lišty.'),
+    ('cut', 'Vystřihni po tlusté čáře a polož|na dno přesně mezi lišty.'),
     ('mark', 'V každém černém trojúhelníčku ▲ (8×)|udělej hřebíkem důlek – to jsou rohy štítů D.'),
 ])
 s.ruler(SX + 58, SY + 154, compact=True)
