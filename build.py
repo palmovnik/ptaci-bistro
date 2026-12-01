@@ -180,13 +180,13 @@ def icon(name, w=5):
                  '<path d="M18.5 4 L20.8 9 V35 H16.2 V9 Z" fill="#D5D9DF"/><path d="M16.5 12 L20.5 16 M16.5 17 L20.5 21 M16.5 22 L20.5 26" stroke="#5d6877" stroke-width="1.1"/>'
                  '<path d="M30 4 L33.2 9.5 V35 H26.8 V9.5 Z" fill="#D5D9DF"/><path d="M27.2 12 L32.8 16.5 M27.2 17.5 L32.8 22 M27.2 23 L32.8 27.5" stroke="#5d6877" stroke-width="1.2"/>'
                  '</g>') % I,
-        'bits28': ('<g stroke="%s" stroke-width="1.3" stroke-linejoin="round">'
-                   '<path d="M13 5 L14.8 9.5 V35 H11.2 V9.5 Z" fill="#D5D9DF"/><rect x="11.2" y="27" width="3.6" height="5" fill="#1E8A3A" stroke="none"/><path d="M11.4 13 L14.6 16 M11.4 18 L14.6 21 M11.4 23 L14.6 26" stroke="#5d6877" stroke-width="1.1"/>'
-                   '<path d="M27 4 L30.2 9.5 V35 H23.8 V9.5 Z" fill="#D5D9DF"/><rect x="23.8" y="27" width="6.4" height="5" fill="#0B5CAD" stroke="none"/><path d="M24.2 12 L29.8 16.5 M24.2 17.5 L29.8 22 M24.2 23 L29.8 27.5" stroke="#5d6877" stroke-width="1.2"/>'
+        'bits28': ('<g stroke="%s" stroke-width="1.1" stroke-linejoin="round">'   # šířky v měřítku 1,1 jedn./mm: ø2 = 2,2 · ø8 = 8,8
+                   '<path d="M12 6 L13.1 9.5 V35 H10.9 V9.5 Z" fill="#D5D9DF"/><rect x="10.9" y="27" width="2.2" height="5" fill="#1E8A3A" stroke="none"/>'
+                   '<path d="M27 3 L31.4 10 V35 H22.6 V10 Z" fill="#D5D9DF"/><rect x="22.6" y="27" width="8.8" height="5" fill="#0B5CAD" stroke="none"/><path d="M23 12.5 L31 17.5 M23 18 L31 23 M23 23.5 L31 27" stroke="#5d6877" stroke-width="1.2"/>'
                    '</g>') % I,
-        'bits4': ('<g stroke="%s" stroke-width="1.4" stroke-linejoin="round">'
-                  '<path d="M20 4 L23.5 9.5 V35 H16.5 V9.5 Z" fill="#9ea6b2"/><rect x="16.5" y="26" width="7" height="6" fill="#C8102E" stroke="none"/>'
-                  '<path d="M17 12 L23 16.5 M17 17.5 L23 22 M17 23 L23 26.5" stroke="#3b4250" stroke-width="1.3"/>'
+        'bits4': ('<g stroke="%s" stroke-width="1.2" stroke-linejoin="round">'   # ø4 = 4,4 (stejné měřítko jako bits28)
+                  '<path d="M20 5 L22.2 9.5 V35 H17.8 V9.5 Z" fill="#9ea6b2"/><rect x="17.8" y="26" width="4.4" height="6" fill="#C8102E" stroke="none"/>'
+                  '<path d="M18 12.5 L22 15.5 M18 18 L22 21 M18 23 L22 25.5" stroke="#3b4250" stroke-width="1.1"/>'
                   '</g>') % I,
         'clock': '<circle cx="20" cy="20" r="14" fill="#fff" stroke="%s" stroke-width="2.4"/><path d="M20 11 V20 L26 24" fill="none" stroke="%s" stroke-width="2.4" stroke-linecap="round"/>' % (I, I),
         'dad': '<circle cx="20" cy="12" r="6.5" fill="#F7D117" stroke="%s" stroke-width="2"/><path d="M8 36 a12 12 0 0 1 24 0 Z" fill="#0A6CC4" stroke="%s" stroke-width="2"/><path d="M16.5 14.5 q3.5 2.4 7 0" fill="none" stroke="%s" stroke-width="1.6"/>' % (I, I, I),
