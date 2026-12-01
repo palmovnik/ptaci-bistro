@@ -56,29 +56,16 @@ class Sheet:
 
     def svg(self):
         hx, hy = getattr(self, 'hpos', (0, 0))
-        if getattr(self, 'compact_head', False):
-            # kompaktní hlavička pro list S (horní okraj 20 mm, spodní okraj 10 mm)
-            head = ('<g transform="translate(%g %g)">' % (hx, hy)) + (
-                '<g transform="translate(18.5 3.5) scale(0.58)">'
-                '<path d="M0 3 h14 l1.5 14 a2 2 0 0 1 -2 2 h-13 a2 2 0 0 1 -2 -2 Z" fill="#0B5CAD" stroke="%s" stroke-width="1.1"/>'
-                '<path d="M0 3 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="1.1"/>'
-                '<text x="7" y="14.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text></g>'
-                '<text x="31" y="9.2" font-size="4.8" font-weight="800" fill="%s" font-family="%s">%s</text>'
-                '<text x="31" y="15.2" font-size="3.2" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s</text>'
-                '<rect x="65" y="10.8" width="90" height="6.2" rx="1.2" fill="#FDECEC" stroke="#C8102E" stroke-width="0.45"/>'
-                '<text x="110" y="15.2" font-size="3.6" font-weight="800" fill="#C8102E" text-anchor="middle" font-family="%s">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</text>'
-                % (INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt, F)) + '</g>'
-        else:
-            # hlavička: sáček s číslem (stejný jako v návodu) + název + výrazný rámeček 100 %
-            head = ('<g transform="translate(%g %g)">' % (hx, hy)) + (
-                '<path d="M12 12 h14 l1.5 14 a2 2 0 0 1 -2 2 h-13 a2 2 0 0 1 -2 -2 Z" fill="#0B5CAD" stroke="%s" stroke-width="0.8"/>'
-                '<path d="M12 12 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="0.8"/>'
-                '<text x="19" y="23.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text>'
-                '<text x="33" y="17" font-size="5.5" font-weight="800" fill="%s" font-family="%s">%s</text>'
-                '<text x="33" y="24.2" font-size="3.4" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s</text>'
-                '<rect x="69" y="19.5" width="96" height="6.8" rx="1.4" fill="#FDECEC" stroke="#C8102E" stroke-width="0.5"/>'
-                '<text x="117" y="24.2" font-size="3.8" font-weight="800" fill="#C8102E" text-anchor="middle" font-family="%s">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</text>'
-                % (INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt, F)) + '</g>'
+        # hlavička: sáček s číslem (stejný jako v návodu) + název + výrazný rámeček 100 %
+        head = ('<g transform="translate(%g %g)">' % (hx, hy)) + (
+            '<path d="M12 12 h14 l1.5 14 a2 2 0 0 1 -2 2 h-13 a2 2 0 0 1 -2 -2 Z" fill="#0B5CAD" stroke="%s" stroke-width="0.8"/>'
+            '<path d="M12 12 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="0.8"/>'
+            '<text x="19" y="23.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text>'
+            '<text x="33" y="17" font-size="5.5" font-weight="800" fill="%s" font-family="%s">%s</text>'
+            '<text x="33" y="24.2" font-size="3.4" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s</text>'
+            '<rect x="69" y="19.5" width="96" height="6.8" rx="1.4" fill="#FDECEC" stroke="#C8102E" stroke-width="0.5"/>'
+            '<text x="117" y="24.2" font-size="3.8" font-weight="800" fill="#C8102E" text-anchor="middle" font-family="%s">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</text>'
+            % (INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt, F)) + '</g>'
         return ('<section class="sheet %s"><svg viewBox="0 0 %g %g" width="%gmm" height="%gmm" xmlns="http://www.w3.org/2000/svg">%s%s</svg></section>'
                 % ('a4p' if (self.w, self.h) == (210, 297) else 'a4l' if (self.w, self.h) == (297, 210) else 'a3', self.w, self.h, self.w, self.h, head, ''.join(self.e)))
 
@@ -128,7 +115,7 @@ for x0, x1, y0, y1 in [(30, 270, 0, 20), (30, 270, 200, 220), (0, 20, 30, 190), 
 for x in (60, 150, 240):
     for y in (10, 210): s.hole(X0 + x, Y0 + y, 4, 'red')
 for x in (10, 290):
-    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red', left=x > 150)
+    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red', dx=12 if x < 150 else -12, dy=1.2)
 for x, y in DRAIN: s.hole(X0 + x, Y0 + y, 6, 'purple')
 for x in (39, 261):
     for y in (80, 140): s.hole(X0 + x, Y0 + y, 4, 'red')
@@ -215,21 +202,21 @@ sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
 s = Sheet(5, 'Šablona S · poloha štítů D (krok 31)', 297, 210, 'A4')
-s.compact_head = True
+s.hpos = (6.5, -9)
 SX, SY = 18.5, 20
-s.ruler(178.5, 4, compact=True)
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
 for gx in (10, 232):
     s.add('<rect x="%g" y="%g" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="0.5" stroke-dasharray="2 1.5"/>' % (SX + gx, SY + 25))
     for cx, cy in ((gx, 25), (gx + 18, 25), (gx, 155), (gx + 18, 155)):
         s.mark(SX + cx, SY + cy)
     s.text(SX + gx + 9, SY + 90, 'štít D', 6.2, 700, '#5d6877', 'middle', -90)
-s.text(SX + 130, SY + 56, 'S', 14, 800, '#b9ab95', 'middle')
-s.text(SX + 130, SY + 68, 'poloha štítů D na dně · krok 31', 3.6, 600, '#6e604b', 'middle')
-legend(s, SX + 58, SY + 86, [
+s.text(SX + 130, SY + 46, 'S', 14, 800, '#b9ab95', 'middle')
+s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 31', 3.6, 600, '#6e604b', 'middle')
+legend(s, SX + 58, SY + 76, [
     ('cut', 'Vystřihni po tlusté čáře a vlož|dovnitř dna přesně mezi lišty.'),
     ('mark', 'V každém černém trojúhelníčku ▲ (8×)|udělej hřebíkem důlek – to jsou rohy štítů D.'),
 ])
+s.ruler(SX + 58, SY + 154, compact=True)
 sheets.append(s)
 sheets.sort(key=lambda q: q.n)
 
