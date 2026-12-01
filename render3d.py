@@ -21,9 +21,9 @@ MATS = {
     'metal':  ('#C3C8CF', 1.0),
     'seed':   ('#4A4038', 1.0),
     'dark':   ('#3b4250', 1.0),
-    'green':  ('#4E6E58', 1.0),   # šalvějová zelená (RAL 6011)
+    'green':  ('#4E6E58', 1.0),   # zelená (RAL 6011)
     'yellow': ('#F0C74E', 1.0),   # žlutá / okrová (RAL 1002)
-    'red':    ('#B84A39', 1.0),   # cihlová / terakota (RAL 8004)
+    'red':    ('#B84A39', 1.0),   # červená (RAL 8004)
     'blue':   ('#0A6CC4', 1.0),
     'ghost':  ('#E9EEF3', 1.0),
     'hi':     ('#FFE27A', 1.0),
@@ -321,10 +321,44 @@ def render(solids, az=35, el=30, overlays=(), max_w=40, max_h=40, pad=6, extra_p
         else:
             out.append('<g>%s</g>' % ''.join(g))
     for o in overlays:
+        if o.get('hide_if_occluded') and o.get('pts') and _occluded(o['pts'][0], V, solids):
+            continue
         out.append(_overlay(o, V, k))
     svg = ('<svg class="r3" viewBox="%.1f %.1f %.1f %.1f" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg">%s</svg>'
            % (minx, miny, vw, vh, disp, ''.join(out)))
     return svg
+
+
+def _occluded(pt, V, solids, eps=2.0):
+    """True, pokud paprsek od bodu pt ke kameře V.d protne neprůhlednou plochu (> eps mm před bodem)."""
+    d = V.d
+    for s in solids:
+        if s.mat in ('plexi', 'ghost', 'mark'):
+            continue
+        vs = s.verts
+        for f in s.faces:
+            if len(f) < 3:
+                continue
+            v0 = vs[f[0]]
+            for i in range(1, len(f) - 1):
+                v1, v2 = vs[f[i]], vs[f[i + 1]]
+                e1 = sub(v1, v0); e2 = sub(v2, v0)
+                h = cross(d, e2)
+                a = dot(e1, h)
+                if abs(a) < 1e-9:
+                    continue
+                inv = 1.0 / a
+                tvec = sub(pt, v0)
+                u = inv * dot(tvec, h)
+                if u < -1e-5 or u > 1.0 + 1e-5:
+                    continue
+                q = cross(tvec, e1)
+                v = inv * dot(d, q)
+                if v < -1e-5 or u + v > 1.0 + 1e-5:
+                    continue
+                if inv * dot(e2, q) > eps:
+                    return True
+    return False
 
 
 def _overlay(o, V, k):

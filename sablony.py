@@ -62,7 +62,7 @@ class Sheet:
             '<path d="M12 12 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="0.8"/>'
             '<text x="19" y="23.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text>'
             '<text x="33" y="17" font-size="5.5" font-weight="800" fill="%s" font-family="%s">%s</text>'
-            '<text x="33" y="23.5" font-size="3.4" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s, 100 %%</text>'
+            '<text x="33" y="23.5" font-size="3.4" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s · <tspan font-weight="800" fill="#C8102E">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</tspan></text>'
             % (INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt)) + '</g>'
         return ('<section class="sheet %s"><svg viewBox="0 0 %g %g" width="%gmm" height="%gmm" xmlns="http://www.w3.org/2000/svg">%s%s</svg></section>'
                 % ('a4p' if (self.w, self.h) == (210, 297) else 'a4l' if (self.w, self.h) == (297, 210) else 'a3', self.w, self.h, self.w, self.h, head, ''.join(self.e)))
@@ -217,6 +217,7 @@ sheets.append(s)
 sheets.sort(key=lambda q: q.n)
 
 CSS = '''
+@page { margin: 0; }
 @page a3 { size: 420mm 297mm; margin: 0; }
 @page a4p { size: 210mm 297mm; margin: 0; }
 @page a4l { size: 297mm 210mm; margin: 0; }

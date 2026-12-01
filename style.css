@@ -319,6 +319,10 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
   .intro-grid { grid-template-columns: 1fr; }
   .tools.t8, .tools.t8.inc, .tgrp.borrow .tools.t8, .bags { grid-template-columns: repeat(4, 1fr); }
   .howto { grid-template-columns: repeat(2, 1fr); }
+  .hti { flex-direction: column; text-align: center; padding: 8px 6px; gap: 6px; min-height: 0; }
+  .htv { width: auto; height: auto; min-height: 28px; }
+  .htv .callout, .htv .tpl { transform: none; }
+  .ltrb { min-width: 24px; min-height: 24px; }
   .shop { padding-left: 12px; padding-right: 12px; max-width: 100%; }
   .shop table { table-layout: fixed; width: 100%; }
   .shop td { word-wrap: break-word; overflow-wrap: anywhere; }
