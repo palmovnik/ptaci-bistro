@@ -352,7 +352,7 @@ TOOLS_H = 'Nářadí'
 rules = [('dad', 'Pila a vrtačka', 'jen s tátou'), ('twice', 'Měř dvakrát,', 'řež jednou'),
          ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak dřevo nebo plexi praskne'), ('nail', 'Kde je šablona, neměř', 'přilož, propíchni, vrtej')]
 rules_html = ''.join('<div class="rule">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 4.6), a, b) for i, a, b in rules)
-bags = [(1, 'Řezání', '2,5–3,5 h'), (2, 'Šablony a vrtání', '1–1,5 h'), (3, 'Barvy a výstupky', '1,5 h + 2 dny schnutí'), (4, 'Dno', '30–40 min'), (5, 'Zásobník', '1,5–2 h'), (6, 'Střecha', '1,5–2 h + noc schnutí'), (7, 'Ptačí menu', '15 min')]
+bags = [(1, 'Řezání', '2,5–3,5 h'), (2, 'Šablony a vrtání', '1–1,5 h'), (3, 'Barvy a výstupky', '2,5 h + 2 dny schnutí'), (4, 'Dno', '30–40 min'), (5, 'Zásobník', '1,5–2 h'), (6, 'Střecha', '1,5–2 h + noc schnutí'), (7, 'Ptačí menu', '15 min')]
 _arr = '<svg class="ico" viewBox="0 0 40 40" style="width:3.4cqw"><line x1="20" y1="4" x2="20" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M11 25 L29 25 L20 37 Z" fill="#0B5CAD"/></svg>'
 HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>' % x for x in [
     ('<div class="sn" style="font-size:4cqw">7</div>', 'Číslo kroku'),
@@ -500,15 +500,14 @@ sol = sol + _EYS
 rope = []
 eyeL, eyeR = eye_top(0, -1), eye_top(300, 1)
 apex = (150, 110, RIDGE_TOP + 150)
-ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, apex], 'col': '#8B5A2B', 'w': 0.28},
-             {'t': 'path', 'pts': [eyeR, apex], 'col': '#8B5A2B', 'w': 0.28},
-             {'t': 'path', 'pts': [apex, (150, 110, RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28}]
+ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, (138, 110, RIDGE_TOP + 210)], 'col': '#8B5A2B', 'w': 0.28},   # oba konce šňůry vedou k větvi a jsou kolem ní omotané
+             {'t': 'path', 'pts': [eyeR, (162, 110, RIDGE_TOP + 213)], 'col': '#8B5A2B', 'w': 0.28}]
 branch_l, branch_r = (-120, 110, RIDGE_TOP + 205), (420, 110, RIDGE_TOP + 222)
 ov.insert(0, {'t': 'path', 'pts': [branch_l, (150, 110, RIDGE_TOP + 212), branch_r], 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6)
 tips = [('seeds', 'Jen semínka', 'Žádný chleba, nic soleného ani kořeněného.'),
         ('square', '1,5–2 m vysoko', 'Blízko keře, kam ptáci uletí. Daleko od kočky a&nbsp;velkých oken.'),
-        ('clock', 'Doplňuj a čisti', 'Na dosypání krmítko sundej z&nbsp;větve. Jednou za měsíc vymeť slupky. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
+        ('clock', 'Doplňuj a čisti', 'Na dosypání krmítko sundej z&nbsp;větve. Jednou za měsíc vymeť slupky a&nbsp;ucpané odtoky prošťouchni hřebíkem. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
 tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 3.6), a, b) for i, a, b in tips)
 
 page = _real_page
