@@ -350,7 +350,7 @@ tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s<
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
 TOOLS_H = 'Nářadí'
-rules = [('dad', 'Pila a vrtačka', 'jen s tátou · vrtačka vpřed, bez příklepu'), ('twice', 'Měř dvakrát,', 'řež jednou'),
+rules = [('dad', 'Pila a vrtačka', 'jen s tátou · vrtačka bez&nbsp;příklepu'), ('twice', 'Měř dvakrát,', 'řež jednou'),
          ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak dřevo nebo plexi praskne'), ('nail', 'Kde ukazuje šablona, neměř', 'přilož, ťukni, vrtej')]
 rules_html = ''.join('<div class="rule">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 4.6), a, b) for i, a, b in rules)
 bags = [(1, 'Řezání', '2,5–3,5 h'), (2, 'Šablony a vrtání', '1–1,5 h'), (3, 'Barvy a výstupky', '2,5 h + 2 dny schnutí'), (4, 'Dno', '30–40 min'), (5, 'Zásobník', '1,5–2 h'), (6, 'Střecha', '1,5–2 h + noc schnutí'), (7, 'Ptačí menu', '15 min')]
