@@ -772,7 +772,7 @@ P2(3, step(27, c([(T_E(3, 2.2, RD), '1×', 'E'), (T_F(3, 2.2, RD), '1×', 'F'), 
 P2(3, step(29, c([(T_G(1.8, 1.8, RD), '30×', 'kotouček'), (pcan('#B84A39'), '1×', 'červená')]), painttool(fig_pg30),
            'Natři kotoučky červenou dvakrát, tence – mezi vrstvami 2–4 hodiny. Nech 2 dny schnout, pak je z&nbsp;pásky sundej.'),
       step(30, c([(T_F(4, 2.6, RD), '1×', 'F'), (T_G(2, 2, RD), '1×', 'G'), (icon('glue', 2.2), '1×', 'lepidlo')]), rep2(fig_sF, 13),
-           'Na víko F nalep 13 kotoučků G: nenatřený spodek potři lepidlem a&nbsp;přitlač na důlek. Kotouček s&nbsp;dírou si nech. Důlky pantů u&nbsp;horní hrany a&nbsp;důlek pro kolík nech volné.'))
+           'Na víko F nalep 13 kotoučků G. Šablonou jsou důlky z&nbsp;kroku 19: každý důlek je střed jednoho kotoučku. Nenatřený spodek potři lepidlem, kotouček posaď doprostřed na důlek a&nbsp;přitlač. Kotouček s&nbsp;dírou si nech. Důlky pantů u&nbsp;horní hrany a&nbsp;důlek pro kolík nech volné.'))
 P2(3, step(31, c([(T_E(4, 2.6, RD), '1×', 'E'), (T_G(2, 2, RD), '1×', 'G'), (icon('glue', 2.2), '1×', 'lepidlo')]), rep2(fig_sE, 10),
            'Stejně na střechu E. 4 vyvrtané dírky nech prázdné – půjdou do nich vruty. Zbylých 6 kotoučků schovej (4 použiješ později, 2 jsou náhradní). Ten s&nbsp;dírou hned použiješ na kolík H.'),
       step(32, c([(T_G(2, 2, RD), '1×', 'G s dírou'), (T_PEG(), '1×', 'kolík ø8 × 60'), (icon('glue', 2.2), '1×', 'lepidlo')]), f_pinH,
