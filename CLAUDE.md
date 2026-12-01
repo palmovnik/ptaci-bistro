@@ -84,7 +84,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
    - Všechny 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).
    - Očka na zavěšení v bocích `E` jsou `EYE_D = 15 mm` od horní hrany.
 5. **Barevný kód vrtáků a struktura úvodu:**
-   - V celém návodu i šablonách platí jednotný barevný kód vrtáků: **`ø2` = zelená (`#1E8A3A`)**, **`ø4` = červená (`#C8102E`, dřevo i plexi)**, **`ø8` = modrá (`#0B5CAD`)**. Platí shodně pro křížky na šablonách (`sablony.py`), popisky u vrtačky (`kroky.py` / `DIA_COL`) i barevné proužky na ikonách vrtáků na str. 2 (`build.py`).
+   - V celém návodu i šablonách platí jednotný barevný kód vrtáků: **`ø2` = zelená (`#1E8A3A`)**, **`ø4` = červená (`#C8102E`, dřevo i plexi)**, **`ø6` = fialová (`#7B3FB5`, odtokové díry dna A)**, **`ø8` = modrá (`#0B5CAD`)**. Platí shodně pro křížky na šablonách (`sablony.py`), popisky u vrtačky (`kroky.py` / `DIA_COL`) i barevné proužky na ikonách vrtáků na str. 2 (`build.py`).
    - Rozdělení úvodních stran: **str. 2 = nářadí a pomůcky** (v balení + půjč si od táty, pravidla, sáčky, legenda), **str. 3 = díly, kování a materiál v krabici**.
 6. **Přesné měřítko 1 : 1:**
    - V `sablony.py` pracuj v milimetrech, zachovej kontrolní pravítko `100 mm` a minimální okraj čar střihu `≥ 5 mm` od okraje papíru na každém listu.
