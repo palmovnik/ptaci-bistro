@@ -811,7 +811,7 @@ P2(6, step(52, c([(T_F(4, 2.6, RD), '1×', 'F')]), f_H2d, 'Krmítko otoč střec
 P2(6, step(54, '', f_try, 'Víko se musí lehce otevřít a&nbsp;samo zavřít. Když drhne, táta povolí vruty pantů o&nbsp;čtvrt otáčky a&nbsp;víko posune.'),
       step(55, '', f_tape49, 'Na vrták ø8 nalep pásku 58&nbsp;mm od špičky.'))
 P2(6, step(56, '', f_pinD, 'Víko zavři. Táta přiloží vrták do důlku kolmo k&nbsp;víku a&nbsp;vrtá pořád kolmo k&nbsp;víku přes víko do štítu. Ty z&nbsp;boku hlídáš, jestli vrták nemíří stranou. Až se páska dotkne víka, táta přestane. Piliny z&nbsp;díry vyklepej.', dad=True),
-      step(57, c([(T_H(2, 3, RD), '1×', 'H')]), f_pinsand, 'Dřívko kolíku H obrus jemnou houbičkou, až v&nbsp;díře ve víku volně klouže. Pak po něm přejeď tužkou, ať líp klouže.'))
+      step(57, c([(T_H(2, 3, RD), '1×', 'H')]), f_pinsand, 'Dřívko kolíku H obrus jemnou houbičkou, až v&nbsp;díře ve víku volně klouže. Pak ho celé začerni tužkou – tuha klouže jako mazivo, kolík pak nedrhne.'))
 P2(6, step(58, c([(T_H(2, 3, RD), '1×', 'H')]), f_pin, 'Zastrč kolík H do díry ve víku – drží víko zavřené.'),
       step(59, c([(icon('eye', 2.6), '2×', 'očko')]), f_eyes, 'Když je dírka zalitá barvou, nejdřív ji prošťouchni hřebíkem. Pak do dírek na úzkých koncích střechy zašroubuj očka. Když se očko nechce točit, prostrč očkem šroubovák a&nbsp;otáčej jím jako klikou, táta přidrží střechu.', dad=True))
 P1(6, step(60, c([(T_G(2, 2, RD), '4×', 'G'), (icon('glue', 2.2), '1×', 'lepidlo')]), f_last4,
