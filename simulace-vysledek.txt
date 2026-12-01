@@ -2,7 +2,7 @@
 == INFO (5)
   [krok 10–12, 28–30] Výklad „vystředěné (30 mm od rohů)“: lišty se nekříží, díry pod lištami
   [krok 10–12, 28–30] Výklad „zarovnané do rohu“: lišty se KŘÍŽÍ, díry MIMO lišty
-  [krok 25–26] 27 kotoučků G se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku
+  [krok 25–26] 23 kotoučků G (13 + 10; další 4 v kroku 50) se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku
   [krok 50] poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku
   [krok 51] zásobník pojme ~3.4 l (~1.4 kg slunečnice); v balení 3 kg = asi 2 plnění
 

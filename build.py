@@ -274,7 +274,7 @@ import re as _re_nb
 def nbsp(t):
     """Česká typografie: jednopísmenné předložky/spojky nesmí zůstat na konci řádku."""
     t = _re_nb.sub(r'(?<![\w&;])([vkszouaiVKSZOUAI]) (?=\S)', r'\1&nbsp;', t)
-    return _re_nb.sub(r'(?<![\w.,])(\d+) (?=[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])', r'\1&nbsp;', t)
+    return _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?×?) (?=[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])', r'\1&nbsp;', t)
 
 
 def step(n, cal='', fig='', cap='', dad=False, cls='', extra='', tpl=None):
@@ -316,7 +316,7 @@ def _eyes_final():
 _EYS, _EYO = _eyes_final()
 _EYO = []   # při az=35 je vidět jen očko vyčnívající za pravým koncem; kroužek druhého by se kreslil přes přední střechu
 cover = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO)
-parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 1 + 2 + (21 + 17 + 2 + 2)
+parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 1 + 2 + (21 + 18 + 2 + 2)
 page('''
 <div class="cover">
   <div class="cv-l">
@@ -435,7 +435,6 @@ d.dim(130, 65, 130, 0, '65', off=18)   # kótujeme uřezávaný roh (Jan: ne vý
 d.dim(0, 205, 0, 0, '205', off=-18, tside=-1)
 d.dim(0, 0, 65, 0, '65', off=-16, tside=-1)
 d.text(65, 140, 'D', 2.4, INKC, 800, halo=False)
-d.text(65, 160, '2×', 1.6, INKC, 800, halo=False)
 fig2 = d.svg()
 
 
@@ -459,7 +458,6 @@ for i in range(5):
     cx = 22 + i * 28
     d.add('<ellipse cx="%.1f" cy="86" rx="11" ry="11" fill="#F4D7A6" stroke="%s" stroke-width="%.2f"/>' % (cx, INKC, 0.15 * k))
     d.add('<path d="M%.1f 86 m-7.5 0 a7.5 7.5 0 0 1 15 0" fill="none" stroke="#E6C08A" stroke-width="%.2f"/>' % (cx, 0.06 * k))
-d.text(168, 86, '30×', 1.6, INKC, 800, anchor='start', halo=False)
 d.add('<circle cx="22" cy="86" r="3.6" fill="#3b4250"/>')
 d.circle(22, 66, 0.9 * k, INKC, '#fff', 0.12); d.text(22, 66.6, 'H', 1.0, '#fff', 800, halo=False)
 d.add('<rect x="224" y="7" width="8" height="10" fill="#3b4250"/>')
