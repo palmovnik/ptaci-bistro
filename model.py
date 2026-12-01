@@ -91,12 +91,25 @@ E_SCREW_D = [58, 95]   # vruty E leží pod výstupky (od horní hrany E; 95 mm 
 DRAIN = [(x, y) for x in (100, 150, 200) for y in (31, 189)]
 
 
+PIN_LIFT = 10          # kolík svisle: spodek hlavičky ø20 je 10 mm nad bodem na víku (horní okraj hlavičky dosedne na šikmé víko)
+PIN_LEN = 60           # kolík ø8 × 60: 8 mm v hlavičce, 52 mm pod ní
+
+
+def slope_hole(p, r=4, out=0.05, m='dark', n=16):
+    """Ústí svislé díry ø2r na šikmé ploše 45° (víko F / hrana štítu): elipsa r × r·√2 ve sklonu."""
+    pts = [add(p, (r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n), -r * math.sin(2 * math.pi * i / n))) for i in range(n)]
+    pts = [add(q, sc(nF, out)) for q in pts]
+    s = prism(pts, sc(nF, 0.3 if out > 0 else -0.3), m)
+    s.smooth = set(range(2, 2 + n))
+    return s
+
+
 def pin(off=0, m='wood', shaft=False):
-    p = Fpt(PIN_P[0], PIN_P[1], off)
-    out = [cyl(p, nF, 10, 10, m)]
+    p = add(Fpt(PIN_P[0], PIN_P[1]), (0, 0, PIN_LIFT + off))
+    out = [cyl(p, (0, 0, 1), 10, 10, m)]
     out[0].post = off == 0
     if shaft:
-        out.insert(0, cyl(add(p, sc(nF, -34)), nF, 4, 40, 'wood2'))
+        out.insert(0, cyl(add(p, (0, 0, 8 - PIN_LEN)), (0, 0, 1), 4, PIN_LEN, 'wood2'))
     return out
 
 
@@ -132,6 +145,7 @@ def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True):
     lid = [roofF(rd)] + studs(rd, 'F')
     if with_pin:
         lid += pin(m='red' if painted else 'wood')
+    lid.append(slope_hole(Fpt(PIN_P[0], PIN_P[1])))
     if lid_open:
         lid = [q.rotx(AX[1], AX[2], lid_open) for q in lid]
     s += lid + studs(rd, 'E')

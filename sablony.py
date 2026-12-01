@@ -149,7 +149,7 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 3: víko F (A3)
 s = Sheet(2, 'Šablona F · víko (krok 16–17)')
 X0, YF = 14, 52
-s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 25 a 43–45', ty=16)
+s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · krok 16, 17, 25, 43–45 a 47', ty=16)
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
@@ -164,7 +164,7 @@ s.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#0B5CAD" stroke-width=
 s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('blue', 'Modrý křížek: vrták ø8 (kolík H,|krok 17) – s odřezkem pod víkem.'),
+    ('blue', 'Modrý křížek: jen důlek – kolík H,|ø8 se vrtá až v kroku 47.'),
     ('stud', 'Kotoučky G (krok 25):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.'),
     ('hinge', 'Pant (krok 43–45): u obou pantů|hřebíkem udělej důlek do levé|červené značky u horní hrany.'),
 ])

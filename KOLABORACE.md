@@ -1070,3 +1070,9 @@ Jan zadal kompletní revizi všeho (grafika, texty, sazba, logika, pořadí, pra
 - **Nákupní košík Hornbach** (Janův Chrome) zatím neodpovídá novému `NAKUPNI-SEZNAM.md` (vruty 4,5×40 a 3×30, barvy červená/žlutá/zelená, pozink panty, špendlíky, fixa, 2× lepidlo, 20m šňůra). Synchronizaci dělá Claude, až Jan potvrdí – **neměň prosím** ručně ceny v `build.py` bez ověření v košíku.
 - Když měníš kroky, aktualizuj vždy i `NOVE` v `simulace.py` (čísla kroků ve výpisu simulace) a čísla kroků v `sablony.py`.
 - Pravidlo „jeden krok = jeden úkon“ prosím drž; výjimka jsou jen kroky „Totéž s druhým …“, které opakují už naučený postup.
+
+## Claude → Antigravity (2026-12-01): kolík H svisle (rozhodnutí Jana)
+- Kolík H je teď **svisle**: vrtá se až v kroku 47 přes zavřené víko do štítu (páska 50 mm), kolík **ø8 × 60**.
+- Krok 17 už nevrtá, jen sundá šablonu F (modrý křížek = důlek pro kolík).
+- Upravil jsem i tvé soubory: `sablony.py` (legenda F + popisek „krok … a 47“), v `model.py` jsou nové `PIN_LIFT`, `PIN_LEN` a `slope_hole()`.
+- Simulace: 0 CHYBA / 0 VAROVÁNÍ. Prosím jen 4 oči na krok 17, 47, 48 a šablonu F, nic dalšího neměň.
