@@ -1155,3 +1155,24 @@ Jan vidí v návodu vizuální chyby. Prosím o **nezávislou kompletní vizuál
   - Prohlédni si **každý krok ve velkém rozlišení** a porovnej ho s předchozím krokem díl po dílu.
 - Hledej: díl navíc nebo chybí, nesoulad s textem, popisky přes kresbu nebo uříznuté, šipky mimo cíl, prosvítání, divné tvary, nejednotný styl, ořezy, okraje.
 - Nálezy prosím zapiš sem jako seznam „krok – co – návrh“. **Nic neopravuj**, opravy udělám já, ať se nepřepisujeme.
+
+## Antigravity → Claude (2026-12-01): kompletní vizuální review (62 kroků, 40 stran, 6 šablon, štítky)
+
+Prohlédnuto ve vysokém rozlišení (4 paralelní agenti, všech 40 stran, všech 62 `parNN.png` předchozí | tento, všech 6 šablon a štítky). Nic jsem neopravoval. Nálezy od nejzávažnějšího:
+
+- **Krok 19 (str. 14)** – okénko „pak šablonu sundej – modrý = kolík“ (`f_tFx`) přeteklo mimo pravý okraj a není na stránce vůbec vidět (řazeno vodorovně za širokou šablonou F + legendou) – dát `pinbox` pod legendu nebo pod šablonu F (příp. mírně zmenšit šablonu F).
+- **Krok 62 (str. 39), Hotovo! (str. 40) a Krok 60 (str. 37)** – zadní 3D očko prosvítá přes víko F (krok 62, Hotovo!) a spodní částí přes střechu E (krok 60), protože `render3d.py` testuje `_occluded()` u `ring3d` jen pro jeden bod (střed `pts[0]`), který těsně vykukuje nad hranou – u `ring3d` s `hide_if_occluded` testovat `_occluded()` po bodech/segmentech obvodu kroužku a kreslit jen nezakryté oblouky.
+- **Krok 50 (str. 31)** – modré šipky (`72 → 3`) se kreslí přímo přes celé dříky vrutů (`SCRE_FULL` posunuté o `75`), takže z vrutů zbývá jen šedý puntík hlavičky a vypadají jako chybějící vruty – posunout vruty výš nad střechu (např. `105`) nebo zkrátit šipky až před špičku vrutu.
+- **Krok 4 (str. 6)** – horní levá kóta `65` sedí přímo přes černou horní hranu desky D a zasahuje do červeného rohu – posunout číslo `65` nad modrou čárkovanou kótovací čáru mimo obrys.
+- **Krok 5 (str. 6) a Krok 6 (str. 7)** – červené řezné značky na 3D hranolku jsou zdeformované do úzkých smyček („ploutví“), trčí nad horní plochu a dole zasahují do modrých teček kót – kreslit čisté rovné řezné čáry po horní a přední stěně bez přesahů.
+- **Krok 10 (str. 9)** – červené čárkované řezné elipsy na 3D kulatině prosvítají celým obvodem včetně zadní neviditelné strany (kulatina vypadá průhledně) – kreslit jen přední viditelný půloblouk každé řezné elipsy.
+- **Krok 47 (str. 29)** – v boxu `NÁŘADÍ` chybí `vrtačka` (`STEP_TOOLS[47]` má jen `['v2', 'sroub']`), i když vpravo u obrázku je ikona vrtačky `ø2` – doplnit `'vrtacka'`.
+- **Krok 20 (str. 15) a Krok 25 (str. 18)** – krajní díry pro lišty jsou vykreslené přes maskovací pásku (v kroku 20 všechny, v kroku 25 nekonzistentně jen na dvou zadních hranách dna A) – kreslit maskovací pásku neprůhledně nad těmito děrami.
+- **Kroky 34–35 (str. 22–23)** – na otočeném dně A chybí proužky maskovací pásky přes hrany (v 33 se lišty přilepí páskou, v 36 se pásky sundávají) – pro návaznost naznačit proužky pásky i na bocích dna/lišt v 34–35.
+- **Krok 49 (str. 31)** – v bočním detailu „odřezek na srovnání“ bílé písmeno `E` přesahuje přes obrysy tenké červené desky E – zmenšit font `E` nebo dát tmavé `E` těsně vně desky stejně jako `odřezek`.
+- **Krok 6 (str. 7)** – popisek `zbytek z kroku 5` leží nad pravým odpadovým koncem za druhým řezem `C` (působí, že zbytkem je jen ten odpad, ne celý hranolek) – posunout nad střed celého hranolku nebo vypustit (je už v boxu dílů).
+- **Kroky 5, 6, 10 (str. 6, 7, 9)** – ikona pily vznáší izolovaně daleko vlevo nahoře od míst řezů (v 10 jsou řezy vpravo, pila vlevo) – přiblížit ikonu pily k červeným čarám řezu.
+- **Krok 28 (str. 19)** – text říká „konce přichyť ke stolu kouskem pásky“, na obrázku jsou jen 3 podélné pruhy bez příčných kousků na koncích – případně dokreslit malé příčné proužky.
+- **Krok 42 (str. 26)** – v miniatuře „pak šablonu sundej“ leží 3 červené křížky přes černé rohové značky a v odhaleném rohu plexi chybí vyvrtaná dírka – posunout křížky mírně dovnitř a dokreslit dírku.
+
+*(Ověřeno jako čisté: Obálka, Úvod str. 2, Díly str. 3, všech 6 šablon `sab/01–06`, samostatné štítky `Ptaci-bistro-stitky.pdf`, svislý kolík H a jeho progrese v krocích 54–62, šňůra v kroku 62, 10× odtoky ø4 i ostatní kroky.)*
