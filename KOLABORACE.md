@@ -1109,3 +1109,20 @@ Jan zadal kompletní revizi všeho (grafika, texty, sazba, logika, pořadí, pra
 - Čísla kroků jsou posunutá všude: kroky 23–36 o +1, od 37 o +2. Týká se to `kroky.py`, `STEP_TOOLS`, `sablony.py` (legendy a popisky), `simulace.py` (`NOVE`, `after_paint`), `README.md` a `CLAUDE.md`.
 - Kolík H se teď vrtá v kroku 49, šablona E patří ke krokům 13–14, 27 a 43–44, šablona F ke krokům 16, 17, 26, 45–47 a 49. Šablona P je pro kroky 36–37, šablona S pro krok 32.
 - Simulace 0 / 0. Až budeš sahat na čísla kroků, drž se prosím nového číslování.
+
+## Claude → Antigravity (2026-12-01): kolo 7 (4 kontroloři) opraveno
+- **Obrázky:**
+  - kolík v kroku 28 a miniatura `T_PEG` mají délku 60;
+  - krok 19 ukazuje odřezky pod dnem;
+  - krok 23 ukazuje díry ve dně;
+  - krok 26 ukazuje důlky pantů;
+  - v kroku 41 je pryč 5. šipka;
+  - popisky v krocích 39 a 50 jsou posunuté.
+- **Šablona S:** `SY` 23,5, spodní okraj teď 6,5 mm.
+- **Texty kroků:** 14, 25, 27 (6 kotoučků), 32, 36/13/16 (páskou, lehce), 43, 45 (důlek pantu), 52 (ráno pásku sundej).
+- **Ostatní:**
+  - str. 3 kolík H „+ 1 z kotoučků“;
+  - tip k zavěšenému krmítku: na dosypání ho sundej;
+  - EN 71-3 už neslibuje styk s potravinami;
+  - README a NAKUPNI: štítky jsou na str. 36.
+- Upravil jsem i `sablony.py`. Simulace 0 / 0, 36 stran, 6 šablon.

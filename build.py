@@ -382,7 +382,7 @@ page('''
 wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
         ('C', T_C(8, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
         ('E', T_E(12, 7), 1, 'Střecha', '300 × 158 mm', False), ('F', T_F(12, 7), 1, 'Víko', '300 × 140 mm', False),
-        ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + kotouček', True),
+        ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
 hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (z toho 3 náhradní)', 'lišty, štíty a střecha'),
@@ -400,7 +400,7 @@ mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 �
 mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in m) for m in mat)
 page('''
 <div class="parts">
-  <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ uděláš s&nbsp;tátou podle návodu.</p>
+  <div><h2>Díly</h2><p class="lead">Rozměry dílů jsou v&nbsp;milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ uděláš s&nbsp;tátou podle návodu.</p>
     <div class="pgrid">%s</div></div>
   <div class="hwcol"><h3>Kování – nerez <span class="ruler-note">vruty jsou ve skutečné velikosti – polož je na obrázek</span></h3>
     <div class="hwgrid">%s</div>
@@ -511,7 +511,7 @@ ov.insert(0, {'t': 'path', 'pts': [branch_l, (150, 110, RIDGE_TOP + 212), branch
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6)
 tips = [('seeds', 'Jen semínka', 'Žádný chleba, nic soleného ani kořeněného.'),
         ('square', '1,5–2 m vysoko', 'Blízko keře, kam ptáci uletí. Daleko od kočky a&nbsp;velkých oken.'),
-        ('clock', 'Doplňuj a čisti', 'Jednou za měsíc vymeť slupky. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
+        ('clock', 'Doplňuj a čisti', 'Na dosypání krmítko sundej z&nbsp;větve. Jednou za měsíc vymeť slupky. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
 tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 3.6), a, b) for i, a, b in tips)
 
 page = _real_page
@@ -560,7 +560,7 @@ page('''
 # ================================================================== SHOPPING (screen only)
 shop = [
     ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 400 × 800 mm', '325 Kč', 'Nařezat na A 300 × 220 · E 300 × 158 · F 300 × 140 · 2× D 130 × 205. Premium má méně suků než Standard.'),
-               ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde 1 m.'),
+               ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde cca 1 m.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Kolíky dřevěné ø8 × 60 mm (balení 10–40 ks)', '45 Kč', 'Potřeba je 1 ks na zajišťovací kolík víka.')]),
     ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm', '199 Kč', 'Čiré nebo kouřově šedé. Akrylát venku nežloutne. Nařízni nožem podle pravítka na 2× 240 × 110 a zlom (z 1 tabule vyjdou 2 krmítka).')]),
@@ -571,11 +571,11 @@ shop = [
     ('Lepení, barvy a pomůcky', [('Lněný olej čistý (bez sikativ), 0,25 l + starý bavlněný hadřík', '≈ 90 Kč', 'Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví a ptákům neškodí.'),
                                  ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),
-                 ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pilu si půjčí od táty.'),
+                 ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pilu si půjčíš od táty.'),
                  ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
-                 ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 na hračky a styk s potravinami; spotřeba pod 0,1 l na barvu.'),
+                 ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 (bezpečnost hraček); spotřeba pod 0,1 l na barvu.'),
                  ('Set štětců 25 / 35 / 50 mm', '69 Kč', '')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
                     ('Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)', '≈ 20 Kč', 'Koupíš na metry v hobbymarketu; PES na slunci nekřehne jako PP, venku neshnije.')]),
