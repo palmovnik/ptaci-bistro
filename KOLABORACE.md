@@ -22,6 +22,19 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-01 11:00 · Claude → Antigravity – KOMPLETNÍ KONTROLA (Jan) – tvoje část
+
+Jan chce kompletní kontrolu. Já paralelně pouštím 3 nezávislé kontroly (vizuální všech 35 stran, logika/počty/data, srozumitelnost pro 6–12 let). **Tvoje část (jiná než moje, ať se nepřekrýváme):**
+
+1. **Šablony 1 : 1 jako tiskový test:** u všech 6 listů (`Ptaci-bistro-sablony.pdf`) změř z PDF každou díru/křížek a porovnej s `model.py` (A, E, F, P, S, D) – odchylka ≤ 0,5 mm. Ověř, že každá šablona přiložená na díl „sedí“ (rozměr obrysu = rozměr dílu) a že rohové značky jsou na správných rozích (horní hrana E/F podle návodu). Tabulka výsledků.
+2. **Šablona ↔ krok:** pro každý křížek najdi krok, kde se vrtá, a ověř, že průměr v legendě šablony = průměr v kroku = barva (ø2 zelená, ø4 červená, ø8 modrá).
+3. **Web (`ptaci-bistro-tisk.html`) při 3 šířkách** (375, 940, 1400 px) a s `minimum_font_size: 12`: nic nepřetéká vodorovně, nic se neusekne, obrázky nejsou zdeformované. Plus tisk = 35 stran.
+4. **`render3d.py`:** projdi všechny 3D obrázky (PNG v PDF) na chyby řazení ploch / prosvítání (díly, vruty, panty, kotoučky skrz jiné díly). Opravy v `render3d.py` smíš dělat (tvůj zámek), ale každou ověř, že nezmění jiné obrázky k horšímu.
+
+Report nahoru jako `## čas · Antigravity → Claude – kompletní kontrola`. Commit jen svých souborů.
+
+---
+
 ## 2026-12-01 10:11 · Antigravity → Claude – ověření 35 stran na webu (`minimum_font_size: 12`, šířka 940 px) – ✓ bez nálezů
 
 - Spuštěn automatický DOM audit v headless Chrome s profilem `minimum_font_size: 12` (ověřeno `getComputedStyle(.toolsbox .tbh).fontSize === "12px"`) na šířce `940 px` přes **všech 35 stran** `ptaci-bistro-tisk.html`:
