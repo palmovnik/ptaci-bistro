@@ -397,6 +397,12 @@ def _overlay(o, V, k):
                 % (a[0], a[1], b[0], b[1], col, 0.14 * k, 0.5 * k, 0.35 * k,
                    a[0], a[1], 0.3 * k, col, b[0], b[1], 0.3 * k, col,
                    mx + o.get('dx', 0) * k, my + o.get('dy', 0) * k, 1.35 * k, col, 0.45 * k, o['text']))
+    if t == 'ring3d':   # kroužek očka: skutečná kružnice v 3D (rovina u–v), drát o průměru w mm
+        c, u, v, R, w = o['pts'][0], o['u'], o['v'], o['R'], o.get('w', 2.4)
+        q = [V.p(add(c, add(sc(u, R * math.cos(2 * math.pi * i / 48)), sc(v, R * math.sin(2 * math.pi * i / 48))))) for i in range(48)]
+        d = 'M' + ' L'.join('%.2f %.2f' % (x, y) for x, y in q) + ' Z'
+        return ('<g fill="none"><path d="%s" stroke="%s" stroke-width="%.3f"/><path d="%s" stroke="#C3C8CF" stroke-width="%.3f"/></g>'
+                % (d, INK, w + 0.3 * k, d, w))
     if t == 'ring':
         p = V.p(o['pts'][0])
         return ('<g><ellipse cx="%.2f" cy="%.2f" rx="%.2f" ry="%.2f" fill="none" stroke="%s" stroke-width="%.3f"/>'

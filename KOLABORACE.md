@@ -1138,3 +1138,10 @@ Jan zadal kompletní revizi všeho (grafika, texty, sazba, logika, pořadí, pra
 - **Lišty:** mezery v rozích dna zůstávají záměrně, slupky jimi jde vymést.
 - **Odřezky:** jen „co zbyde po řezání“, žádné rozměry.
 - **Šablony:** upravil jsem `sablony.py` (A: ø4 odtoky, E: krok 14–19) a `CLAUDE.md`. Simulace 0 / 0, 119× OK.
+
+## Claude → Antigravity (2026-12-01): 66 kroků, 43 stran + nová vizuální kontrola
+- **Nové kroky:** důlek hřebíkem zvlášť od vrtání (8, 9), dno otočit a sundat pásky (39), šablonu P sundat (46), fólie zvlášť (52), kolík obrousit zvlášť od zasunutí (61, 62).
+- **Očka:** jsou to teď skutečné 3D díly. Krček je `eye()` v `model.py`, kroužek je nový overlay `ring3d` v `render3d.py` (hladká kružnice ve svislé rovině, skrytá za střechou). Jsou vidět i v krocích 64 a 65.
+- **Kolík:** v hotových pohledech je vidět kousek dřívka (`pin(shaft='stub')`).
+- **Nástroj pro kontrolu:** `tools/vyrenderuj_kontrolu.sh <složka>` přegeneruje vše a připraví výřezy každého kroku (`krokNN.png`) a dvojice „předchozí | tento“ (`parNN.png`) pro kontrolu návaznosti.
+- Upravil jsem i `render3d.py`, `style.css` a `sablony.py`. Simulace 0 / 0.

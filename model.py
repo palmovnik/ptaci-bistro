@@ -108,7 +108,9 @@ def pin(off=0, m='wood', shaft=False):
     p = add(Fpt(PIN_P[0], PIN_P[1]), (0, 0, PIN_LIFT + off))
     out = [cyl(p, (0, 0, 1), 10, 10, m)]
     out[0].post = off == 0
-    if shaft:
+    if shaft == 'stub':   # zasunutý kolík: vidět je jen kousek dřívka mezi hlavičkou a šikmým víkem
+        out.insert(0, cyl(add(p, (0, 0, -PIN_LIFT - 4)), (0, 0, 1), 4, PIN_LIFT + 4, 'wood2'))
+    elif shaft:
         out.insert(0, cyl(add(p, (0, 0, 8 - PIN_LEN)), (0, 0, 1), 4, PIN_LEN, 'wood2'))
     return out
 
@@ -144,7 +146,7 @@ def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True):
     s = [base(gr)] + rims(gr) + gables(g) + plexi() + [roofE(rd)] + hinges()
     lid = [roofF(rd)] + studs(rd, 'F')
     if with_pin:
-        lid += pin(m='red' if painted else 'wood')
+        lid += pin(m='red' if painted else 'wood', shaft='stub')
     lid.append(slope_hole(Fpt(PIN_P[0], PIN_P[1])))
     if lid_open:
         lid = [q.rotx(AX[1], AX[2], lid_open) for q in lid]
@@ -166,3 +168,27 @@ def plexi_screws():
     for y, sg in ((178, 1), (42, -1)):
         out += [cyl((x, y, z), (0, sg, 0), 3, 1.2, 'metal', n=16) for x in (39, 261) for z in (53, 133)]
     return out
+
+
+EYE_R = 8.5   # očko: vnější poloměr kroužku (kreslené o něco větší, ať je v obrázku čitelné)
+
+
+def eye_base(xs, sgn):
+    """Bod v čele střechy E, kde je očko zašroubované (osa závitu = ±x)."""
+    return add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0))
+
+
+def eye(xs, sgn, off=0):
+    """Očko – 3D krček z čela střechy E; kroužek se kreslí jako overlay eye_ov() (hladká kružnice ve svislé rovině x–z)."""
+    p = add(eye_base(xs, sgn), (sgn * off, 0, 0))
+    return [cyl(p, (sgn, 0, 0), 1.4, 4, 'metal', n=10)]
+
+
+def eye_ov(xs, sgn, off=0):
+    c = add(eye_base(xs, sgn), (sgn * (off + 4 + EYE_R - 1.3), 0, 0))
+    return {'t': 'ring3d', 'pts': [c], 'u': (sgn, 0, 0), 'v': (0, 0, 1), 'R': EYE_R - 1.3, 'w': 2.6, 'hide_if_occluded': True}
+
+
+def eye_top(xs, sgn):
+    """Horní bod kroužku očka – tam se váže šňůra."""
+    return add(eye_base(xs, sgn), (sgn * (4 + EYE_R - 1.3), 0, EYE_R - 1.3))

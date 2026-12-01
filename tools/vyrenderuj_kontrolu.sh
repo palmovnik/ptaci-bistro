@@ -1,0 +1,34 @@
+#!/bin/bash
+# Přegeneruje vše, exportuje PDF a připraví podklady pro vizuální kontrolu:
+#   <out>/pg/NN.png (stránky 2,5×), <out>/kroky/krokNN.png + parNN.png (předchozí | tento) + TEXTY.txt, <out>/sab/NN.png (šablony)
+set -e
+cd "$(dirname "$0")/.."
+OUT=${1:?výstupní složka}
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+python3 sablony.py >/dev/null && python3 build.py >/dev/null && python3 simulace.py > simulace-vysledek.txt
+grep -q "== CHYBA\|== VAROVÁNÍ" simulace-vysledek.txt && { echo "SIMULACE MÁ CHYBY"; exit 1; }
+mkdir -p "$OUT/chr"
+timeout 150 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-navod.pdf" "file://$PWD/ptaci-bistro-tisk.html" 2>/dev/null
+timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-sablony.pdf" "file://$PWD/sablony.html" 2>/dev/null
+rm -rf "$OUT/pg" "$OUT/kroky" "$OUT/sab"; mkdir -p "$OUT/pg" "$OUT/sab"
+swift -e '
+import PDFKit; import AppKit
+for (f, dir) in [("Ptaci-bistro-navod.pdf","pg"),("Ptaci-bistro-sablony.pdf","sab")] {
+let doc = PDFDocument(url: URL(fileURLWithPath: f))!
+print(f, doc.pageCount)
+for i in 0..<doc.pageCount {
+  let page = doc.page(at: i)!; let r = page.bounds(for: .mediaBox); let k: CGFloat = 2.5
+  let sz = NSSize(width: r.width*k, height: r.height*k); let img = NSImage(size: sz); img.lockFocus()
+  NSColor.white.set(); NSRect(origin: .zero, size: sz).fill()
+  let ctx = NSGraphicsContext.current!.cgContext; ctx.scaleBy(x: k, y: k); page.draw(with: .mediaBox, to: ctx); img.unlockFocus()
+  try! NSBitmapImageRep(data: img.tiffRepresentation!)!.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: "'"$OUT"'/\(dir)/\(String(format: "%02d", i+1)).png"))
+}}'
+python3 tools/krokove_vyrezy.py "$OUT/pg" "$OUT/kroky"
+python3 - "$OUT/kroky/TEXTY.txt" <<'PY'
+import re, sys
+s = open('ptaci-bistro-tisk.html', encoding='utf-8').read()
+out = ['%s: %s' % (m.group(1), re.sub(r'<[^>]+>', '', m.group(3)).replace('&nbsp;', ' ').strip())
+       for m in re.finditer(r'<div class="sn">(\d+)</div>(.*?)<p class="cap">(.*?)</p>', s, re.S)]
+open(sys.argv[1], 'w').write('\n'.join(out))
+PY
+echo hotovo

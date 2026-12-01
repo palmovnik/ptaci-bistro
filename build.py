@@ -309,14 +309,8 @@ T_P = lambda w=6, h=4: thumb([box(0, 240, 0, 3, 0, 116, 'plexi')], w, h, az=20)
 cover_overlays = []
 
 def _eyes_final():
-    sol, ov = [], []
-    for xs, sg in ((300, 1), (0, -1)):
-        p = add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0))
-        sol.append(cyl(p, (sg, 0, 0), 1.4, 5, 'metal', n=10))
-        ov.append({'t': 'ring', 'pts': [add(p, (sg * 10, 0, 0))], 'r': 0.85})
-    return sol, ov
+    return eye(300, 1) + eye(0, -1), [eye_ov(300, 1), eye_ov(0, -1)]
 _EYS, _EYO = _eyes_final()
-_EYO = []   # při az=35 je vidět jen očko vyčnívající za pravým koncem; kroužek druhého by se kreslil přes přední střechu
 cover = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO)
 parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 1 + 2 + (21 + 18 + 2 + 2)
 page('''
@@ -328,7 +322,7 @@ page('''
     <div class="cv-badges">
       <div class="cvb"><b>%d</b><span>dílů</span></div>
       <div class="cvb"><b>7</b><span>sáčků</span></div>
-      <div class="cvb"><b>61</b><span>kroků</span></div>
+      <div class="cvb"><b>66</b><span>kroků</span></div>
     </div>
   </div>
   <div class="cv-r">
@@ -381,7 +375,7 @@ page('''
 wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
         ('C', T_C(8, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
         ('E', T_E(12, 7), 1, 'Střecha', '300 × 158 mm', False), ('F', T_F(12, 7), 1, 'Víko', '300 × 140 mm', False),
-        ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
+        ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
 hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (z toho 3 náhradní)', 'lišty, štíty a střecha'),
@@ -394,7 +388,7 @@ mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 �
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '1×', 'Kolík ø8 × 60', 'na kolík H'),
        (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '', 'Odřezky desky', 'co zbyde po řezání – podložka při vrtání'),
        (icon('string', 3), '1×', 'Šňůra 2 m', 'zavěšení'),
-       (icon('oil', 3), '1×', 'Lněný olej', 'na holá místa dna a štítů'),
+       (icon('oil', 3), '1×', 'Lněný olej + hadřík', 'na holá místa dna a štítů'),
        (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu')]
 mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in m) for m in mat)
 page('''
@@ -487,7 +481,7 @@ sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jem
 
 
 # ================================================================== PAGE 11 — STEPS 11,12
-# krok 12 jako dvě přiblížení (jako zoom v návodech stavebnic)
+# krok 13 jako dvě přiblížení (jako zoom v návodech stavebnic)
 # 1: kde vrtat – celé krmítko, fialová značka + šipka (vrtačka je ikona v rohu)
 # 2: kolík H do díry + provázek k očku na čele štítu
 
@@ -496,13 +490,11 @@ sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jem
 
 # ================================================================== PAGE 13 — STEP 15 fill & hang
 sol = full(painted=True, with_seeds=True)
+sol = sol + _EYS
 rope = []
-for x in (39, 261):
-    xs = 300 + 12 if x > 150 else -12
-    rope.append({'t': 'ring', 'pts': [add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0))], 'r': 0.7})
-eyeL = add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (-12, 0, 6)); eyeR = add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (312, 0, 6))
+eyeL, eyeR = eye_top(0, -1), eye_top(300, 1)
 apex = (150, 110, RIDGE_TOP + 150)
-ov = rope + [{'t': 'path', 'pts': [eyeL, apex], 'col': '#8B5A2B', 'w': 0.28},
+ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, apex], 'col': '#8B5A2B', 'w': 0.28},
              {'t': 'path', 'pts': [eyeR, apex], 'col': '#8B5A2B', 'w': 0.28},
              {'t': 'path', 'pts': [apex, (150, 110, RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28}]
 branch_l, branch_r = (-120, 110, RIDGE_TOP + 205), (420, 110, RIDGE_TOP + 222)
@@ -542,12 +534,12 @@ page('''
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', 'Odřezky desky (co zbyde)']),
-          (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
+          (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (bude se hodit i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku&nbsp;1), odřezky (z krabice)']),
-          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík ø8 × 60', 'Páska (ze sáčku&nbsp;1)']),
-          (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (11×)']),
-          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (9×)', 'Šablona P (A4)', 'Šablona S (A4)']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3)']),
+          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík ø8 × 60 (1×)', 'Páska (ze sáčku&nbsp;1)']),
+          (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (10 + 1 navíc)']),
+          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3)']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4 mm (2 m)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d&nbsp;· %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
@@ -566,7 +558,7 @@ shop = [
     ('Kování – nerez A2 (jen 2 druhy vrutů!)', [('Vrut 3,5 × 35 zápustná, nerez A2, 21 ks', '≈ 40 Kč', 'Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
                 ('Vrut 3 × 16 půlkulatá, nerez A2, 18 ks', '≈ 24 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
                 ('Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks', '≈ 78 Kč', 'Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.'),
-                ('Očko se závitem zavřené, závit 25–30 mm (např. 4 × 40), nerez, 2 ks', '≈ 24 Kč', 'Delší závit drží v čele desky jistěji – krmítko na očkách visí.')]),
+                ('Očko se závitem zavřené, závit cca 25 mm (max. 27 mm), nerez, 2 ks', '≈ 24 Kč', 'Díra je předvrtaná 27 mm hluboko – delší závit by se nedotáhl. Krmítko na očkách visí.')]),
     ('Lepení, barvy a pomůcky', [('Lněný olej čistý (bez sikativ), 0,25 l + starý bavlněný hadřík', '≈ 90 Kč', 'Jednou hadříkem na holá místa (vršek dna, vnitřek štítů) – nezplesniví a ptákům neškodí.'),
                                  ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),

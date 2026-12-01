@@ -26,7 +26,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
   Plexi (8×) + panty (8×) + 2 náhradní (sáček 5: 9 ks, sáček 6: 9 ks).
 - [ ] **Kloubový závěs (pant) 25 × 40 mm, nerez A2, 2 ks** — *≈ 78 Kč*  
   Nerez A2 venku na hřebeni nerezaví a nedělá rezavé čmouhy na střeše.
-- [ ] **Očko se závitem zavřené, závit 25–30 mm (např. 4 × 40), nerez, 2 ks** — *≈ 24 Kč*  
+- [ ] **Očko se závitem zavřené, závit cca 25 mm (max. 27 mm), nerez, 2 ks** — *≈ 24 Kč*  
   Kusově v železářství / na váhu v hobbymarketu.
 
 ## 4. Lepení, barvy a drobné pomůcky do balení
@@ -75,13 +75,13 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 
 ## Rozdělení do 7 sáčků (pro dárce)
 
-Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 41). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako Sáček 7 sám o sobě:
+Štítky k vystřižení jsou na poslední straně návodu ([Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf), str. 43). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako Sáček 7 sám o sobě:
 
 - **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), odřezky desky (co zbyde po řezání), pokosnice.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
 - **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík a páska ze sáčku 1, odřezky z krabice.)*
 - **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých ~100–150ml šroubovacích skleniček), sada 3 štětců, lepidlo Mamut (1 tuba), lněný olej + hadřík, kolík ø8 × 60. *(Páska ze sáčku 1.)*
-- **Sáček 4 · Dno (malý zip):** vrut 3,5 × 35 nerez (11×).
-- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (9×).
-- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 35 nerez (5×), vrut 3 × 16 nerez (9×). *(Lepidlo ze sáčku 3.)*
+- **Sáček 4 · Dno (malý zip):** vrut 3,5 × 35 nerez (11× = 10 + 1 navíc).
+- **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 35 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc).
+- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 35 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3.)*
 - **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PES šňůry.
