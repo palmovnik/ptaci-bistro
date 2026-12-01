@@ -35,9 +35,9 @@ class Sheet:
                  '<path d="M%g %g h%g M%g %g v%g" stroke="%s" stroke-width="0.35"/></g>'
                  % (x, y, d / 2 + 1.5, fill, c, x - 5, y, 10, x, y - 5, 10, c))
         if label:
-            ox = (-(d / 2 + 3.2) if left else (d / 2 + 3.2)) if dx is None else dx
-            oy = -(d / 2 + 1.8) if dy is None else dy
-            self.text(x + ox, y + oy, 'ø%d' % d, 3.2, 800, c, 'end' if ox < 0 else 'start')
+            ox = (-(d / 2 + 3.4) if left else (d / 2 + 3.4)) if dx is None else dx
+            oy = -(d / 2 + 2.0) if dy is None else dy
+            self.text(x + ox, y + oy, 'ø%d' % d, 3.85, 800, c, 'end' if ox < 0 else 'start')
 
     def mark(self, x, y):
         """značka tužkou (roh obrysu)"""
@@ -51,19 +51,34 @@ class Sheet:
         self.add('<rect x="%g" y="%g" width="100" height="6" fill="#fff" stroke="%s" stroke-width="0.4"/>' % (x, y, INK))
         for i in range(0, 101, 10):
             self.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="0.3"/>' % (x + i, y, x + i, y + (6 if i % 50 == 0 else 3.5), INK))
-        lbl = 'Kontrola tisku: 100 mm' if compact else 'Kontrola tisku: tento pruh musí měřit přesně 100 mm.'
+        lbl = 'Kontrola tisku: tento pruh musí měřit přesně 100 mm.'
         self.text(x, y + (10 if compact else 11), lbl, 3.1 if compact else 3.2, 600)
 
     def svg(self):
         hx, hy = getattr(self, 'hpos', (0, 0))
-        # hlavička: sáček s číslem (stejný jako v návodu) + název
-        head = ('<g transform="translate(%g %g)">' % (hx, hy)) + (
-            '<path d="M12 12 h14 l1.5 14 a2 2 0 0 1 -2 2 h-13 a2 2 0 0 1 -2 -2 Z" fill="#0B5CAD" stroke="%s" stroke-width="0.8"/>'
-            '<path d="M12 12 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="0.8"/>'
-            '<text x="19" y="23.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text>'
-            '<text x="33" y="17" font-size="5.5" font-weight="800" fill="%s" font-family="%s">%s</text>'
-            '<text x="33" y="23.5" font-size="3.4" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s · <tspan font-weight="800" fill="#C8102E">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</tspan></text>'
-            % (INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt)) + '</g>'
+        if getattr(self, 'compact_head', False):
+            # kompaktní hlavička pro list S (horní okraj 20 mm, spodní okraj 10 mm)
+            head = ('<g transform="translate(%g %g)">' % (hx, hy)) + (
+                '<g transform="translate(18.5 3.5) scale(0.58)">'
+                '<path d="M0 3 h14 l1.5 14 a2 2 0 0 1 -2 2 h-13 a2 2 0 0 1 -2 -2 Z" fill="#0B5CAD" stroke="%s" stroke-width="1.1"/>'
+                '<path d="M0 3 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="1.1"/>'
+                '<text x="7" y="14.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text></g>'
+                '<text x="31" y="9.2" font-size="4.8" font-weight="800" fill="%s" font-family="%s">%s</text>'
+                '<text x="31" y="15.2" font-size="3.2" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s</text>'
+                '<rect x="65" y="10.8" width="90" height="6.2" rx="1.2" fill="#FDECEC" stroke="#C8102E" stroke-width="0.45"/>'
+                '<text x="110" y="15.2" font-size="3.6" font-weight="800" fill="#C8102E" text-anchor="middle" font-family="%s">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</text>'
+                % (INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt, F)) + '</g>'
+        else:
+            # hlavička: sáček s číslem (stejný jako v návodu) + název + výrazný rámeček 100 %
+            head = ('<g transform="translate(%g %g)">' % (hx, hy)) + (
+                '<path d="M12 12 h14 l1.5 14 a2 2 0 0 1 -2 2 h-13 a2 2 0 0 1 -2 -2 Z" fill="#0B5CAD" stroke="%s" stroke-width="0.8"/>'
+                '<path d="M12 12 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="0.8"/>'
+                '<text x="19" y="23.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text>'
+                '<text x="33" y="17" font-size="5.5" font-weight="800" fill="%s" font-family="%s">%s</text>'
+                '<text x="33" y="24.2" font-size="3.4" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s</text>'
+                '<rect x="69" y="19.5" width="96" height="6.8" rx="1.4" fill="#FDECEC" stroke="#C8102E" stroke-width="0.5"/>'
+                '<text x="117" y="24.2" font-size="3.8" font-weight="800" fill="#C8102E" text-anchor="middle" font-family="%s">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</text>'
+                % (INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt, F)) + '</g>'
         return ('<section class="sheet %s"><svg viewBox="0 0 %g %g" width="%gmm" height="%gmm" xmlns="http://www.w3.org/2000/svg">%s%s</svg></section>'
                 % ('a4p' if (self.w, self.h) == (210, 297) else 'a4l' if (self.w, self.h) == (297, 210) else 'a3', self.w, self.h, self.w, self.h, head, ''.join(self.e)))
 
@@ -175,9 +190,11 @@ X0, Y0 = 40, 44
 s.add('<path d="M%g %g h130 v65 l-65 -65 l-65 65 z" fill="#F6C9C4"/>' % (X0, Y0))
 s.add('<rect x="%g" y="%g" width="130" height="205" fill="none" stroke="#9aa3ad" stroke-width="0.4" stroke-dasharray="2 1.5"/>' % (X0, Y0))
 s.add('<path d="M%g %g L%g %g L%g %g L%g %g L%g %g Z" fill="#FFF8EC" stroke="%s" stroke-width="1.4"/>' % (X0, Y0 + 205, X0 + 130, Y0 + 205, X0 + 130, Y0 + 65, X0 + 65, Y0, X0, Y0 + 65, INK))
-s.text(X0 + 65, Y0 + 130, 'D', 14, 800, '#b9ab95', 'middle')
-s.text(X0 + 65, Y0 + 142, 'vystřihni po tlusté čáře', 3.6, 700, '#6e604b', 'middle')
-s.text(X0 + 65, Y0 + 148, 'přilož na desku D a obkresli · použij 2×', 3.4, 600, '#6e604b', 'middle')
+s.text(X0 + 65, Y0 + 112, 'D', 14, 800, '#b9ab95', 'middle')
+legend(s, X0 + 18, Y0 + 132, [
+    ('cut', 'Vystřihni po tlusté čáře.'),
+    ('corner', 'Přilož na desku D a obkresli|tužkou (použij 2×).'),
+])
 s.text(X0 + 18, Y0 + 20, 'odpad', 3.4, 700, '#C8102E', 'middle')
 s.text(X0 + 112, Y0 + 20, 'odpad', 3.4, 700, '#C8102E', 'middle')
 s.ruler(40, 262)
@@ -193,14 +210,14 @@ legend(s, 28, 166, [
     ('corner', 'Rohy šablony přilož na rohy plexi (ochrannou fólii nech) a přilep páskou.'),
     ('red', 'Červený křížek: vrták ø4 – vrtej přímo skrz šablonu, pomalu. Pak totéž na druhém plexi.'),
 ])
-s.ruler(170, 188, compact=True)
+s.ruler(168, 188, compact=True)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
 s = Sheet(5, 'Šablona S · poloha štítů D (krok 31)', 297, 210, 'A4')
-s.hpos = (0, -5)
-SX, SY = 18.5, 24
-s.ruler(178.5, 6, compact=True)
+s.compact_head = True
+SX, SY = 18.5, 20
+s.ruler(178.5, 4, compact=True)
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
 for gx in (10, 232):
     s.add('<rect x="%g" y="%g" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="0.5" stroke-dasharray="2 1.5"/>' % (SX + gx, SY + 25))

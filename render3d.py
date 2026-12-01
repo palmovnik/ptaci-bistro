@@ -17,7 +17,7 @@ def nrm(a):
 MATS = {
     'wood':   ('#F4D7A6', 1.0),
     'wood2':  ('#EDC98F', 1.0),
-    'plexi':  ('#E2F5FC', 0.22),
+    'plexi':  ('#BFE4F7', 0.28),
     'metal':  ('#C3C8CF', 1.0),
     'seed':   ('#4A4038', 1.0),
     'dark':   ('#3b4250', 1.0),
