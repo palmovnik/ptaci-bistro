@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro
 
-Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35kg barev a metrážové šňůry (při nákupu celých krabiček a 0,75l plechovek cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
+Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35 kg barev a metrážové šňůry (při nákupu celých krabiček a 0,75l plechovek cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
 
 ## 1. Dřevo (hobbymarket s přířezem)
 
@@ -55,8 +55,8 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 
 - [ ] **Slunečnice černá 3 kg** — *139 Kč*  
   Vystačí na cca 2 plnění zásobníku.
-- [ ] **Šňůra PP 3 mm, 2 m (v metráži)** — *≈ 15 Kč*  
-  V metráži v hobbymarketu nebo galanterii; syntetická venku neshnije.
+- [ ] **Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)** — *≈ 20 Kč*  
+  V metráži v hobbymarketu; PES na slunci nekřehne jako PP a venku neshnije.
 
 ---
 

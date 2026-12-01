@@ -275,6 +275,7 @@ import re as _re_nb
 def nbsp(t):
     """Česká typografie: jednopísmenné předložky/spojky nesmí zůstat na konci řádku."""
     t = _re_nb.sub(r'(?<![\w&;])([vkszouaiVKSZOUAI]) (?=\S)', r'\1&nbsp;', t)
+    t = t.replace(' – ', '&nbsp;– ')
     return _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?×?) (?=[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])', r'\1&nbsp;', t)
 
 
@@ -387,15 +388,15 @@ hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (z toho 3 náhradní)', 'liš
       (screw_svg(16, 3, 1.0, 'pan'), '18×', 'Vrut 3 × 16 (z toho 2 náhradní)', 'plexi a panty'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
-hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % h for h in hw)
+hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in h) for h in hw)
 mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 × 20, 1 m', 'z něj uřežeš lišty B a C'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 40, 'wood2')], 3, 1.4), '1×', 'Kolík 8 × 40', 'na kolík H'),
-       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '3×', 'Odřezky desky', 'podložka při vrtání'),
+       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '3×', 'Odřezky desky', 'podložka při vrtání a doraz pro střechu'),
        (icon('string', 3), '1×', 'Šňůra 2 m', 'zavěšení'),
        (icon('oil', 3), '1×', 'Lněný olej', 'na holá místa dna a štítů'),
        (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu')]
-mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % m for m in mat)
+mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in m) for m in mat)
 page('''
 <div class="parts">
   <div><h2>Díly</h2><p class="lead">Rozměry jsou v milimetrech. Písmeno dílu uvidíš v každém kroku. Díly se štítkem „vyrobíš“ uděláš s&nbsp;tátou podle návodu.</p>
@@ -509,7 +510,7 @@ ov.insert(0, {'t': 'path', 'pts': [branch_l, (150, 110, RIDGE_TOP + 212), branch
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6)
 tips = [('seeds', 'Jen semínka', 'Žádný chleba, nic soleného ani kořeněného.'),
         ('square', '1,5–2 m vysoko', 'Blízko keře, kam ptáci uletí. Daleko od kočky a&nbsp;velkých oken.'),
-        ('clock', 'Doplňuj a čisti', 'Jednou za měsíc vymeť slupky. Každé jaro zkontroluj barvu a&nbsp;oprav, co se loupe.')]
+        ('clock', 'Doplňuj a čisti', 'Jednou za měsíc vymeť slupky. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
 tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 3.6), a, b) for i, a, b in tips)
 
 page = _real_page
@@ -547,7 +548,7 @@ labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranole
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (11×)']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (9×)', 'Šablona P (A4)', 'Šablona S (A4)']),
           (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3)']),
-          (7, 'Ptačí menu', ['Černá slunečnice 3 kg', 'Šňůra PP 3 mm (2 m)'])]
+          (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4 mm (2 m)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček %d · %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
 <div class="labels-pg">
@@ -576,7 +577,7 @@ shop = [
                  ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002), cihlová (RAL 8004). Atest EN 71-3 na hračky a styk s potravinami; spotřeba pod 0,1 l na barvu.'),
                  ('Set štětců 25 / 35 / 50 mm', '69 Kč', '')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
-                    ('Šňůra PP 3 mm, 2 m (v metráži)', '≈ 15 Kč', 'Koupíš na metry v hobbymarketu nebo galanterii; syntetická venku neshnije.')]),
+                    ('Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)', '≈ 20 Kč', 'Koupíš na metry v hobbymarketu; PES na slunci nekřehne jako PP, venku neshnije.')]),
     ('Nářadí od táty (není v balení)', [
         ('Ruční pila do pokosnice', '—', ''),
         ('Svinovací metr', '—', ''),
@@ -594,7 +595,7 @@ SHOP = '''
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a železářství. Materiál rozděl do 7 sáčků podle štítků na poslední stránce. Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>≈ 2 000 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 200 Kč)</span></div>
+    <div class="total"><b>≈ 2 000 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35 kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 200 Kč)</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na dětech.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
