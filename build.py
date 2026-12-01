@@ -271,7 +271,8 @@ def tplchip(names):
 import re as _re_nb
 def nbsp(t):
     """Česká typografie: jednopísmenné předložky/spojky nesmí zůstat na konci řádku."""
-    return _re_nb.sub(r'(?<![\w&;])([vkszouaiVKSZOUAI]) (?=\S)', r'\1&nbsp;', t)
+    t = _re_nb.sub(r'(?<![\w&;])([vkszouaiVKSZOUAI]) (?=\S)', r'\1&nbsp;', t)
+    return _re_nb.sub(r'(?<![\w.,])(\d+) (?=[a-zA-ZáčďéěíňóřšťúůýžÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ])', r'\1&nbsp;', t)
 
 
 def step(n, cal='', fig='', cap='', dad=False, cls='', extra='', tpl=None):
@@ -376,7 +377,7 @@ page('''
 wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
         ('C', T_C(8, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
         ('E', T_E(12, 7), 1, 'Střecha', '300 × 158 mm', False), ('F', T_F(12, 7), 1, 'Víko', '300 × 140 mm', False),
-        ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø 20 × 10 mm', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø 8 × 40 mm + kotouček', True),
+        ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 40 mm + kotouček', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
 hw = [(screw_svg(35, 3.5), '21×', 'Vrut 3,5 × 35 (z toho 3 náhradní)', 'lišty, štíty a střecha'),
@@ -450,7 +451,7 @@ d.line(202, 38, 244, 38, BLUE, 0.14)
 d.poly([(214, 38), (208, 35.5), (208, 40.5)], BLUE, BLUE, 0.02)
 d.poly([(232, 38), (238, 35.5), (238, 40.5)], BLUE, BLUE, 0.02)
 d.text(223, 55, '1 cm', 1.65, BLUE, 800)
-d.text(0, -22, 'kulatina ø 20', 1.35, '#56606e', 600, anchor='start', halo=False)
+d.text(0, -22, 'kulatina ø20', 1.35, '#56606e', 600, anchor='start', halo=False)
 # kotoučky
 for i in range(5):
     cx = 22 + i * 28
@@ -539,11 +540,11 @@ page('''
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', '3 odřezky desky']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (schovej, bude i dál)']),
-          (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku 1), odřezky (z krabice)']),
-          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku 1)']),
+          (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku&nbsp;1), odřezky (z krabice)']),
+          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík 8 × 40', 'Páska (ze sáčku&nbsp;1)']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (11×)']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8×)', 'Šablona P (A4)', 'Šablona S (A4)']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku 3)']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;35, nerez (5×)', 'Pant 25 × 40 (2×) + vrut 3&nbsp;×&nbsp;16 (9×)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3)']),
           (7, 'Ptačí menu', ['Černá slunečnice 3 kg', 'Šňůra PP 3 mm (2 m)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček %d · %s' % (n, t)) if n else t, ''.join('<li>%s</li>' % i for i in items)) for n, t, items in labels)
 page('''
