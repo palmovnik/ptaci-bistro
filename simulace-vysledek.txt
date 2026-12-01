@@ -9,8 +9,8 @@
 == OK (112)
   [krok 1] Přířezy A, E, F, 2× D se vejdou do spárovky 400 × 800 (sloupce 380 / 347 mm, délka 602 mm)
   [krok 4] Sklon střechy na štítu = 45.0° (víko i střecha pak leží v pravém úhlu)
-  [krok 5–6] Lišty B, B, C, C = 808 mm z hranolku 2000 mm
-  [krok 7–8, 27] 30 kotoučků (10 mm) potřebuje 345 mm z tyče 1000 mm
+  [krok 5–6] Lišty B, B, C, C = 808 mm z hranolku 1000 mm
+  [krok 7–8, 27] 30 kotoučků (10 mm) potřebuje 345 mm z kulatiny 500 mm
   [krok 7–8, 27] Díra v hlavičce kolíku H (páska 8 mm od špičky) neprojde skrz 10mm kotouček (rezerva 2 mm)
   [krok 7–8, 27] Kolík H vyčnívá 34,5 mm, díra víko+štít plným průměrem 35,5 mm (páska 38 mm od špičky; hlavička dosedne)
   [krok 10–12, 28–30] dno A sedí bez kolize

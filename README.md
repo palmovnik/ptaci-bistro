@@ -4,7 +4,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Jak stavebnici připravit
 
-1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a železářství za cca 1 900 Kč) a připrav si **7 sáčků (sáček 7 je přímo pytel slunečnice)** (uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 400 × 800 mm nařež (nebo si nech nařezat v prodejně) na 5 obdélníků a plexi na 2 kusy.
+1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a železářství za cca 1 900 Kč) a připrav si **7 sáčků** (sáček 7 je přímo pytel slunečnice; uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 400 × 800 mm nařež (nebo si nech nařezat v prodejně) na 5 obdélníků a plexi na 2 kusy.
 2. **Natiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně přes **kratší stranu** (hezký je matný papír 160 g).
    - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: listy **D, P, S** na **A4** a listy **A, E, F** na **A3** (na každém listu je kontrolní pravítko 100 mm).
@@ -23,7 +23,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **Rozměry:** základna 300 × 220 mm, střecha 300 × 158 mm (E) + 300 × 140 mm (F) s přesahem mimo podestu, výška cca 250 mm.
 - **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 400 × 800 mm, jednoho hranolku 20 × 20 × 2000 mm (1 m stačí), kulatiny ø20 × 1000 mm (50 cm stačí), akrylátového plexi 3 mm a nerezových vrutů A2.
 - **Zásobník:** objem cca 3,4 l (~1,4 kg slunečnice), snadné dosypávání otevíracím víkem na pantech zajištěným bukovým kolíkem H.
-- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 52 kroků, 84 dílů, jen 2 druhy vrutů, cca 9 hodin práce přes dva víkendy).
+- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 52 kroků, 84 dílů, jen 2 druhy vrutů, cca 10 hodin práce přes dva víkendy).
 
 ## Jak projekt funguje
 

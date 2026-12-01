@@ -81,7 +81,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
    - `E = 300 × 158 mm`, `F = 300 × 140 mm` — okapové hrany musí přesahovat vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu.
 4. **Okrajové vzdálenosti vrutů a oček:**
    - Vruty `3,5 × 35` ze střechy `E` do horní hrany štítů `D` (`E_SCREW_D = [58, 95]`) musí držet bezpečnou vzdálenost od zadní hrany štítu (aktuálně 10,55 mm na osu vrutu), aby dřevo neprasklo.
-   - Všech 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).
+   - Všechny 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).
    - Očka na zavěšení v bocích `E` jsou `EYE_D = 15 mm` od horní hrany.
 5. **Barevný kód vrtáků a struktura úvodu:**
    - V celém návodu i šablonách platí jednotný barevný kód vrtáků: **`ø2` = zelená (`#1E8A3A`)**, **`ø4` = červená (`#C8102E`, dřevo i plexi)**, **`ø8` = modrá (`#0B5CAD`)**. Platí shodně pro křížky na šablonách (`sablony.py`), popisky u vrtačky (`kroky.py` / `DIA_COL`) i barevné proužky na ikonách vrtáků na str. 2 (`build.py`).

@@ -162,7 +162,7 @@ s.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#0B5CAD" stroke-width=
 s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('blue', 'Modrý křížek: vrták ø8 (kolík H,|krok 17) – s kouskem dřeva pod víkem.'),
+    ('blue', 'Modrý křížek: vrták ø8 (kolík H,|krok 17) – s odřezkem pod víkem.'),
     ('stud', 'Kotoučky G (krok 25):|hřebíkem udělej důlek do středu,|kotouček G polož na tečku.'),
     ('hinge', 'Pant (krok 43–45): u obou pantů|hřebíkem udělej důlek do levé|červené značky u horní hrany.'),
 ])
@@ -190,7 +190,7 @@ s.part(PX, PY, 240, 110, 'P', 'plexi · použij 2×')
 for x in (9, 231):
     for y in (15, 95): s.hole(PX + x, PY + y, 4, 'red', left=x > 120)
 legend(s, 28, 166, [
-    ('corner', 'Rohy šablony přilož na rohy plexi (fólii nech) a přilep páskou.'),
+    ('corner', 'Rohy šablony přilož na rohy plexi (ochrannou fólii nech) a přilep páskou.'),
     ('red', 'Červený křížek: vrták ø4 – vrtej přímo skrz šablonu, pomalu. Pak totéž na druhém plexi.'),
 ])
 s.ruler(170, 188, compact=True)
@@ -211,7 +211,7 @@ s.text(SX + 130, SY + 56, 'S', 14, 800, '#b9ab95', 'middle')
 s.text(SX + 130, SY + 68, 'poloha štítů D na dně · krok 31', 3.6, 600, '#6e604b', 'middle')
 legend(s, SX + 58, SY + 86, [
     ('cut', 'Vystřihni po tlusté čáře a vlož|dovnitř dna přesně mezi lišty.'),
-    ('mark', 'V každé černé šipce ▲ (8×) udělej|hřebíkem důlek — to jsou rohy štítů D.'),
+    ('mark', 'V každém černém trojúhelníčku ▲ (8×)|udělej hřebíkem důlek – to jsou rohy štítů D.'),
 ])
 sheets.append(s)
 sheets.sort(key=lambda q: q.n)

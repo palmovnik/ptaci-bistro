@@ -141,17 +141,17 @@ slope = math.degrees(math.atan2(H - SIDE, W / 2))
 log('OK' if abs(slope - 45) < .01 else 'CHYBA', 2, 'Sklon střechy na štítu = %.1f° (víko i střecha pak leží v pravém úhlu)' % slope)
 SLOPE_LEN = math.hypot(W / 2, H - SIDE)
 
-# krok 3: lišty B 2×240, C 2×160 z hranolku 2000 mm
+# krok 5–6: lišty B 2×240, C 2×160 z hranolku 1000 mm (v krabici)
 need = 2 * 240 + 2 * 160 + 4 * 2
-log('OK' if need <= 2000 else 'CHYBA', 3, 'Lišty B, B, C, C = %d mm z hranolku 2000 mm' % need)
+log('OK' if need <= 1000 else 'CHYBA', 3, 'Lišty B, B, C, C = %d mm z hranolku 1000 mm' % need)
 
-# krok 4: 30 kotoučků po 10 mm (1 cm) z tyče 1000 mm, prořez 1,5
+# krok 8: 30 kotoučků po 10 mm (1 cm) z kulatiny 500 mm (v krabici), prořez 1,5
 need = 30 * (10 + 1.5)
-log('OK' if need <= 1000 else 'CHYBA', 4, '30 kotoučků (10 mm) potřebuje %.0f mm z tyče 1000 mm' % need)
+log('OK' if need <= 500 else 'CHYBA', 4, '30 kotoučků (10 mm) potřebuje %.0f mm z kulatiny 500 mm' % need)
 INV['kotouček G'] = 30
 USED['kolík 8x40'] += 1
-# kolík H: v hlavičce (tl. 10 mm) díra 6 mm od plošky břitu + 2,5 mm středící špička = 8,5 mm < 10 mm (neprojde skrz!)
-# z kolíku 40 mm vyčnívá 34 mm; díra víko (18) + štít (17) = 35 mm ≥ 34 mm (hlavička čistě dosedne)
+# kolík H: páska 8 mm od špičky → díra 8 mm hluboká (plný průměr 5,5 mm) v 10mm kotoučku (neprojde skrz)
+# z kolíku 40 mm vyčnívá 34,5 mm; páska 38 mm od špičky → plný průměr 35,5 mm ≥ 34,5 mm (hlavička dosedne)
 log('OK' if 8 <= 9.0 else 'CHYBA', 4, 'Díra v hlavičce kolíku H (páska 8 mm od špičky) neprojde skrz 10mm kotouček (rezerva 2 mm)')
 log('OK' if 38 - 2.5 >= 40 - (8 - 2.5) else 'CHYBA', 4, 'Kolík H vyčnívá 34,5 mm, díra víko+štít plným průměrem 35,5 mm (páska 38 mm od špičky; hlavička dosedne)')
 
@@ -228,7 +228,7 @@ clear_back = min(E.depth_inside((x, 45 - PLEXI_T, zt)) for x in (30,)) if False 
 # vůle mezi horní hranou zadního plexi a spodní plochou E
 gap = dot(sub((0, 45 - PLEXI_T, zt), E_top), mul(nE, -1)) * -1
 d_under = dot(sub((0, 45 - PLEXI_T, zt), E_top), nE)   # záporné = pod spodní plochou
-log('OK' if -d_under >= 2 else 'VAROVÁNÍ', 9, 'vůle mezi zadním plexi a střechou E = %.1f mm%s' % (-d_under, '' if -d_under >= 2 else ' (málo – kotoučky G bývají 8,5 mm, plexi pak drhne)'))
+log('OK' if -d_under >= 2 else 'VAROVÁNÍ', 9, 'vůle mezi zadním plexi a střechou E = %.1f mm%s' % (-d_under, '' if -d_under >= 2 else ' (málo – kotoučky G mají 10 mm, plexi pak drhne)'))
 for x in (39, 261):                             # díry E: 39 od konce, 58 a 95 od horní hrany
     for dd in (58, 95):  # šablona E: vruty pod výstupky
         head = add(add(add(E_top, (x, 0, 0)), mul(uE, dd)), mul(nE, 18.5))
