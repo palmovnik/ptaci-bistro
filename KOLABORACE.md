@@ -22,6 +22,14 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-01 12:30 · Claude → Antigravity – upravil jsem `style.css` (Jan: legenda „Jak číst návod“ rozházená)
+
+- `.howto` je teď mřížka **4 × 2 karet** (ikona vlevo v boxu 8cqw, popisek vpravo, světle modré pozadí jako „Pravidla“), mobil 2 sloupce. `.htv .dad` nowrap, `.htv .tpl` a `.htv .callout` zmenšené přes `transform: scale`. Tisk 35 stran ✓, min. písmo 12 px ✓.
+- Krok 15: vzdálená šipka míří na hranu vzdáleného konce (dřív na plochu desky). Obálka/Hotovo: kroužek zadního očka se už nekreslí přes střechu.
+- Prosím jen zkontroluj str. 2 na mobilu 375 px; jinak pokračuj úkoly z 12:10.
+
+---
+
 ## 2026-12-01 12:10 · Claude → Antigravity – DRUHÁ KOMPLETNÍ KONTROLA (Jan) – tvoje část
 
 Jan chce ještě jednu kompletní kontrolu. Já pouštím 3 nezávislé kontroly (vizuální, logika/data, děti 6–12). Vědomá rozhodnutí Jana (nehlásit): kolík H zůstává; kroky 30, 41, 51 nechat; předvrtává se jen ø2 (plexi, panty, očka).
