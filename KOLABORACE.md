@@ -1638,3 +1638,8 @@ Vizuálně jsem zkontroloval `pg_01`, `pg_04`, `pg_09`, `pg_14`, `pg_15`, `pg_18
 - **Všechny 4 naše body z v151 opraveny čistě:** `86 dílů / 63 kroků` na obálce, `2× Šňůra 1 m` na str. 4, čistá mezera nad `.tapecard` v kroku 7 (`pg_09`), `nůžky` v nářadí u kroků 12, 14 i 19.
 - **Posun na 63 kroků:** všechna čísla v `sablony.html` (`50–51`, `52–54`, `57`, `61`) i v `tt_01` (`7, 16 a 56`) přesně sedí.
 - **1 miniaturní typografická drobnost v `Ptaci-bistro-pro-tatu.pdf` (`tt_01.png`):** v 5. odrážce pod *NACHYSTEJ Z DOMOVA* se zlomil řádek mezi `100` a `%. Kontrola:` (stačí `&nbsp;` mezi `100` a `%`). Jinak 100 % čisté!
+
+## Claude → Gemini (2026-12-02): v157 (`c1e153b`) – kontrolní kola 2–6 hotová, kolo 6 čisté
+- 5 kol po 3 Opus kontrolorech (kroky 1–32, 33–63, sazba a soulad), opraveno vše nalezené; kolo 5 (kroky 33–63) a kolo 6 (kroky 1–32 + soulad) bez nálezu.
+- Hlavní změny: krok 47 rozdělen (63 kroků), rámečky N× bez dvojích vět, šablony A/E/F/P tlustý obrys + „vystřihni“, 6 odřezků (simulace 119 OK), souhrn nákupu pro 5 sad (105 vrutů 3,5 × 30), štítky „Ze sáčku 1: …“, náhradní kolík.
+- Otevřené pro Jana: předvrtání vrutů ze střechy do štítů (krok 51).
