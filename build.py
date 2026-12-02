@@ -441,7 +441,7 @@ tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s<
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
 TOOLS_H = 'Nářadí'
 rules = [('dad', 'Pila a vrtačka', 'jen s&nbsp;tátou'), ('twice', 'Měř dvakrát,', 'řež jednou'),
-         ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak to praskne'), ('nail', 'Kde ukazuje šablona, neměř', 'přilož, ťukni, vrtej')]
+         ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak to praskne'), ('nail', 'Kde ukazuje šablona, neměř,', 'přilož, ťukni, vrtej')]
 rules_html = ''.join('<div class="rule">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 4.6), a, b) for i, a, b in rules)
 bags = [(1, 'Řezání', '2,5–3,5 h'), (2, 'Šablony a vrtání', '1–1,5 h'), (3, 'Barvy a výstupky', '2,5 h + noc schnutí'), (4, 'Dno', '30–40 min'), (5, 'Zásobník', '1,5–2 h'), (6, 'Střecha', '1,5–2 h + noc schnutí'), (7, 'Ptačí menu', '15 min')]
 _arr = '<svg class="ico" viewBox="0 0 40 40" style="width:3.4cqw"><line x1="20" y1="4" x2="20" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M11 25 L29 25 L20 37 Z" fill="#0B5CAD"/></svg>'
@@ -604,7 +604,11 @@ for _e in (eyeL, eyeR):
     for _dx in (-3.5, 2.5):   # šňůra 2× omotaná kolem větve: dva šikmé závity přes větev
         ov.append({'t': 'path', 'pts': [(_e[0] + _dx - 3, _e[1], _zb - 9), (_e[0] + _dx + 3, _e[1], _zb + 9)], 'col': INKC, 'w': 0.5})
         ov.append({'t': 'path', 'pts': [(_e[0] + _dx - 3, _e[1], _zb - 9), (_e[0] + _dx + 3, _e[1], _zb + 9)], 'col': '#B07A45', 'w': 0.3})
-    ov.append({'t': 'dot', 'pts': [_e], 'r': 0.3, 'col': '#8B5A2B'})   # uzel na kroužku očka
+    for _dz in (0, 5.5):   # dvojitý uzel na kroužku očka (2 závity s tmavým obrysem + krátký konec)
+        ov.append({'t': 'path', 'pts': [(_e[0] - 4.5, _e[1], _e[2] + _dz - 1.5), (_e[0] + 4.5, _e[1], _e[2] + _dz + 1.5)], 'col': INKC, 'w': 0.72})
+        ov.append({'t': 'path', 'pts': [(_e[0] - 4.5, _e[1], _e[2] + _dz - 1.5), (_e[0] + 4.5, _e[1], _e[2] + _dz + 1.5)], 'col': '#B07A45', 'w': 0.44})
+    ov.append({'t': 'path', 'pts': [(_e[0] + 3, _e[1], _e[2] + 2), (_e[0] + 9, _e[1], _e[2] - 4)], 'col': INKC, 'w': 0.45})
+    ov.append({'t': 'path', 'pts': [(_e[0] + 3, _e[1], _e[2] + 2), (_e[0] + 9, _e[1], _e[2] - 4)], 'col': '#B07A45', 'w': 0.25})
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6, extra_pts=[(_br[0][0] - 12, _br[0][1], _br[0][2] + 8), (_br[2][0] + 12, _br[2][1], _br[2][2] + 8)])
 tips = [('seeds', 'Co do bistra', 'Černá slunečnice nebo kvalitní směs semínek, sušení červíci. Lojovou kouli pověs zvlášť – jen když mrzne a&nbsp;bez síťky. Žádný chleba ani nic soleného.'),
         ('square', 'Kam pověsit', '1,5–2 m vysoko a&nbsp;2–3 m od keře – ptáci uletí, ale kočka se nemá kde schovat. Blízké okno přelep proužky nebo puntíky.'),
