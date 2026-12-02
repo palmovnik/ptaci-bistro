@@ -83,6 +83,8 @@ def legend(sh, x, y, items):
     sh.text(x, y, 'Jak na to', 4.2, 800)
     yy = y + 7
     for kind, txt in items:
+        lines = txt.split('|')
+        yt = yy; yy = yt + 2.3 * (len(lines) - 1)   # ikona na střed víceřádkového textu
         if kind == 'blue':   # zmenšená (0,5×) kresba ze šablony F: křížek ø8 v čárkovaném kruhu
             cx, cy, c = x + 5, yy - 1.5, COL['blue']
             sh.add('<circle cx="%g" cy="%g" r="5" fill="none" stroke="%s" stroke-width="0.35" stroke-dasharray="0.8 0.6"/>'
@@ -114,7 +116,7 @@ def legend(sh, x, y, items):
                    % (x + 5, yy - 1.5, x + 0.8, yy - 2.7, INK, x + 7.8, yy - 2.7, INK))
         elif kind == 'cut':
             sh.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="1.4"/>' % (x + 0.5, yy - 1.5, x + 9.5, yy - 1.5, INK))
-        lines = txt.split('|')
+        yy = yt
         for i, l in enumerate(lines):
             sh.text(x + 13, yy + i * 4.6, l, 3.5, 500)
         yy += 6 + 4.6 * len(lines)
@@ -140,7 +142,7 @@ for x in (39, 261):
 legend(s, 326, 44, [
     ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy šablony přilož|přesně na rohy dna. Přilep páskou.'),
-    ('red', 'Červený křížek: VRTÁ SE – vrták ø4.|2 řady po 5 křížcích = odtok vody.'),
+    ('red', 'Červený křížek: VRTÁ SE – vrták ø4,|všech 24 (vnitřní 2 řady po 5 = odtok).'),
     ('lath', 'Čárkovaný pruh:|poloha lišt B a C.'),
     ('nail', 'Do všech křížků hřebíkem|udělej důlek skrz papír.'),
 ])
@@ -161,6 +163,7 @@ legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('red', 'Červený křížek: VRTÁ SE – vrták ø4|(krok 15). Kotouček na něj přilepíš|až na konci (krok 65).'),
     ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 31 sem přilepíš kotouček G.'),
+    ('nail', 'Do všech značek hřebíkem|udělej důlek skrz papír.'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -187,6 +190,7 @@ legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('blue', 'Modrý křížek: ZATÍM NEVRTEJ – jen důlek,|díra pro kolík H se vrtá až v kroku 61.'),
     ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 30 sem přilepíš kotouček G.'),
+    ('nail', 'Do všech značek hřebíkem|udělej důlek skrz papír.'),
     ('hinge', 'Pant (kroky 55–58): u obou pantů|ťukni hřebíkem do černé značky|na levém konci pantu (jen důlek).'),
 ])
 s.ruler(14, 268)

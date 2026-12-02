@@ -336,7 +336,7 @@ def nbsp(t):
 NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
     16: 'Vrták ø2 je tenký jako sirka a&nbsp;občas se zlomí. Proto máš v&nbsp;sáčku 2 ještě 2 náhradní. Vrtej rovně, pomalu a&nbsp;netlač.',
-    13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky: voda proteče, ale slunečnice ne.',
+    13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky: voda proteče, ale&nbsp;slunečnice&nbsp;ne.',
     47: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
     52: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
     63: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
@@ -381,7 +381,7 @@ def _eyes_final():
 _EYS, _EYO = _eyes_final()
 # obálka a Hotovo: zadní očko by z tohoto pohledu z větší části schovala střecha (useknutý kroužek) → jen přední
 _EYS1, _EYO1 = eye(300, 1), [eye_ov(300, 1)]
-cover = render(full(painted=True, with_seeds=True) + _EYS1, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO1)
+cover = render(full(painted=True, with_seeds=True, with_hinges=False) + _EYS1, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO1)
 parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 2 + 2 + (21 + 18 + 2 + 2)   # kolík 2× (1 náhradní)
 page('''
 <div class="cover">
@@ -470,7 +470,7 @@ page('''
 
 # ================================================================== PAGE 3 — DÍLY
 wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
-        ('C', T_C(8, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
+        ('C', T_C(7.3, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
         ('E', T_E(12, 7), 1, 'Střecha', '300 × %d mm' % E_W, False), ('F', T_F(12, 7), 1, 'Víko', '300 × %d mm' % F_W, False),
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
@@ -586,7 +586,7 @@ sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jem
 # ================================================================== PAGE 12 — STEPS 13,14
 
 # ================================================================== PAGE 13 — STEP 15 fill & hang
-sol = full(painted=True, with_seeds=True)
+sol = full(painted=True, with_seeds=True, with_hinges=False)
 sol = sol + _EYS
 rope = []
 eyeL, eyeR = eye_top(0, -1), eye_top(300, 1)
@@ -620,7 +620,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kroky.py'), 
 
 # ================================================================== PAGE 14 — HOTOVO (fotka, kdo přiletěl, Ptačí hodinka)
 _seven = [(sp, nm) for sp, nm, short, _ in CARDS.values()]
-mini = render(full(painted=True, with_seeds=True) + _EYS1, az=35, el=27, max_w=34, max_h=30, pad=6, overlays=_EYO1)
+mini = render(full(painted=True, with_seeds=True, with_hinges=False) + _EYS1, az=35, el=27, max_w=34, max_h=30, pad=6, overlays=_EYO1)
 _bonus = ['Vrabec domácí', 'Pěnkava obecná', 'Stehlík obecný', 'Dlask tlustozobý', 'Sýkora uhelníček']
 page('''
 <div class="done2">
@@ -754,7 +754,7 @@ _jl = ''
 for _ in range(5):
     for col, nm, use in _jars:
         _jl += ('<div class="jar"><i style="background:%s"></i><div><b>%s barva</b><span>na %s</span>'
-                '<small>Ředí se vodou · štětec umyj vodou a&nbsp;mýdlem<br>Chraň před mrazem.</small></div></div>' % (col, nm, nbsp(use)))
+                '<small>Ředí se vodou, štětec umyj vodou a&nbsp;mýdlem.<br>Chraň před mrazem.</small></div></div>' % (col, nm, nbsp(use)))
 page('''
 <div class="labels-pg">
   <div class="lab-h"><h2>Štítky na dózy</h2><p class="lead">Pro dárce. 5 sad po 3 barvách. Vystřihni a nalep na dózy.</p></div>

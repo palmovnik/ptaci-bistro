@@ -565,3 +565,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .tool > span { display: block; }
 .rule > div { display: flex; flex-direction: column; gap: .25cqw; }
 .rule b, .rule span { line-height: 1.25; }
+/* legenda „Jak číst návod“: štítek šablony stejně jako v krocích (ikona listu, světlý čárkovaný rámeček) */
+.hti .tpl { background: #fff; border: .16cqw dashed var(--sheet-line); }
+.hti .tpl > svg { flex: none; display: block; }
+.dtab thead tr { background: #0B5CAD; }   /* bez světlé spáry mezi buňkami hlavičky */

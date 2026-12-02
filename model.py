@@ -150,11 +150,12 @@ def screw(tip, w, L, head=4, m='metal'):
     return out
 
 
-def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True):
+def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True, with_hinges=True):
+    """with_hinges=False: čelní pohled na střechu E – panty leží v rovině víka F, z této strany nejsou vidět."""
     g = 'yellow' if painted else 'wood'
     gr = 'green' if painted else 'wood'
     rd = 'red' if painted else 'wood'
-    s = [base(gr)] + rims(gr) + gables(g) + plexi() + [roofE(rd)] + hinges()
+    s = [base(gr)] + rims(gr) + gables(g) + plexi() + [roofE(rd)] + (hinges() if with_hinges else [])
     lid = [roofF(rd)] + studs(rd, 'F')
     if with_pin:
         lid += pin(m='red' if painted else 'wood', shaft='stub')
