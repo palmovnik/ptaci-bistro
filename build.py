@@ -482,7 +482,7 @@ mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 �
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Kolík ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
        (icon('bit2', 3), '3×', 'Vrták ø2', '1 + 2 náhradní, je tenký a&nbsp;občas se zlomí (sáček 2)'),
-       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '', 'Odřezky desky (6×)', 'co zbyde po řezání – podložky při vrtání a natírání'),
+       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '6×', 'Odřezky desky', 'co zbyde po řezání – podložky při vrtání a natírání'),
        (icon('string', 3), '2×', 'Šňůra 1 m', 'zavěšení – do každého očka jedna'),
               (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu (sáček 7, zabalený zvlášť)')]
 mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in m) for m in mat)
@@ -558,8 +558,8 @@ fig4a = d.svg()
 d = D2(-10, -10, 200, 100, 30)
 k = d.k
 d.poly([(0, 20), (60, 20), (60, 80), (0, 80)], '#F4D7A6', INKC, 0.15)
-d.poly([(110, 20), (162, 20), (170, 28), (170, 80), (110, 80)], '#F4D7A6', INKC, 0.15)
-d.add('<path d="M162 20 Q170 20 170 28" fill="none" stroke="%s" stroke-width="%.2f"/>' % (BLUE, 0.4 * k))
+d.add('<path d="M110 20 H160 Q170 20 170 30 V80 H110 Z" fill="#F4D7A6" stroke="%s" stroke-width="%.2f" stroke-linejoin="round"/>' % (INKC, 0.15 * k))
+d.add('<path d="M160 20 Q170 20 170 30" fill="none" stroke="%s" stroke-width="%.2f" stroke-linecap="round"/>' % (BLUE, 0.45 * k))
 d.line(70, 50, 98, 50, '#5d6877', 0.3)
 d.poly([(100, 50), (95, 46), (95, 54)], '#5d6877', '#5d6877', 0.05)
 fig5b = d.svg()
@@ -591,8 +591,10 @@ eyeL, eyeR = eye_top(0, -1), eye_top(300, 1)
 apex = (150, 110, RIDGE_TOP + 150)
 ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, (eyeL[0], eyeL[1], RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28},   # šňůra visí svisle – víko jde otevřít mezi ní
              {'t': 'path', 'pts': [eyeR, (eyeR[0], eyeR[1], RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28}]
-ov.insert(0, {'t': 'path', 'pts': [(eyeL[0] - 120, eyeL[1], RIDGE_TOP + 212), (150, eyeL[1], RIDGE_TOP + 208), (eyeR[0] + 120, eyeR[1], RIDGE_TOP + 212)], 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
-fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6)
+_br = [(eyeL[0] - 90, eyeL[1], RIDGE_TOP + 212), (150, eyeL[1], RIDGE_TOP + 208), (eyeR[0] + 90, eyeR[1], RIDGE_TOP + 212)]
+ov.insert(0, {'t': 'path', 'pts': _br, 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
+ov.insert(0, {'t': 'path', 'pts': _br, 'curve': True, 'col': INKC, 'w': 1.75})   # obrys větve
+fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6, extra_pts=[(_br[0][0] - 12, _br[0][1], _br[0][2] + 8), (_br[2][0] + 12, _br[2][1], _br[2][2] + 8)])
 tips = [('seeds', 'Co do bistra', 'Černá slunečnice nebo kvalitní směs semínek, sušení červíci. Lojovou kouli pověs zvlášť – jen když mrzne a&nbsp;bez síťky. Žádný chleba ani nic soleného.'),
         ('square', 'Kam pověsit', '1,5–2 m vysoko a&nbsp;2–3 m od keře – ptáci uletí, ale kočka se nemá kde schovat. Blízké okno přelep proužky nebo puntíky.'),
         ('clock', 'Doplňuj a čisti', 'Dosypej na větvi: vytáhni kolík a&nbsp;odklop víko. Každý týden vymeť slupky a&nbsp;mokré zrní, jednou za měsíc vydrhni horkou vodou. Nemocný, načepýřený pták? Na 2 týdny přestaň krmit a&nbsp;krmítko vyčisti. Po čištění si umyj ruce.')]
@@ -603,7 +605,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kroky.py'), 
 
 # ================================================================== PAGE 14 — HOTOVO (fotka, kdo přiletěl, Ptačí hodinka)
 _seven = [(sp, nm) for sp, nm, short, _ in CARDS.values()]
-mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=34, max_h=30, pad=6, overlays=_EYO) + '<span class="donebird">' + bird(0.45) + '</span>'
+mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=34, max_h=30, pad=6, overlays=_EYO)
 _bonus = ['Vrabec domácí', 'Pěnkava obecná', 'Stehlík obecný', 'Dlask tlustozobý', 'Sýkora uhelníček']
 page('''
 <div class="done2">
@@ -737,7 +739,7 @@ _jl = ''
 for _ in range(5):
     for col, nm, use in _jars:
         _jl += ('<div class="jar"><i style="background:%s"></i><div><b>%s barva</b><span>na %s</span>'
-                '<small>Ředí se vodou · štětec umyj vodou a mýdlem · chraň před mrazem</small></div></div>' % (col, nm, nbsp(use)))
+                '<small>Ředí se vodou&nbsp;· štětec umyj vodou a&nbsp;mýdlem&nbsp;· chraň před mrazem</small></div></div>' % (col, nm, nbsp(use)))
 page('''
 <div class="labels-pg">
   <div class="lab-h"><h2>Štítky na dózy</h2><p class="lead">Pro dárce. 5 sad po 3 barvách. Vystřihni a nalep na dózy.</p></div>

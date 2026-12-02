@@ -15,7 +15,6 @@ for f in sorted(os.listdir(D)):
     for k, px in SIZES.items():
         r = im.copy()
         r.thumbnail((px, px), Image.LANCZOS)
-        r = r.quantize(colors=192, method=Image.FASTOCTREE)
-        r.save(os.path.join(D, 'web', '%s-%s.png' % (sp, k)), optimize=True)
+        r.save(os.path.join(D, 'web', '%s-%s.webp' % (sp, k)), 'WEBP', lossless=True, method=6)
 json.dump(meta, open(os.path.join(D, 'web', 'meta.json'), 'w'))
 print(meta)

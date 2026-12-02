@@ -198,8 +198,8 @@ p16b = d.svg()
 # 17–18: plexi – průsvitný obrys tam, kde plexi skončí (na hranách štítů)
 PFR, PBK = plexi()
 PLX_OUT = 70
-spac = [cyl((x, 176.5, z), (0, 0, 1), 10, 10, RD) for x in (90, 210) for z in (18, 28)]
-spac_b = [cyl((x, 43.5, z), (0, 0, 1), 10, 10, RD) for x in (90, 210) for z in (18, 28)]
+spac = [cyl((x, 176.5, z), (0, 0, 1), 10, 9.7, RD) for x in (90, 210) for z in (18, 27.7)]   # o 0,6 mm nižší, ať horní plocha neprosvítá nad hranou plexi
+spac_b = [cyl((x, 43.5, z), (0, 0, 1), 10, 9.7, RD) for x in (90, 210) for z in (18, 27.7)]
 sol = bA() + R + G + spac + [box(30, 270, 175, 175.6, 34, 150, 'mark'), PFR.moved((0, PLX_OUT, 0))]
 for x in (39, 261):
     for z in (49, 135):
@@ -221,6 +221,7 @@ def flat_hinge(x0, z=18, up=0):
     out = [box(x0, x0 + HINGE_L, 0, HINGE_LEAF, z + up, z + up + 1, 'metal'),
            box(x0, x0 + HINGE_L, -HINGE_LEAF, 0, z + up, z + up + 1, 'metal'),
            cyl((x0, 0, z + up + 2.85), (1, 0, 0), 1.8, HINGE_L, 'metal', n=12)]
+    out += [cyl((x0 + xo, 6, z + up + 1.02), (0, 0, 1), 1.5, 0.3, 'dark', n=12) for xo in (8, 32)]   # dírky v listu pantu
     for q in out: q.post = True
     return out
 F_flat = box(0, 300, 0, F_W, 0, 18, RD)
@@ -288,10 +289,10 @@ fig_pr = render([box(20, 60, -10, E_W + F_W + 42, -18, 0, 'wood2'), box(240, 280
 tapes = [box(0, 276, s * 62, s * 62 + 48, 0, 0.6, 'tape') for s in range(3)]
 discs = [cyl((18 + 27 * c, s * 62 + 24, 0.6), (0, 0, 1), 10, 10, RD) for s in range(3) for c in range(10)]
 fig_pg30w = render(tapes + [q.recolor('wood2') for q in discs], az=35, el=40, max_w=W2, max_h=H2, pad=8,
-                  overlays=[tag3((18, 24, 30), 'H')], extra_pts=[(-15, 212, 0), (290, 212, 0)])
+                  overlays=[tag3((18, 24, 46), 'H')], extra_pts=[(-15, 212, 0), (290, 212, 0)])
 fig_pg30 = render(tapes + discs,
                   az=35, el=40, max_w=W2, max_h=H2, pad=8,
-                  overlays=[tag3((18, 24, 30), 'H'), tag3((126, 24, 30), 'G')],
+                  overlays=[tag3((18, 24, 46), 'H'), tag3((126, 24, 46), 'G')],
                   extra_pts=[(-15, 212, 0), (290, 212, 0)])
 sw3 = [('#4E6E58', 'zelená', 'dno A + lišty B, C'), ('#F0C74E', 'žlutá', 'štíty D'), ('#B84A39', 'červená', 'střecha, víko, kotoučky')]
 legend3 = '<div class="legend">%s<div class="sw no"><i></i><span><b>Nebarvi</b> horní plochu dna a&nbsp;vnitřní stranu štítů – tam je zrní</span></div></div>' % ''.join(
@@ -332,6 +333,7 @@ def step(n, cal='', *a, **kw):
 # ================================================================ v45: jeden úkon = jeden krok, jednotný styl šablon a vrtání
 # Pohled shora na desku: stejný styl pro šablonu (papír) i pro vrtání (dřevo/plexi s propíchnutými značkami)
 MK = {'r': ('#C8102E', 4, 'ø4'), 'b': ('#0B5CAD', 6, 'ø8'), 'g': ('#C8102E', 5, 'ø4')}   # plexi ø4: červeně jako ostatní ø4
+_CU = 0
 def tview(Wd, Ht, marks, surf='paper', hi=None, disp=28, top=None, holes_done=(), under=False, tape=False, peel=False, label=None):
     d = D2(-16, -18 if top else -14, Wd + 32, Ht + (36 if top else 30), disp); kk = d.k
     if under:   # odřezek pod deskou (podložka při vrtání)
@@ -381,7 +383,9 @@ def tview(Wd, Ht, marks, surf='paper', hi=None, disp=28, top=None, holes_done=()
             if (Wd - x) + (Ht - y) < 34: d.add('<circle cx="%g" cy="%g" r="2.6" fill="#3b4250"/>' % (x, y))
         d.add('<path d="M%g %g L%g %g L%g %g Z" fill="#ffffff" stroke="%s" stroke-width="%.2f"/>' % (Wd - 34, Ht, Wd, Ht - 34, Wd - 14, Ht - 14, INKC, 0.12 * kk))
     if under:   # obrys odřezku pod deskou (čárkovaně)
-        d.add('<rect x="%g" y="%g" width="80" height="60" fill="none" stroke="#a8895a" stroke-width="%.2f" stroke-dasharray="%.2f %.2f"/>' % (_under[0], _under[1], 0.12 * kk, 0.6 * kk, 0.4 * kk))
+        global _CU; _CU += 1   # čárkovaně jen tam, kde je odřezek pod deskou; vyčnívající část má plný obrys
+        d.add('<clipPath id="cu%d"><rect x="0" y="0" width="%g" height="%g"/></clipPath>' % (_CU, Wd, Ht))
+        d.add('<rect x="%g" y="%g" width="80" height="60" fill="none" stroke="#a8895a" stroke-width="%.2f" stroke-dasharray="%.2f %.2f" clip-path="url(#cu%d)"/>' % (_under[0], _under[1], 0.12 * kk, 0.6 * kk, 0.4 * kk, _CU))
     return d.svg()
 
 def _leg_xh(col):
@@ -510,7 +514,7 @@ f_scG = under(39, sG, [arrow((39, y, -66), (39, y, -3)) for y in (80, 140)], az=
 f_scGd = drillfig(under(39, [], [arrow((39, y, -66), (39, y, -3), RED) for y in (80, 140)], az=215), 'ø2')
 sG2 = [q for y in (80, 140) for q in screw((261, y, -70), (0, 0, -1), 30, 3.6)]
 _f34u = render(bA() + R + G + [cyl((xx, yy, -0.05), (0, 0, -1), 2.2, 0.35, 'dark', n=14) for xx, yy in HD if xx > 150] + [cyl((xx, yy, -0.05), (0, 0, -1), 3, 1.2, 'metal', n=16) for xx, yy in HB + HC + [p for p in HD if p[0] < 150]] + [cyl((xx, yy, -0.05), (0, 0, -1), 2, 0.35, 'dark', n=16) for xx, yy in DRAIN] + sG2,
-               az=35, el=-26, max_w=20, max_h=24, pad=8, overlays=[arrow((261, y, -66), (261, y, -3)) for y in (80, 140)] + [arrow((261 - 14, y, -60), (261 - 2, y, -4), RED) for y in (80, 140)])
+               az=35, el=-26, max_w=20, max_h=24, pad=8, overlays=[arrow((261, y, -66), (261, y, -3)) for y in (80, 140)] + [arrow((261 - 26, y, -60), (261 - 5, y, -4), RED) for y in (80, 140)])
 f_34 = '<div class="row2">' + fig_15 + '<div class="pinbox">' + _f34u + '<small>pak zespodu předvrtej ø2<br>a&nbsp;zašroubuj 2 vruty</small></div></div>'
 # plexi: díry v plexi (vidět, než se zašroubuje) a hlavy vrutů potom
 PZ = [(x, z) for x in (39, 261) for z in (53, 133)]
@@ -570,7 +574,7 @@ PINHOLE = pin_hole()   # od kroku 61: díra ø8 kolmo skrz víko
 _RF_DRILLED = [PINHOLE, pin_hole(top=False)]   # ústí nahoře i na spodku víka
 f_pinD = ('<div class="row2">' +
           drillfig(render(base24_side, overlays=[arrow(add(PINPT, sc(nF, 75)), add(PINPT, sc(nF, 5)), RED)],
-                          extra_pts=[add(PINPT, sc(nF, 85))], az=78, el=14, max_w=30, max_h=H2, pad=10), 'ø8') + '</div>')
+                          extra_pts=[add(PINPT, sc(nF, 85))], az=64, el=20, max_w=30, max_h=H2, pad=10), 'ø8') + '</div>')
 f_tape49 = tapefig(PIN_TAPE, 26)
 base24_side = base24_side + [PINHOLE]   # zavřené víko: spodní ústí díry leží na štítu a není vidět
 base24 = base24 + [PINHOLE]
@@ -579,7 +583,7 @@ for _q in _pinfly: _q.post = True   # letící kolík je nad víkem – kreslit 
 f_pinsand = ('<div class="row2">' + render(pin(m=RD, shaft=True), az=35, el=20, max_w=12, max_h=H2, pad=8, overlays=[tag3(add(Fpt(PIN_P[0], PIN_P[1]), sc(nF, 14)), 'H')]) +
              '<span class="zdrill" style="position:static">' + icon('sponge', 5) + '<b style="color:#1d2430">jemná</b></span></div>')
 f_pin = render(base24_side + _pinfly,
-               overlays=[arrow(add(add(PINPT, sc(nF, 50)), sc(uF, 16)), add(add(PINPT, sc(nF, 14)), sc(uF, 16))), tag3(add(add(PINPT, sc(nF, 70)), sc(uF, -22)), 'H')], az=78, el=18, max_w=W2, max_h=H2, pad=10)
+               overlays=[arrow(add(add(PINPT, sc(nF, 50)), sc(uF, 16)), add(add(PINPT, sc(nF, 14)), sc(uF, 16))), tag3(add(add(PINPT, sc(nF, 70)), sc(uF, -22)), 'H')], az=64, el=22, max_w=W2, max_h=H2, pad=10)
 f_eyes = render(base24 + pin(m=RD, shaft='stub') + eyes27, az=145, el=24, max_w=W2, max_h=H2, pad=8, overlays=ov27,
                 extra_pts=[add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (sg, 0, 0)) for sg in (-60, 360)])
 f_last4 = render(base24 + pin(m=RD, shaft='stub') + EYES_IN + [cyl(Ept(x, d, 0.05), nE, 10, 0.5, 'mark', n=24) for x in (39, 261) for d in E_SCREW_D] + [q.moved((0, 0, 125)) for q in SE4], az=128, el=24, max_w=54, max_h=37, pad=8,
@@ -687,7 +691,7 @@ for x, y in HD: d.add('<circle cx="%g" cy="%g" r="2" fill="#3b4250"/>' % (x, y))
 for x, y in DRAIN: d.add('<circle cx="%g" cy="%g" r="2" fill="#3b4250"/>' % (x, y))
 d.rect(0, 0, 300, 220, 'none', INKC, 0.18)
 d.text(150, 112, 'A · horní plocha', 1.3, '#8a7a62', 700, halo=False)
-d.text(150, -8, 'páska po okrajích', 1.1, '#56606e', 600, halo=False)
+d.text(150, -14, 'páska po okrajích', 1.1, '#56606e', 600, halo=False)
 f_tapeA = '<div class="row2">' + d.svg() + icon('mask', 4.5) + '</div>'
 d = D2(-16, -16, 162, 237, 16)
 GP = [(0, 205), (130, 205), (130, 65), (65, 0), (0, 65)]
@@ -742,7 +746,7 @@ def _lath3d(start, L, name, note):
     sol, ov, x = [], [], 0
     sol.append(box(0, 1000 if start == 0 else 514, 0, 20, 0, 20, 'wood2'))   # krok 5: celý metrový hranolek, krok 6: zbytek 514 mm
     for i in range(2):
-        ov += [tag3((x + L / 2, 10, 20), name), _dimx(i * L, (i + 1) * L, -28, 0, str(L)),
+        ov += [tag3((x + L / 2, 10, 20), name), _dimx(i * L, (i + 1) * L, -28, 0, str(L), dy=2.4),
                {'t': 'path', 'pts': [(x + L, 0, 0), (x + L, 0, 20), (x + L, 20, 20)], 'col': RED, 'w': 0.3}]   # řez: přední hrana + horní plocha
         x += L + 3
     ov.append({'t': 'text', 'pts': [(1000 if start == 0 else 514, 10, 60)], 'text': note, 'size': 1.15, 'col': '#56606e', 'anchor': 'end'})
@@ -754,7 +758,7 @@ _rod = [cyl((0, 0, 0), (1, 0, 0), 10, 260, 'wood2', n=24), cyl((260.05, 0, 0), (
 _discs = [cyl((60 + i * 34, 0, -70), (1, 0, 0), 10, 10, 'wood2', n=24) for i in range(5)] + [cyl((206.05, 0, -70), (1, 0, 0), 4, 0.3, 'dark', n=16)]   # H (s dírou) je nejblíž vyvrtanému konci
 fig4a = render(_rod + _discs, az=160, el=22, max_w=W2, max_h=H2, pad=8,
                overlays=[{'t': 'ring3d', 'pts': [(260 - i * 11.5, 0, 0)], 'u': (0, 1, 0), 'v': (0, 0, 1), 'R': 10.2, 'w': 0.5, 'col': RED, 'plain': True, 'front': True} for i in range(1, 8)] +
-                        [{'t': 'dim', 'pts': [(248.5, 0, -13), (260, 0, -13)], 'text': '1 cm', 'col': BLUE, 'dy': 1.8},
+                        [{'t': 'dim', 'pts': [(248.5, 0, -17), (260, 0, -17)], 'text': '1 cm', 'col': BLUE, 'dy': 1.8},
                          {'t': 'text', 'pts': [(100, 0, 30)], 'text': 'kulatina ø20', 'size': 1.2, 'col': '#56606e'}, tag3((196, 0, -48), 'H')])
 
 # „šablonu sundej“ jako malé okénko „pak:“ u předchozího kroku

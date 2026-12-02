@@ -192,8 +192,8 @@ try:
 except OSError:
     META = {}
 BIRD_CSS = '.bi{display:inline-block;vertical-align:bottom;background:center bottom/contain no-repeat;flex:none}' + ''.join(
-    '.bi-%s-%s{background-image:url(data:image/png;base64,%s)}' % (sp, k, base64.b64encode(open(os.path.join(_WEB, '%s-%s.png' % (sp, k)), 'rb').read()).decode())
-    for sp in META for k in ('sm', 'md', 'lg'))
+    '.bi-%s-%s{background-image:url(data:image/webp;base64,%s)}' % (sp, k, base64.b64encode(open(os.path.join(_WEB, '%s-%s.webp' % (sp, k)), 'rb').read()).decode())
+    for sp in META for k in ('sm', 'md', 'lg') if os.path.exists(os.path.join(_WEB, '%s-%s.webp' % (sp, k))))
 
 
 def bimg(sp, w, flip=False):

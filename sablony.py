@@ -1,5 +1,5 @@
 """Šablony 1:1 na A3 (420 × 297 mm). SVG je v milimetrech, tiskne se ve 100 %."""
-import os
+import os, math
 from model import E_W, F_W, STUD_X, STUD_D, PIN_P, E_SCREW_D, DRAIN, HINGE_X, HINGE_L, HINGE_LEAF
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablony.html')
@@ -12,6 +12,7 @@ F = "Rubik, system-ui, sans-serif"
 class Sheet:
     def __init__(self, n, title, w=420, h=297, fmt='A3'):
         self.n, self.title, self.e = n, title, []   # n = číslo sáčku
+        self.top = []   # řezné obrysy + rohové značky: kreslí se až nakonec, nad vším ostatním
         self.w, self.h, self.fmt = w, h, fmt
 
     def add(self, s): self.e.append(s)
@@ -22,9 +23,14 @@ class Sheet:
 
     def part(self, x, y, w, h, name, sub='', ty=None):
         """obrys dílu + rohové značky pro zarovnání."""
-        self.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#FFF8EC" stroke="%s" stroke-width="1.4"/>' % (x, y, w, h, INK))
+        self.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#FFF8EC"/>' % (x, y, w, h))
+        # řezná čára plnou tloušťkou až nad pruhy, panty a značkami
+        self.top.append('<rect x="%g" y="%g" width="%g" height="%g" fill="none" stroke="%s" stroke-width="1.4" stroke-linejoin="miter"/>' % (x, y, w, h, INK))
+        # rohová značka: jeden plný „L“ úhelník lícující s vnější hranou řezné čáry (bez schodu), zesílený jen dovnitř
+        o, t, a = 0.7, 1.5, 12   # o = polovina čáry, t = zesílení dovnitř, a = délka ramene
         for cx, cy, sx, sy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
-            self.add('<path d="M%g %g h%g M%g %g v%g" stroke="%s" stroke-width="1.6"/>' % (cx, cy, 12 * sx, cx, cy, 12 * sy, INK))
+            pts = [(-o, -o), (a, -o), (a, t), (t, t), (t, a), (-o, a)]
+            self.top.append('<path d="M%s Z" fill="%s"/>' % (' L'.join('%g %g' % (round(cx + sx * u, 3), round(cy + sy * v, 3)) for u, v in pts), INK))
         cy = y + (ty if ty is not None else h / 2)
         self.text(x + w / 2, cy + 4, name, 13, 800, '#c8baa3', 'middle')
         if sub: self.text(x + w / 2, cy + 12, sub, 3.6, 600, '#8a7a62', 'middle')
@@ -47,7 +53,7 @@ class Sheet:
 
     def stud(self, x, y):
         """kotouček G: jen oranžová tečka (důlek), bez obrysu kotoučku"""
-        self.add('<circle cx="%g" cy="%g" r="2.4" fill="#fff" stroke="#E07B00" stroke-width="0.5"/>'
+        self.add('<circle cx="%g" cy="%g" r="2.4" fill="none" stroke="#E07B00" stroke-width="0.5"/>'
                  '<circle cx="%g" cy="%g" r="0.9" fill="#E07B00"/>' % (x, y, x, y))
 
     def ruler(self, x, y, compact=False):
@@ -70,7 +76,7 @@ class Sheet:
             '<text x="117" y="24.2" font-size="3.8" font-weight="800" fill="#C8102E" text-anchor="middle" font-family="%s">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</text>'
             % (PHASE_COL.get(self.n, '#0B5CAD'), INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt, F)) + '</g>'
         return ('<section class="sheet %s"><svg viewBox="0 0 %g %g" width="%gmm" height="%gmm" xmlns="http://www.w3.org/2000/svg">%s%s</svg></section>'
-                % ('a4p' if (self.w, self.h) == (210, 297) else 'a4l' if (self.w, self.h) == (297, 210) else 'a3', self.w, self.h, self.w, self.h, head, ''.join(self.e)))
+                % ('a4p' if (self.w, self.h) == (210, 297) else 'a4l' if (self.w, self.h) == (297, 210) else 'a3', self.w, self.h, self.w, self.h, head, ''.join(self.e + self.top)))
 
 
 def legend(sh, x, y, items):
@@ -80,7 +86,7 @@ def legend(sh, x, y, items):
         if kind in COL:
             sh.hole(x + 5, yy - 1.5, 4, kind, label=False)
         elif kind == 'stud':
-            sh.add('<circle cx="%g" cy="%g" r="2.4" fill="#fff" stroke="#E07B00" stroke-width="0.5"/><circle cx="%g" cy="%g" r="0.8" fill="#E07B00"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
+            sh.add('<circle cx="%g" cy="%g" r="2.4" fill="none" stroke="#E07B00" stroke-width="0.5"/><circle cx="%g" cy="%g" r="0.9" fill="#E07B00"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
         elif kind == 'eyemark':
             sh.add('<circle cx="%g" cy="%g" r="3.2" fill="#fff" stroke="#5d6877" stroke-width="0.8"/><circle cx="%g" cy="%g" r="1.1" fill="#5d6877"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
         elif kind == 'mark':
@@ -97,7 +103,7 @@ def legend(sh, x, y, items):
         elif kind == 'hinge':
             sh.add('<rect x="%g" y="%g" width="9" height="4" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (x + 0.5, yy - 3.5))
         elif kind == 'corner':
-            sh.add('<path d="M%g %g h6 M%g %g v6" stroke="%s" stroke-width="1.6"/>' % (x + 2, yy - 4.5, x + 2, yy - 4.5, INK))
+            sh.add('<path d="M%g %g H%g V%g" fill="none" stroke="%s" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="butt"/>' % (x + 8, yy - 4.5, x + 2, yy + 1.5, INK))
         elif kind == 'cut':
             sh.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="1.4"/>' % (x + 0.5, yy - 1.5, x + 9.5, yy - 1.5, INK))
         lines = txt.split('|')
@@ -165,7 +171,8 @@ for hx in HINGE_X:
 for x in STUD_X:
     for d in STUD_D:
         if (x, d) != PIN_P: s.stud(X0 + 300 - x, YF + d)
-s.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#0B5CAD" stroke-width="0.5" stroke-dasharray="1.6 1.2"/>' % (X0 + 300 - PIN_P[0], YF + PIN_P[1]))
+_n = round(2 * math.pi * 10 / 2.8); _k = 2 * math.pi * 10 / (_n * 2.8)   # celý počet dílků po obvodu
+s.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#0B5CAD" stroke-width="0.5" stroke-dasharray="%.4f %.4f"/>' % (X0 + 300 - PIN_P[0], YF + PIN_P[1], 1.6 * _k, 1.2 * _k))
 s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('cut', 'Vystřihni po tlusté čáře.'),
@@ -182,7 +189,8 @@ s = Sheet(1, 'Šablona D · štít (kroky 2–3)', 210, 297, 'A4')
 X0, Y0 = 40, 44
 s.add('<path d="M%g %g h130 v65 l-65 -65 l-65 65 z" fill="#F6C9C4"/>' % (X0, Y0))
 s.add('<rect x="%g" y="%g" width="130" height="205" fill="none" stroke="#9aa3ad" stroke-width="0.4" stroke-dasharray="2 1.5"/>' % (X0, Y0))
-s.add('<path d="M%g %g L%g %g L%g %g L%g %g L%g %g Z" fill="#FFF8EC" stroke="%s" stroke-width="1.4"/>' % (X0, Y0 + 205, X0 + 130, Y0 + 205, X0 + 130, Y0 + 65, X0 + 65, Y0, X0, Y0 + 65, INK))
+s.add('<path d="M%g %g L%g %g L%g %g L%g %g L%g %g Z" fill="#FFF8EC"/>' % (X0, Y0 + 205, X0 + 130, Y0 + 205, X0 + 130, Y0 + 65, X0 + 65, Y0, X0, Y0 + 65))
+s.top.append('<path d="M%g %g L%g %g L%g %g L%g %g L%g %g Z" fill="none" stroke="%s" stroke-width="1.4" stroke-linejoin="miter"/>' % (X0, Y0 + 205, X0 + 130, Y0 + 205, X0 + 130, Y0 + 65, X0 + 65, Y0, X0, Y0 + 65, INK))
 s.text(X0 + 65, Y0 + 112, 'D', 14, 800, '#b9ab95', 'middle')
 legend(s, X0 + 18, Y0 + 132, [
     ('cut', 'Vystřihni po tlusté čáře.'),
@@ -210,13 +218,21 @@ sheets.append(s)
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
 s = Sheet(5, 'Šablona S · poloha štítů D (krok 38)', 297, 210, 'A4')
 s.hpos, s.hscale = (8, 0.3), 0.65   # list S je téměř celý šablona: menší hlavička, celá v tisknutelné ploše
-SX, SY = 18.5, 20
-s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
+SX, SY = 18.5, 24   # 24: hlavička má nad řeznou čarou ≥ 4 mm, dole zůstává okraj 5,4 mm
+s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC"/>' % (SX, SY))
+s.top.append('<rect x="%g" y="%g" width="260" height="180" fill="none" stroke="%s" stroke-width="1.2" stroke-linejoin="miter"/>' % (SX, SY, INK))
+def dashed(x1, y1, x2, y2, skip=3.6, d=2.0, g=1.5):
+    """čárkovaná úsečka mezi terčíky: začíná i končí celou čárkou hned za ramenem křížku (souměrně)"""
+    L = math.hypot(x2 - x1, y2 - y1); ux, uy = (x2 - x1) / L, (y2 - y1) / L
+    ln = L - 2 * skip; n = max(1, round((ln + g) / (d + g))); k = ln / (n * d + (n - 1) * g)
+    s.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="#5d6877" stroke-width="0.5" stroke-dasharray="%.4f %.4f"/>'
+          % (round(x1 + ux * skip, 3), round(y1 + uy * skip, 3), round(x2 - ux * skip, 3), round(y2 - uy * skip, 3), d * k, g * k))
 for gx in (10, 232):
-    s.add('<rect x="%g" y="%g" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="0.5" stroke-dasharray="2 1.5"/>' % (SX + gx, SY + 25))
-    for cx, cy in ((gx, 25), (gx + 18, 25), (gx, 155), (gx + 18, 155)):
-        s.mark(SX + cx, SY + cy)
-    s.text(SX + gx + 9, SY + 90, 'štít D', 6.2, 700, '#5d6877', 'middle', -90)
+    c = [(SX + gx, SY + 25), (SX + gx + 18, SY + 25), (SX + gx + 18, SY + 155), (SX + gx, SY + 155)]
+    for i in range(4): dashed(*c[i], *c[(i + 1) % 4])
+    for cx, cy in c: s.mark(cx, cy)
+    # otočený text: střed výšky velkých písmen (~0,36 em) leží 2,2 mm vlevo od účaří → posun doprava
+    s.text(SX + gx + 9 + 0.36 * 6.2, SY + 90, 'štít D', 6.2, 700, '#5d6877', 'middle', -90)
 s.text(SX + 130, SY + 46, 'S', 14, 800, '#b9ab95', 'middle')
 s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 38', 3.6, 600, '#6e604b', 'middle')
 legend(s, SX + 58, SY + 76, [

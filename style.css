@@ -550,3 +550,4 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .notice + .pinbox { margin-top: 9cqw; }
 .notice + :not(.pinbox) { margin-top: 5cqw; }
 .kc li > .bi { width: 5.2cqw !important; aspect-ratio: 4 / 3 !important; background-position: center; }
+.hw:last-child { border-bottom: none; }
