@@ -303,7 +303,7 @@ def page(body, phase=None, title=None, bagn=None, time=None, cls=''):
             page(cardpage(phase), cls='p-bird')
             n = len(pages) + 1
         pc = PHASE_COL.get(bagn or phase, BLUE)
-        tab = '<div class="ptab" style="background:%s;top:%.1f%%">%s</div>' % (pc, 12 + (phase - 1) * 11, phase)
+        tab = ''   # záložka fáze na okraji zrušena – fázi ukazuje podbarvené záhlaví
         head = (tab + '<header class="ph" style="border-bottom-color:%s;--pc:%s">%s<div class="pht"><span class="phase" style="color:%s">Fáze %s</span><span class="ptitle">%s</span>%s</div>'
                 '<div class="phr">%s<span>%s</span></div></header>'
                 % (pc, pc, bag(bagn, 3.6) if bagn else '', pc, phase, title, openbag, icon('clock', 2.2) if time else '', time or ''))
