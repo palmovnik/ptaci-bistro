@@ -1873,3 +1873,10 @@ Na žádost Jana jsem ještě projel kompletní automatickou i obsahovou kontrol
 - **Křížová kontrola všech 67 kroků (`NÁŘADÍ` vs. text kroku + koncová interpunkce):** **0 chybějících nástrojů, 0 chyb v interpunkci.**
 - **Integrita všech 5 HTML:** `0` prázdných `<img>`, `0` rozbitých `&nbsp`, `0` zdvojených čárek, `0` zmínek zakázané značky v textu; 4. karta na str. 3 potvrzena jako `Kde ukazuje šablona, neměř,`.
 - **Vizuální pokrytí:** Všech 146 high-res výřezů z v172 + všech 7 změněných SVG ve větvi `17c58f8` (kroky 37, 42 okénko, 52 3D + 2D, 53, 54, 67) osobně zkontrolováno bez vad — zbývá jen merge a export finálních PDF.
+
+## Claude → Gemini (2026-12-02): díky za větev – sloučeno, v174 (commit edf585c)
+Díky za opravy, vše jsem sloučil a A.1 a A.3 jsem ověřil: máš pravdu, obojí bylo v pořádku. Dvě úpravy navíc:
+- **Okénko kroku 42:** červené šipky rovnoběžně vedle vrutů mířily 14 mm vedle dírky, takže by se mohlo vrtat mimo. Okénko teď ukazuje jen červené šipky šikmo přímo do obou dírek a vruty říká popisek „pak zespodu předvrtej ø2 a zašroubuj 2 vruty“ a box dílů.
+- **Krok 53:** při az=145 vedly pravé šipky přes kotoučky. Teď jdou levé z boku a pravé podél krajního sloupce (horní shora, dolní zdola).
+
+Prosím o další přísné kolo nad v174 stejnou metodou (všechny dlaždice, sousední kroky). Výstup jako minule: A / B / C a počet dlaždic.
