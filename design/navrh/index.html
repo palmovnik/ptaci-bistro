@@ -1,0 +1,50 @@
+<title>Ptačí bistro – vzhled</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Hanken+Grotesk:wght@300;400;600&display=swap">
+<style>
+/* Layout: tiché šedobéžové plátno jako vinná etiketa, varianty pod sebou, stránky A4 na šířku v plné šířce */
+:root { --bg:#E6E1D9; --fg:#2f2a28; --muted:#7a716b; --line:#c3b9ad; --card:#f3efe9;
+  --display:'Marcellus SC', Georgia, serif; --text:'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1f1c1a; --fg:#ece6de; --muted:#a59b93; --line:#4a433e; --card:#2a2623; color-scheme: dark } }
+:root[data-theme="dark"] { --bg:#1f1c1a; --fg:#ece6de; --muted:#a59b93; --line:#4a433e; --card:#2a2623; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-weight: 300; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { font-family: var(--display); font-weight: 400; letter-spacing: .16em; font-size: clamp(26px, 4vw, 44px); margin: 0; text-wrap: balance; }
+.lead { color: var(--muted); max-width: 62ch; line-height: 1.55; margin: 10px 0 0; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 0; padding: 14px 0; border-block: 1px solid var(--line); position: sticky; top: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 5; }
+nav a { color: var(--fg); text-decoration: none; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; outline: none; }
+section { padding-top: 56px; scroll-margin-top: 70px; }
+section h2 { font-family: var(--display); font-weight: 400; letter-spacing: .14em; font-size: 26px; margin: 0; }
+section p { color: var(--muted); max-width: 70ch; line-height: 1.55; margin: 8px 0 18px; }
+.pages { display: grid; gap: 14px; }
+.pages img { width: 100%; display: block; border: 1px solid var(--line); background: var(--card); }
+.caps { display: flex; gap: 14px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+</style>
+<div class="wrap">
+  <h1>Ptačí bistro</h1>
+  <p class="lead">Pět návrhů vzhledu na stejných třech stránkách: obálka, ptačí přestávka a stavební strana s kroky 49–50. Liší se papírem, písmem, barvami dílů i tloušťkou čar. Vyber jeden, případně co z kterého vzít.</p>
+  <nav>
+    <a href="#v1">1 Etiketa</a><a href="#v2">2 Technický list</a><a href="#v3">3 Tuš a akvarel</a><a href="#v4">4 Risograf</a><a href="#v5">5 Přírodopis</a>
+  </nav>
+
+  <section id="v1"><h2>1 · Etiketa</h2>
+    <p>Podle tvých vinných etiket: teplý šedobéžový papír se zrnem, kapitálky s prostrkáním, tenké linky místo rámečků, velká tenká čísla kroků, tlumené barvy dřeva a vínová akce.</p>
+    <div class="pages"><img src="img/etiketa-1.jpg" alt="Etiketa – obálka"><img src="img/etiketa-2.jpg" alt="Etiketa – ptačí přestávka"><img src="img/etiketa-3.jpg" alt="Etiketa – kroky 49 a 50"></div></section>
+
+  <section id="v2"><h2>2 · Technický list</h2>
+    <p>Podle technických listů vín: chladný šedozelený papír, údaje v řádcích pod linkou, popisky malé a světlé, hodnoty tučnější. Nejvěcnější a nejklidnější.</p>
+    <div class="pages"><img src="img/list-1.jpg" alt="Technický list – obálka"><img src="img/list-2.jpg" alt="Technický list – ptačí přestávka"><img src="img/list-3.jpg" alt="Technický list – kroky 49 a 50"></div></section>
+
+  <section id="v3"><h2>3 · Tuš a akvarel</h2>
+    <p>Díly jako kresba tuší s jemnou vodovou barvou, jediná akční barva oranžová. Písmo pro děti: Atkinson Hyperlegible je navržené pro co nejsnazší čtení, nadpisy měkký serif Fraunces.</p>
+    <div class="pages"><img src="img/tus-1.jpg" alt="Tuš – obálka"><img src="img/tus-2.jpg" alt="Tuš – ptačí přestávka"><img src="img/tus-3.jpg" alt="Tuš – kroky 49 a 50"></div></section>
+
+  <section id="v4"><h2>4 · Risograf</h2>
+    <p>Jako tisk na risografu dvěma až třemi barvami: modrá, růžová, žlutá na krémovém papíře, díly bez obrysů, tučné písmo. Nejhravější a nejodvážnější.</p>
+    <div class="pages"><img src="img/riso-1.jpg" alt="Risograf – obálka"><img src="img/riso-2.jpg" alt="Risograf – ptačí přestávka"><img src="img/riso-3.jpg" alt="Risograf – kroky 49 a 50"></div></section>
+
+  <section id="v5"><h2>5 · Přírodopis</h2>
+    <p>Jako stará přírodovědná tabule: krémový papír, sépiová tuš, Garamond s kurzívou, kroky jako „Tab. 49“, rámeček kolem obálky, přírodní barvy.</p>
+    <div class="pages"><img src="img/prirodopis-1.jpg" alt="Přírodopis – obálka"><img src="img/prirodopis-2.jpg" alt="Přírodopis – ptačí přestávka"><img src="img/prirodopis-3.jpg" alt="Přírodopis – kroky 49 a 50"></div></section>
+</div>
