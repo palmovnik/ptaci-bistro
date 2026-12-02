@@ -35,7 +35,7 @@ Orientační cena materiálu na jednu sadu je cca **2 000 Kč** (včetně sáčk
 - [ ] **Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba** — *68 Kč*  
   Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku, bez pistole.
 - [ ] **Houba brusná hrubá + jemná, 2 ks** — *2× 22 Kč*
-- [ ] **Pokosnice** — *≈ 90 Kč*  
+- [ ] **Ruční pilka s pokosnicí 250 mm** (Hornbach 3161102) — *129 Kč*  
   Na přesné řezy 90° (lišty a kotoučky).
 - [ ] **Tesařská tužka, 3 ks** — *17 Kč / 3 ks*
 - [ ] **Maskovací páska 48 mm** — *69 Kč*  
@@ -49,8 +49,8 @@ Orientační cena materiálu na jednu sadu je cca **2 000 Kč** (včetně sáčk
   - **cihlová / terakota** (RAL 8004, v návodu „červená“) — střecha E, víko F, výstupky G + kotouček kolíku H  
   *(Atest EN 71-3 (bezpečnost hraček); spotřeba je pod 0,1 l na barvu.)*
 - [ ] **Sada štětců univerzálních, 3 ks** — *90 Kč*
-- [ ] **Vrták do dřeva ø2, 2 ks (náhradní, do sáčku 2)** — *≈ 2× 30 Kč*  
-  Tenký vrták se při vrtání občas zlomí – předvrtává se jím 36 dírek. Hlavní vrták ø2 je od táty.
+- [ ] **Vrták HSS ø2, 3 ks (Alpen DIN 338 RN, do sáčku 2)** — *60 Kč / 3 ks*  
+  Předvrtává se jím 36 dírek do dřeva (vrták do kovu na to stačí). Tenký vrták se občas zlomí – 1 hlavní + 2 náhradní.
 - [ ] **Balení a tisk:** zip sáčky 4× A4 + 2× malý, krabice, papír (54× A4 matný 120–160 g na návod, 3× A3 + 3× A4 na šablony, 1× tvrdší A4 na kartičku, 2× A4 na štítky a list Pro tátu) — *≈ 60 Kč + tisk*
 
 ## 5. Ptačí menu
@@ -64,10 +64,9 @@ Orientační cena materiálu na jednu sadu je cca **2 000 Kč** (včetně sáčk
 
 ## Nářadí z domova (není v balení)
 
-- Ruční pila (do pokosnice)
 - Svinovací metr
 - Akuvrtačka / vrtačka (bez příklepu)
-- Vrtáky do dřeva **ø2, ø8 mm**
+- Vrták do dřeva **ø8 mm** (ø2 je v balení)
 - Kladívko
 - Vrták do kovu **ø4 mm** (na průchozí díry ve dřevě i na plexi — vrták do dřeva by plexi mohl prasknout)
 - Šroubovák **PH2**
@@ -80,9 +79,9 @@ Orientační cena materiálu na jednu sadu je cca **2 000 Kč** (včetně sáčk
 
 Štítky k vystřižení jsou v samostatném souboru [Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf) (do návodu nepatří, ať je dítě nenajde). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako sáček 7 sám o sobě:
 
-- **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), odřezky desky (co zbyde po řezání), pokosnice.
+- **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), odřezky desky (co zbyde po řezání), pilka s pokosnicí.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
-- **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené, 2 náhradní vrtáky ø2. *(Hřebík, páska a tužka ze sáčku 1, odřezky z krabice.)*
+- **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené, 3 vrtáky ø2 (1 + 2 náhradní). *(Hřebík, páska a tužka ze sáčku 1, odřezky z krabice.)*
 - **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých plastových dóz 100–150 ml), sada 3 štětců, lepidlo Mamut (1 tuba), kolík ø8 × 60 (2×, 1 náhradní). *(Páska ze sáčku 1, odřezky z krabice.)*
 - **Sáček 4 · Dno (malý zip):** vrut 3,5 × 30 nerez (11× = 10 + 1 navíc). *(Páska ze sáčku 1.)*
 - **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Páska, hřebík a jemná houbička ze sáčku 1, odřezek z krabice.)*
@@ -93,7 +92,7 @@ Orientační cena materiálu na jednu sadu je cca **2 000 Kč** (včetně sáčk
 
 ## Příprava a balení (5 sad)
 
-- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 nerez A2 **105 ks** (2 balení po 100 ks), vrut 3 × 16 nerez půlkulatý **90 ks**, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, pokosnice 5×, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, vrták ø2 10 ks, zip sáčky 20× A4 + 10× malý, krabice 5×, sada 3 štětců 5×.
+- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 nerez A2 **105 ks** (2 balení po 100 ks), vrut 3 × 16 nerez půlkulatý **90 ks**, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, vrták HSS ø2 5 balení po 3 ks, pilka s pokosnicí 5×, zip sáčky 20× A4 + 10× malý, krabice 5×, sada 3 štětců 5×.
 - **Tisk pro 5 sad:** návod 5× (jednostranně, kroužková vazba nahoře), šablony 5× (strany 1, 5, 6 na A4, strany 2–4 na A3), štítky – 1. stranu 5×, 2. stranu 1× (je na ní všech 15 dóz); kartičku 3× A4 (do každého sáčku 7 jedna, 1 navíc); list Pro tátu 5×.
 
 - **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – spolu s úzkým pásem od D je to 6 odřezků (při natírání je potřeba 6 podložek naráz: dno, štíty a střecha po 2; těch 5 je 30 cm dlouhých, takže poslouží i jako dlouhý odřezek v kroku 52). Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.

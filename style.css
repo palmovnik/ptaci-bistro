@@ -320,7 +320,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .tools.t8 { grid-template-columns: repeat(6, 1fr); gap: .8cqw .5cqw; }
 .tools.t8 .tool { font-size: 1cqw; }
 .tgrp.borrow .tools.t8 { grid-template-columns: repeat(8, 1fr); }
-.tools.t8.inc { grid-template-columns: repeat(8, 1fr); }
+.tools.t8.inc { grid-template-columns: repeat(9, 1fr); }
 
 .rep { position: absolute; left: 0; top: 1cqw; font-size: 2.6cqw; font-weight: 800; line-height: 1; padding: .5cqw .9cqw; background: #fff; border: .18cqw solid var(--ink); border-radius: .8cqw; box-shadow: 0 .2cqw 0 rgba(30,70,120,.15); z-index: 2; }
 .figwrap:has(> .rep) { position: static; padding-top: 0; }
