@@ -217,12 +217,9 @@ def bag(n, w=4.2, col=None):
 
 
 def bird(scale=1.0, flip=False):
-    """Sýkora koňadra z boku (stejná kresba jako v nauce o ptácích, birds.py)."""
-    from birds import _bird
-    t = ' transform="translate(101 0) scale(-1 1)"' if flip else ''
-    inner = _bird('konadra').replace('id="', 'id="kb_').replace('url(#', 'url(#kb_')
-    return ('<svg class="ico" viewBox="13 11 75 48" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg"><g%s>%s</g></svg>'
-            % (scale * 6, t, inner))
+    """Sýkora koňadra z boku (kresba z ptaci/, stejná jako v nauce o ptácích)."""
+    from birds import bimg
+    return bimg('konadra', scale * 5.4, flip)
 
 
 # ------------------------------------------------------------------ ptáci (nauka o ptácích)
@@ -783,6 +780,8 @@ page(nbsp('''
 
 # ================================================================== CSS / HTML
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css')).read()
+from birds import BIRD_CSS
+CSS += BIRD_CSS
 # postup končí na stránce „Hotovo!“ (100 %); štítky pro dárce už ukazatel nemají
 DONE = next(i for i, pg in enumerate(pages) if 'class="done2"' in pg)
 LAST = DONE - 1   # poslední stavební krok = krmítko hotové

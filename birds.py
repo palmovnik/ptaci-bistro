@@ -3,7 +3,7 @@ poznávací znaky v barvě a velikost podle skutečné délky (kos 25 cm = 100 %
 
 birdsp(sp, w) – w je šířka obrázku v cqw pro 25cm ptáka; menší druhy se úměrně zmenší
 (rel=False vypne zmenšení, např. pro velký obrázek na ptačí přestávce)."""
-import math
+import base64, json, math, os
 
 INK = '#1d2430'
 LEN = {'konadra': 14, 'modrinka': 11.5, 'brhlik': 14, 'strakapoud': 23, 'hyl': 16, 'kos': 25, 'zvonek': 15, 'vrabec': 14}
@@ -183,3 +183,39 @@ def birdscene(sp, w=34.0):
               '<path d="M8 %.1f Q4 %.1f 1 %.1f" stroke="#7A5A3C" stroke-width="2" stroke-linecap="round" fill="none"/>'
               % (y + 1, y - 2.5, y + 0.5, y + 3, y + 1.2, y - 6, y - 10, y + 0.5, y + 6, y + 9))
     return '<svg viewBox="-8 -2 122 76" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg">%s%s</svg>' % (w, branch, inner)
+
+
+# ------------------------------------------------------------------ kresby od Gemini (ptaci/*.png → ptaci/web/, tools/ptaci_priprav.py)
+_WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ptaci', 'web')
+try:
+    META = json.load(open(os.path.join(_WEB, 'meta.json')))
+except OSError:
+    META = {}
+BIRD_CSS = '.bi{display:inline-block;vertical-align:bottom;background:center bottom/contain no-repeat;flex:none}' + ''.join(
+    '.bi-%s-%s{background-image:url(data:image/png;base64,%s)}' % (sp, k, base64.b64encode(open(os.path.join(_WEB, '%s-%s.png' % (sp, k)), 'rb').read()).decode())
+    for sp in META for k in ('sm', 'md', 'lg'))
+
+
+def bimg(sp, w, flip=False):
+    """Kresba ptáka jako blok šířky w cqw (velikost souboru podle šířky)."""
+    k = 'sm' if w <= 4 else ('md' if w <= 14 else 'lg')
+    W, H = META[sp]
+    return '<span class="bi bi-%s-%s" style="width:%.2fcqw;aspect-ratio:%d/%d%s"></span>' % (
+        sp, k, w, W, H, ';transform:scaleX(-1)' if flip else '')
+
+
+_svg_birdsp, _svg_birdscene = birdsp, birdscene
+IMGK = 0.9   # obrázek obsahuje i ocas a větvičku – mírně menší, aby pták vyšel stejně velký jako dřív
+
+
+def birdsp(sp, w=5.0, rel=True):
+    if sp not in META:
+        return _svg_birdsp(sp, w, rel)
+    k = (LEN[sp] / 25.0) if rel else 1.0
+    return bimg(sp, w * k * IMGK * (0.62 if sp == 'strakapoud' else 1.0))   # strakapoud je na výšku i s kmenem
+
+
+def birdscene(sp, w=34.0):
+    if sp not in META:
+        return _svg_birdscene(sp, w)
+    return bimg(sp, w * (0.55 if sp == 'strakapoud' else 0.85))
