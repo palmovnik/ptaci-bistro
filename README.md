@@ -15,6 +15,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (51 stran, 62 kroků, seznam dílů 1 : 1, Ptačí přestávky s QR hlasy, Ptačí deník a diplom).
 - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 1stránkový přehled „Pro tátu – přečti první“ (nářadí z domova, plán na 4 dny, rychlé záchrany).
+- **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — kartička s ptáky na parapet (2× A5 na A4, tvrdší papír, rozstřihni; do sáčku 7).
 - **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a dózy s barvami (tiskne se zvlášť, do návodu nepatří).
 - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
 - **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.

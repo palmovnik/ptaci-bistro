@@ -124,4 +124,4 @@
   [krok Σ] pant 25x40: použito 2, v balení 2
   [krok Σ] očko 30: použito 2, v balení 2
   [krok Σ] kotouček G: použito 28, v balení 30
-  [krok Σ] kolík 8x60: použito 1, v balení 1
+  [krok Σ] kolík 8x60: použito 1, v balení 2

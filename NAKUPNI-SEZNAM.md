@@ -11,7 +11,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 - [ ] **Tyč kulatá ø20 × 1000 mm, buk** — *75 Kč*  
   Na 30 kotoučků tl. 10 mm (1 cm) — 27 výstupků + 1 hlavička kolíku + 2 náhradní.
 - [ ] **Tyč kulatá ø8 × 1000 mm, buk** — *21 Kč*  
-  Uřízni 60 mm na zajišťovací kolík víka (z 1 m je 16 kolíků).
+  Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je 16 kolíků).
 
 ## 2. Plexi (hobbymarket / plexi e-shop)
 
@@ -53,7 +53,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 
 - [ ] **Slunečnice černá 3 kg** — *139 Kč*  
   Vystačí na cca 2 plnění zásobníku.
-- [ ] **Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)** — *≈ 20 Kč*  
+- [ ] **Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži, rozstřihni na 2× 1 m)** — *≈ 20 Kč*  
   V metráži v hobbymarketu; PES na slunci nekřehne jako PP a venku neshnije.
 
 ---
@@ -78,11 +78,11 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 - **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), odřezky desky (co zbyde po řezání), pokosnice.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
 - **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík a páska ze sáčku 1, odřezky z krabice.)*
-- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých plastových dóz 100–150 ml), sada 3 štětců, lepidlo Mamut (1 tuba), kolík ø8 × 60. *(Páska ze sáčku 1.)*
+- **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých plastových dóz 100–150 ml), sada 3 štětců, lepidlo Mamut (1 tuba), kolík ø8 × 60 (2×, 1 náhradní). *(Páska ze sáčku 1.)*
 - **Sáček 4 · Dno (malý zip):** vrut 3,5 × 30 nerez (11× = 10 + 1 navíc).
 - **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc).
 - **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3.)*
-- **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PES šňůry.
+- **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 kusy PES šňůry po 1 m a kartičku s ptáky (Ptaci-bistro-karticka.pdf, tvrdší papír).
 
 ---
 

@@ -127,7 +127,7 @@ def screw(step, name, head, direction, length, want):
 # ================================================================= KROK 1–5: díly
 INV = {  # sáčky / nákupní seznam (jen 2 druhy nerez vrutů: 3,5×30 a 3×16)
     'vrut 3,5x30': 21, 'vrut 3x16': 18, 'pant 25x40': 2, 'očko 30': 2,
-    'kotouček G': 0, 'kolík 8x60': 1}
+    'kotouček G': 0, 'kolík 8x60': 2}
 USED = {k: 0 for k in INV}
 
 # krok 1: přířezy (strana 4)

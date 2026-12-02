@@ -513,3 +513,34 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 /* tisk: jezdec fáze 5 mm od okraje, místo pod legendou na str. 3 */
 .ptab { right: 1.7cqw !important; border-radius: 1cqw !important; }
 .howto { margin-bottom: 2.2cqw; }
+
+/* Hotovo: podpis a kartička */
+.d2-r { gap: 1.4cqw; justify-content: center; }
+.d2box { display: flex; gap: 1.2cqw; align-items: center; background: #f6f8fa; border-radius: 1.2cqw; padding: 1.2cqw 1.5cqw; }
+.d2box > svg { flex: none; }
+.d2box b { display: block; font-size: 1.6cqw; margin-bottom: .3cqw; }
+.d2box span { font-size: 1.25cqw; line-height: 1.45; }
+.d2-r .hodinka { margin-top: 0; }
+
+/* Kartička na parapet: 2× A5 na výšku na A4 na šířku */
+.p-card { padding: 0 !important; }
+.kcards { flex: 1; display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+.kc { display: flex; flex-direction: column; padding: 3.2cqw 3.4cqw 2.6cqw; border-right: .12cqw dashed #9aa3ad; min-height: 0; }
+.kc:last-child { border-right: 0; }
+.kc-h b { display: block; font-size: 2.3cqw; font-weight: 800; line-height: 1.1; }
+.kc-h span { font-size: 1.2cqw; color: #475569; }
+.kc ul { list-style: none; padding: 0; margin: 1.3cqw 0 0; display: flex; flex-direction: column; gap: .55cqw; flex: 1; justify-content: space-between; }
+.kc li { display: flex; align-items: center; gap: 1cqw; border-bottom: .1cqw solid #e2e6ea; padding-bottom: .45cqw; }
+.kc li > i { width: 1.8cqw; height: 1.8cqw; border: .18cqw solid var(--ink); border-radius: .4cqw; flex: none; }
+.kc li > svg { flex: none; width: 5.2cqw; }
+.kc li > div { flex: 1; min-width: 0; }
+.kc li b { display: block; font-size: 1.35cqw; font-weight: 700; }
+.kc li span { font-size: 1.05cqw; color: #475569; line-height: 1.25; }
+.kc li em { font-style: normal; font-size: 1cqw; color: #64748b; width: 8cqw; align-self: flex-end; border-bottom: .1cqw dashed #9aa3ad; padding-bottom: .2cqw; flex: none; }
+.kc-b { margin-top: 1cqw; font-size: 1.05cqw; display: flex; flex-wrap: wrap; gap: .5cqw 1.2cqw; align-items: center; }
+.kc-b b { font-size: 1.05cqw; }
+.kc-b span { display: inline-flex; align-items: center; gap: .4cqw; }
+.kc-b i { width: 1.2cqw; height: 1.2cqw; border: .15cqw solid var(--ink); border-radius: .3cqw; display: inline-block; }
+.kc-f { margin-top: 1cqw; font-size: 1.05cqw; color: #475569; display: flex; gap: .6cqw; align-items: flex-end; }
+.kc-f i { flex: 1; border-bottom: .1cqw solid #9aa3ad; }
+.p-card .pn, .p-card footer { display: none; }
