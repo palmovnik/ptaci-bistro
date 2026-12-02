@@ -834,7 +834,7 @@ P2(5, step(45, c([(T_P(4, 2.6), '2×', 'P')]), f_sandP, 'Hrany obou plexi přeje
 P2(5, step(47, c([(T_P(4, 2.6), '1×', 'P'), (T_G(1.8, 1.8, RD), '4×', 'G')]), f_P1d,
            'Krmítko posuň k&nbsp;hraně stolu, plexi stranou ven, ať vrtačka nenarazí do stolu. Plexi postav na 2 sloupky po 2 kotoučcích G (nelep je), konce zarovnej s&nbsp;vnějšími stranami štítů. Táta plexi drží, ty dírkami předvrtej ø2 asi 1&nbsp;cm do hran štítů. U&nbsp;spodních dírek překáží lišta: zadní konec vrtačky trochu zvedni, ať vrták míří mírně dolů.', dad=True),
       step(48, c([SCR(16, 3, 4, 'pan')]), f_P1s, 'Zašroubuj 4 vruty. Přestaň, jakmile se hlava dotkne plexi – jinak praskne.', dad=True))
-P2(5, step(49, c([(T_P(4, 2.6), '1×', 'P'), (T_G(1.8, 1.8, RD), '4×', 'G')]), f_P2d, 'Otoč krmítko druhou stranou k&nbsp;sobě, zase k&nbsp;hraně stolu. Kotoučky vysuň zpod prvního plexi a&nbsp;dej je pod druhé. Táta plexi drží, ty dírkami předvrtej ø2 asi 1&nbsp;cm do hran štítů – jako v&nbsp;kroku 47.', dad=True),
+P2(5, step(49, c([(T_P(4, 2.6), '1×', 'P'), (T_G(1.8, 1.8, RD), '4×', 'G')]), f_P2d, 'Otoč krmítko druhou stranou k&nbsp;sobě, zase k&nbsp;hraně stolu. Kotoučky vysuň zpod prvního plexi dovnitř a&nbsp;dej je pod druhé. Táta plexi drží, ty dírkami předvrtej ø2 asi 1&nbsp;cm do hran štítů – jako v&nbsp;kroku 47.', dad=True),
       step(50, c([SCR(16, 3, 4, 'pan')]), f_P2, 'Zašroubuj 4 vruty. Přestaň, jakmile se hlava dotkne plexi – jinak praskne.', dad=True))
 P1(5, step(51, c([(T_G(1.8, 1.8, RD), '4×', 'G')]), f_spac, 'Kotoučky G zpod plexi vysuň dovnitř a&nbsp;vyndej horem. Schovej je – zakryjí vruty na střeše.'))
 

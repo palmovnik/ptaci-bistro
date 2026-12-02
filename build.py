@@ -684,7 +684,7 @@ page('''
 
 # ================================================================== SHOPPING (screen only)
 shop = [
-    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 300 × 1200 mm', '365 Kč', 'Jen příčné řezy: A 300 × 220 · E 300 × 185 · F 300 × 170 · pás 205 mm na 2× D 130 × 205. Zbytek (asi 40 cm) nech napříč rozříznout na 5 odřezků 75 × 300 – podložky při vrtání a natírání. Premium má méně suků než Standard.'),
+    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 300 × 1200 mm', '365 Kč', 'Jen příčné řezy: A 300 × 220 · E 300 × 185 · F 300 × 170 · pás 205 mm na 2× D 130 × 205. Zbytek (asi 40 cm) nech napříč rozříznout na 5 odřezků 75 × 300 – s úzkým pásem od D je to 6 podložek při vrtání a natírání. Premium má méně suků než Standard.'),
                ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde cca 1 m.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je 16 kolíků).')]),
