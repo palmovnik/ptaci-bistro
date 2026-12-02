@@ -587,30 +587,61 @@ tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div
 page = _real_page
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kroky.py'), encoding='utf-8').read())
 
-# ================================================================== PAGE 14 — HOTOVO
-birds = ['Sýkora koňadra', 'Sýkora modřinka', 'Brhlík lesní', 'Strakapoud velký', 'Zvonek zelený', 'Pěnkava obecná',
-         'Vrabec polní', 'Dlask tlustozobý', 'Stehlík obecný', 'Sýkora uhelníček', 'Hýl obecný', 'Vrabec domácí']
-blist = ''.join('<li><i></i>%s<span class="ln"></span></li>' % b for b in birds)
-mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=30, max_h=30, pad=6, overlays=_EYO)
-mini = mini + '<span class="donebird">' + bird(0.45) + '</span>'   # sýkorka přiletěla na hotové krmítko
+# ================================================================== PAGE 14 — HOTOVO (fotka, kdo přiletěl, Ptačí hodinka)
+_seven = [(sp, nm) for sp, nm, short, _ in CARDS.values()]
+_bonus = ['Vrabec domácí', 'Pěnkava obecná', 'Stehlík obecný', 'Dlask tlustozobý', 'Sýkora uhelníček']
+blist = ''.join('<li><i></i>%s<b>%s</b><span class="ln"></span></li>' % (birdsp(sp, 3.4, rel=False), nm) for sp, nm in _seven)
+blist2 = ''.join('<li><i></i><b>%s</b><span class="ln"></span></li>' % nm for nm in _bonus)
 page('''
-<div class="done">
-  <div class="done-l">
+<div class="done2">
+  <div class="d2-l">
     <div class="eyebrow">Stavba dokončena</div>
     <h2 class="big">Hotovo!</h2>
-    <div class="mini">%s</div>
-    <div class="sign">
-      <div><span>Postavili</span><i></i><i></i></div>
+    <div class="photo"><span>Sem nalep fotku stavitelů s&nbsp;krmítkem</span></div>
+    <div class="sign2">
+      <div><span>Postavili</span><i></i></div>
       <div><span>Hotovo dne</span><i></i></div>
       <div><span>První host přiletěl</span><i></i></div>
     </div>
   </div>
-  <div class="done-r">
+  <div class="d2-r">
     <h3>Kdo k nám chodí na oběd</h3>
     <p class="lead">Zaškrtni a napiš datum první návštěvy.</p>
-    <ul class="birds">%s</ul>
+    <ul class="birds2">%s</ul>
+    <p class="bonus-h">Bonus – tihle chodí taky:</p>
+    <ul class="birds2 b2-small">%s</ul>
+    <div class="hodinka"><b>V lednu se zapoj do Ptačí hodinky</b><span>Celé Česko počítá ptáky na krmítkách, obvykle druhý lednový víkend. Hodinu pozoruj, zapiš, kdo přiletěl, a pošli to ornitologům na ptacihodinka.birdlife.cz. Pomůžeš vědě!</span></div>
   </div>
-</div>''' % (mini, blist))
+</div>''' % (blist, blist2), cls='p-done')
+
+# ================================================================== PTAČÍ DENÍK
+_wx = {'sun': '<svg viewBox="0 0 20 20" style="width:1.8cqw"><circle cx="10" cy="10" r="4.5" fill="#F7D117" stroke="#1d2430" stroke-width="1.2"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M4 4l2 2M14 14l2 2M4 16l2-2M14 6l2-2" stroke="#1d2430" stroke-width="1.2" stroke-linecap="round"/></svg>',
+       'snow': '<svg viewBox="0 0 20 20" style="width:1.8cqw"><path d="M10 2v16M3 6l14 8M3 14l14-8" stroke="#0B5CAD" stroke-width="1.6" stroke-linecap="round"/></svg>',
+       'cloud': '<svg viewBox="0 0 20 20" style="width:1.8cqw"><path d="M5 15h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.5 1.5A3 3 0 0 0 5 15z" fill="#fff" stroke="#1d2430" stroke-width="1.2"/></svg>'}
+_rows = ''.join('<tr><td></td><td>%s%s%s</td><td></td><td></td><td></td></tr>' % (_wx['sun'], _wx['cloud'], _wx['snow']) for _ in range(11))
+page('''
+<div class="diary">
+  <h2>Ptačí deník</h2>
+  <p class="lead">Několikrát týdně se podívej z okna na krmítko. Zakroužkuj počasí a zapiš, kdo přiletěl.</p>
+  <table class="dtab"><thead><tr><th>Datum</th><th>Počasí</th><th>Mráz?</th><th>Kolik ptáků najednou</th><th>Kdo přiletěl</th></tr></thead><tbody>%s</tbody></table>
+  <div class="dq">
+    <div><b>Otázka:</b> Kdy přiletělo nejvíc ptáků? Byl ten den mráz nebo sníh?</div>
+    <div><b>Pokus:</b> Kdo je šéf bistra? Pozoruj, kdo koho od krmítka odhání.</div>
+    <div><b>Na jaře:</b> V dubnu krmítko vyčisti a ulož do sucha. Koňadra a&nbsp;modřinka teď potřebují budku na hnízdění.</div>
+  </div>
+</div>''' % _rows, cls='p-diary')
+
+# ================================================================== DIPLOM
+page('''
+<div class="diploma">
+  <div class="dp-in">
+    <div class="dp-birds">%s</div>
+    <div class="eyebrow">Diplom</div>
+    <h2>Mistr stavitel<br>Ptačího bistra</h2>
+    <p>Postavil(a) vlastními rukama krmítko pro ptáky a&nbsp;pomáhá jim přečkat zimu.</p>
+    <div class="dp-sign"><div><i></i><span>Jméno stavitele</span></div><div><i></i><span>Datum</span></div><div><i></i><span>Podpis pomocníka</span></div></div>
+  </div>
+</div>''' % ''.join(birdsp(sp, 14) for sp, _ in _seven), cls='p-diploma')
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', 'Odřezky desky (co zbyde)']),
@@ -679,7 +710,7 @@ SHOP = '''
 # ================================================================== CSS / HTML
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css')).read()
 # postup končí na stránce „Hotovo!“ (100 %); štítky pro dárce už ukazatel nemají
-DONE = next(i for i, pg in enumerate(pages) if 'class="done"' in pg)
+DONE = next(i for i, pg in enumerate(pages) if 'class="done2"' in pg)
 LAST = DONE - 1   # poslední stavební krok = krmítko hotové
 FIRST = next(i for i, pg in enumerate(pages) if 'class="ph"' in pg)   # první stránka s fází = krok 1 = start
 import re as _re

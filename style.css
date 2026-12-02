@@ -417,3 +417,48 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .ib-who .ib-row { padding: 0 1cqw; }
 .intro { gap: 1.2cqw; }
 .ib { padding: 1cqw 1.5cqw; }
+
+/* Hotovo: fotka, ptáci, Ptačí hodinka */
+.done2 { flex: 1; display: grid; grid-template-columns: 1fr 1.1fr; column-gap: 4cqw; }
+.d2-l, .d2-r { display: flex; flex-direction: column; min-height: 0; }
+.photo { flex: 1; margin: 1.4cqw 0 1.6cqw; border: .3cqw dashed #8fb1d6; border-radius: 1.4cqw; background: #fff; display: flex; align-items: center; justify-content: center; min-height: 14cqw; }
+.photo span { font-size: 1.4cqw; color: #64748b; font-weight: 600; }
+.sign2 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.6cqw; }
+.sign2 div { display: flex; flex-direction: column-reverse; gap: .5cqw; }
+.sign2 i { display: block; border-bottom: .14cqw solid var(--ink); height: 2.4cqw; }
+.sign2 span { font-size: 1cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #475569; }
+.birds2 { list-style: none; padding: 0; margin: 1.2cqw 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .9cqw 2.4cqw; }
+.birds2 li { display: flex; align-items: center; gap: .7cqw; font-size: 1.3cqw; }
+.birds2 li i { width: 1.7cqw; height: 1.7cqw; border: .18cqw solid var(--ink); border-radius: .4cqw; flex: none; }
+.birds2 li b { font-weight: 600; white-space: nowrap; }
+.birds2 .ln { flex: 1; border-bottom: .1cqw dashed #9aa3ad; min-width: 3cqw; align-self: flex-end; margin-bottom: .4cqw; }
+.b2-small li { font-size: 1.15cqw; }
+.bonus-h { margin: 1.4cqw 0 0; font-size: 1.1cqw; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #64748b; }
+.hodinka { margin-top: auto; background: #0B5CAD; color: #fff; border-radius: 1.2cqw; padding: 1.1cqw 1.5cqw; }
+.hodinka b { display: block; font-size: 1.45cqw; margin-bottom: .3cqw; }
+.hodinka span { font-size: 1.15cqw; line-height: 1.4; }
+/* Ptačí deník */
+.diary { flex: 1; display: flex; flex-direction: column; }
+.diary h2 { font-size: 3.6cqw; margin: 0; }
+.dtab { width: 100%; border-collapse: collapse; margin-top: 1.4cqw; background: #fff; }
+.dtab th { font-size: 1.05cqw; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #0B5CAD; padding: .6cqw .8cqw; text-align: left; }
+.dtab td { border: .12cqw solid #b9cde3; height: 3.1cqw; padding: 0 .6cqw; }
+.dtab td:nth-child(2) { width: 9cqw; white-space: nowrap; }
+.dtab td:nth-child(2) svg { margin-right: .5cqw; vertical-align: middle; }
+.dtab th:nth-child(1), .dtab td:nth-child(1) { width: 9cqw; } .dtab th:nth-child(3), .dtab td:nth-child(3) { width: 7cqw; } .dtab th:nth-child(4), .dtab td:nth-child(4) { width: 13cqw; }
+.dq { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.6cqw; margin-top: 1.6cqw; }
+.dq div { background: #fff; border: .16cqw solid var(--sheet-line); border-radius: 1cqw; padding: .9cqw 1.2cqw; font-size: 1.2cqw; line-height: 1.4; }
+/* Diplom */
+.diploma { flex: 1; display: flex; padding: 1cqw; }
+.dp-in { flex: 1; border: .5cqw double #0B5CAD; border-radius: 2cqw; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1cqw; padding: 2cqw; }
+.dp-birds { display: flex; gap: 2cqw; align-items: flex-end; margin-bottom: 1cqw; }
+.diploma h2 { font-size: 4.6cqw; line-height: 1.05; margin: 0; }
+.diploma p { font-size: 1.6cqw; color: #475569; max-width: 60cqw; margin: .4cqw 0 1.6cqw; }
+.dp-sign { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4cqw; width: 80%; }
+.dp-sign div { display: flex; flex-direction: column; gap: .5cqw; }
+.dp-sign i { display: block; border-bottom: .14cqw solid var(--ink); height: 3cqw; }
+.dp-sign span { font-size: 1.05cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #475569; }
+.dtab td:nth-child(2) svg { display: inline-block !important; width: 1.7cqw !important; height: 1.7cqw; }
+.dtab td { height: 2.7cqw; }
+.dp-birds svg { display: block; }
+.dtab td { height: 3cqw; }
