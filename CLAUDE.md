@@ -2,7 +2,7 @@
 
 Tento repozitář generuje kompletní obrázkový návod ve stylu stavebnice, tiskové šablony 1 : 1 a 3D geometrickou kontrolu pro dřevěné ptačí krmítko **Ptačí bistro**.
 
-Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG renderer) + Google Chrome pro export do PDF.
+Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG renderer; výjimka: `tools/ptaci_priprav.py` potřebuje Pillow a spouští se jen po změně kreseb ptáků) + Google Chrome pro export do PDF.
 
 ---
 
@@ -14,7 +14,9 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 | `render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
 | `kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
 | `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `pro-tatu.html` (list pro tátu), `karticka.html` (kartička s ptáky na parapet), `stitky.html` (štítky na sáčky) a `ptaci-bistro-tisk.html` (tisk, 54 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
-| `birds.py` | 7 druhů ptáků pro nauku o ptácích (vlastní tvar, postoj, znaky, velikost podle skutečné délky) – `birdsp(sp, w, rel)`. |
+| `birds.py` | Ptáci pro nauku o ptácích: kresby od Gemini z `ptaci/web/` (CSS třídy `.bi-<druh>-sm/md/lg`, vložené jednou), velikost podle skutečné délky – `birdsp(sp, w, rel)`, `birdscene`, `bimg`; vektorová kresba v SVG je jen záloha. |
+| `ptaci/` | 7 kreseb ptáků od Gemini (zdroj, 1600 px, průhledné PNG); `ptaci/web/` = zmenšené PNG (sm/md/lg) a `meta.json`, které čte `birds.py`. |
+| `tools/` | `ptaci_priprav.py` (připraví `ptaci/web/`, Pillow), `vyrenderuj_kontrolu.sh` (vše přegeneruje, exportuje PDF a připraví PNG pro kontrolu), `krokove_vyrezy.py` (výřezy kroků). |
 | `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html`): **D, P, S** na A4 a **A, E, F** na A3. |
 | `simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
 | `style.css` | Kompletní vzhled i tiskové styly (`@page` A4 na šířku). |

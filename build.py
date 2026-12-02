@@ -430,8 +430,8 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 
 # ================================================================== PAGE 2 — NEŽ ZAČNETE
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
-TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint', 'bit2'}
-tools = [('mitre', 'Pokosnice s&nbsp;pilkou'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'), ('bit2', 'Vrták ø2 (3&nbsp;ks)'),
+TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint', 'bit2', 'saw'}
+tools = [('mitre', 'Pokosnice'), ('saw', 'Pilka'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'), ('bit2', 'Vrták ø2 (3&nbsp;ks)'),
          ('drill', 'Vrtačka'), ('bit8', 'Vrták do dřeva ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
@@ -671,9 +671,9 @@ labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranole
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (bude se hodit i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', '3 vrtáky ø2 (1 + 2 náhradní)', 'Ze sáčku&nbsp;1: hřebík, páska, tužka', 'Z&nbsp;krabice: odřezky']),
           (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená (dózy)', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík ø8 × 60 (1 + 1 navíc)', 'Ze sáčku&nbsp;1: páska', 'Z&nbsp;krabice: odřezky']),
-          (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (10 + 1 navíc)', 'Ze sáčku&nbsp;1: páska']),
-          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Ze sáčku&nbsp;1: páska, hřebík, houbička', 'Z&nbsp;krabice: odřezek']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Ze sáčku&nbsp;3: lepidlo', 'Ze sáčku&nbsp;1: páska, hřebík, houbička, tužka', 'Z&nbsp;krabice: dlouhý odřezek']),
+          (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (10 + 1 navíc)', 'Ze sáčku&nbsp;1: páska', 'Ze sáčku&nbsp;2: vrták ø2']),
+          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Ze sáčku&nbsp;1: páska, hřebík, houbička', 'Ze sáčku&nbsp;2: vrták ø2', 'Z&nbsp;krabice: odřezek']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Ze sáčku&nbsp;3: lepidlo', 'Ze sáčku&nbsp;1: páska, hřebík, houbička, tužka', 'Ze sáčku&nbsp;2: vrták ø2', 'Z&nbsp;krabice: dlouhý odřezek']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4&nbsp;mm (2×&nbsp;1&nbsp;m)', 'Kartička s ptáky (na parapet)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d<br>%s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
@@ -723,7 +723,7 @@ SHOP = '''
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků (soubor Ptaci-bistro-stitky.pdf). Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
     <div class="total"><b>≈ 2 000 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l barvami cca 2 200 Kč)</span></div>
-    <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
+    <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici s pilkou z balení. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>

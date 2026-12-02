@@ -1,4 +1,4 @@
-# Přehled kontrol – Ptačí bistro (stav 2. 12. 2026, v164+)
+# Přehled kontrol – Ptačí bistro (stav 2. 12. 2026, v168+)
 
 Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávislí pomocníci na Opusu (každé kolo 3–5 různých pohledů), Gemini (KOLABORACE.md). Kolo „čisté“ = nikdo nenašel chybu.
 
@@ -43,7 +43,7 @@ Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávisl�
 
 ## 8. Kolo B (5 pohledů) a audit pokrytí
 - Kroky 1–33 čisté, kroky 34–67 jedna drobnost (krok 55), tisk a soulad čisté, balení a nákup 3 drobnosti, „čerstvé oči“ (táta-nekutil staví v hlavě celý návod) 2 nálezy – vše opraveno.
-- Grafika zblízka: všech 8 ptáků vyrenderováno ve velkém a překresleno (nohy za tělem, znaky oříznuté obrysem, bez teček a zbytků), malá sýkorka (obálka, lišta postupu, Hotovo) sjednocena s kresbou ptáků. Plaketka S TÁTOU s větším okrajem.
+- Grafika zblízka: ptáci nahrazeni kresbami od Gemini (`ptaci/`, příprava `tools/ptaci_priprav.py`), poznávací znaky všech 7 druhů ověřeny (koňadra překreslena kvůli chybějící kravatě), použité ve všech místech (obálka, lišta postupu, str. 2, ptačí přestávky, Hotovo, diplom, kartička). Plaketka S TÁTOU s větším okrajem, rámečky „Všimni si“ nezakrývají obrázky.
 - Audit pokrytí (nezávislý kontrolor): doplněny pokyny k tisku (skutečná velikost, bílý okraj OK), teplota při natírání a lepení, záchrana zlomeného kolíku.
 - Nosnost (výpočet, EN 1995 vzorec pro vytažení vrutu): dno visí na 4 vrutech do čela štítů (10 mm závitu) – únosnost řádově stovky N na vrut, zatížení plného krmítka ~35 N celkem → rezerva > 10×.
 
@@ -51,5 +51,5 @@ Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávisl�
 - Testovací tisk: pravítkem pruh 100 mm na šablonách (i svisle obrys A 300 × 220), měrky v krocích 7, 16, 60, vrut na str. 4; že se netisklo zmenšeně; vazba nahoře nezasahuje do textu; QR kódy naskenovat z papíru (iOS i Android); barvy ø2 / ø4 / ø8 rozlišitelné.
 - Prototyp: celá stavba podle vytištěného návodu se stopkami (časy fází), kropení plného krmítka (zatékání u hřebene), jestli zrní vytéká pod plexi a nevysype se, 2–3 týdny venku (rez oček a pantů, uzly šňůry, kotoučky).
 - Bezpečnostní list lepidla Mamut (oddíl 2, H317?) a atest EN 71-3 u tónované barvy – ověřit na obalu.
-- Výbava rodin: vrták ø2 do dřeva a pila do pokosnice nemusí mít každý táta – zvážit přibalení.
+- Vyřešeno: pilka s pokosnicí a 3× vrták HSS ø2 jsou v balení.
 - Web na mobilu (viewport) – jen pro dárce, ne pro děti.

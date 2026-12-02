@@ -32,7 +32,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Jak projekt funguje
 
-Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích knihoven** (vlastní 3D vektorový SVG renderer v `render3d.py` a společný geometrický model v `model.py`). Podrobná konstrukční pravidla a postup úprav najdeš v **[CLAUDE.md](CLAUDE.md)**.
+Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích knihoven** (kromě jednorázové přípravy kreseb ptáků `tools/ptaci_priprav.py`, Pillow) (vlastní 3D vektorový SVG renderer v `render3d.py` a společný geometrický model v `model.py`). Podrobná konstrukční pravidla a postup úprav najdeš v **[CLAUDE.md](CLAUDE.md)**.
 
 | Soubor | Účel |
 | --- | --- |
@@ -40,6 +40,7 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 | `render3d.py` | 3D SVG renderer s řazením ploch a viditelným řešením průniků |
 | `kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D obrázků a piktogramů |
 | `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) a samostatných listů (`stitky.html`, `pro-tatu.html`, `karticka.html`) |
+| `ptaci/`, `birds.py` | Kresby 7 ptáků od Gemini (`ptaci/*.png`) a jejich zmenšeniny pro návod (`ptaci/web/`, připraví `tools/ptaci_priprav.py`) |
 | `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html`) |
 | `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (120× OK) |
 | `style.css` | Vzhled a tiskové styly návodu |
