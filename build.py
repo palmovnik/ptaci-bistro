@@ -342,6 +342,7 @@ def nbsp(t):
     t = _re_nb.sub(r'(?<![\w.,])(\d+(?:,\d+)?–\d+(?:,\d+)?)', r'<span style="white-space:nowrap">\1</span>', t)   # rozsah „2–4“ se nezalomí
     t = _re_nb.sub(r'(\d) \+ (\d)', r'\1&nbsp;+&nbsp;\2', t)
     t = _re_nb.sub(r'\((ze|co|na|do) ', r'(\1&nbsp;', t)
+    t = _re_nb.sub(r'\b(kroku|krok|krocích|kroky|straně|strana|str\.) (\d)', r'\1&nbsp;\2', t)
     return _re_nb.sub(r' ([^\s<>&]{1,9}[.!?]?(?:</b>)?[.!?]?)$', r'&nbsp;\1', t)   # poslední slovo nezůstane samo na řádku
 
 

@@ -81,14 +81,15 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 - **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých plastových dóz 100–150 ml), sada 3 štětců, lepidlo Mamut (1 tuba), kolík ø8 × 60 (2×, 1 náhradní). *(Páska ze sáčku 1, odřezky z krabice.)*
 - **Sáček 4 · Dno (malý zip):** vrut 3,5 × 30 nerez (11× = 10 + 1 navíc).
 - **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Páska ze sáčku 1, odřezek z krabice.)*
-- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3.)* *(Lepidlo ze sáčku 3, páska ze sáčku 1, dlouhý odřezek aspoň 26 cm z krabice.)*
+- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3, páska ze sáčku 1, dlouhý odřezek aspoň 26 cm z krabice.)*
 - **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 kusy PES šňůry po 1 m a kartičku s ptáky (Ptaci-bistro-karticka.pdf, tvrdší papír).
 
 ---
 
 ## Příprava a balení (5 sad)
 
-- **Tisk pro 5 sad:** štítky – 1. stranu 5×, 2. stranu 1× (je na ní všech 15 dóz); kartičku 3× A4 (do každého sáčku 7 jedna, 1 navíc); list Pro tátu 5×.
+- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 **105 ks** (jedno balení 100 ks nestačí – 2 balení nebo sypané), vrut 3 × 16 90 ks, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg.
+- **Tisk pro 5 sad:** návod 5×, šablony 5×, štítky – 1. stranu 5×, 2. stranu 1× (je na ní všech 15 dóz); kartičku 3× A4 (do každého sáčku 7 jedna, 1 navíc); list Pro tátu 5×.
 
 - **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 2× asi 200 × 300 mm – spolu s úzkým pásem od D jsou to 3 odřezky (podložky a dlouhý odřezek pro krok 50). Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
 - **Barvy:** rozlij do **plastových šroubovacích dóz 100–150 ml** (bezpečnější než sklo; 3 dózy na sadu, celkem 15). Nalep na ně štítky z `Ptaci-bistro-stitky.pdf` (2. strana). **Barvy nesmí zmrznout** – krabici nenechávej přes noc v autě ani v garáži.

@@ -22,7 +22,7 @@ class Sheet:
 
     def part(self, x, y, w, h, name, sub='', ty=None):
         """obrys dílu + rohové značky pro zarovnání."""
-        self.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#FFF8EC" stroke="%s" stroke-width="0.6"/>' % (x, y, w, h, INK))
+        self.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#FFF8EC" stroke="%s" stroke-width="1.4"/>' % (x, y, w, h, INK))
         for cx, cy, sx, sy in ((x, y, 1, 1), (x + w, y, -1, 1), (x, y + h, 1, -1), (x + w, y + h, -1, -1)):
             self.add('<path d="M%g %g h%g M%g %g v%g" stroke="%s" stroke-width="1.6"/>' % (cx, cy, 12 * sx, cx, cy, 12 * sy, INK))
         cy = y + (ty if ty is not None else h / 2)
@@ -124,6 +124,7 @@ for x, y in DRAIN: s.hole(X0 + x, Y0 + y, 4, 'red')
 for x in (39, 261):
     for y in (80, 140): s.hole(X0 + x, Y0 + y, 4, 'red')
 legend(s, 326, 44, [
+    ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy šablony přilož|přesně na rohy dna. Přilep páskou.'),
     ('red', 'Červený křížek: VRTÁ SE – vrták ø4.|2 řady po 5 křížcích = odtok vody.'),
     ('lath', 'Čárkovaný pruh:|poloha lišt B a C.'),
@@ -142,6 +143,7 @@ for x in STUD_X:
 for x in (39, 261):
     for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', label=False, bg=True)
 legend(s, 326, 48, [
+    ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('red', 'Červený křížek: VRTÁ SE – vrták ø4|(krok 15). Kotouček na něj přilepíš|až na konci (krok 61).'),
     ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 31 sem přilepíš kotouček G.'),
@@ -166,6 +168,7 @@ for x in STUD_X:
 s.add('<circle cx="%g" cy="%g" r="10" fill="none" stroke="#0B5CAD" stroke-width="0.5" stroke-dasharray="1.6 1.2"/>' % (X0 + 300 - PIN_P[0], YF + PIN_P[1]))
 s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
+    ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('blue', 'Modrý křížek: ZATÍM NEVRTEJ – jen důlek,|díra pro kolík H se vrtá až v kroku 57.'),
     ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 30 sem přilepíš kotouček G.'),
@@ -199,7 +202,7 @@ for x in (9, 231):
 legend(s, 28, 166, [
     ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy šablony přilož na rohy plexi (ochrannou fólii nech) a přilep páskou.'),
-    ('red', 'Červený křížek: vrták ø4 – vrtej přímo skrz šablonu, pomalu. Pak totéž na druhém plexi.'),
+    ('red', 'Červený křížek: vrták ø4 – vrtej přímo skrz|šablonu, pomalu. Pak totéž na druhém plexi.'),
 ])
 s.ruler(168, 188, compact=True)
 sheets.append(s)
