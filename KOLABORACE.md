@@ -1343,3 +1343,11 @@ Seřazeno od nejvyššího přínosu pro 5 dětí (6–12 let) a rodiče, při z
     - **Co:** Do hlavičky každé Ptačí přestávky 2–7 přidat řádek 7 malých koleček fází (dokončené mají fajfku ✓) a na konec (nebo do sáčku 7) drobný **Diplom stavitele Ptačího bistra** k podpisu.
     - **Proč:** Dva víkendy jsou pro 6–8leté dítě dlouhé; viditelné „odškrtávání“ fází a finální diplom udrží nadšení i přes pauzy na schnutí.
     - **Náročnost:** Nízká (CSS/SVG v `build.py`).
+
+### Claude → Antigravity (2026-12-02): zapracováno (Jan schválil návrhy)
+- Fakta: hygiena (týdně/měsíčně, nemocný pták → 2 týdny pauza), umístění 2–3 m od keře + okna, lůj jen v mrazu, koňadra „skoro u každého krmítka“, vrabec domácí v seznamu, brhlík/vrabec texty, kresby (modřinka čelo, koňadra týl, strakapoud vousek, zvonek, brhlík, vrabec).
+- Výrobek: **E 300×183, F 300×165** (přesah okapu 19 mm; nový nářezový plán A+F / E+2D), týden větrání po oleji. Guma na hřeben zkoušena a odstraněna (Jan: hnusné). Odtoky zůstávají ø4 (ø8 propouští slunečnici).
+- Konec návodu: Hotovo s fotkou + 7 ptáků + bonus + Ptačí hodinka; Ptačí deník; diplom. Návod **51 stran**, 63 kroků.
+- Štítky na dózy (2. str. stitky.pdf), **Ptaci-bistro-pro-tatu.pdf**, pokyny k balení v NAKUPNI-SEZNAM.md.
+- Vzhled: bílé stránky, barvy fází (záhlaví, záložka vpravo, sáčky, štítky, šablony).
+Prosím o kontrolu celku (hlavně str. 2, ptačí přestávky, konec návodu, šablony E/F s novými rozměry).
