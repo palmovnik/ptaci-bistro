@@ -336,7 +336,7 @@ def nbsp(t):
 NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
     16: 'Vrták ø2 je tenký jako sirka a&nbsp;občas se zlomí. Proto máš v&nbsp;sáčku 2 ještě 2 náhradní. Vrtej rovně, pomalu a&nbsp;netlač.',
-    13: 'Deset dírek ve dvou vnitřních řadách jsou odtoky: voda proteče, slunečnice ne.',
+    13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky – voda proteče, slunečnice ne.',
     47: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
     52: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
     63: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
@@ -370,7 +370,7 @@ T_D = lambda w=4, h=5, m='wood': thumb([gable(0, m)], w, h)
 T_E = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, E_W, 0, 18, m)], w, h)
 T_F = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, F_W, 0, 18, m)], w, h)
 T_G = lambda w=2.2, h=2.2, m='wood': thumb([cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
-T_H = lambda w=2.6, h=4, m='wood': thumb([cyl((0, 0, -33), (0, 0, 1), 4, 39, 'wood2'), cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
+T_H = lambda w=2.6, h=4, m='wood': thumb([cyl((0, 0, -52), (0, 0, 1), 4, 58, 'wood2'), cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
 T_P = lambda w=6, h=4: thumb([box(0, 240, 0, 3, 0, 116, 'plexi')], w, h, az=20)
 
 # ================================================================== PAGE 1 — COVER
@@ -469,9 +469,9 @@ page('''
 </div>''' % (TOOLS_H, tools_html, rules_html, bags_html, HOWTO))
 
 # ================================================================== PAGE 3 — DÍLY
-wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
+wood = [('A', T_A(11, 9), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
         ('C', T_C(5.9, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
-        ('E', T_E(12, 7), 1, 'Střecha', '300 × %d mm' % E_W, False), ('F', T_F(12, 7), 1, 'Víko', '300 × %d mm' % F_W, False),
+        ('E', T_E(11, 9), 1, 'Střecha', '300 × %d mm' % E_W, False), ('F', T_F(11, 9), 1, 'Víko', '300 × %d mm' % F_W, False),
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
@@ -604,6 +604,7 @@ for _e in (eyeL, eyeR):
     for _dx in (-3.5, 2.5):   # šňůra 2× omotaná kolem větve: dva šikmé závity přes větev
         ov.append({'t': 'path', 'pts': [(_e[0] + _dx - 3, _e[1], _zb - 9), (_e[0] + _dx + 3, _e[1], _zb + 9)], 'col': INKC, 'w': 0.5})
         ov.append({'t': 'path', 'pts': [(_e[0] + _dx - 3, _e[1], _zb - 9), (_e[0] + _dx + 3, _e[1], _zb + 9)], 'col': '#B07A45', 'w': 0.3})
+    if _e is eyeL: continue   # očko x=0 (v obrázku vpravo) schovává roh střechy – uzel by se kreslil přes roh; šňůra za roh jen zajde
     for _dz in (1.5, 6):   # dvojitý uzel těsně nad kroužkem očka (menší, ať je očko vidět)
         ov.append({'t': 'path', 'pts': [(_e[0] - 3, _e[1], _e[2] + _dz - 1), (_e[0] + 3, _e[1], _e[2] + _dz + 1)], 'col': INKC, 'w': 0.55})
         ov.append({'t': 'path', 'pts': [(_e[0] - 3, _e[1], _e[2] + _dz - 1), (_e[0] + 3, _e[1], _e[2] + _dz + 1)], 'col': '#B07A45', 'w': 0.32})
@@ -749,7 +750,7 @@ SHOP = '''
 </section>''' % shop_html
 
 # ================================================================== ŠTÍTKY NA DÓZY (barvy) – 5 sad
-_jars = [('#4E6E58', 'Zelená', 'dno A a lišty B, C'), ('#F0C74E', 'Žlutá', 'štíty D'), ('#B84A39', 'Červená', 'střechu E, víko F, kotoučky G, kolík H')]
+_jars = [('#4E6E58', 'Zelená', 'dno A a lišty B, C'), ('#F0C74E', 'Žlutá', 'štíty D'), ('#B84A39', 'Červená', 'střechu E, víko F, kotoučky G (i hlavičku kolíku H)')]
 _jl = ''
 for _ in range(5):
     for col, nm, use in _jars:

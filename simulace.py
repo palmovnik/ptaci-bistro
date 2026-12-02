@@ -412,7 +412,8 @@ def cmp(step, name, got, want):
     else: log('CHYBA', step, 'šablona %s nesedí: navíc %s, chybí %s' % (name, sorted(got - want), sorted(want - got)))
 cmp(6, 'A (ø4 lišty, štíty i odtoky červeně)', holes(SHEET['A'], 14, 36, 300, 220),
     {(x, y, 'červená') for x, y in red} | {(x, y, 'červená') for x, y in blue} | {(x, y, 'červená') for x in (39, 261) for y in (80, 140)})
-cmp(8, 'P (plexi ø4 červeně)', holes(SHEET['P'], 28, 43, 240, 110), {(x, y, 'červená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
+_px, _py = map(float, __import__('re').search(r'PX, PY = ([\d.]+), ([\d.]+)', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablony.py'), encoding='utf-8').read()).groups())   # poloha šablony P na listu (ze sablony.py)
+cmp(8, 'P (plexi ø4 červeně)', holes(SHEET['P'], _px, _py, 240, 110), {(x, y, 'červená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
 cmp(9, 'E (vruty ø4 červeně)', holes(SHEET['E'], 14, 46, 300, E_W), {(x, d, 'červená') for x in (39, 261) for d in (58, 95)})
 # šablona F je kreslená zepředu (zrcadlově k ose x modelu): kolík x=261 je na šabloně 39 od levého okraje
 cmp(11, 'F (kolík ø8 modře)', holes(SHEET['F'], 14, 52, 300, F_W), {(300 - 261, 40, 'modrá')})
