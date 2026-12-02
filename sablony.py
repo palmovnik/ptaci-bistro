@@ -143,7 +143,7 @@ for x in (39, 261):
     for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', label=False, bg=True)
 legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('red', 'Červený křížek: VRTÁ SE – vrták ø4 (krok 15).|Kotouček na něj přilepíš až na konci (krok 60).'),
+    ('red', 'Červený křížek: VRTÁ SE – vrták ø4|(krok 15). Kotouček na něj přilepíš|až na konci (krok 60).'),
     ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 31 sem přilepíš kotouček G.'),
 ])
 s.ruler(14, 268)
@@ -156,7 +156,7 @@ s.part(X0, YF, 300, F_W, 'F', 'víko · pohled zvenku · kroky 19–20, 30, 51�
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
-    s.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="#C8102E" stroke-width="1.2"/><circle cx="%g" cy="%g" r="1.8" fill="#C8102E"/><path d="M%g %g h7 M%g %g v7" stroke="#C8102E" stroke-width="0.45"/>'
+    s.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="#1d2430" stroke-width="1.2"/><circle cx="%g" cy="%g" r="1.8" fill="#1d2430"/><path d="M%g %g h7 M%g %g v7" stroke="#1d2430" stroke-width="0.45"/>'
           % (X0 + hx, YF + 0.8, X0 + hx, YF + HINGE_LEAF - 0.8, X0 + hx, YF + 6.2, X0 + hx - 3.5, YF + 6.2, X0 + hx, YF + 2.7))
     s.text(X0 + hx + HINGE_L / 2, YF + 8.5, 'pant', 3.4, 700, '#5d6877', 'middle')
 # víko F je kreslené tak, jak ho vidíš zepředu: kolík (x=261 v modelu) je vlevo
@@ -169,7 +169,7 @@ legend(s, 326, 48, [
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
     ('blue', 'Modrý křížek: ZATÍM NEVRTEJ – jen důlek,|díra pro kolík H se vrtá až v kroku 56.'),
     ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 30 sem přilepíš kotouček G.'),
-    ('hinge', 'Pant (kroky 51–53): u obou pantů|ťukni hřebíkem do červené značky|na levém konci pantu (jen důlek).'),
+    ('hinge', 'Pant (kroky 51–53): u obou pantů|ťukni hřebíkem do černé značky|na levém konci pantu (jen důlek).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)

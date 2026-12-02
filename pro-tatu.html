@@ -163,7 +163,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .pmake { position: absolute; top: .65cqw; right: .65cqw; background: #FFF4CC; border: .12cqw solid #E2B93B; color: #6b5a1e; border-radius: 1cqw; padding: .15cqw .6cqw; font-size: .9cqw; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .pinfo { font-size: 1.15cqw; text-align: center; line-height: 1.25; }
 .pinfo b { font-weight: 800; }
-.pinfo small { display: block; color: var(--muted); font-size: 1.05cqw; font-variant-numeric: tabular-nums; }
+.pinfo small { display: block; color: var(--muted); font-size: 1.05cqw; }
 .hwcol { display: flex; flex-direction: column; }
 .ruler-note { display: block; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--muted); font-size: 1.05cqw; margin-top: .3cqw; }
 .hwgrid { display: flex; flex-direction: column; gap: .9cqw; }
@@ -382,7 +382,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .p-labels .pf { display: none; }
 .donebird svg { width: 4.5cqw !important; height: auto !important; }
 
-/* výrazné varování (hadřík s olejem) */
+/* výrazné varování */
 .warn { display: flex; align-items: center; gap: 1cqw; margin-top: 1cqw; padding: .8cqw 1.2cqw; background: #FFF1EC; border: .3cqw solid #C8102E; border-radius: 1cqw; max-width: 40cqw; }
 .warn svg { width: 4.2cqw; height: 4.2cqw; flex: none; }
 .warn b { display: block; color: #C8102E; font-size: 1.5cqw; letter-spacing: .05em; }
@@ -474,8 +474,6 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .jar b { display: block; font-size: 1.3cqw; }
 .jar span { display: block; font-size: 1cqw; color: #334155; }
 .jar small { display: block; font-size: .85cqw; color: #64748b; margin-top: .3cqw; line-height: 1.3; }
-.jar-oil i { background: #C8102E; color: #fff; font-style: normal; font-weight: 900; font-size: 2.2cqw; display: flex; align-items: center; justify-content: center; }
-.jar-oil small strong { color: #C8102E; }
 /* list pro tátu */
 .tata { flex: 1; display: flex; flex-direction: column; gap: 1.6cqw; }
 .tt-h h2 { font-size: 3.4cqw; margin: 0; }
@@ -501,6 +499,17 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .fig { position: relative; }
 .notice { position: absolute; top: 0; right: 0; z-index: 3; max-width: 15cqw; display: flex; gap: .5cqw; align-items: flex-start; background: #EAF4FD; border: .14cqw solid #8DB4DA; border-radius: .9cqw; padding: .5cqw .7cqw; font-size: .95cqw; line-height: 1.3; color: #1d2430; }
 .notice b { color: #0B5CAD; }
+
+.fig .notice ~ .row2 > .pinbox, .fig .notice ~ .row2 > .subasm { margin-top: 6cqw; }
+
+/* drobné opravy sazby */
+.birds2 li b { white-space: normal; line-height: 1.15; }
+.birds2 .ln { min-width: 8cqw; }
+.labels-pg, .tata { padding-bottom: 1.2cqw; }
+.jar small { font-size: 1cqw; color: #475569; }
+.p-bird .body { align-items: flex-start; }
+.bcard { align-self: stretch; }
+.bc-txt { align-self: start; margin-top: 5cqw; }
 </style>
 <main class="book"><section class="page p-tata" id="p54"><div class="in"><div class="body">
 <div class="tata">
@@ -509,17 +518,17 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
     <div class="tt"><h3>Nachystej z domova</h3><ul>
       <li>Akuvrtačka (bez příklepu), vrtáky do dřeva ø2 a ø8, vrták do kovu ø4</li>
       <li>Křížový šroubovák PH2, ruční pila do pokosnice, metr, kladívko, nůžky</li>
-      <li>Noviny nebo igelit pod natírání, staré tričko</li>
+      <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
       <li>Šablony vytiskni na 100 % (A3 a A4) – kontrolní pruh musí mít přesně 100 mm</li></ul></div>
     <div class="tt"><h3>Plán na 4 dny (třeba přes svátky)</h3><ul>
       <li><b>Den 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
       <li><b>Den 2:</b> fáze 3 – barvy a kotoučky, přes noc schne</li>
-      <li><b>Den 3:</b> fáze 4–6 – dno, zásobník, střecha; poslední kotoučky přes noc</li>
+      <li><b>Den 3:</b> ráno nalep kotoučky (2 hodiny schnou), pak fáze 4–6 – dno, zásobník, střecha; poslední kotoučky přes noc</li>
       <li><b>Den 4:</b> fáze 7 – nasypat a pověsit. Ptáci krmítko objeví za pár dní, proto ho pověs aspoň týden před lednovou Ptačí hodinkou.</li>
       <li>Barva je do druhého dne suchá – kotoučky natři večer, ráno lep.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
       <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukat – praskne.</li>
-      <li>Vruty dotahuj ručně a přestaň, jakmile hlava dosedne – víc dřevo nebo plexi praskne.</li>
+      <li>Vruty šroubuj šroubovákem a přestaň, jakmile hlava dosedne – víc dřevo nebo plexi praskne.</li>
       <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
       <li>Než vyvrtáš díru pro kolík, vyzkoušej, že se víko lehce otevře a samo zavře.</li></ul></div>
     <div class="tt"><h3>Rychlé záchrany</h3><ul>

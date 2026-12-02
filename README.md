@@ -4,7 +4,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Jak stavebnici připravit
 
-1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 2 000 Kč) a připrav si **7 sáčků** (sáček 7 je přímo pytel slunečnice; uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 400 × 800 mm nařež (nebo si nech nařezat v prodejně) na 5 obdélníků a plexi na 2 kusy.
+1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 2 000 Kč) a připrav si **7 sáčků** (sáček 7 je přímo pytel slunečnice; uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) příčnými řezy na 5 obdélníků a plexi na 2 kusy.
 2. **Vytiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně přes **kratší stranu** (hezký je matný papír 160 g).
    - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: listy **D, P, S** na **A4** a listy **A, E, F** na **A3** (na každém listu je kontrolní pruh 100 mm).
@@ -13,8 +13,9 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Hotové soubory k použití
 
-- **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (51 stran, 62 kroků, seznam dílů 1 : 1).
-- **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků (tiskne se zvlášť, do návodu nepatří).
+- **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (51 stran, 62 kroků, seznam dílů 1 : 1, Ptačí přestávky s QR hlasy, Ptačí deník a diplom).
+- **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 1stránkový přehled „Pro tátu – přečti první“ (nářadí z domova, plán na 4 dny, rychlé záchrany).
+- **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a dózy s barvami (tiskne se zvlášť, do návodu nepatří).
 - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
 - **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
 - **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu.
@@ -22,9 +23,9 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 ## Základní parametry krmítka
 
 - **Rozměry:** základna 300 × 220 mm, střecha 300 × 210 mm (E) + 300 × 195 mm (F) s přesahem mimo podestu, výška cca 250 mm.
-- **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 400 × 800 mm, jednoho hranolku 20 × 20 × 2000 mm (1 m stačí), kulatiny ø20 × 1000 mm (50 cm stačí), akrylátového plexi 3 mm a nerezových vrutů A2.
+- **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 300 × 1200 mm, jednoho hranolku 20 × 20 × 2000 mm (1 m stačí), kulatiny ø20 × 1000 mm (50 cm stačí), akrylátového plexi 3 mm a nerezových vrutů A2.
 - **Zásobník:** objem cca 3,4 l (~1,4 kg slunečnice), snadné dosypávání otevíracím víkem na pantech zajištěným bukovým kolíkem H.
-- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 62 kroků, 85 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce přes dva víkendy).
+- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 62 kroků, 85 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce rozložených do 4 dnů).
 
 ## Jak projekt funguje
 
@@ -37,14 +38,14 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 | `kroky.py` | Definice všech 62 stavebních kroků, 3D i 2D obrázků a piktogramů |
 | `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) |
 | `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html`) |
-| `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (119× OK) |
+| `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (118× OK) |
 | `style.css` | Vzhled a tiskové styly návodu |
 | `CLAUDE.md` | Instrukce pro AI agenty (Claude / Gemini): pracovní postup, povinné kontroly a konstrukční pravidla |
 
 ## Přegenerování a kontrola
 
 ```bash
-# 1. Vygenerovat šablony, návod a spustit 3D simulaci (119 kontrol, 0 chyb)
+# 1. Vygenerovat šablony, návod a spustit 3D simulaci (118 kontrol, 0 chyb)
 python3 sablony.py
 python3 build.py
 python3 simulace.py | tee simulace-vysledek.txt

@@ -127,7 +127,7 @@ def screw(step, name, head, direction, length, want):
 # ================================================================= KROK 1–5: díly
 INV = {  # sáčky / nákupní seznam (jen 2 druhy nerez vrutů: 3,5×30 a 3×16)
     'vrut 3,5x30': 21, 'vrut 3x16': 18, 'pant 25x40': 2, 'očko 30': 2,
-    'kotouček G': 0, 'kolík 8x60': 10}
+    'kotouček G': 0, 'kolík 8x60': 1}
 USED = {k: 0 for k in INV}
 
 # krok 1: přířezy (strana 4)
@@ -400,10 +400,10 @@ _sx, _sy = 18.5, float(_re2.search(r'SX, SY = ([\d.]+), ([\d.]+)', open(os.path.
 _s = _sheets[SHEET['S']]
 _w = re.search(r'<rect x="18.5" y="%g" width' % _sy + r'="([\d.]+)" height="([\d.]+)"', _s)
 inner = (280 - 20, 200 - 20)
-log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '31',
+log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '37',
     'šablona S %s × %s mm přesně vyplní vnitřek dna mezi lištami (%d × %d)' % (_w.group(1) if _w else '?', _w.group(2) if _w else '?', inner[0], inner[1]))
 marks = {(round(float(a) - _sx + 20, 1), round(float(b) - _sy + 20, 1)) for a, b in re.findall(r'<circle class="tgt" cx="([\d.]+)" cy="([\d.]+)"', _s)}
-cmp('44', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
+cmp('37–38', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
 
 # ================================================================= spotřeba vs. balení
 for k in INV:

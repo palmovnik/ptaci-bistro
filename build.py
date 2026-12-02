@@ -443,7 +443,7 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint'}
 tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'),
-         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu (dřevo i&nbsp;plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
+         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
@@ -710,7 +710,7 @@ shop = [
         ('Svinovací metr', '—', ''),
         ('Vrtáky do dřeva ø2, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
         ('Šroubovák PH2, nůžky, kladívko', '—', ''),
-        ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 a vruty 3,5 × 30 budou dřina.')]),
+        ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 budou dřina.')]),
 ]
 shop_html = ''
 for grp, rows in shop:
@@ -752,17 +752,17 @@ page('''
     <div class="tt"><h3>Nachystej z domova</h3><ul>
       <li>Akuvrtačka (bez příklepu), vrtáky do dřeva ø2 a ø8, vrták do kovu ø4</li>
       <li>Křížový šroubovák PH2, ruční pila do pokosnice, metr, kladívko, nůžky</li>
-      <li>Noviny nebo igelit pod natírání, staré tričko</li>
+      <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
       <li>Šablony vytiskni na 100 % (A3 a A4) – kontrolní pruh musí mít přesně 100 mm</li></ul></div>
     <div class="tt"><h3>Plán na 4 dny (třeba přes svátky)</h3><ul>
       <li><b>Den 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
       <li><b>Den 2:</b> fáze 3 – barvy a kotoučky, přes noc schne</li>
-      <li><b>Den 3:</b> fáze 4–6 – dno, zásobník, střecha; poslední kotoučky přes noc</li>
+      <li><b>Den 3:</b> ráno nalep kotoučky (2 hodiny schnou), pak fáze 4–6 – dno, zásobník, střecha; poslední kotoučky přes noc</li>
       <li><b>Den 4:</b> fáze 7 – nasypat a pověsit. Ptáci krmítko objeví za pár dní, proto ho pověs aspoň týden před lednovou Ptačí hodinkou.</li>
       <li>Barva je do druhého dne suchá – kotoučky natři večer, ráno lep.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
       <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukat – praskne.</li>
-      <li>Vruty dotahuj ručně a přestaň, jakmile hlava dosedne – víc dřevo nebo plexi praskne.</li>
+      <li>Vruty šroubuj šroubovákem a přestaň, jakmile hlava dosedne – víc dřevo nebo plexi praskne.</li>
       <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
       <li>Než vyvrtáš díru pro kolík, vyzkoušej, že se víko lehce otevře a samo zavře.</li></ul></div>
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
@@ -779,14 +779,14 @@ CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css')
 # postup končí na stránce „Hotovo!“ (100 %); štítky pro dárce už ukazatel nemají
 DONE = next(i for i, pg in enumerate(pages) if 'class="done2"' in pg)
 LAST = DONE - 1   # poslední stavební krok = krmítko hotové
-FIRST = next(i for i, pg in enumerate(pages) if 'class="ph"' in pg)   # první stránka s fází = krok 1 = start
+FIRST = next(i for i, pg in enumerate(pages) if 'class="ph"' in pg or 'p-bird' in pg)   # první stránka s fází = krok 1 = start
 import re as _re
 def _prog(i, pg):
     if i >= DONE or i < FIRST:   # příprava (úvod, díly), Hotovo a štítky se do postupu nepočítají
         return _re.sub(r'<div class="prog">.*?</div>', '<div class="prog prog-off"></div>', pg, flags=_re.S)
     v = 100 * (i - FIRST) / (LAST - FIRST)
     pg = pg.replace('width:__P%d__%%' % (i + 1), 'width:%.1f%%' % v)
-    return pg.replace('left:__P%d__%%' % (i + 1), 'left:%.1f%%' % min(v, 97.5))   # sýkorka na konci nesmí vypadnout z lišty
+    return pg.replace('left:__P%d__%%' % (i + 1), 'left:%.1f%%' % min(max(v, 1.2), 97.5))   # sýkorka na konci nesmí vypadnout z lišty
 pages = [_prog(i, pg) for i, pg in enumerate(pages)]
 html = '''<title>Ptačí bistro</title>
 <meta name="claude:viewport-fit-sides" content="cover">

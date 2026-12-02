@@ -30,7 +30,7 @@ Každou změnu v kódu **vždy** dotáhni až k přegenerovaným výstupům a ov
 ```bash
 python3 sablony.py && python3 build.py && python3 simulace.py | tee simulace-vysledek.txt
 ```
-- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 119× `OK`).
+- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 118× `OK`).
 - Pokud měníš jakýkoliv rozměr, díru, vrut, výstupek nebo šablonu, přidej/uprav odpovídající kontrolu i v `simulace.py`.
 
 ### 2. Export do PDF (bez záhlaví a zápatí)
@@ -46,6 +46,12 @@ python3 sablony.py && python3 build.py && python3 simulace.py | tee simulace-vys
   --headless --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="Ptaci-bistro-stitky.pdf" \
   "file://$PWD/stitky.html"
+
+# List „Pro tátu – přečti první“ (samostatně)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="Ptaci-bistro-pro-tatu.pdf" \
+  "file://$PWD/pro-tatu.html"
 
 # Šablony 1 : 1 (6 listů: D, P, S na A4; A, E, F na A3)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -85,8 +91,8 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
 
 1. **Rozměry měň jen v `model.py`:**
    - Nikdy nepiš rozměry natvrdo jen do textů v `kroky.py` nebo do souřadnic v `sablony.py`. Všechny souřadnice děr, výstupků a šablon musí vycházet z `model.py` (a `simulace.py` ověřuje, že šablony přesně odpovídají 3D modelu).
-2. **Nářezový plán na jednu spárovku (`18 × 400 × 800 mm`):**
-   - Všech 5 desek (`A`, `E`, `F`, `2× D`) se musí vejít na jednu desku `400 × 800 mm` včetně prořezu pily. Ověřuje `simulace.py`.
+2. **Nářezový plán na jednu spárovku (`18 × 300 × 1200 mm`):**
+   - Všech 5 desek (`A`, `E`, `F`, `2× D`) se musí vejít na jednu desku `300 × 1200 mm` příčnými řezy včetně prořezu pily. Ověřuje `simulace.py`.
 3. **Přesah střechy proti dešti:**
    - `E = 300 × 210 mm`, `F = 300 × 195 mm` — okapové hrany musí přesahovat vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu.
 4. **Okrajové vzdálenosti vrutů a oček:**

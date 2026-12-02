@@ -117,11 +117,11 @@
   [krok 30–31, 60] šablona E (výstupky): 14 značek přesně odpovídá stavbě
   [krok 30–31, 60] šablona F (výstupky): 13 značek přesně odpovídá stavbě
   [krok 19, 51–54] šablona F (panty 75 mm od konců): 2 značek přesně odpovídá stavbě
-  [krok 31] šablona S 260 × 180 mm přesně vyplní vnitřek dna mezi lištami (260 × 180)
-  [krok 44] šablona S (rohy štítů): 8 značek přesně odpovídá stavbě
+  [krok 37] šablona S 260 × 180 mm přesně vyplní vnitřek dna mezi lištami (260 × 180)
+  [krok 37–38] šablona S (rohy štítů): 8 značek přesně odpovídá stavbě
   [krok Σ] vrut 3,5x30: použito 18, v balení 21
   [krok Σ] vrut 3x16: použito 16, v balení 18
   [krok Σ] pant 25x40: použito 2, v balení 2
   [krok Σ] očko 30: použito 2, v balení 2
   [krok Σ] kotouček G: použito 28, v balení 30
-  [krok Σ] kolík 8x60: použito 1, v balení 10
+  [krok Σ] kolík 8x60: použito 1, v balení 1
