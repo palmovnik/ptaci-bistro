@@ -390,18 +390,6 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .warn i { flex: none; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: #C8102E; color: #fff; font-style: normal; font-weight: 900; font-size: 2.4cqw; display: flex; align-items: center; justify-content: center; }
 .warncol { display: flex; flex-direction: column; align-items: center; gap: 1.2cqw; }
 
-/* ptačí přestávka mezi fázemi */
-.bcard { display: grid; grid-template-columns: 42cqw 1fr; gap: 4cqw; align-items: center; height: 100%; }
-.bc-art { position: relative; display: flex; align-items: center; justify-content: center; height: 40cqw; }
-.bc-sky { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #ffffff 0%, #cfe3f7 70%); border: .2cqw solid var(--sheet-line); }
-.bc-art svg { position: relative; }
-.bc-kick { display: block; font-size: 1.3cqw; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #0B5CAD; margin-bottom: .6cqw; }
-.bc-txt h2 { font-size: 4.4cqw; margin: 0 0 2cqw; }
-.bc-row { background: #fff; border: .16cqw solid var(--sheet-line); border-radius: 1.2cqw; padding: 1.1cqw 1.6cqw; margin-bottom: 1.2cqw; }
-.bc-row b { display: block; font-size: 1.15cqw; letter-spacing: .08em; text-transform: uppercase; color: #64748b; margin-bottom: .3cqw; }
-.bc-row p { margin: 0; font-size: 1.6cqw; line-height: 1.4; }
-.bc-tip { font-size: 1.2cqw; color: #475569; margin: .6cqw 0 0; }
-
 /* úvodní strana Proč stavíme */
 .intro { display: flex; flex-direction: column; gap: 1.5cqw; width: 100%; }
 .intro h2 { font-size: 3.8cqw; line-height: 1.05; margin: 0; }
@@ -417,8 +405,22 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .ib-b { display: flex; flex-direction: column; align-items: center; gap: .3cqw; }
 .ib-b small { font-size: 1.1cqw; color: #1d2430; text-align: center; line-height: 1.2; font-weight: 600; }
 .ib-b i { font-style: normal; font-size: .95cqw; color: #64748b; }
-.bc-row { padding: .8cqw 1.5cqw; margin-bottom: .9cqw; }
-.bc-row p { font-size: 1.5cqw; }
+
+/* ptačí přestávka mezi fázemi */
+.p-bird .body { align-items: center; }
+.bcard { flex: 1; display: grid; grid-template-columns: 46cqw 1fr; gap: 4cqw; align-items: center; padding: 0 1cqw; }
+.bc-art { display: flex; justify-content: center; align-items: center; }
+.bc-kick { display: inline-block; font-size: 1.2cqw; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: #0B5CAD; border-radius: 99px; padding: .35cqw 1.1cqw; margin-bottom: 1cqw; }
+.bc-txt h2 { font-size: 4.6cqw; line-height: 1.05; margin: 0 0 1.6cqw; }
+.bc-list { border-bottom: .14cqw solid #b9cde3; }
+.bc-li { display: grid; grid-template-columns: 12cqw 1fr; gap: 1.4cqw; align-items: baseline; padding: .95cqw 0; border-top: .14cqw solid #b9cde3; }
+.bc-li b { font-size: 1.05cqw; letter-spacing: .1em; text-transform: uppercase; color: #0B5CAD; }
+.bc-li p { margin: 0; font-size: 1.5cqw; line-height: 1.4; color: var(--ink); }
+.bc-tip { font-size: 1.2cqw; color: #475569; margin: 1.2cqw 0 0; }
+.ib-who { gap: 1.2cqw; }
+.ib-who .ib-row { padding: 0 1cqw; }
+.intro { gap: 1.2cqw; }
+.ib { padding: 1cqw 1.5cqw; }
 </style>
 <main class="book"><section class="page p-labels" id="p50"><div class="in"><div class="body">
 <div class="labels-pg">

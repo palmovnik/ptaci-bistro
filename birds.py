@@ -6,7 +6,7 @@ birdsp(sp, w) – w je šířka obrázku v cqw pro 25cm ptáka; menší druhy se
 import math
 
 INK = '#1d2430'
-LEN = {'konadra': 14, 'modrinka': 11.5, 'brhlik': 14, 'strakapoud': 23, 'hyl': 16, 'kos': 25, 'zvonek': 15}
+LEN = {'konadra': 14, 'modrinka': 11.5, 'brhlik': 14, 'strakapoud': 23, 'hyl': 16, 'kos': 25, 'zvonek': 15, 'vrabec': 14}
 
 
 def _ell(cx, cy, rx, ry, rot, fill, sw=1.5, extra=''):
@@ -103,6 +103,23 @@ def _bird(sp):
             '<circle cx="27" cy="21" r="9.5" fill="%s" stroke="%s" stroke-width="1.5"/>' % (I, I) +
             '<circle cx="24" cy="19" r="2.3" fill="#F2A516"/><circle cx="24" cy="19" r="1.2" fill="%s"/>' % I +
             '<path d="M18.5 19 L8.5 21 L18.5 23.5 Z" fill="#F2A516"/>' + _legs(42, 48))
+    if sp == 'vrabec':       # vrabec polní: hnědá čepička, bílá tvář s černou skvrnou, malá černá brada, pruhovaný hnědý hřbet
+        return (
+            '<path d="M60 37 L80 44 L78 49 L58 43 Z" fill="#7A5A3C" stroke="%s" stroke-width="1.5" stroke-linejoin="round"/>' % I +
+            _ell(46, 39, 16, 12, -10, '#D9D2C3') +
+            '<path d="M38 28 Q52 21 64 33 Q56 45 44 41 Z" fill="#9C6B3E" stroke="%s" stroke-width="1.3"/>' % I +   # hnědý hřbet
+            '<path d="M44 29 l5 3 M50 27 l5 4 M56 30 l4 4" stroke="#2b2118" stroke-width="1.5" stroke-linecap="round"/>' +   # tmavé pruhy
+            '<path d="M44 33 Q57 30 65 39 Q56 45 46 42 Z" fill="#7A5A3C" stroke="%s" stroke-width="1.3"/>' % I +
+            '<path d="M47 36 L59 37.5 M49 39 L60 40.5" stroke="#fff" stroke-width="1.4"/>' +           # dvě bílé pásky
+            '<clipPath id="vh"><circle cx="32" cy="26" r="9.5"/></clipPath>'
+            '<circle cx="32" cy="26" r="9.5" fill="#fff"/>' +
+            '<rect x="21" y="15" width="23" height="7.5" fill="#8B4A23" clip-path="url(#vh)"/>' +      # kaštanová čepička
+            '<path d="M38 22 Q43 24 41.5 30 L36 27 Z" fill="#8B4A23" clip-path="url(#vh)"/>' +
+            '<circle cx="34.5" cy="28" r="2.4" fill="%s"/>' % I +                                       # černá skvrna na tváři
+            '<ellipse cx="26.5" cy="31.5" rx="3.6" ry="2.6" fill="%s" clip-path="url(#vh)"/>' % I +   # malá černá brada
+            '<circle cx="32" cy="26" r="9.5" fill="none" stroke="%s" stroke-width="1.5"/>' % I +
+            '<circle cx="27.5" cy="23.5" r="1.4" fill="%s"/>' % I +
+            '<path d="M23.2 22.5 Q17 25 23.2 28.2 Z" fill="#3a3f47"/>' + _legs(42, 50))
     if sp == 'zvonek':       # zavalitá pěnkava, rozeklaný ocas se žlutými boky, silný světlý zobák, žluté na křídle
         return (
             '<path d="M60 37 L84 41 L79 45 L84 49 L58 44 Z" fill="#5E7F2E" stroke="%s" stroke-width="1.5" stroke-linejoin="round"/>' % I +
@@ -121,3 +138,20 @@ def birdsp(sp, w=5.0, rel=True):
     k = (LEN[sp] / 25.0) if rel else 1.0
     return ('<svg class="ico" viewBox="4 0 94 70" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg">%s</svg>'
             % (w * k, _bird(sp).replace('id="', 'id="%s_' % sp).replace('url(#', 'url(#%s_' % sp)))
+
+
+FOOT = {'konadra': 57, 'modrinka': 57, 'brhlik': 56, 'hyl': 59, 'kos': 55, 'zvonek': 58, 'vrabec': 57}
+
+
+def birdscene(sp, w=34.0):
+    """Velký pták na zimní větvi (strakapoud na kmeni) pro ptačí přestávku."""
+    inner = _bird(sp).replace('id="', 'id="L%s_' % sp).replace('url(#', 'url(#L%s_' % sp)
+    if sp == 'strakapoud':
+        return '<svg viewBox="4 -2 94 74" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg">%s</svg>' % (w * 0.82, inner)
+    y = FOOT[sp] + 1.2
+    branch = ('<path d="M-6 %.1f Q30 %.1f 70 %.1f T112 %.1f" stroke="#7A5A3C" stroke-width="4.2" stroke-linecap="round" fill="none"/>'
+              '<path d="M84 %.1f Q90 %.1f 97 %.1f" stroke="#7A5A3C" stroke-width="2.2" stroke-linecap="round" fill="none"/>'
+              '<path d="M8 %.1f Q4 %.1f 1 %.1f" stroke="#7A5A3C" stroke-width="2" stroke-linecap="round" fill="none"/>'
+              '<circle cx="97.5" cy="%.1f" r="1.4" fill="#5c4330"/>'
+              % (y + 1, y - 2.5, y + 0.5, y + 3, y + 1.2, y - 6, y - 10, y + 0.5, y + 6, y + 9, y - 10.3))
+    return '<svg viewBox="-8 -2 122 76" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg">%s%s</svg>' % (w, branch, inner)

@@ -233,7 +233,7 @@ def bird(scale=1.0, flip=False):
 
 # ------------------------------------------------------------------ ptáci (nauka o ptácích)
 # jeden stylizovaný tvar ptáčka z boku, barvy podle druhu (zjednodušeně, aby se dal poznat)
-from birds import birdsp, LEN as BIRD_LEN   # ptáci: vlastní tvar, znaky a velikost podle skutečnosti
+from birds import birdsp, birdscene, LEN as BIRD_LEN   # ptáci: vlastní tvar, znaky a velikost podle skutečnosti
 
 
 # ptačí kartička na první stránce každé fáze (jedna zajímavost, nic víc)
@@ -243,13 +243,13 @@ CARDS = {   # druh, jméno, krátké jméno, (jak ho poznáš, zajímavost, u kr
         'Vezme jedno semínko, odletí na větev, přidrží ho nožkou a rozklove.')),
     2: ('strakapoud', 'Strakapoud velký', 'strakapoud', ('Černobílý, pod ocasem červený. Sameček má červenou skvrnu i vzadu na hlavě.',
         'Na jaře bubnuje zobákem do suché větve – tak dává ostatním vědět, že tu bydlí.',
-        'Je plachý: přiletí, vezme si a hned zase zmizí.')),
+        'Chodí hlavně na zahrady u lesa nebo parku. Nejvíc ho naláká lojová koule.')),
     3: ('hyl', 'Hýl obecný', 'hýl', ('Sameček má červenou hruď a černou čepičku, samička šedohnědou hruď.',
         'V zimě chodí často v páru. Volá tichým hvízdnutím „fíí“.',
         'Semínka loupe v klidu jedno po druhém.')),
-    4: ('kos', 'Kos černý', 'kos', ('Sameček je celý černý se žlutým zobákem, samička je hnědá.',
-        'Zpívá z prvních ptáků ráno, často ještě za šera.',
-        'Do krmítka se moc nevejde – sbírá dole semínka, která ostatní shodí.')),
+    4: ('vrabec', 'Vrabec polní', 'vrabec', ('Hnědá čepička, bílé tváře s černou skvrnou a malá černá brada. Vrabec domácí má čepičku šedou a skvrnu na tváři nemá.',
+        'Vrabci rádi drží spolu – na krmítko často přiletí celé hejnko a pořád si štěbetají.',
+        'Bývá jeden z prvních hostů. Semínka sbírá na krmítku i pod ním.')),
     5: ('brhlik', 'Brhlík lesní', 'brhlík', ('Modrošedý hřbet, černý proužek přes oko a oranžové bříško.',
         'Jako jediný náš pták leze po kmeni i hlavou dolů.',
         'Semínka si odnáší a schovává do škvír v kůře – má svůj vlastní zásobník.')),
@@ -262,17 +262,17 @@ CARDS = {   # druh, jméno, krátké jméno, (jak ho poznáš, zajímavost, u kr
 }
 
 
-BIRD_SIZE = {'konadra': '14 cm – velká jako vrabec.', 'strakapoud': '23 cm – skoro jako kos.', 'hyl': '16 cm – o kousek větší než vrabec a hodně kulatý.', 'kos': '25 cm – největší z naší sedmičky.', 'brhlik': '14 cm – jako vrabec, ale s krátkým ocasem a dlouhým zobákem.', 'modrinka': '11,5 cm – menší než vrabec, nejmenší z naší sedmičky.', 'zvonek': '15 cm – jako vrabec, jen zavalitější.'}
+BIRD_SIZE = {'konadra': '14 cm – velká jako vrabec.', 'strakapoud': '23 cm – největší z naší sedmičky, skoro jako kos.', 'vrabec': '14 cm – podle něj tady měříme ostatní.', 'hyl': '16 cm – o kousek větší než vrabec a hodně kulatý.', 'brhlik': '14 cm – jako vrabec, ale s krátkým ocasem a dlouhým zobákem.', 'modrinka': '11,5 cm – menší než vrabec, nejmenší z naší sedmičky.', 'zvonek': '15 cm – jako vrabec, jen zavalitější.'}
 
 
 def cardpage(phase):
     sp, name, short, (look, fact, feeder) = CARDS[phase]
-    rows = ''.join('<div class="bc-row"><b>%s</b><p>%s</p></div>' % (h, nbsp(t)) for h, t in
+    rows = ''.join('<div class="bc-li"><b>%s</b><p>%s</p></div>' % (h, nbsp(t)) for h, t in
                    (('Velikost', BIRD_SIZE[sp]), ('Jak ho poznáš', look), ('Zajímavost', fact), ('U krmítka', feeder)))
-    return ('<div class="bcard"><div class="bc-art"><div class="bc-sky"></div>%s</div>'
-            '<div class="bc-txt"><span class="bc-kick">Ptačí přestávka · před fází %d</span><h2>%s</h2>%s'
-            '<p class="bc-tip">Až bude krmítko viset, zkus ho zahlédnout – na poslední stránce si ho zaškrtneš.</p></div></div>'
-            % (birdsp(sp, 34, rel=False), phase, name, rows))
+    return ('<div class="bcard"><div class="bc-art">%s</div>'
+            '<div class="bc-txt"><span class="bc-kick">Ptačí přestávka %d / 7</span><h2>%s</h2><div class="bc-list">%s</div>'
+            '<p class="bc-tip">Až bude krmítko viset, zkus ho zahlédnout. Na poslední stránce si ho zaškrtneš.</p></div></div>'
+            % (birdscene(sp, 48), phase, name, rows))
 
 
 # ------------------------------------------------------------------ page scaffolding
@@ -394,7 +394,7 @@ _ms = ''.join('<g><rect x="%d" y="0" width="22" height="22" rx="4" fill="%s" str
               '<text x="%d" y="15.5" text-anchor="middle" font-size="11" font-weight="800" fill="%s">%s</text></g>'
               % (i * 25, '#0B5CAD' if i in _feed else '#fff', i * 25 + 11, '#fff' if i in _feed else '#64748b', m) for i, m in enumerate(_mon))
 months = '<svg viewBox="-1 -1 302 24" style="width:24cqw" xmlns="http://www.w3.org/2000/svg">%s</svg>' % _ms
-_row = ''.join('<div class="ib-b">%s<small>%s</small><i>%s cm</i></div>' % (birdsp(sp, 10.5), nm.replace(' ', '<br>', 1), str(BIRD_LEN[sp]).replace('.', ',')) for sp, nm, short, _ in CARDS.values())
+_row = ''.join('<div class="ib-b">%s<small>%s</small><i>%s cm</i></div>' % (birdsp(sp, 17), nm.replace(' ', '<br>', 1), str(BIRD_LEN[sp]).replace('.', ',')) for sp, nm, short, _ in CARDS.values())
 _intro = """
 <div class="intro">
   <h2>Proč stavíme Ptačí bistro</h2>
@@ -408,7 +408,7 @@ _intro = """
     <div class="ib"><div class="ib-h">%s<h3>Čím krmit</h3></div>
       <p>Do zásobníku černou slunečnici nebo směs semínek, klidně i sušené červíky. Lojovou kouli pověs zvlášť na větev – bez síťky. Chleba ani nic soleného nedávej, škodí jim.</p></div>
   </div>
-  <div class="ib ib-who"><div class="ib-h"><h3>Kdo přiletí</h3><p>Velikosti jsou ve správném poměru. Mezi fázemi stavby poznáš na ptačí přestávce vždy jednoho z nich, na konci si zaškrtáš, kdo k vám chodí.</p></div>
+  <div class="ib ib-who"><div class="ib-h"><h3>Kdo přiletí</h3><p>Mezi fázemi stavby poznáš na ptačí přestávce vždy jednoho z nich. Pod krmítkem uvidíš i větší ptáky – kosa, hrdličku nebo holuba. Sbírají, co ostatní shodí.</p></div>
     <div class="ib-row">%s</div></div>
 </div>"""
 page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), months, icon('seeds', 3.2), _row), cls='p-intro')
