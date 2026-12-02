@@ -379,7 +379,7 @@ for name, st, d, side, end, pre, eg, why in JOINTS:
 lath_margin = 20 - (30 - 18)
 log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '34–35', 'vrut 3,5×30 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
 hinge_margin = 18 - (16 - 1)
-log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '54', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
+log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '54–55', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
 G_need = 13 + 10 + 4 + 1
 log('OK' if G_need <= 30 else 'CHYBA', '10, 30–31, 64', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
 

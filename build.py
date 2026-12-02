@@ -485,8 +485,8 @@ wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
-hw = [(screw_svg(30, 3.5), '21×', 'Vrut 3,5 × 30 (z toho 3 náhradní)', 'lišty, štíty a střecha'),
-      (screw_svg(16, 3, 1.0, 'pan'), '18×', 'Vrut 3 × 16 (z toho 2 náhradní)', 'plexi a panty'),
+hw = [(screw_svg(30, 3.5), '21×', 'Vrut 3,5 × 30 (z toho 3 náhradní)', 'lišty, štíty a střecha · nerez'),
+      (screw_svg(16, 3, 1.0, 'pan'), '18×', 'Vrut 3 × 16 (z toho 2 náhradní)', 'plexi a panty · nerez'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in h) for h in hw)
@@ -731,7 +731,7 @@ SHOP = '''
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků (soubor Ptaci-bistro-stitky.pdf). Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>≈ 1 900 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35 kg barev a metrážové šňůry (s celými krabičkami a 0,75l barvami cca 2 200 Kč)</span></div>
+    <div class="total"><b>≈ 1 900 Kč</b><span>orientační cena při ceně vrutů SPAX přepočtené na kus, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l barvami cca 2 200 Kč)</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s

@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro
 
-Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35 kg barev a metrážové šňůry (při nákupu celých krabiček a 0,75l plechovek cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
+Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při ceně vrutů SPAX přepočtené na kus, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l plechovkami cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
 
 ## 1. Dřevo (hobbymarket s přířezem)
 
