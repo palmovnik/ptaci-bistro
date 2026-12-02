@@ -13,7 +13,7 @@
   [krok 7–10, 32] 30 kotoučků (10 mm) potřebuje 345 mm z kulatiny 500 mm
   [krok 7–10, 32] Díra v hlavičce kolíku H (páska 8 mm od špičky) neprojde skrz 10mm kotouček (rezerva 2 mm)
   [krok 12–13, 33–35] dno A sedí bez kolize
-  [krok 12–13, 33–35] Návod krok 33: „lišty B 3 cm od konců“, lišty přes dírky → jednoznačné, platí výklad „vystředěné“
+  [krok 12–13, 33–35] Návod krok 33: „lišty 3 cm od rohů“, lišty přes dírky → jednoznačné, platí výklad „vystředěné“
   [krok 12–13, 33–35] lišta B zadní sedí bez kolize
   [krok 12–13, 33–35] lišta B přední sedí bez kolize
   [krok 12–13, 33–35] lišta C levá sedí bez kolize

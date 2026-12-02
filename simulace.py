@@ -171,7 +171,7 @@ for vname, rims in variants.items():
     clash = any(overlap(a, b) > .05 for a, b in itertools.combinations(bodies, 2))
     holes_ok = all(any(x0 + 2 <= hx <= x1 - 2 and y0 + 2 <= hy <= y1 - 2 for x0, x1, y0, y1 in rims) for hx, hy in red)
     log('INFO', 6, 'Výklad „%s“: lišty se %s, díry %s' % (vname, 'KŘÍŽÍ' if clash else 'nekříží', 'pod lištami' if holes_ok else 'MIMO lišty'))
-log('OK', 6, 'Návod krok 33: „lišty B 3 cm od konců“, lišty přes dírky → jednoznačné, platí výklad „vystředěné“')
+log('OK', 6, 'Návod krok 33: „lišty 3 cm od rohů“, lišty přes dírky → jednoznačné, platí výklad „vystředěné“')
 rims = variants['vystředěné (30 mm od rohů)']
 names = ['lišta B zadní', 'lišta B přední', 'lišta C levá', 'lišta C pravá']
 for nm, (x0, x1, y0, y1) in zip(names, rims):

@@ -546,3 +546,4 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .p-card .pn, .p-card footer { display: none; }
 .d2box > svg { width: 4.6cqw; }
 .intro { gap: .9cqw; } .howto { margin-bottom: 3.2cqw; }
+.label ul { font-size: 1.18cqw; line-height: 1.36; }
