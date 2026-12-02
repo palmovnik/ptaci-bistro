@@ -135,6 +135,9 @@ blanks = {'A': (300, 220), 'E': (300, E_W), 'F': (300, F_W), 'D1': (130, 205), '
 # vejde se to do spárovky 300 × 1200? jen příčné řezy: A, E, F, pás 205 mm na 2× D vedle sebe (130 + 3 + 130 = 263 <= 300), prořez 3 mm
 fits = (220 + E_W + F_W + 205 + 4 * 3 <= 1200) and (130 + 3 + 130 <= 300)
 log('OK' if fits else 'CHYBA', 1, 'Přířezy A, E, F, 2× D se vejdou do spárovky 300 × 1200 (příčné řezy, spotřeba %d mm z 1200)' % (220 + E_W + F_W + 205 + 4 * 3))
+_rest = 1200 - (220 + E_W + F_W + 205 + 4 * 3)   # zbytek desky → odřezky (podložky)
+_odr = 5 * 75 + 4 * 3                              # 5× 75 × 300 mm + prořezy
+log('OK' if _odr <= _rest else 'CHYBA', '1, 22–27', 'Odřezky: zbytek %d mm → 5× 75 × 300 + úzký pás od D = 6 podložek (kroky 22, 25, 27 potřebují 6 naráz)' % _rest)
 
 # krok 2: štít – 140 po stranách, střed 65 nahoře
 W, H, SIDE = 130, 205, 140

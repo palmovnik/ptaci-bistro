@@ -493,7 +493,7 @@ hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><
 mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 × 20, 1 m', 'z něj uřežeš lišty B a C'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Kolík ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
-       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '', 'Odřezky desky (5×)', 'co zbyde po řezání – podložky při vrtání a natírání'),
+       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '', 'Odřezky desky (6×)', 'co zbyde po řezání – podložky při vrtání a natírání'),
        (icon('string', 3), '2×', 'Šňůra 1 m', 'zavěšení – do každého očka jedna'),
               (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu (sáček 7, zabalený zvlášť)')]
 mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in m) for m in mat)
@@ -678,13 +678,13 @@ _kc = ('<div class="kc"><div class="kc-h"><b>Kdo k nám chodí na oběd</b><span
 page('<div class="kcards">%s%s</div>' % (_kc, _kc), cls='p-card')
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', 'Odřezky desky (5×)']),
+labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', 'Odřezky desky (6×)']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (bude se hodit i dál)']),
-          (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Ze sáčku&nbsp;1: hřebík, páska', 'Z&nbsp;krabice: odřezky']),
+          (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Ze sáčku&nbsp;1: hřebík, páska, tužka', 'Z&nbsp;krabice: odřezky']),
           (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená (dózy)', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík ø8 × 60 (1 + 1 navíc)', 'Ze sáčku&nbsp;1: páska', 'Z&nbsp;krabice: odřezky']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (10 + 1 navíc)', 'Ze sáčku&nbsp;1: páska']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Ze sáčku&nbsp;1: páska, hřebík, houbička', 'Z&nbsp;krabice: odřezek']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Ze sáčku&nbsp;3: lepidlo', 'Ze sáčku&nbsp;1: páska, hřebík, houbička', 'Z&nbsp;krabice: dlouhý odřezek']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Ze sáčku&nbsp;3: lepidlo', 'Ze sáčku&nbsp;1: páska, hřebík, houbička, tužka', 'Z&nbsp;krabice: dlouhý odřezek']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4&nbsp;mm (2×&nbsp;1&nbsp;m)', 'Kartička s ptáky (na parapet)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d<br>%s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
@@ -695,7 +695,7 @@ page('''
 
 # ================================================================== SHOPPING (screen only)
 shop = [
-    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 300 × 1200 mm', '365 Kč', 'Jen příčné řezy: A 300 × 220 · E 300 × 185 · F 300 × 170 · pás 205 mm na 2× D 130 × 205. Premium má méně suků než Standard.'),
+    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 300 × 1200 mm', '365 Kč', 'Jen příčné řezy: A 300 × 220 · E 300 × 185 · F 300 × 170 · pás 205 mm na 2× D 130 × 205. Zbytek (asi 40 cm) nech napříč rozříznout na 5 odřezků 75 × 300 – podložky při vrtání a natírání. Premium má méně suků než Standard.'),
                ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde cca 1 m.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je 16 kolíků).')]),

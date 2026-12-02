@@ -5,7 +5,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 ## 1. Dřevo (hobbymarket s přířezem)
 
 - [ ] **Spárovka smrková Premium 18 × 300 × 1200 mm** — *365 Kč*  
-  Nařezat na: **A** 300 × 220 mm, **E** 300 × 185 mm, **F** 300 × 170 mm, **2× D** 130 × 205 mm (vše vyjde z jedné desky; zbude 5 odřezků jako podložky při vrtání a natírání). Premium má méně suků než Standard.
+  Nařezat na: **A** 300 × 220 mm, **E** 300 × 185 mm, **F** 300 × 170 mm, **2× D** 130 × 205 mm (vše vyjde z jedné desky; zbude 6 odřezků jako podložky při vrtání a natírání). Premium má méně suků než Standard.
 - [ ] **Hranolek napojovaný 20 × 20 × 2000 mm, smrk** — *125 Kč*  
   Na lišty dna (2× 240 mm + 2× 160 mm; zbyde cca 1 m).
 - [ ] **Tyč kulatá ø20 × 1000 mm, buk** — *75 Kč*  
@@ -77,21 +77,21 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 
 - **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), odřezky desky (co zbyde po řezání), pokosnice.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
-- **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík a páska ze sáčku 1, odřezky z krabice.)*
+- **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené. *(Hřebík, páska a tužka ze sáčku 1, odřezky z krabice.)*
 - **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých plastových dóz 100–150 ml), sada 3 štětců, lepidlo Mamut (1 tuba), kolík ø8 × 60 (2×, 1 náhradní). *(Páska ze sáčku 1, odřezky z krabice.)*
 - **Sáček 4 · Dno (malý zip):** vrut 3,5 × 30 nerez (11× = 10 + 1 navíc). *(Páska ze sáčku 1.)*
 - **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Páska, hřebík a jemná houbička ze sáčku 1, odřezek z krabice.)*
-- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3, páska, hřebík a jemná houbička ze sáčku 1, dlouhý odřezek aspoň 26 cm z krabice.)*
+- **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3, páska, hřebík, jemná houbička a tužka ze sáčku 1, dlouhý odřezek aspoň 26 cm z krabice.)*
 - **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 kusy PES šňůry po 1 m a kartičku s ptáky (Ptaci-bistro-karticka.pdf, tvrdší papír).
 
 ---
 
 ## Příprava a balení (5 sad)
 
-- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 **105 ks** (jedno balení 100 ks nestačí – 2 balení nebo sypané), vrut 3 × 16 90 ks, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, pokosnice 5×, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, sada 3 štětců 5×.
+- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 **105 ks** (jedno balení 100 ks nestačí – 2 balení nebo sypané), vrut 3 × 16 **90 ks**, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, pokosnice 5×, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, sada 3 štětců 5×.
 - **Tisk pro 5 sad:** návod 5×, šablony 5×, štítky – 1. stranu 5×, 2. stranu 1× (je na ní všech 15 dóz); kartičku 3× A4 (do každého sáčku 7 jedna, 1 navíc); list Pro tátu 5×.
 
-- **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 4× asi 95 × 300 mm – spolu s úzkým pásem od D je to 5 odřezků (při natírání je potřeba 6 podložek naráz: dno, štíty a střecha po 2; každý je 30 cm dlouhý, takže poslouží i jako dlouhý odřezek v kroku 50). Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
+- **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – spolu s úzkým pásem od D je to 6 odřezků (při natírání je potřeba 6 podložek naráz: dno, štíty a střecha po 2; těch 5 je 30 cm dlouhých, takže poslouží i jako dlouhý odřezek v kroku 50). Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
 - **Barvy:** rozlij do **plastových šroubovacích dóz 100–150 ml** (bezpečnější než sklo; 3 dózy na sadu, celkem 15). Nalep na ně štítky z `Ptaci-bistro-stitky.pdf` (2. strana). **Barvy nesmí zmrznout** – krabici nenechávej přes noc v autě ani v garáži.
 - **Kolík H:** z bukové tyče ø8 nařež 10× 60 mm (2 na sadu, 1 náhradní).
 - **Montážní linka:** 5 krabic vedle sebe, každý sáček plň přes všech 5 naráz. Sáčky s vruty (4, 5, 6) zkontroluj vážením proti jednomu správně napočítanému.

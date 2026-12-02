@@ -30,7 +30,7 @@ Každou změnu v kódu **vždy** dotáhni až k přegenerovaným výstupům a ov
 ```bash
 python3 sablony.py && python3 build.py && python3 simulace.py | tee simulace-vysledek.txt
 ```
-- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 118× `OK`).
+- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 119× `OK`).
 - Pokud měníš jakýkoliv rozměr, díru, vrut, výstupek nebo šablonu, přidej/uprav odpovídající kontrolu i v `simulace.py`.
 
 ### 2. Export do PDF (bez záhlaví a zápatí)
