@@ -161,7 +161,7 @@ log('OK' if 8 <= 9.0 else 'CHYBA', 4, 'Díra v hlavičce kolíku H (páska 8 mm 
 A = box('dno A', 0, 300, 0, 220, 0, 18)
 place(6, A)
 # Plán: červené díry 70 a 160 dál (x 70, 230), 10 od kraje (střed lišty); na krátkých 70 a 80 dál (y 70, 150)
-red = [(60, 10), (150, 10), (240, 10), (60, 210), (150, 210), (240, 210), (10, 70), (10, 150), (290, 70), (290, 150)]  # šablona A
+red = [(70, 10), (150, 10), (230, 10), (70, 210), (150, 210), (230, 210), (10, 70), (10, 150), (290, 70), (290, 150)]  # šablona A
 from model import DRAIN
 blue = list(DRAIN)   # odtoky ø4
 # Návod NEUDÁVÁ, kde přesně lišty leží podél hrany (plán jen čárkovaně). Výklady:
@@ -303,7 +303,7 @@ log('CHYBA' if studs_hit else 'OK', 11, 'hlavička kolíku ø20 %s výstupky' % 
 log('OK', 11, 'kolík H bez provázku – očko na štítu ani provázek nejsou potřeba')
 
 # ================================================================= KROK 12: očka na zavěšení
-EYE_D = 15   # krok 18: díra ø2 1,5 cm od horní hrany E, uprostřed tloušťky
+EYE_D = 25   # krok 18: díra ø2 2,5 cm od horní hrany E, uprostřed tloušťky
 for x in (39, 261):
     xs, sgn = (300.5, -1) if x > 150 else (-0.5, 1)
     p = add(add(add(E_top, mul(uE, EYE_D)), mul(nE, 9)), (xs, 0, 0))
@@ -344,21 +344,44 @@ USED['kotouček G'] = G_used + 1
 # ================================================================= pořadí prací (fáze 2 → 3 → 4–6)
 # Návod: všechny díry podle šablon (A, E, F) se vrtají PŘED barvením, pak barvy, pak lepení výstupků,
 # pak montáž. Po barvení se vrtá jen skrz hotovou díru do skryté plochy štítu nebo lišty.
-after_paint = [('57', 'kolmo skrz zavřené víko do štítu (ø8 pro kolík)')]
-after_paint += [('45, 47', 'skrz díru v plexi do hran štítů (ø2)'), ('53', 'skrz díru v pantu do hrany E (ø2)')]
+after_paint = [('60', 'kolmo skrz zavřené víko do štítu (ø8 pro kolík)')]
+after_paint += [('46, 48', 'skrz díru v plexi do hran štítů (ø2)'), ('56', 'skrz díru v pantu do hrany E (ø2)')]
 for st, what in after_paint:
     log('OK', st, 'vrtání po barvení jen %s – na viditelné barvě vrták ani páska nejsou' % what)
-log('INFO', '30–31', '23 kotoučků G (13 + 10; další 4 v kroku 61) se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku')
+log('INFO', '30–31', '23 kotoučků G (13 + 10; další 4 v kroku 64) se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku')
 d_min = min(abs(sx - x) for x in (39, 261) for sx in COLS[1:-1]) - 10
-log('OK' if d_min >= 15 else 'VAROVÁNÍ', '51', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
-log('INFO', '61', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
-log('OK', '45, 47, 53', 'předvrtání ø2 jen tam, kde vrut jde do úzké hrany (plexi → hrana štítu, pant → hrana E) a u oček (krok 18); do plochy desky a do lišt se nepředvrtává')
+log('OK' if d_min >= 15 else 'VAROVÁNÍ', '53', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
+log('INFO', '64', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
+# Předvrtání a štípání (EN 1995-1-1, tab. 8.2, smrk ρk ≤ 420): vzdálenosti vrutů od hran a konců.
+# Vruty 3,5×30 i 3×16: SPAX nerez A2 s hrotem 4CUT. Kde zbývá riziko, předvrtává se ø2.
+# (spoj, kroky, d, k ploše/hraně mm, ke konci mm, předvrtáno, do čela vláken, důvod přijetí odchylky)
+JOINTS = [('dno → lišty B', '34–35', 3.5, 10, 40, False, False, 'hrot 4CUT, vrut do boku vláken, konec ≥ 10d'),
+          ('dno → lišty C', '34–35', 3.5, 10, 40, False, False, 'hrot 4CUT, vrut do boku vláken, konec ≥ 10d'),
+          ('dno → spodek štítů D', '39–41', 3.5, 9, None, True, True, 'předvrtáno ø2, čelo vláken'),
+          ('střecha E → šikmá hrana štítů', '52–53', 3.5, 9, None, True, False, 'předvrtáno ø2'),
+          ('plexi → hrana štítů', '46–49', 3.0, 9, 25, True, False, ''),
+          ('pant → víko F', '54–55', 3.0, 18, 6, True, False, 'předvrtáno ø2, rozteč děr daná pantem'),
+          ('pant → horní hrana E', '56–57', 3.0, 6, None, True, True, 'předvrtáno ø2, čelo vláken, malé zatížení'),
+          ('očko → bok E', '16–18, 63', 3.0, 9, EYE_D, True, False, 'předvrtáno ø2')]
+for name, st, d, side, end, pre, eg, why in JOINTS:
+    need_side = (3 if pre else 5) * d
+    need_end = (7 if pre else 10) * d
+    if not pre and (eg or (end is not None and end < need_end)):
+        log('CHYBA', st, '%s: bez předvrtání %s – předvrtej ø2' % (name, 'do čela vláken' if eg else 'blízko konce (%d < %.0f mm)' % (end, need_end)))
+        continue
+    bad = []
+    if side < need_side: bad.append('k hraně %d < %.1f mm' % (side, need_side))
+    if end is not None and end < need_end: bad.append('ke konci %d < %.1f mm' % (end, need_end))
+    if bad:
+        log('INFO', st, '%s: pod normou EN 1995 (%s), přijato: %s' % (name, ', '.join(bad), why))
+    else:
+        log('OK', st, '%s: vzdálenosti splňují EN 1995 %s' % (name, 's předvrtáním' if pre else 'bez předvrtání'))
 lath_margin = 20 - (30 - 18)
 log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '34–35', 'vrut 3,5×30 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
 hinge_margin = 18 - (16 - 1)
-log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '52', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
+log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '54', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
 G_need = 13 + 10 + 4 + 1
-log('OK' if G_need <= 30 else 'CHYBA', '10, 30–31, 61', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
+log('OK' if G_need <= 30 else 'CHYBA', '10, 30–31, 64', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
 
 # ================================================================= KROK 15: zrní
 vol = (252 - 48) * (175 - 45) * (zt - 18) / 1e6
@@ -417,8 +440,8 @@ for k in INV:
     log('OK' if ok else 'CHYBA', 'Σ', '%s: použito %d, v balení %d' % (k, USED[k], INV[k]))
 
 # ================================================================= výpis
-# simulace vznikla podle 15 velkých kroků; návod je teď rozdělený na 63 malých – převod čísel kroků
-NOVE = {1: '1', 2: '4', 3: '5–6', 4: '7–10, 32', 6: '12–13, 33–35', 7: '37–40', 8: '41–49', 9: '14–18, 50–51', 10: '19, 52–55', 11: '19, 56–59', 12: '16–18, 60', 13: '30–31, 61', 15: '62', 'Σ': 'Σ'}
+# simulace vznikla podle 15 velkých kroků; návod je teď rozdělený na 66 malých – převod čísel kroků
+NOVE = {1: '1', 2: '4', 3: '5–6', 4: '7–10, 32', 6: '12–13, 33–35', 7: '37–41', 8: '42–50', 9: '14–18, 51–53', 10: '19, 54–58', 11: '19, 59–62', 12: '16–18, 63', 13: '30–31, 64', 15: '65', 'Σ': 'Σ'}
 REPORT[:] = [(l, NOVE.get(st, st), m) for l, st, m in REPORT]
 order = {'CHYBA': 0, 'MEZERA': 1, 'VAROVÁNÍ': 2, 'INFO': 3, 'OK': 4}
 for lvl in ('CHYBA', 'MEZERA', 'VAROVÁNÍ', 'INFO', 'OK'):

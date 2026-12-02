@@ -12,8 +12,8 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 | --- | --- |
 | `model.py` | **Jediný zdroj pravdy (Single Source of Truth)** pro všechny rozměry, díry, vruty, panty, očka a střešní výstupky (`A–H`, `P`, `STUD_X`, `STUD_D`, `E_SCREW_D`, `PIN_P`, `EYE_D`). |
 | `render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
-| `kroky.py` | Definice všech 63 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
-| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `pro-tatu.html` (list pro tátu), `karticka.html` (kartička s ptáky na parapet), `stitky.html` (štítky na sáčky) a `ptaci-bistro-tisk.html` (tisk, 51 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
+| `kroky.py` | Definice všech 66 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
+| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `pro-tatu.html` (list pro tátu), `karticka.html` (kartička s ptáky na parapet), `stitky.html` (štítky na sáčky) a `ptaci-bistro-tisk.html` (tisk, 53 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
 | `birds.py` | 7 druhů ptáků pro nauku o ptácích (vlastní tvar, postoj, znaky, velikost podle skutečné délky) – `birdsp(sp, w, rel)`. |
 | `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html`): **D, P, S** na A4 a **A, E, F** na A3. |
 | `simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
@@ -30,12 +30,12 @@ Každou změnu v kódu **vždy** dotáhni až k přegenerovaným výstupům a ov
 ```bash
 python3 sablony.py && python3 build.py && python3 simulace.py | tee simulace-vysledek.txt
 ```
-- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 119× `OK`).
+- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 120× `OK`).
 - Pokud měníš jakýkoliv rozměr, díru, vrut, výstupek nebo šablonu, přidej/uprav odpovídající kontrolu i v `simulace.py`.
 
 ### 2. Export do PDF (bez záhlaví a zápatí)
 ```bash
-# Návod (51 stran, A4 na šířku)
+# Návod (53 stran, A4 na šířku)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="Ptaci-bistro-navod.pdf" \
@@ -86,13 +86,13 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
   }'
   ```
 - Na Linuxu: `pdftoppm -png -r 150 -f 2 -l 2 Ptaci-bistro-navod.pdf /tmp/p`
-- Kontroluj: přetékání textu, srážky popisků a šipek, zarovnání seznamů, správné překryvy v 3D renderu a počet stran (návod 51 stran, šablony 6 stran).
+- Kontroluj: přetékání textu, srážky popisků a šipek, zarovnání seznamů, správné překryvy v 3D renderu a počet stran (návod 53 stran, šablony 6 stran).
 
 ---
 
 ## Nauka o ptácích
 - Úvodní strana „Proč stavíme Ptačí bistro“ + před každou fází samostatná stránka **Ptačí přestávka** (`CARDS`, `BIRD_SIZE`, `cardpage` v `build.py`, kresby v `birds.py`). Jeden pták na fázi, 3 krátké řádky (jak ho poznáš, zajímavost, u krmítka). Fakta držet ověřená a stručná; všech 7 druhů je i na samostatné kartičce na parapet (`karticka.html`, sáček 7), aby děti nemusely trhat návod.
-- Měrky na vrták 1 : 1 (`gauge` v `kroky.py`, kroky 7, 16, 56) platí jen při tisku na 100 % – měřítko 1 mm = 100/297 cqw jako u vrutů na straně Díly.
+- Měrky na vrták 1 : 1 (`gauge` v `kroky.py`, kroky 7, 16, 59) platí jen při tisku na 100 % – měřítko 1 mm = 100/297 cqw jako u vrutů na straně Díly.
 
 ## Konstrukční pravidla a známé pasti
 
@@ -105,8 +105,8 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
 4. **Okrajové vzdálenosti vrutů a oček:**
    - Vruty `3,5 × 30` ze střechy `E` do horní hrany štítů `D` (`E_SCREW_D = [58, 95]`) musí držet bezpečnou vzdálenost od zadní hrany štítu (aktuálně 10,55 mm na osu vrutu), aby dřevo neprasklo.
    - Všechny 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).
-   - Očka na zavěšení v bocích `E` jsou `EYE_D = 15 mm` od horní hrany.
-   - Vruty ze střechy `E` do šikmé hrany štítů (krok 51) se **nepředvrtávají** – rozhodnutí Jana (2. 12. 2026); kontroly to nemají hlásit.
+   - Očka na zavěšení v bocích `E` jsou `EYE_D = 25 mm` od horní hrany.
+   - Vruty jsou SPAX nerez A2 s hrotem 4CUT. Předvrtává se ø2 tam, kde by hrozilo prasknutí i s nimi: spodek štítů D (čelo vláken), střecha E → štíty, panty do víka F i hrany E, plexi, očka. Lišty se nepředvrtávají (vrut do boku vláken, ≥ 40 mm od konců). `simulace.py` (tabulka `JOINTS`) porovnává vzdálenosti s EN 1995-1-1 tab. 8.2 a odchylky vypisuje jako INFO s důvodem.
 5. **Barevný kód vrtáků a struktura úvodu:**
    - V celém návodu i šablonách platí jednotný barevný kód vrtáků: **`ø2` = zelená (`#1E8A3A`)**, **`ø4` = červená (`#C8102E`, dřevo i plexi)**, **`ø8` = modrá (`#0B5CAD`)**. Platí shodně pro křížky na šablonách (`sablony.py`), popisky u vrtačky (`kroky.py` / `DIA_COL`) i barevné proužky na ikonách vrtáků na str. 3 (`build.py`).
    - Rozdělení úvodních stran: **str. 2 = Proč stavíme** (nauka o ptácích), **str. 3 = nářadí a pomůcky** (v balení + půjč si od táty, pravidla, sáčky, legenda), **str. 4 = díly, kování a materiál v krabici**.
@@ -114,7 +114,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
    - V `sablony.py` pracuj v milimetrech, zachovej kontrolní pravítko `100 mm` a minimální okraj čar střihu `≥ 5 mm` od okraje papíru na každém listu.
    - Na straně „Díly“ v `build.py` jsou siluety vrutů 1 : 1 — neměň tiskové měřítko ani velikost stránky A4.
 7. **3D řazení ploch v `render3d.py`:**
-   - **Nepoužívej `post=True`** na prvky, které mají být z některých úhlů zakryté jiným dílem (např. panty a hlavy jejich vrutů — jinak v krocích 62–63 prosvítají skrz střechu `E`).
+   - **Nepoužívej `post=True`** na prvky, které mají být z některých úhlů zakryté jiným dílem (např. panty a hlavy jejich vrutů — jinak v krocích 65–66 prosvítají skrz střechu `E`).
    - Když dva 3D objekty způsobují chybu řazení, zkontroluj, zda se geometricky neprotínají — oddělení o zlomek milimetru (např. zvednutí kloubu pantu a hlav vrutů nad povrch plechu) problém vyřeší čistě.
 8. **Synchronizace obsahu balení a nákupního seznamu:**
    - Když změníš materiál, nářadí nebo počty dílů, aktualizuj všechna 4 místa:

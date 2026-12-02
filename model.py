@@ -127,7 +127,7 @@ def pin_hole(top=True, out=0.05):
 
 
 RIDGE_TOP = 223 + 25.5
-EYE_D = 15   # očka: kolmo do boku střechy E, 15 mm od její horní hrany (bezpečná rezerva proti rozštípnutí)
+EYE_D = 25   # očka: kolmo do boku střechy E, 25 mm od její horní hrany (≈ 8d od konce desky, ke kterému očko táhne)
 
 
 def seeds():
