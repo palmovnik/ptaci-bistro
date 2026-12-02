@@ -20,6 +20,7 @@ MATS = {
     'plexi':  ('#BFE4F7', 0.28),
     'metal':  ('#C3C8CF', 1.0),
     'seed':   ('#4A4038', 1.0),
+    'rubber': ('#474c55', 1.0),
     'dark':   ('#3b4250', 1.0),
     'green':  ('#4E6E58', 1.0),   # zelená (RAL 6011)
     'yellow': ('#F0C74E', 1.0),   # žlutá / okrová (RAL 1002)

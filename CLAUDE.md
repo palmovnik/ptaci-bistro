@@ -88,7 +88,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
 2. **Nářezový plán na jednu spárovku (`18 × 400 × 800 mm`):**
    - Všech 5 desek (`A`, `E`, `F`, `2× D`) se musí vejít na jednu desku `400 × 800 mm` včetně prořezu pily. Ověřuje `simulace.py`.
 3. **Přesah střechy proti dešti:**
-   - `E = 300 × 158 mm`, `F = 300 × 140 mm` — okapové hrany musí přesahovat vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu.
+   - `E = 300 × 183 mm`, `F = 300 × 165 mm` — okapové hrany musí přesahovat vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu.
 4. **Okrajové vzdálenosti vrutů a oček:**
    - Vruty `3,5 × 30` ze střechy `E` do horní hrany štítů `D` (`E_SCREW_D = [58, 95]`) musí držet bezpečnou vzdálenost od zadní hrany štítu (aktuálně 10,55 mm na osu vrutu), aby dřevo neprasklo.
    - Všechny 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).

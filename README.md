@@ -21,7 +21,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Základní parametry krmítka
 
-- **Rozměry:** základna 300 × 220 mm, střecha 300 × 158 mm (E) + 300 × 140 mm (F) s přesahem mimo podestu, výška cca 250 mm.
+- **Rozměry:** základna 300 × 220 mm, střecha 300 × 183 mm (E) + 300 × 165 mm (F) s přesahem mimo podestu, výška cca 250 mm.
 - **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 400 × 800 mm, jednoho hranolku 20 × 20 × 2000 mm (1 m stačí), kulatiny ø20 × 1000 mm (50 cm stačí), akrylátového plexi 3 mm a nerezových vrutů A2.
 - **Zásobník:** objem cca 3,4 l (~1,4 kg slunečnice), snadné dosypávání otevíracím víkem na pantech zajištěným bukovým kolíkem H.
 - **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 63 kroků, 85 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce přes dva víkendy).

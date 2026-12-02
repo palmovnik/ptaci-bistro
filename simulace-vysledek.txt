@@ -7,7 +7,7 @@
   [krok 62] zásobník pojme ~3.4 l (~1.4 kg slunečnice); v balení 3 kg = asi 2 plnění
 
 == OK (118)
-  [krok 1] Přířezy A, E, F, 2× D se vejdou do spárovky 400 × 800 (sloupce 380 / 347 mm, délka 602 mm)
+  [krok 1] Přířezy A, E, F, 2× D se vejdou do spárovky 400 × 800 (sloupce A+F 387 / E+D 390 mm, délka 602 mm)
   [krok 4] Sklon střechy na štítu = 45.0° (víko i střecha pak leží v pravém úhlu)
   [krok 5–6] Lišty B, B, C, C = 808 mm z hranolku 1000 mm
   [krok 7–10, 33] 30 kotoučků (10 mm) potřebuje 345 mm z kulatiny 500 mm
@@ -71,9 +71,9 @@
   [krok 14–18, 50–51] vrut 3,5×30 střechou E [x=261, 95 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D pravý 12 mm → špička v „štít D pravý“
   [krok 14–18, 50–51] okrajová vzdálenost vrutu E [261,95] od zadní hrany štítu = 10.6 mm (≥ 8 mm)
   [krok 14–18, 50–51] přesah E na koncích = 30 mm na obou stranách (300 − 240)/2
-  [krok 14–18, 50–51] okap střechy E přesahuje zadní hranu dna A o 1.7 mm (y=-1.7 mm)
+  [krok 14–18, 50–51] okap střechy E přesahuje zadní hranu dna A o 19.4 mm (y=-19.4 mm)
   [krok 19, 52–55] víko F sedí bez kolize
-  [krok 19, 52–55] okap víka F přesahuje přední hranu dna A o 1.7 mm (y=221.7 mm)
+  [krok 19, 52–55] okap víka F přesahuje přední hranu dna A o 19.4 mm (y=239.4 mm)
   [krok 19, 52–55] vůle mezi předním plexi a víkem F = 4.9 mm
   [krok 19, 52–55] list pantu 12.5 mm se vejde na hranu E (18 mm)
   [krok 19, 52–55] vrut 3×16 pantem do víka F [x=83]: vzduch 1 mm → víko F 15 mm → špička v „víko F“

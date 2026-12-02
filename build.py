@@ -239,18 +239,18 @@ from birds import birdsp, birdscene, LEN as BIRD_LEN   # ptáci: vlastní tvar, 
 # ptačí kartička na první stránce každé fáze (jedna zajímavost, nic víc)
 CARDS = {   # druh, jméno, krátké jméno, (jak ho poznáš, zajímavost, u krmítka)
     1: ('konadra', 'Sýkora koňadra', 'koňadra', ('Černá hlava, bílé tváře a černá „kravata“ na žlutém bříšku. Sameček ji má širší.',
-        'Je to nejčastější host krmítek u nás.',
+        'Uvidíš ji skoro u každého krmítka v Česku.',
         'Vezme jedno semínko, odletí na větev, přidrží ho nožkou a rozklove.')),
     2: ('strakapoud', 'Strakapoud velký', 'strakapoud', ('Černobílý, pod ocasem červený. Sameček má červenou skvrnu i vzadu na hlavě.',
         'Na jaře bubnuje zobákem do suché větve – tak dává ostatním vědět, že tu bydlí.',
-        'Chodí hlavně na zahrady u lesa nebo parku. Nejvíc ho naláká lojová koule.')),
+        'Chodí hlavně na zahrady u lesa nebo parku. V mrazu ho naláká lojová koule.')),
     3: ('hyl', 'Hýl obecný', 'hýl', ('Sameček má červenou hruď a černou čepičku, samička šedohnědou hruď.',
         'V zimě chodí často v páru. Volá tichým hvízdnutím „fíí“.',
         'Semínka loupe v klidu jedno po druhém.')),
-    4: ('vrabec', 'Vrabec polní', 'vrabec', ('Hnědá čepička, bílé tváře s černou skvrnou a malá černá brada. Vrabec domácí má čepičku šedou a skvrnu na tváři nemá.',
+    4: ('vrabec', 'Vrabec polní', 'vrabec', ('Hnědá čepička a bílé tváře s černou skvrnou. Sameček i samička vypadají stejně. Vrabec domácí má čepičku šedou a skvrnu nemá.',
         'Vrabci rádi drží spolu – na krmítko často přiletí celé hejnko a pořád si štěbetají.',
         'Bývá jeden z prvních hostů. Semínka sbírá na krmítku i pod ním.')),
-    5: ('brhlik', 'Brhlík lesní', 'brhlík', ('Modrošedý hřbet, černý proužek přes oko a oranžové bříško.',
+    5: ('brhlik', 'Brhlík lesní', 'brhlík', ('Modrošedý hřbet, černý pruh přes oko, bílé hrdlo a rezavě oranžové bříško.',
         'Jako jediný náš pták leze po kmeni i hlavou dolů.',
         'Semínka si odnáší a schovává do škvír v kůře – má svůj vlastní zásobník.')),
     6: ('modrinka', 'Sýkora modřinka', 'modřinka', ('Modrá čepička a křídla, žluté bříško. Je menší než koňadra.',
@@ -353,8 +353,8 @@ T_A = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, 220, 0, 18, m)], w, h)
 T_B = lambda w=6, h=3, m='wood': thumb([box(0, 240, 0, 20, 0, 20, m)], w, h)
 T_C = lambda w=4.5, h=3, m='wood': thumb([box(0, 160, 0, 20, 0, 20, m)], w, h)
 T_D = lambda w=4, h=5, m='wood': thumb([gable(0, m)], w, h)
-T_E = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, 158, 0, 18, m)], w, h)
-T_F = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, 140, 0, 18, m)], w, h)
+T_E = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, E_W, 0, 18, m)], w, h)
+T_F = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, F_W, 0, 18, m)], w, h)
 T_G = lambda w=2.2, h=2.2, m='wood': thumb([cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
 T_H = lambda w=2.6, h=4, m='wood': thumb([cyl((0, 0, -33), (0, 0, 1), 4, 39, 'wood2'), cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
 T_P = lambda w=6, h=4: thumb([box(0, 240, 0, 3, 0, 116, 'plexi')], w, h, az=20)
@@ -406,7 +406,7 @@ _intro = """
     <div class="ib"><div class="ib-h">%s<h3>Kdy krmit</h3></div>
       <p>Od listopadu do března, hlavně v mrazu a sněhu. Sypej pravidelně – ptáci si zvyknou. Na jaře přestaň pomalu.</p>%s</div>
     <div class="ib"><div class="ib-h">%s<h3>Čím krmit</h3></div>
-      <p>Do zásobníku černou slunečnici nebo směs semínek, klidně i sušené červíky. Lojovou kouli pověs zvlášť na větev – bez síťky. Chleba ani nic soleného nedávej, škodí jim.</p></div>
+      <p>Do zásobníku černou slunečnici nebo kvalitní směs semínek, klidně i sušené červíky. Lojovou kouli pověs zvlášť – jen když mrzne a bez síťky. Chleba ani nic soleného nedávej.</p></div>
   </div>
   <div class="ib ib-who"><div class="ib-h"><h3>Kdo přiletí</h3><p>Mezi fázemi stavby poznáš na ptačí přestávce vždy jednoho z nich. Pod krmítkem uvidíš i větší ptáky – kosa, hrdličku nebo holuba. Sbírají, co ostatní shodí.</p></div>
     <div class="ib-row">%s</div></div>
@@ -455,7 +455,7 @@ page('''
 # ================================================================== PAGE 3 — DÍLY
 wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
         ('C', T_C(8, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
-        ('E', T_E(12, 7), 1, 'Střecha', '300 × 158 mm', False), ('F', T_F(12, 7), 1, 'Víko', '300 × 140 mm', False),
+        ('E', T_E(12, 7), 1, 'Střecha', '300 × %d mm' % E_W, False), ('F', T_F(12, 7), 1, 'Víko', '300 × %d mm' % F_W, False),
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
@@ -486,7 +486,7 @@ _real_page = page
 # ================================================================== PAGE 4 — STEP 1 cutting plan
 d = D2(-30, -30, 1280, 480, 76)
 k = d.k
-blanks = [('A', 0, 0, 300, 220), ('E', 390, 0, 300, 158), ('F', 390, 250, 300, 140), ('D', 780, 0, 130, 205), ('D', 1010, 0, 130, 205)]   # desky s odstupem (Jan: ať to dýchá)
+blanks = [('A', 0, 0, 300, 220), ('E', 390, 0, 300, E_W), ('F', 390, 250, 300, F_W), ('D', 780, 0, 130, 205), ('D', 1010, 0, 130, 205)]   # desky s odstupem (Jan: ať to dýchá)
 for L, x, y, w, h in blanks:
     d.rect(x, y, w, h, '#F4D7A6', INKC, 0.18)
     d.circle(x + w / 2, y + h / 2, 1.8 * k, INKC, '#fff', 0.2)
@@ -495,7 +495,7 @@ for L, x, y, w, h in blanks:
     d.dim(x + w, y, x + w, y + h, str(h), off=-22, tside=-1)   # číslo vpravo od kótovací čáry, ne přes desku
 fig1 = d.svg()
 chk = ''.join('<li><i></i><b>%s</b> %s</li>' % (a, b) for a, b in
-              [('A', '300 × 220'), ('E', '300 × 158'), ('F', '300 × 140'), ('D', '130 × 205'), ('D', '130 × 205')])
+              [('A', '300 × 220'), ('E', '300 × %d' % E_W), ('F', '300 × %d' % F_W), ('D', '130 × 205'), ('D', '130 × 205')])
 
 # ================================================================== PAGE 5 — STEPS 2,3
 d = D2(-50, -40, 250, 290, 30)
@@ -579,9 +579,9 @@ ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, (eyeL[0], eyeL[1], RIDGE_TOP + 2
              {'t': 'path', 'pts': [eyeR, (eyeR[0], eyeR[1], RIDGE_TOP + 205)], 'col': '#8B5A2B', 'w': 0.28}]
 ov.insert(0, {'t': 'path', 'pts': [(eyeL[0] - 120, eyeL[1], RIDGE_TOP + 212), (150, eyeL[1], RIDGE_TOP + 208), (eyeR[0] + 120, eyeR[1], RIDGE_TOP + 212)], 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6)
-tips = [('seeds', 'Co do bistra', 'Černá slunečnice, směs semínek, sušení červíci. Lojovou kouli pověs zvlášť (bez síťky). Žádný chleba ani nic soleného.'),
-        ('square', '1,5–2 m vysoko', 'Blízko keře, kam ptáci uletí. Daleko od kočky a&nbsp;velkých oken.'),
-        ('clock', 'Doplňuj a čisti', 'Krmítko nech viset: vytáhni kolík, odklop víko a&nbsp;dosyp. Jednou za měsíc vymeť slupky a&nbsp;ucpané odtoky prošťouchni hřebíkem. Každé jaro zkontroluj barvu, očka a&nbsp;šňůru.')]
+tips = [('seeds', 'Co do bistra', 'Černá slunečnice nebo kvalitní směs semínek, sušení červíci. Lojovou kouli pověs zvlášť – jen když mrzne a&nbsp;bez síťky. Žádný chleba ani nic soleného.'),
+        ('square', 'Kam pověsit', '1,5–2 m vysoko a&nbsp;2–3 m od keře – ptáci uletí, ale kočka se nemá kde schovat. Blízké okno přelep proužky nebo puntíky.'),
+        ('clock', 'Doplňuj a čisti', 'Dosypej na větvi: vytáhni kolík a&nbsp;odklop víko. Každý týden vymeť slupky a&nbsp;mokré zrní, jednou za měsíc vydrhni horkou vodou. Nemocný, načepýřený pták? Na 2 týdny přestaň krmit a&nbsp;krmítko vyčisti. Po čištění si umyj ruce.')]
 tips_html = ''.join('<div class="tip">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 3.6), a, b) for i, a, b in tips)
 
 page = _real_page
@@ -589,7 +589,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kroky.py'), 
 
 # ================================================================== PAGE 14 — HOTOVO
 birds = ['Sýkora koňadra', 'Sýkora modřinka', 'Brhlík lesní', 'Strakapoud velký', 'Zvonek zelený', 'Pěnkava obecná',
-         'Vrabec polní', 'Dlask tlustozobý', 'Stehlík obecný', 'Sýkora uhelníček', 'Hýl obecný', 'Čížek lesní']
+         'Vrabec polní', 'Dlask tlustozobý', 'Stehlík obecný', 'Sýkora uhelníček', 'Hýl obecný', 'Vrabec domácí']
 blist = ''.join('<li><i></i>%s<span class="ln"></span></li>' % b for b in birds)
 mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=30, max_h=30, pad=6, overlays=_EYO)
 mini = mini + '<span class="donebird">' + bird(0.45) + '</span>'   # sýkorka přiletěla na hotové krmítko
@@ -630,7 +630,7 @@ page('''
 
 # ================================================================== SHOPPING (screen only)
 shop = [
-    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 400 × 800 mm', '325 Kč', 'Nařezat na A 300 × 220 · E 300 × 158 · F 300 × 140 · 2× D 130 × 205. Premium má méně suků než Standard.'),
+    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 400 × 800 mm', '325 Kč', 'Nařezat na A 300 × 220 · E 300 × 183 · F 300 × 165 · 2× D 130 × 205. Premium má méně suků než Standard.'),
                ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde cca 1 m.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 60 mm na zajišťovací kolík víka (z 1 m je 16 kolíků).')]),

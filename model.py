@@ -14,6 +14,9 @@ GABLE_X = [30, 252]
 def X(x): return (x, 0, 0)
 
 
+E_W, F_W = 183, 165   # šířka střechy E a víka F (přesah okapu ~19 mm za dno, vejde se na 1 spárovku 400 × 800)
+
+
 def Fpt(x, dist, h=0):
     return add(add(add(AX, sc(uF, dist)), sc(nF, h)), X(x))
 
@@ -46,11 +49,11 @@ def plexi():
 
 
 def roofE(m='wood'):
-    return para(AX, (300, 0, 0), sc(uE, 158), sc(nE, 18), m)
+    return para(AX, (300, 0, 0), sc(uE, E_W), sc(nE, 18), m)
 
 
 def roofF(m='wood'):
-    return para(P0, (300, 0, 0), sc(uF, 140), sc(nF, 18), m)
+    return para(P0, (300, 0, 0), sc(uF, F_W), sc(nF, 18), m)
 
 
 HINGE_X = [75, 185]          # pant 25 × 40 mm, 75 mm od konců

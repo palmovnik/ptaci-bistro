@@ -5,6 +5,7 @@ Kde návod údaj neobsahuje, simulace to hlásí jako MEZERA a zkusí rozumné v
 Souřadnice: x = délka dna (0..300), y = hloubka (0 = zadní hrana, 220 = přední), z = výška (0 = spodek dna).
 """
 import math, itertools
+from model import E_W, F_W   # šířka střechy E a víka F
 
 S2 = math.sqrt(2)
 REPORT = []
@@ -130,10 +131,10 @@ INV = {  # sáčky / nákupní seznam (jen 2 druhy nerez vrutů: 3,5×30 a 3×16
 USED = {k: 0 for k in INV}
 
 # krok 1: přířezy (strana 4)
-blanks = {'A': (300, 220), 'E': (300, 158), 'F': (300, 140), 'D1': (130, 205), 'D2': (130, 205)}
-# vejde se to do spárovky 400 × 800 (košík)? sloupec 1: A+E (220+2+158=380), sloupec 2: F + 2×D vedle sebe (140+2+205=347, šířka 262<=300)
-fits = (220 + 2 + 158 <= 400) and (140 + 2 + 205 <= 400) and (300 + 2 + 300 <= 800)
-log('OK' if fits else 'CHYBA', 1, 'Přířezy A, E, F, 2× D se vejdou do spárovky 400 × 800 (sloupce 380 / 347 mm, délka 602 mm)')
+blanks = {'A': (300, 220), 'E': (300, E_W), 'F': (300, F_W), 'D1': (130, 205), 'D2': (130, 205)}
+# vejde se to do spárovky 400 × 800 (košík)? sloupec 1: A + F (220+2+165=387), sloupec 2: E + 2×D vedle sebe (183+2+205=390, šířka 262<=300)
+fits = (220 + 2 + F_W <= 400) and (E_W + 2 + 205 <= 400) and (300 + 2 + 300 <= 800)
+log('OK' if fits else 'CHYBA', 1, 'Přířezy A, E, F, 2× D se vejdou do spárovky 400 × 800 (sloupce A+F %d / E+D %d mm, délka 602 mm)' % (220 + 2 + F_W, E_W + 2 + 205))
 
 # krok 2: štít – 140 po stranách, střed 65 nahoře
 W, H, SIDE = 130, 205, 140
@@ -221,7 +222,7 @@ uF = (0, 1 / S2, -1 / S2);  nF = (0, 1 / S2, 1 / S2)
 peak = (0, P0[0], P0[1])
 # „nahoře přečnívá přes špičky o 18 mm“: spodní plocha E začíná 18 mm nad špičkou ve směru sklonu
 E_top = add(peak, mul(nF, 18))
-E = para('střecha E', E_top, (300, 0, 0), mul(uE, 158), mul(nE, 18))   # konce 30 mm přes štíty → x 0..300
+E = para('střecha E', E_top, (300, 0, 0), mul(uE, E_W), mul(nE, 18))   # konce 30 mm přes štíty → x 0..300
 place(9, E)
 clear_back = min(E.depth_inside((x, 45 - PLEXI_T, zt)) for x in (30,)) if False else None
 # vůle mezi horní hranou zadního plexi a spodní plochou E
@@ -243,7 +244,7 @@ e_drip_y = min(v[1] for v in E.verts)
 log('OK' if e_drip_y < 0 else 'CHYBA', 9, 'okap střechy E přesahuje zadní hranu dna A o %.1f mm (y=%.1f mm)' % (-e_drip_y, e_drip_y))
 
 # ================================================================= KROK 10: víko F + panty
-F = para('víko F', peak, (300, 0, 0), mul(uF, 140), mul(nF, 18))
+F = para('víko F', peak, (300, 0, 0), mul(uF, F_W), mul(nF, 18))
 place(10, F, allow=())
 f_drip_y = max(v[1] for v in F.verts)
 log('OK' if f_drip_y > 220 else 'CHYBA', 10, 'okap víka F přesahuje přední hranu dna A o %.1f mm (y=%.1f mm)' % (f_drip_y - 220, f_drip_y))
@@ -386,11 +387,11 @@ def cmp(step, name, got, want):
 cmp(6, 'A (ø4 lišty, štíty i odtoky červeně)', holes(SHEET['A'], 14, 36, 300, 220),
     {(x, y, 'červená') for x, y in red} | {(x, y, 'červená') for x, y in blue} | {(x, y, 'červená') for x in (39, 261) for y in (80, 140)})
 cmp(8, 'P (plexi ø4 červeně)', holes(SHEET['P'], 28, 43, 240, 110), {(x, y, 'červená') for x in (9, 231) for y in (15, PLEXI_H - 15)})
-cmp(9, 'E (vruty ø4 červeně)', holes(SHEET['E'], 14, 46, 300, 158), {(x, d, 'červená') for x in (39, 261) for d in (58, 95)})
+cmp(9, 'E (vruty ø4 červeně)', holes(SHEET['E'], 14, 46, 300, E_W), {(x, d, 'červená') for x in (39, 261) for d in (58, 95)})
 # šablona F je kreslená zepředu (zrcadlově k ose x modelu): kolík x=261 je na šabloně 39 od levého okraje
-cmp(11, 'F (kolík ø8 modře)', holes(SHEET['F'], 14, 52, 300, 140), {(300 - 261, 40, 'modrá')})
-cmp(13, 'E (výstupky)', studs_on(SHEET['E'], 14, 46, 300, 158), {(x, d) for x in COLS for d in (58, 95)})
-cmp(13, 'F (výstupky)', studs_on(SHEET['F'], 14, 52, 300, 140), {(300 - x, d) for x in COLS for d in (40, 77) if (x, d) != (261, 40)})
+cmp(11, 'F (kolík ø8 modře)', holes(SHEET['F'], 14, 52, 300, F_W), {(300 - 261, 40, 'modrá')})
+cmp(13, 'E (výstupky)', studs_on(SHEET['E'], 14, 46, 300, E_W), {(x, d) for x in COLS for d in (58, 95)})
+cmp(13, 'F (výstupky)', studs_on(SHEET['F'], 14, 52, 300, F_W), {(300 - x, d) for x in COLS for d in (40, 77) if (x, d) != (261, 40)})
 pants = {(round(float(a) - 14, 1), round(float(b) - 52, 1)) for a, b in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="40" height="12.5"', _sheets[SHEET['F']])}
 cmp(10, 'F (panty 75 mm od konců)', pants, {(75.0, 0.0), (185.0, 0.0)})
 # šablona S: vloží se do dna mezi lišty (vnitřek 20..280 × 20..200) – rohy štítů musí padnout na štíty modelu

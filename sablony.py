@@ -1,6 +1,6 @@
 """Šablony 1:1 na A3 (420 × 297 mm). SVG je v milimetrech, tiskne se ve 100 %."""
 import os
-from model import STUD_X, STUD_D, PIN_P, E_SCREW_D, DRAIN, HINGE_X, HINGE_L, HINGE_LEAF
+from model import E_W, F_W, STUD_X, STUD_D, PIN_P, E_SCREW_D, DRAIN, HINGE_X, HINGE_L, HINGE_LEAF
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablony.html')
 INK = '#1d2430'
@@ -134,7 +134,7 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 2: střecha E (A3)
 s = Sheet(2, 'Šablona E · střecha (kroky 14–18)')
 X0, YE = 14, 46
-s.part(X0, YE, 300, 158, 'E', 'střecha · pohled zvenku · kroky 14–18, 32 a 50–51', ty=26)
+s.part(X0, YE, 300, E_W, 'E', 'střecha · pohled zvenku · kroky 14–18, 32 a 50–51', ty=26)
 s.text(X0 + 150, YE - 3, 'horní hrana (u hřebene)', 3.4, 700, '#5d6877', 'middle')
 for x in STUD_X:
     for d in STUD_D: s.stud(X0 + x, YE + d + 18)
@@ -151,7 +151,7 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 3: víko F (A3)
 s = Sheet(2, 'Šablona F · víko (kroky 19–20)')
 X0, YF = 14, 52
-s.part(X0, YF, 300, 140, 'F', 'víko · pohled zvenku · kroky 19–20, 31, 52–54 a 57', ty=16)
+s.part(X0, YF, 300, F_W, 'F', 'víko · pohled zvenku · kroky 19–20, 31, 52–54 a 57', ty=16)
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))

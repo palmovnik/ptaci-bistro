@@ -5,7 +5,7 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 ## 1. Dřevo (hobbymarket s přířezem)
 
 - [ ] **Spárovka smrková Premium 18 × 400 × 800 mm** — *325 Kč*  
-  Nařezat na: **A** 300 × 220 mm, **E** 300 × 158 mm, **F** 300 × 140 mm, **2× D** 130 × 205 mm (vše vyjde z jedné desky; zbydou 3 odřezky jako podložky při vrtání). Premium má méně suků než Standard.
+  Nařezat na: **A** 300 × 220 mm, **E** 300 × 183 mm, **F** 300 × 165 mm, **2× D** 130 × 205 mm (vše vyjde z jedné desky; zbydou 3 odřezky jako podložky při vrtání). Premium má méně suků než Standard.
 - [ ] **Hranolek napojovaný 20 × 20 × 2000 mm, smrk** — *125 Kč*  
   Na lišty dna (2× 240 mm + 2× 160 mm; zbyde cca 1 m).
 - [ ] **Tyč kulatá ø20 × 1000 mm, buk** — *75 Kč*  

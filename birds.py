@@ -31,6 +31,7 @@ def _bird(sp):
             '<path d="M47 37 L58 39" stroke="#fff" stroke-width="1.6"/>' +                              # bílá páska
             '<circle cx="31" cy="23" r="10" fill="%s" stroke="%s" stroke-width="1.5"/>' % (I, I) +
             '<ellipse cx="32.5" cy="26" rx="6" ry="4.2" fill="#fff"/>' +
+            '<ellipse cx="39.3" cy="19.5" rx="1.6" ry="2.4" fill="#fff"/>' +                           # bílá skvrnka v týlu
             '<circle cx="27.5" cy="20.5" r="1.4" fill="#fff"/>' +
             '<path d="M21.5 21.5 L15.5 23 L21.5 24.8 Z" fill="%s"/>' % I + _legs(42, 50))
     if sp == 'modrinka':     # menší a kulatější, modrá čepička, bílý obličej, černý proužek přes oko
@@ -42,7 +43,7 @@ def _bird(sp):
             '<path d="M48 39 L57 40.5" stroke="#fff" stroke-width="1.6"/>' +
             '<clipPath id="mh"><circle cx="35" cy="27" r="9"/></clipPath>'
             '<circle cx="35" cy="27" r="9" fill="#fff"/>' +
-            '<rect x="25" y="17" width="20" height="6.5" fill="#3F7CC0" clip-path="url(#mh)"/>' +        # modrá čepička
+            '<rect x="29.5" y="17" width="16" height="6.3" fill="#3F7CC0" clip-path="url(#mh)"/>' +      # modrá čepička, bílé čelo
             '<path d="M26 26.5 L44 25" stroke="%s" stroke-width="2" clip-path="url(#mh)"/>' % I +       # proužek přes oko
             '<path d="M28 33 Q36 37.5 44 31" fill="none" stroke="#1F3F73" stroke-width="2" clip-path="url(#mh)"/>' +   # tmavý obojek
             '<circle cx="35" cy="27" r="9" fill="none" stroke="%s" stroke-width="1.5"/>' % I +
@@ -52,6 +53,7 @@ def _bird(sp):
         return (
             '<path d="M66 37 L80 39 L79 44 L65 42 Z" fill="#5F7A93" stroke="%s" stroke-width="1.5" stroke-linejoin="round"/>' % I +
             _ell(50, 39, 19, 11, -2, '#E8A15B') +
+            '<path d="M52 45 Q60 47 66 42 Q60 41 54 42 Z" fill="#B5532A"/>' +                             # rezavé boky
             '<path d="M34 31 Q50 24 68 35 Q60 42 46 40 Z" fill="#6F8BA6" stroke="%s" stroke-width="1.3"/>' % I +   # modrošedý hřbet
             '<path d="M48 34 Q60 31 68 38 Q60 43 50 41 Z" fill="#5F7A93" stroke="%s" stroke-width="1.3"/>' % I +
             '<clipPath id="bh"><circle cx="31" cy="31" r="9.5"/></clipPath>'
@@ -75,7 +77,8 @@ def _bird(sp):
             '<circle cx="38" cy="16" r="8.5" fill="#fff"/>' +
             '<rect x="28" y="6" width="20" height="5.5" fill="%s" clip-path="url(#sh)"/>' % I +
             '<path d="M43 9 Q48 13 46 18 L42 13 Z" fill="#D0312D" clip-path="url(#sh)"/>' +            # červený týl (sameček)
-            '<path d="M30 19 Q37 22 46 19" fill="none" stroke="%s" stroke-width="2" clip-path="url(#sh)"/>' % I +   # vousek
+            '<path d="M30.5 19 Q37 22.5 44 19.5 L46.5 13.5" fill="none" stroke="%s" stroke-width="2.4" stroke-linejoin="round" clip-path="url(#sh)"/>' % I +   # vousek spojený s černým zátylkem
+            '<rect x="44" y="13" width="5" height="12" fill="%s" clip-path="url(#sh)"/>' % I +
             '<circle cx="38" cy="16" r="8.5" fill="none" stroke="%s" stroke-width="1.5"/>' % I +
             '<circle cx="34.5" cy="14.5" r="1.3" fill="%s"/>' % I +
             '<path d="M30 14 L19 15.5 L30 17 Z" fill="#3a3f47"/>' +
@@ -119,7 +122,7 @@ def _bird(sp):
             '<ellipse cx="26.5" cy="31.5" rx="3.6" ry="2.6" fill="%s" clip-path="url(#vh)"/>' % I +   # malá černá brada
             '<circle cx="32" cy="26" r="9.5" fill="none" stroke="%s" stroke-width="1.5"/>' % I +
             '<circle cx="27.5" cy="23.5" r="1.4" fill="%s"/>' % I +
-            '<path d="M23.2 22.5 Q17 25 23.2 28.2 Z" fill="#3a3f47"/>' + _legs(42, 50))
+            '<path d="M23.2 22.5 Q17 25 23.2 28.2 Z" fill="%s"/>' % I + _legs(42, 50))
     if sp == 'zvonek':       # zavalitá pěnkava, rozeklaný ocas se žlutými boky, silný světlý zobák, žluté na křídle
         return (
             '<path d="M60 37 L84 41 L79 45 L84 49 L58 44 Z" fill="#5E7F2E" stroke="%s" stroke-width="1.5" stroke-linejoin="round"/>' % I +
@@ -129,6 +132,7 @@ def _bird(sp):
             '<path d="M45 34 Q57 31 64 40 Q56 46 47 43 Z" fill="#4F6E28" stroke="%s" stroke-width="1.3"/>' % I +
             '<path d="M46 37 L60 39" stroke="#F7D117" stroke-width="2.6"/>' +                         # žlutý pruh na křídle
             '<circle cx="32" cy="27" r="9.5" fill="#7C9A3A" stroke="%s" stroke-width="1.5"/>' % I +
+            '<ellipse cx="33.5" cy="28.5" rx="4.6" ry="3.4" fill="#A4AD9A"/>' +                         # šedavá tvář
             '<circle cx="28" cy="25" r="1.4" fill="%s"/>' % I +
             '<path d="M23.5 23.5 Q16 26.5 23.5 30.5 Z" fill="#E8B4A0" stroke="%s" stroke-width="0.8"/>' % I + _legs(42, 51))
     raise KeyError(sp)

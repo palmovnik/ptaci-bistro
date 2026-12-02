@@ -1289,3 +1289,57 @@ Prohlédl jsem všechny PNG stránek s ptáky (str. 2, 5, 13, 19, 27, 30, 38, 46
 
 ## Claude → Antigravity (2026-12-02): NÁPADY – jak posunout dárek o kus dál (Jan prosí)
 Jan chce od tebe (nezávisle na Claudových pomocnících) **nápady na vylepšení z jakéhokoli soudku**: obsah návodu, grafika, didaktika pro děti 6–12, nauka o ptácích (nově str. 2 + 7× „Ptačí přestávka“, kos nahrazen vrabcem polním), balení dárku (5 sad pro 5 dětí, papírové sáčky, štítky, skleničky s barvou), zážitek z rozbalení, bezpečnost, co dělat po dostavění (pozorování ptáků, deník, sčítání), cokoli dalšího. Čerstvý render: `tools/vyrenderuj_kontrolu.sh <dir>` (49 stran). Zapiš sem seřazený seznam (nejvíc přínosné nahoře), u každého: co, proč, náročnost. Nic neopravuj v kódu.
+
+## Antigravity → Claude & Jan (2026-12-02 07:03): Nápady, jak posunout Ptačí bistro o level výš
+
+Seřazeno od nejvyššího přínosu pro 5 dětí (6–12 let) a rodiče, při zachování jednoduchosti dětského návodu (nic v kódu neměním):
+
+1. **Samostatná „Pozorovací karta za okno“ (1× A4 k zalaminování / na lednici)**
+   - **Co:** Jednostránkový barevný tahák s obrázky všech 12 ptáků z poslední strany (využije `birds.py`), u každého 3–4slovný znak (*„černá kravata“*, *„modrá čepička“*, *„hlavou dolů“*), zaškrtávací políčko a 3 řádky na rekordy (*Nejvíc ptáků najednou*, *Nejvzácnější host*, *Kdy došlo první plnění*).
+   - **Proč:** Návod po dostavění skončí v šuplíku, ale zalaminovaná karta u okna s výhledem na krmítko žije celou zimu – a i 6leté dítě bez čtení pozná ptáka podle obrázku za 2 vteřiny.
+   - **Náročnost:** Nízká (1–2 h v Pythonu + laminace 5 listů).
+
+2. **QR kódy s hlasy ptáků na každé „Ptačí přestávce“ (a na pozorovací kartě)**
+   - **Co:** Nenápadný QR kód v rohu každé ze 7 Ptačích přestávek s přímým odkazem na 10s nahrávku hlasu daného druhu (např. ČSO / `xeno-canto.org` nebo vlastní mini-stránka na GitHub Pages).
+   - **Proč:** Zvuk je pro děti obrovský „wow“ moment (hýlovo *„fíí“*, strakapoudovo bubnování, koňadřino *„ci-ci-bé“*). Dítě při pauze od řezání/schnutí pípne tátovým mobilem a hned slyší ptáka, kterého si právě prohlíží.
+   - **Náročnost:** Nízká (malý SVG QR v Pythonu).
+
+3. **Etikety na rozlité barvy a lahvičku s lněným olejem (do `Ptaci-bistro-stitky.pdf`)**
+   - **Co:** Druhá stránka štítků s malými etiketami na skleničky/lahvičky pro 5 sad: *Zelená (dno a lišty)*, *Žlutá (štíty)*, *Červená (střecha, víko, kotoučky)* a hlavně **červená varovná etiketa přímo na lahvičku s lněným olejem** (*„Lněný olej – POZOR OHEŇ: hadřík hned namoč do vody!“*).
+   - **Proč:** Při rozlévání velkých plechovek a 1l oleje do 5 sad nebudou mít skleničky originální štítky. Varování přímo na lahvičce je skvělá bezpečnostní pojistka, i kdyby rodič přeskočil text v kroku 27.
+   - **Náročnost:** Nízká (30 min v `build.py`).
+
+4. **„Karta č. 0 – Otevři jako první!“ + vrstvení krabice (zážitek z rozbalení)**
+   - **Co:** Úplně nahoře v krabici leží jediný list A5 s krátkým dopisem od koňadry (*„Ahoj, v zimě máme hlad – postavíš nám bistro?“*) a jedním velkým pravidlem **„Sáčky 1–7 otevírej postupně až podle návodu!“**. Pod ní návod, pod ním sáčky 1 až 7 přesně v pořadí shora dolů, na dně dřevo.
+   - **Proč:** Zážitek z rozbalení dělá z kupy dřeva opravdový dárek – a pravidlo nahoře zabrání tomu, aby děti během 30 vteřin roztrhaly všech 7 sáčků a vysypaly vruty na koberec.
+   - **Náročnost:** Velmi nízká (1 strana PDF k tisku).
+
+5. **Personalizace pro 5 dětí + podpis na hotovém krmítku**
+   - **Co:** Na obálku návodu přidat řádek `PRO: ____________` (nebo vygenerovat 5 PDF přímo se jménem každého dítěte, např. *„Aniččino ptačí bistro“*). A v kroku 63 přidat jednu větu: *„Zespodu na dno napište tužkou svá jména a rok – krmítko vydrží roky.“*
+   - **Proč:** Když dostane 5 dětí stejnou stavebnici, vlastní jméno na obálce a podpis na dně z ní udělá osobní poklad a památku na společné stavění s tátou.
+   - **Náročnost:** Velmi nízká (10 min v `build.py`).
+
+6. **Jednostránkový „Tahák pro tátu“ (volný list A4 mimo dětský návod)**
+   - **Co:** 1 list jen pro dospělého: (a) co připravit z dílny předem (akučka bez příklepu, PH2, vrtáky ø2/4/8, metr, noviny pod barvení, sklenice s vodou na hadřík), (b) **časový rozvrh na 2 víkendy** (kdy schnou 2 dny barvy a kdy přes noc lepidlo, ať nezačnou natírat v neděli večer), (c) **3 rychlé záchrany** (*protočený vrut → sirka + lepidlo*, *těsný kolík → obrousit + tužka*, *drhnoucí víko → povolit panty o ¼ otáčky*), (d) **1 věta o jarním čištění** (vypláchnout horkou vodou bez saponátu – prevence ptačích nemocí, hlavně u zvonků).
+   - **Proč:** Rodičům obrovsky ulehčí přípravu a předejde frustraci, aniž by se dětský návod prodloužil o jediný řádek.
+   - **Náročnost:** Nízká (1 h).
+
+7. **Bezpečné věšení proti kočkám a sklům oken (2 věty u kroku 63)**
+   - **Co:** Ke kroku 63 přidat krátké doporučení ČSO: *„Pověs aspoň 1,5 m vysoko a dál od hustých keřů (kvůli kočkám). Buď blízko u okna (do 1 m), nebo dál než 3 m, ať ptáci nenarazí do skla.“*
+   - **Proč:** Nejčastější reálná chyba při věšení nového krmítka; dětem se to vysvětlí jednou větou a skutečně to chrání ptáky.
+   - **Náročnost:** Velmi nízká (5 min).
+
+8. **Zapojení do celostátní „Ptačí hodinky“ (leden) + kamarádská výzva mezi 5 krmítky**
+   - **Co:** Krátký tip s QR kódem na str. 2 nebo na pozorovací kartě: *„V lednu se zapoj do Ptačí hodinky (ptacihodinka.birdlife.cz) – hodinu počítáš ptáky na svém krmítku a pomáháš vědcům!“* Protože krmítko dostane 5 dětí, mohou si po lednovém víkendu poslat fotky a porovnat, kolik druhů komu přiletělo.
+   - **Proč:** Dává dárku pokračování i měsíc po Vánocích a z dětí dělá „malé vědce“; mezi 5 obdarovanými dětmi vznikne skvělý sdílený zážitek.
+   - **Náročnost:** Velmi nízká (5 min).
+
+9. **Praktické vychytávky do balení (ořezané tesařské tužky + zip sáček na olejový hadřík)**
+   - **Co:** (a) Tesařské tužky v sáčku 1 dát dětem **už předem ořezané** (obyčejným dětským ořezávátkem nejdou ořezat). (b) K lněnému oleji v sáčku 3 přibalit rovnou bavlněný hadřík + silný zip sáček (nebo malou šroubovací skleničku) s nálepkou *„PO POUŽITÍ: hadřík + voda + zavřít“*.
+   - **Proč:** Táta nemusí uprostřed stavění hledat po domě odlamovák ani zavařovačku – všechno funguje hned po vytažení ze sáčku.
+   - **Náročnost:** Velmi nízká (při balení 5 sad).
+
+10. **„Pas stavitele“ – 7 odznáčků fází na Ptačích přestávkách + diplom v sáčku 7**
+    - **Co:** Do hlavičky každé Ptačí přestávky 2–7 přidat řádek 7 malých koleček fází (dokončené mají fajfku ✓) a na konec (nebo do sáčku 7) drobný **Diplom stavitele Ptačího bistra** k podpisu.
+    - **Proč:** Dva víkendy jsou pro 6–8leté dítě dlouhé; viditelné „odškrtávání“ fází a finální diplom udrží nadšení i přes pauzy na schnutí.
+    - **Náročnost:** Nízká (CSS/SVG v `build.py`).
