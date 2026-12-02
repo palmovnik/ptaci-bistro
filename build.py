@@ -217,22 +217,12 @@ def bag(n, w=4.2, col=None):
 
 
 def bird(scale=1.0, flip=False):
-    """Stylizovaná sýkora koňadra (z boku), 60×50."""
-    t = ' transform="translate(60 0) scale(-1 1)"' if flip else ''
-    I = INKC
-    return ('<svg class="ico" viewBox="0 0 60 50" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg"><g%s>'
-            '<path d="M38 30 L58 38 L56 42 L36 36 Z" fill="#4E6476" stroke="%s" stroke-width="1.6" stroke-linejoin="round"/>'
-            '<ellipse cx="28" cy="30" rx="15" ry="11.5" fill="#F7D117" stroke="%s" stroke-width="1.6"/>'
-            '<path d="M18 22 Q30 15 42 26 Q36 36 24 32 Z" fill="#7E9F3B" stroke="%s" stroke-width="1.4" stroke-linejoin="round"/>'
-            '<path d="M24 25 Q36 22 43 31 Q35 37 26 33 Z" fill="#5C7F9E" stroke="%s" stroke-width="1.4" stroke-linejoin="round"/>'
-            '<path d="M27 32 L35 33" stroke="#fff" stroke-width="1.4"/>'
-            '<path d="M16 26 Q20 33 22 41" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round"/>'
-            '<circle cx="15" cy="15" r="9" fill="#1d2430" stroke="%s" stroke-width="1.6"/>'
-            '<ellipse cx="16.5" cy="17" rx="5" ry="3.8" fill="#fff"/>'
-            '<circle cx="12" cy="12.5" r="1.4" fill="#fff"/>'
-            '<path d="M6.5 14 L1.5 15.3 L6.5 16.8 Z" fill="%s"/>'
-            '<path d="M25 41 L24 47 M31 41 L31 47 M21 47 h6 M28 47 h6" stroke="#6b5b4b" stroke-width="1.5" stroke-linecap="round"/>'
-            '</g></svg>' % (scale * 6, t, I, I, I, I, I, I, I))
+    """Sýkora koňadra z boku (stejná kresba jako v nauce o ptácích, birds.py)."""
+    from birds import _bird
+    t = ' transform="translate(101 0) scale(-1 1)"' if flip else ''
+    inner = _bird('konadra').replace('id="', 'id="kb_').replace('url(#', 'url(#kb_')
+    return ('<svg class="ico" viewBox="13 11 75 48" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg"><g%s>%s</g></svg>'
+            % (scale * 6, t, inner))
 
 
 # ------------------------------------------------------------------ ptáci (nauka o ptácích)
@@ -464,7 +454,7 @@ HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>
     ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6), 'S tátou: pila, vrtačka, šroubování nebo držení'),
     (tplchip(['A']), 'Šablona 1 : 1 – přilož a&nbsp;ťukni hřebíkem'),
     ('<span class="rep" style="position:static;font-size:2cqw">2×</span>', 'Opakuj tolikrát'),
-    ('<svg class="ico" viewBox="0 0 94 40" style="width:6.5cqw"><line x1="12" y1="4" x2="12" y2="26" stroke="#C8102E" stroke-width="4.4" stroke-linecap="round"/><path d="M3 25 L21 25 L12 37 Z" fill="#C8102E"/><line x1="46" y1="4" x2="46" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M37 25 L55 25 L46 37 Z" fill="#0B5CAD"/><line x1="80" y1="4" x2="80" y2="26" stroke="#5d6877" stroke-width="4.4" stroke-linecap="round"/><path d="M71 25 L89 25 L80 37 Z" fill="#5d6877"/></svg>', 'Červená šipka = vrtej, modrá = polož nebo šroubuj, šedá = jen ukazuje')])
+    ('<svg class="ico" viewBox="0 0 94 40" style="width:6.5cqw"><line x1="12" y1="4" x2="12" y2="26" stroke="#C8102E" stroke-width="4.4" stroke-linecap="round"/><path d="M3 25 L21 25 L12 37 Z" fill="#C8102E"/><line x1="46" y1="4" x2="46" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M37 25 L55 25 L46 37 Z" fill="#0B5CAD"/><line x1="80" y1="4" x2="80" y2="26" stroke="#5d6877" stroke-width="4.4" stroke-linecap="round"/><path d="M71 25 L89 25 L80 37 Z" fill="#5d6877"/></svg>', 'Červená = vrtej, modrá = polož nebo šroubuj, šedá = ukazuje')])
 bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(n, 4.4), t, tm) for n, t, tm in bags)
 page('''
 <div class="intro">
@@ -494,6 +484,7 @@ hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><
 mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 × 20, 1 m', 'z něj uřežeš lišty B a C'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Kolík ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
+       (icon('bits28', 3), '2×', 'Vrták ø2 (náhradní)', 'tenký – kdyby se zlomil (sáček 2)'),
        (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '', 'Odřezky desky (6×)', 'co zbyde po řezání – podložky při vrtání a natírání'),
        (icon('string', 3), '2×', 'Šňůra 1 m', 'zavěšení – do každého očka jedna'),
               (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu (sáček 7, zabalený zvlášť)')]
@@ -708,12 +699,13 @@ shop = [
     ('Lepení, barvy a pomůcky', [                                 ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),
                  ('Pokosnice', '≈ 90 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Pila se půjčí od táty.'),
-                 ('Tesařská tužka, 3 ks', '17 Kč', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
+                 ('Tesařská tužka, 3 ks', '17 Kč / 3 ks', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
                  ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 (bezpečnost hraček); spotřeba pod 0,1 l na barvu.'),
                  ('Sada štětců univerzálních, 3 ks', '90 Kč', ''),
-                 ('Vrták do dřeva ø2, 2 ks (náhradní)', '≈ 2× 30 Kč', 'Tenký vrták se při vrtání občas zlomí – předvrtává se jím 36 dírek.')]),
+                 ('Vrták do dřeva ø2, 2 ks (náhradní)', '≈ 2× 30 Kč', 'Tenký vrták se při vrtání občas zlomí – předvrtává se jím 36 dírek.'),
+                 ('Balení a tisk: zip sáčky 4× A4 + 2× malý, krabice, papír', '≈ 60 Kč + tisk', 'Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
                     ('Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)', '≈ 20 Kč', 'Rozstřihni na 2× 1 m. Koupíš na metry v hobbymarketu; PES na slunci nekřehne jako PP, venku neshnije.')]),
     ('Nářadí od táty (není v balení)', [
@@ -721,6 +713,7 @@ shop = [
         ('Svinovací metr', '—', ''),
         ('Vrtáky do dřeva ø2, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
         ('Šroubovák PH2, nůžky, kladívko', '—', ''),
+        ('Noviny nebo igelit pod natírání, staré oblečení', '—', ''),
         ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 budou dřina.')]),
 ]
 shop_html = ''
@@ -733,12 +726,12 @@ SHOP = '''
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků (soubor Ptaci-bistro-stitky.pdf). Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>≈ 1 900 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l barvami cca 2 200 Kč)</span></div>
+    <div class="total"><b>≈ 2 000 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l barvami cca 2 200 Kč)</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>
-    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: strany 1, 5 a 6 (D, P, S) na A4, strany 2–4 (A, E, F) na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě na horní dlouhé straně, tiskni jednostranně (54 listů). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
+    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> / „skutečná velikost“ (ne „přizpůsobit stránce“ ani „tisknutelná oblast“ – bílý proužek na kraji stránek je v pořádku) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: strany 1, 5 a 6 (D, P, S) na A4, strany 2–4 (A, E, F) na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě na horní dlouhé straně, tiskni jednostranně (54 listů). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
   </div>
 </section>''' % shop_html
 
@@ -776,12 +769,13 @@ page(nbsp('''
       <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukat – praskne.</li>
       <li>Vruty šroubuj šroubovákem a přestaň, jakmile hlava dosedne – jinak dřevo nebo plexi praskne.</li>
       <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
+      <li>Natírej a lep v teple (nad 10 °C), ne v zimní garáži – jinak barva ani lepidlo nezaschnou včas.</li>
       <li>Vrták ø2 je tenký: nízké otáčky, rovně, netlačit. Když se zlomí, 2 náhradní jsou v&nbsp;sáčku 2.</li>
       <li>Než vyvrtáš díru pro kolík, vyzkoušej, že se víko lehce otevře a samo zavře.</li></ul></div>
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
       <li><b>Protočený vrut:</b> do díry dej třísku nebo sirku s lepidlem a zašroubuj znovu.</li>
       <li><b>Kolík drhne:</b> obrus dřívko jemnou houbičkou a přejeď tužkou.</li>
-      <li><b>Kolík se zlomí:</b> do náhradního kotoučku vyvrtej díru ø8 jako v krocích 7–9 a nalep do ní náhradní kolík ze sáčku 3.</li>
+      <li><b>Kolík se zlomí:</b> do konce zbytku kulatiny vyvrtej díru ø8 jako v krocích 7–9, uřízni z něj nový kotouček (krok 10) a nalep do něj náhradní kolík ze sáčku 3.</li>
       <li><b>Víko drhne:</b> povol vruty pantů o čtvrt otáčky, posuň víko a dotáhni.</li>
       <li><b>Barva:</b> chraň dózy před mrazem – zmrzlá barva se už nedá použít.</li></ul></div>
   </div>

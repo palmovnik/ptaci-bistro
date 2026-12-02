@@ -406,7 +406,7 @@ _rE = [(x, d) for x in (39, 261) for d in E_SCREW_D]
 mE = [('stud', x, d + 18) for x in STUD_X for d in STUD_D if (x, d + 18) not in _rE] + [('r', x, d) for x, d in _rE]   # kde je červený křížek, tečka se nekreslí (jako na šabloně E)
 mF = [('hinge', hx, 0) for hx in HINGE_X] + [('stud', 300 - x, d) for x in STUD_X for d in STUD_D if (x, d) != PIN_P] + [('b', 300 - PIN_P[0], PIN_P[1])]
 mP = [('g', x, y) for x in (9, 231) for y in (15, 95)]
-DIA_COL = {'ø2': '#1E8A3A', 'ø4': '#C8102E', 'ø8': '#0B5CAD'}   # jako proužky vrtáků na str. 2
+DIA_COL = {'ø2': '#1E8A3A', 'ø4': '#C8102E', 'ø8': '#0B5CAD'}   # jako proužky vrtáků na str. 3
 def drillfig(svg, dia, col=None):   # vrtačka vedle obrázku; průměr v barvě vrtáku
     col = col or DIA_COL.get(dia[:2], '#7B3FB5')
     return '<div class="row2">' + svg + '<span class="zdrill" style="position:static">' + icon('drill', 5) + '<b style="color:%s">%s</b></span></div>' % (col, dia)
@@ -777,7 +777,7 @@ P2(1, step(6, c([(T_HR(), '1×', 'zbytek hranolku')]), withtool(fig_5, 'saw'), '
       step(7, '', f_tape7, 'Vrták ø8 polož na měrku, špičkou na černou čáru. Pásku nalep od červené čáry – 8&nbsp;mm od špičky.'))
 P2(1, step(8, c([(T_ROD(), '1×', 'kulatina ø20')]), fig_7a, 'Kulatinu postav svisle na zem, táta ji drží. Do středu horního konce ťukni hřebíkem a&nbsp;kladívkem – vznikne důlek.', dad=True),
       step(9, c([(T_ROD(), '1×', 'kulatina ø20')]), fig_7, 'Táta drží kulatinu. Vrtej do důlku, dokud se páska nedotkne dřeva – <b>ne hlouběji</b>. Pak pásku z&nbsp;vrtáku sundej.', dad=True))
-P1(1, step(10, c([(T_ROD(), '1×', 'kulatina ø20')]), rep2(withtool(fig4a, 'saw'), 30), 'V&nbsp;pokosnici uřízni kotouček 1&nbsp;cm – začni od navrtaného konce a&nbsp;řež vedle čáry na straně kulatiny. Další 1&nbsp;cm měř vždy od nového konce. První kotouček má díru – dej ho stranou, bude z&nbsp;něj kolík H.', dad=True))
+P1(1, step(10, c([(T_ROD(), '1×', 'kulatina ø20')]), rep2(withtool(fig4a, 'saw'), 30), 'V&nbsp;pokosnici uřízni kotouček 1&nbsp;cm – začni od navrtaného konce a&nbsp;řež vedle čáry na straně kulatiny. Další 1&nbsp;cm měř vždy od nového konce. První kotouček má díru – dej ho stranou, bude z&nbsp;něj kolík H. Zbytek kulatiny schovej.', dad=True))
 P1(1, step(11, c([(T_A(2.6, 2), '1×', 'A'), (T_E(2.6, 2), '1×', 'E'), (T_F(2.6, 2), '1×', 'F'), (T_D(1.8, 2.2), '2×', 'D'), (T_B(2.6, 1.4), '2×', 'B'), (T_C(2, 1.4), '2×', 'C'), (T_G(1.6, 1.6), '30×', 'kotouček')]), sand + fig5b, 'Oba štíty D přilož k&nbsp;sobě – musí být stejné. Když jeden přečnívá, zabrus ho hrubou houbičkou. Pak obrus desky, štíty a&nbsp;lišty – nejdřív hrubou, pak jemnou houbičkou. Ostré hrany lehce zabrus. Kotoučky jen otři o&nbsp;houbičku na stole. Pak písmena napiš znovu.'))
 
 P2(2, step(12, c([gA()]), f_tA, 'Šablonu A vystřihni po tlusté čáře, přilož přesně na hrany a&nbsp;přilep páskou na dno A. Hřebík přilož na každou značku a&nbsp;lehce ťukni kladívkem – vznikne důlek asi 1&nbsp;mm hluboký.', tpl=['A']),
@@ -824,8 +824,8 @@ P2(5, step(38, c([(T_A(4, 2.6, GR), '1×', 'A')]), f_tplS,
            'Vystřihni šablonu S a&nbsp;polož ji na dno mezi lišty. Do středu všech 8 terčíků (kroužek s&nbsp;křížkem) ťukni hřebíkem a&nbsp;kladívkem, pak šablonu vyndej.', tpl=['S']),
       step(39, c([(T_D(2.6, 3.4, YE), '1×', 'D')]), fig_14,
            'Dno vysuň přes hranu stolu, ať jsou dírky u&nbsp;jednoho konce asi 3&nbsp;cm za hranou. Postav štít D rohy na značky, nenatřenou stranou dovnitř. Táta ho podrží.', dad=True))
-P2(5, step(40, '', f_scGd, 'Táta pořád drží štít a&nbsp;tlačí ho ke dnu. Zespodu dírkami předvrtej ø2 skrz dno a&nbsp;asi 1&nbsp;cm do štítu (obrázek ukazuje dno zespodu).', dad=True),
-      step(41, c([SCR(30, 3.5, 2)]), f_scG, 'Táta pořád drží štít. Zespodu zašroubuj 2 vruty do štítu. Přestaň, jakmile se hlava schová do dřeva.', dad=True))
+P2(5, step(40, '', f_scGd, 'Táta jednou rukou drží štít, druhou tiskne dno ke stolu. Zespodu dírkami předvrtej ø2 skrz dno a&nbsp;asi 1&nbsp;cm do štítu (obrázek ukazuje dno zespodu).', dad=True),
+      step(41, c([SCR(30, 3.5, 2)]), f_scG, 'Táta pořád drží štít a&nbsp;tiskne dno ke stolu. Zespodu zašroubuj 2 vruty do štítu. Přestaň, jakmile se hlava schová do dřeva.', dad=True))
 P1(5, step(42, c([(T_D(2.6, 3.4, YE), '1×', 'D'), SCR(30, 3.5, 2)]), f_34, 'Totéž s&nbsp;druhým štítem: dno na stole pootoč a&nbsp;vysuň přes hranu druhým koncem (dírky asi 3&nbsp;cm za hranou), štít postav na značky nenatřenou stranou dovnitř, zespodu předvrtej ø2 skrz dno a&nbsp;asi 1&nbsp;cm do štítu a&nbsp;zašroubuj 2 vruty. Přestaň, jakmile se hlava schová do dřeva.', dad=True))
 P2(5, step(43, c([(T_P(4, 2.6), '1×', 'P')]), f_tP, 'Šablonu P vystřihni po tlusté čáře, polož ji rohy přesně na rohy plexi a&nbsp;přilep páskou (ochrannou fólii na plexi nech). Do plexi hřebíkem neťukej – praskne!', tpl=['P']),
       step(44, c([(T_P(4, 2.6), '2×', 'P'), (T_ODR(), '1×', 'odřezek')]), f_dPx, 'Plexi se šablonou polož na odřezek a&nbsp;skrz šablonu vrtej ø4 přesně do křížků – pomalu, odřezek posouvej pod každý křížek. Táta tlačí plexi k&nbsp;odřezku. Šablonu přelep na druhé plexi a&nbsp;udělej totéž, pak ji sundej. Ochrannou fólii nech.', dad=True))
@@ -842,8 +842,8 @@ P2(6, step(52, c([(T_E(4, 2.6, RD), '1×', 'E'), (T_ODR(), '1×', 'dlouhý odře
            'Na jednu šikmou hranu štítů polož dlouhý odřezek (aspoň 26&nbsp;cm) přes oba štíty, horní hranou přesně ke špičce štítů (zastoupí víko) a&nbsp;přichyť ho páskou, ať nesjíždí. Střechu E polož kotoučky ven na druhou šikmou hranu a&nbsp;přisuň ji k&nbsp;odřezku – nahoře musí být stejně vysoko. Vlevo i&nbsp;vpravo přečnívá přes štíty 3&nbsp;cm – změř metrem. Dírky pro očka musí být nahoře u&nbsp;hřebene. Táta ji drží.', dad=True),
       step(53, '', f_E3d, 'Táta střechu pořád drží. Dírkami ve střeše předvrtej ø2 skrz střechu a&nbsp;asi 1&nbsp;cm do štítů.', dad=True))
 P2(6, step(54, c([SCR(30, 3.5, 4)]), f_E3, 'Táta střechu pořád drží. Dírkami ve střeše zašroubuj 4 vruty do štítů. Přestaň, jakmile se hlava schová do dřeva. Pak odřezek vyndej a&nbsp;pásku sundej.', dad=True),
-      step(55, c([(T_F(4, 2.6, RD), '1×', 'F'), (icon('hinge', 2.4), '2×', 'pant'), (T_ODR(), '1×', 'odřezek')]), f_H1d,
-           'Víko F polož na stůl, místo bez kotoučku vlevo nahoře. Každý pant přilož kloubem k&nbsp;horní hraně (váleček kloubu nahoru, jako na obrázku) a&nbsp;levým koncem k&nbsp;jeho důlku. Pod víko dej odřezek. Táta pant drží, ty jeho dírkami předvrtej ø2 asi 1&nbsp;cm do víka – ne hlouběji.', dad=True))
+      step(55, c([(T_F(4, 2.6, RD), '1×', 'F'), (icon('hinge', 2.4), '2×', 'pant')]), f_H1d,
+           'Víko F polož na stůl, místo bez kotoučku vlevo nahoře. Každý pant přilož kloubem k&nbsp;horní hraně (váleček kloubu nahoru, jako na obrázku) a&nbsp;levým koncem k&nbsp;jeho důlku. Táta pant drží, ty jeho dírkami předvrtej ø2 asi 1&nbsp;cm do víka – ne hlouběji.', dad=True))
 P1(6, step(56, c([SCR(16, 3, 4, 'pan')]), f_H1s, 'Přišroubuj panty – 2&nbsp;vruty do každého. Přestaň, jakmile hlava dosedne.', dad=True))
 P2(6, step(57, c([(T_F(4, 2.6, RD), '1×', 'F')]), f_H2d, 'Krmítko otoč střechou E od sebe. Víko přilož k&nbsp;horní hraně střechy E, konce zarovnej s&nbsp;E a&nbsp;přitlač těsně – táta ho podrží. Dírkami v&nbsp;pantech předvrtej ø2 asi 1,5&nbsp;cm do střechy E.', dad=True),
       step(58, c([SCR(16, 3, 4, 'pan')]), f_H2s, 'Přišroubuj panty ke střeše E. Přestaň, jakmile hlava dosedne.', dad=True))

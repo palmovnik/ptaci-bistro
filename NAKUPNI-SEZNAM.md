@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro
 
-Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l plechovkami cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
+Orientační cena materiálu na jednu sadu je cca **2 000 Kč** (včetně sáčků a krabice, bez tisku) při nákupu sypaných nerez vrutů na váhu, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l plechovkami cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
 
 ## 1. Dřevo (hobbymarket s přířezem)
 
@@ -37,7 +37,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 - [ ] **Houba brusná hrubá + jemná, 2 ks** — *2× 22 Kč*
 - [ ] **Pokosnice** — *≈ 90 Kč*  
   Na přesné řezy 90° (lišty a kotoučky).
-- [ ] **Tesařská tužka, 3 ks** — *17 Kč*
+- [ ] **Tesařská tužka, 3 ks** — *17 Kč / 3 ks*
 - [ ] **Maskovací páska 48 mm** — *69 Kč*  
   Na přilepení šablon a držení kotoučků při barvení.
 - [ ] **Hřebík 3 × 80 mm (důlčík), 1 ks** — *≈ 2 Kč*  
@@ -51,6 +51,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 - [ ] **Sada štětců univerzálních, 3 ks** — *90 Kč*
 - [ ] **Vrták do dřeva ø2, 2 ks (náhradní, do sáčku 2)** — *≈ 2× 30 Kč*  
   Tenký vrták se při vrtání občas zlomí – předvrtává se jím 36 dírek. Hlavní vrták ø2 je od táty.
+- [ ] **Balení a tisk:** zip sáčky 4× A4 + 2× malý, krabice, papír (54× A4 matný 120–160 g na návod, 3× A3 + 3× A4 na šablony, 1× tvrdší A4 na kartičku, 2× A4 na štítky a list Pro tátu) — *≈ 60 Kč + tisk*
 
 ## 5. Ptačí menu
 
@@ -71,6 +72,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 - Vrták do kovu **ø4 mm** (na průchozí díry ve dřevě i na plexi — vrták do dřeva by plexi mohl prasknout)
 - Šroubovák **PH2**
 - Nůžky
+- Noviny nebo igelit pod natírání a staré oblečení
 
 ---
 
@@ -91,7 +93,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 
 ## Příprava a balení (5 sad)
 
-- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 nerez A2 **105 ks** (2 balení po 100 ks), vrut 3 × 16 nerez půlkulatý **90 ks**, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, pokosnice 5×, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, vrták ø2 10 ks, zip sáčky 20× A4 + 10× malý, sada 3 štětců 5×.
+- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 nerez A2 **105 ks** (2 balení po 100 ks), vrut 3 × 16 nerez půlkulatý **90 ks**, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, pokosnice 5×, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, vrták ø2 10 ks, zip sáčky 20× A4 + 10× malý, krabice 5×, sada 3 štětců 5×.
 - **Tisk pro 5 sad:** návod 5× (jednostranně, kroužková vazba nahoře), šablony 5× (strany 1, 5, 6 na A4, strany 2–4 na A3), štítky – 1. stranu 5×, 2. stranu 1× (je na ní všech 15 dóz); kartičku 3× A4 (do každého sáčku 7 jedna, 1 navíc); list Pro tátu 5×.
 
 - **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – spolu s úzkým pásem od D je to 6 odřezků (při natírání je potřeba 6 podložek naráz: dno, štíty a střecha po 2; těch 5 je 30 cm dlouhých, takže poslouží i jako dlouhý odřezek v kroku 52). Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
