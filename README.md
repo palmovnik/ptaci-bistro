@@ -6,10 +6,12 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 1 900 Kč) a připrav si **7 sáčků** (sáček 7 je přímo pytel slunečnice; uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) příčnými řezy na 5 obdélníků a plexi na 2 kusy.
 2. **Vytiskni návod a šablony:**
-   - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně přes **kratší stranu** (hezký je matný papír 160 g).
+   - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně přes **kratší stranu** (hezký je matný papír 120–160 g).
    - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: listy **D, P, S** na **A4** a listy **A, E, F** na **A3** (na každém listu je kontrolní pruh 100 mm).
+   - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 1 list A4, dej ho do krabice nahoru.
+   - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — na tvrdší papír, 2 kartičky na A4, rozstřihni a dej do sáčku 7.
 3. **Rozděl do 7 sáčků:** vytiskni štítky ([Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)), vystřihni je, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.
-4. **Daruj (nebo rovnou stavěj):** vlož sáčky, nařezané desky a návod do krabice. Všechno potřebné je uvnitř — ze základního domácího nářadí stačí metr, pila, vrtačka s vrtáky (ø2, ø4 do kovu, ø8), kladívko, křížový šroubovák PH2 a nůžky.
+4. **Daruj (nebo rovnou stavěj):** vlož sáčky, nařezané desky, návod a navrch list Pro tátu do krabice. Všechno potřebné je uvnitř — ze základního domácího nářadí stačí metr, pila, vrtačka s vrtáky (ø2, ø4 do kovu, ø8), kladívko, křížový šroubovák PH2 a nůžky.
 
 ## Hotové soubory k použití
 
@@ -26,7 +28,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **Rozměry:** základna 300 × 220 mm, střecha 300 × 185 mm (E) + 300 × 170 mm (F) s přesahem mimo podestu, výška cca 250 mm.
 - **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 300 × 1200 mm, jednoho hranolku 20 × 20 × 2000 mm (1 m stačí), kulatiny ø20 × 1000 mm (50 cm stačí), akrylátového plexi 3 mm a nerezových vrutů A2.
 - **Zásobník:** objem cca 3,4 l (~1,4 kg slunečnice), snadné dosypávání otevíracím víkem na pantech zajištěným bukovým kolíkem H.
-- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 62 kroků, 85 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce rozložených do 4 dnů).
+- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 62 kroků, 86 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce rozložených do 4 dnů).
 
 ## Jak projekt funguje
 
@@ -37,7 +39,7 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 | `model.py` | Jediný zdroj pravdy pro všechny rozměry, díry, vruty, panty a výstupky |
 | `render3d.py` | 3D SVG renderer s řazením ploch a viditelným řešením průniků |
 | `kroky.py` | Definice všech 62 stavebních kroků, 3D i 2D obrázků a piktogramů |
-| `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) |
+| `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) a samostatných listů (`stitky.html`, `pro-tatu.html`, `karticka.html`) |
 | `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html`) |
 | `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (118× OK) |
 | `style.css` | Vzhled a tiskové styly návodu |
@@ -62,4 +64,8 @@ python3 simulace.py | tee simulace-vysledek.txt
   --headless --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="Ptaci-bistro-sablony.pdf" \
   "file://$PWD/sablony.html"
+
+# 4. Štítky, list Pro tátu a kartička (stejně: stitky.html → Ptaci-bistro-stitky.pdf,
+#    pro-tatu.html → Ptaci-bistro-pro-tatu.pdf, karticka.html → Ptaci-bistro-karticka.pdf)
+# Všechno najednou i s PNG náhledy pro kontrolu: tools/vyrenderuj_kontrolu.sh <dočasná složka>
 ```

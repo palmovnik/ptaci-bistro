@@ -217,7 +217,7 @@ s.text(SX + 130, SY + 46, 'S', 14, 800, '#b9ab95', 'middle')
 s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 37', 3.6, 600, '#6e604b', 'middle')
 legend(s, SX + 58, SY + 76, [
     ('cut', 'Vystřihni po tlusté čáře a polož|na dno přesně mezi lišty.'),
-    ('mark', 'Do středu každého černého terčíku (8×)|ťukni hřebíkem důlek – to jsou rohy štítů D.'),
+    ('mark', 'Do středu každého terčíku (8×)|ťukni hřebíkem důlek – to jsou rohy štítů D.'),
 ])
 s.ruler(SX + 58, SY + 154, compact=True)
 sheets.append(s)

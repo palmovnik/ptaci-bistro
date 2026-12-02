@@ -261,7 +261,7 @@ CARDS = {   # druh, jméno, krátké jméno, (jak ho poznáš, zajímavost, u kr
         'Váží asi 11 gramů a umí viset hlavou dolů na tenké větvičce.',
         'Je hbitá: přiletí, chňapne semínko a už je pryč.')),
     7: ('zvonek', 'Zvonek zelený', 'zvonek', ('Zelenožlutý, se žlutými proužky na křídlech a silným světlým zobákem.',
-        'Silným zobákem rozlouskne i tvrdou slupku – černá slunečnice je jeho oblíbená.',
+        'Silným zobákem rozlouskne i tvrdou slupku – černou slunečnici má nejradši.',
         'Chodí často ve skupince a u krmítka se rád zdrží dlouho.')),
 }
 
@@ -347,7 +347,7 @@ def nbsp(t):
 
 NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
-    13: 'Deset dírek u okrajů dna slouží jako odtoky: voda proteče, ale slunečnice ne.',
+    13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky: voda proteče, ale slunečnice ne.',
     45: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
     49: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
     58: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
@@ -391,7 +391,7 @@ def _eyes_final():
     return eye(300, 1) + eye(0, -1), [eye_ov(300, 1), eye_ov(0, -1)]
 _EYS, _EYO = _eyes_final()
 cover = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO)
-parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 1 + 2 + (21 + 18 + 2 + 2)
+parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 2 + 2 + (21 + 18 + 2 + 2)   # kolík 2× (1 náhradní)
 page('''
 <div class="cover">
   <div class="cv-l">
@@ -493,7 +493,7 @@ mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 �
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Kolík ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
        (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '', 'Odřezky desky', 'co zbyde po řezání – podložka při vrtání'),
-       (icon('string', 3), '1×', 'Šňůra 2 m', 'zavěšení'),
+       (icon('string', 3), '2×', 'Šňůra 1 m', 'zavěšení – do každého očka jedna'),
               (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu (sáček 7, zabalený zvlášť)')]
 mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in m) for m in mat)
 page('''
@@ -630,20 +630,11 @@ page('''
   <div class="d2-r">
     <div class="d2box">%s<div><b>Podepiš své dílo</b><span>Otevři víko a&nbsp;na štít uvnitř, nahoru pod střechu, napiš tužkou své jméno a&nbsp;rok. Kdykoli víko otevřeš, uvidíš, kdo krmítko postavil.</span></div></div>
     <div class="d2box">%s<div><b>Kartička na parapet</b><span>V&nbsp;sáčku 7 máš kartičku s&nbsp;ptáky. Dej si ji k&nbsp;oknu, zaškrtávej, kdo přiletěl, a&nbsp;napiš datum první návštěvy.</span></div></div>
-    <div class="hodinka"><b>V lednu se zapoj do Ptačí hodinky</b><span>Celé Česko počítá ptáky na krmítkách, obvykle druhý lednový víkend. Hodinu pozoruj, zapiš, kdo přiletěl, a pošli to ornitologům na ptacihodinka.birdlife.cz. Pomůžeš vědě!</span></div>
+    <div class="hodinka"><b>V lednu se zapoj do Ptačí hodinky</b><span>Celé Česko počítá ptáky na krmítkách, obvykle druhý lednový víkend. Hodinu pozoruj, zapiš, kdo přiletěl, a&nbsp;pošli to ornitologům na ptacihodinka.birdlife.cz. Pomůžeš vědě!</span></div>
   </div>
 </div>''' % (mini, icon('pencil', 4.2), birdsp('konadra', 4.6, rel=False)), cls='p-done')
 
-# ================================================================== KARTIČKA NA PARAPET (samostatně, 2× A5 na A4)
-KTRAIT = {'konadra': 'černá „kravata“ na žlutém bříšku', 'strakapoud': 'černobílý, pod ocasem červený',
-          'hyl': 'sameček má červenou hruď a&nbsp;černou čepičku', 'vrabec': 'hnědá čepička, černá skvrna na tváři',
-          'brhlik': 'černý proužek přes oko, leze i&nbsp;hlavou dolů', 'modrinka': 'modrá čepička, žluté bříško',
-          'zvonek': 'zelenožlutý, žlutý proužek na křídle'}
-_kli = ''.join('<li><i></i>%s<div><b>%s</b><span>%s</span></div><em>poprvé:</em></li>' % (birdsp(sp, 5.2, rel=False), nm, KTRAIT[sp]) for sp, nm in _seven)
-_kb = ''.join('<span><i></i>%s</span>' % nbsp(nm) for nm in _bonus)
-_kc = ('<div class="kc"><div class="kc-h"><b>Kdo k nám chodí na oběd</b><span>Zaškrtni a&nbsp;napiš, kdy přiletěl poprvé.</span></div>'
-       '<ul>%s</ul><div class="kc-b"><b>Chodí taky:</b>%s</div><div class="kc-f">Ptačí bistro · krmítko postavil(a): <i></i></div></div>') % (_kli, _kb)
-page('<div class="kcards">%s%s</div>' % (_kc, _kc), cls='p-card')
+
 
 # ================================================================== PTAČÍ DENÍK
 _wx = {'sun': '<svg viewBox="0 0 20 20" style="width:1.8cqw"><circle cx="10" cy="10" r="4.5" fill="#F7D117" stroke="#1d2430" stroke-width="1.2"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3M4 4l2 2M14 14l2 2M4 16l2-2M14 6l2-2" stroke="#1d2430" stroke-width="1.2" stroke-linecap="round"/></svg>',
@@ -674,16 +665,27 @@ page('''
   </div>
 </div>''' % ''.join(birdsp(sp, 14) for sp, _ in _seven), cls='p-diploma')
 
+# ================================================================== KARTIČKA NA PARAPET (samostatně, 2× A5 na A4)
+KTRAIT = {'konadra': 'černá „kravata“ na žlutém bříšku', 'strakapoud': 'černobílý, pod ocasem červený',
+          'hyl': 'sameček: červená hruď, černá čepička', 'vrabec': 'hnědá čepička, černá skvrna na tváři',
+          'brhlik': 'černý proužek přes oko, leze i&nbsp;hlavou dolů', 'modrinka': 'modrá čepička, žluté bříško',
+          'zvonek': 'zelenožlutý, žlutý proužek na křídle'}
+_kli = ''.join('<li><i></i>%s<div><b>%s</b><span>%s</span></div><em>poprvé:</em></li>' % (birdsp(sp, 5.2, rel=False), nm, KTRAIT[sp]) for sp, nm in _seven)
+_kb = ''.join('<span><i></i>%s</span>' % nbsp(nm) for nm in _bonus)
+_kc = ('<div class="kc"><div class="kc-h"><b>Kdo k nám chodí na oběd</b><span>Zaškrtni a&nbsp;napiš, kdy přiletěl poprvé.</span></div>'
+       '<ul>%s</ul><div class="kc-b"><b>Chodí taky:</b>%s</div><div class="kc-f">Ptačí bistro · krmítko postavil(a): <i></i></div></div>') % (_kli, _kb)
+page('<div class="kcards">%s%s</div>' % (_kc, _kc), cls='p-card')
+
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', 'Odřezky desky (co zbyde)']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (bude se hodit i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku&nbsp;1), odřezky (z krabice)']),
-          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená (dózy)', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Odřezky (z krabice)', 'Kolík ø8 × 60 (1 + 1 navíc)', 'Páska (ze sáčku&nbsp;1)']),
+          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená (dózy)', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík ø8 × 60 (1 + 1 navíc)', 'Páska (ze sáčku&nbsp;1), odřezky (z&nbsp;krabice)']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (10 + 1 navíc)']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Páska (ze sáčku&nbsp;1), odřezek (z&nbsp;krabice)']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3), páska (ze sáčku&nbsp;1), dlouhý odřezek (z&nbsp;krabice)']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3), páska (ze sáčku&nbsp;1), dlouhý odřezek aspoň 26&nbsp;cm (z&nbsp;krabice)']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4 mm (2× 1 m)', 'Kartička s ptáky (na parapet)'])]
-lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d&nbsp;· %s' % (n, t.replace(' ', '&nbsp;') if len(t) <= 12 else t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
+lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d&nbsp;· %s' % (n, t.replace(' ', '&nbsp;') if len(t.replace('&nbsp;', ' ')) <= 12 else t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
 <div class="labels-pg">
   <div class="lab-h"><h2>Štítky na sáčky</h2><p class="lead">Pro dárce. Vystřihni a nalep na sáčky.</p></div>
@@ -710,7 +712,7 @@ shop = [
                  ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 (bezpečnost hraček); spotřeba pod 0,1 l na barvu.'),
                  ('Sada štětců univerzálních, 3 ks', '90 Kč', '')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
-                    ('Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)', '≈ 20 Kč', 'Koupíš na metry v hobbymarketu; PES na slunci nekřehne jako PP, venku neshnije.')]),
+                    ('Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)', '≈ 20 Kč', 'Rozstřihni na 2× 1 m. Koupíš na metry v hobbymarketu; PES na slunci nekřehne jako PP, venku neshnije.')]),
     ('Nářadí od táty (není v balení)', [
         ('Ruční pila do pokosnice', '—', ''),
         ('Svinovací metr', '—', ''),
@@ -759,7 +761,8 @@ page(nbsp('''
       <li>Akuvrtačka (bez příklepu), vrtáky do dřeva ø2 a ø8, vrták do kovu ø4</li>
       <li>Křížový šroubovák PH2, ruční pila do pokosnice, metr, kladívko, nůžky</li>
       <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
-      <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li></ul></div>
+      <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li>
+      <li>Měrky na vrták v krocích 7, 16 a 55 jsou 1 : 1 jen při tisku návodu na 100 %. Kontrola: vrut na straně 4 musí sednout na obrázek. Jinak pásku odměř metrem (8 / 27 / 58 mm).</li></ul></div>
     <div class="tt"><h3>Plán na 4 dny (třeba přes svátky)</h3><ul>
       <li><b>Den 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
       <li><b>Den 2:</b> fáze 3 do kroku 29 – natírání (začni dopoledne, 2 vrstvy), přes noc schne</li>
@@ -774,6 +777,7 @@ page(nbsp('''
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
       <li><b>Protočený vrut:</b> do díry dej třísku nebo sirku s lepidlem a zašroubuj znovu.</li>
       <li><b>Kolík drhne:</b> obrus dřívko jemnou houbičkou a přejeď tužkou.</li>
+      <li><b>Kolík se zlomí:</b> do náhradního kotoučku vyvrtej díru ø8 jako v kroku 9 a nalep do ní náhradní kolík ze sáčku 3.</li>
       <li><b>Víko drhne:</b> povol vruty pantů o čtvrt otáčky, posuň víko a dotáhni.</li>
       <li><b>Barva:</b> chraň dózy před mrazem – zmrzlá barva se už nedá použít.</li></ul></div>
   </div>

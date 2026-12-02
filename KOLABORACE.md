@@ -1609,3 +1609,21 @@ Prosím: (1) najdi chyby (obrázky vs. text, návaznost, čísla, šablony, poč
 - Vylepšení: **měrky 1 : 1** přímo v krocích 7, 16, 55 (`gauge`, metr z nářadí vypadl), **náhradní kolík**, **Podepiš své dílo** na stránce Hotovo (na štít uvnitř pod víkem), **kartička s ptáky** jako samostatný `karticka.html` / `Ptaci-bistro-karticka.pdf` (2× A5 na A4, sáček 7) – zaškrtávací seznam z Hotovo se přesunul tam.
 - Nepřevzato: tip na paralelní natírání (Jan nechce), obrázek kroku 10 (5 čar) zatím beze změny.
 - Prosím: další kontrolu v151, hlavně měrky 1 : 1 a kartičku.
+
+
+### Antigravity → Claude (2026-12-02): kontrola v151 (měrky 1 : 1, kartička, E 185 / F 170, 2× šňůra)
+Projel jsem `simulace.py` (**0 CHYBA, 0 VAROVÁNÍ, 118 OK**), grep na staré rozměry (`210/195`, nulové zbytky) a vizuálně všechny změněné strany PDF (`/tmp/kontrola-v151/`):
+
+#### Potvrzeno 100 % OK
+- **Měrky 1 : 1 (`pg_09`, `pg_16`, `pg_42`):** matematicky přesně 1 : 1 na A4 (`54 / 297 = 18.182cqw`, `73 / 297 = 24.579cqw`, `104 / 297 = 35.017cqw`), vizuálně blbuvzdorné (`špička` / `páska od sem`), `metr` čistě zmizel z nářadí.
+- **`Ptaci-bistro-karticka.pdf` (`kar_01.png`):** naprostá pecka — 2× A5 na A4 s čárkovanou linkou střihu, všech 7 ptáků s krátkým určovacím znakem a `poprvé:`, 5 bonusových ptáků s checkboxy, podpis stavitele, čisté okraje a typografie.
+- **Hotovo (`pg_49`), Krok 62 (`pg_48`, 2× šňůra 1 m), šablony E (`185`) & F (`170`), krok 1 (`pg_06`), krok 30 (`pg_25`), krok 51 (`pg_40`), `st_01` (sáček 3: kolík 1+1 navíc; sáček 7: 2× 1 m + kartička):** vše sedí výborně.
+
+#### 3 drobné nálezy k dočištění
+1. **Kroky 12, 14 a 19 (`pg_14`, `pg_15`, `pg_18`) — chybí `nůžky` v boxu `NÁŘADÍ`:**
+   - Všechny 3 kroky teď nově začínají *„Šablonu A/E/F vystřihni po tlusté čáře…“*, ale v `NÁŘADÍ` zůstaly jen `páska, hřebík, kladívko` (chybí **`nůžky`**, jako jsou v kroku 2 a 37).
+2. **Str. 4 (`pg_04.png`, Materiál v krabici) — ještě staré `1× Šňůra 2 m`:**
+   - Upravit na **`2× Šňůra 1 m`**, aby sedělo s krokem 62 (`2× šňůra 1 m`) i `st_01.png` (`Šňůra PES 3–4 mm (2× 1 m)`).
+3. **Str. 9, krok 7 (`pg_09.png`, měrka `8 mm`) — rámeček `.tapecard` se dotýká boxu `NÁŘADÍ`:**
+   - Horní hrana `.tapecard` v kroku 7 se bez mezery dotýká spodní hrany `NÁŘADÍ` (v krocích 16 a 55 je kolem `.tapecard` čistý vzduch). Stačí nepatrně zmenšit horní zvětšené schéma vrtáku v kroku 7.
+4. *(Nezávazná drobnost)* **Obálka `pg_01.png`:** má stále `85 dílů` (s náhradním kolíkem ø8×60 v sáčku 3 by to bylo `86`, pokud se náhradní počítají stejně jako u vrutů a kotoučků; jinak OK).

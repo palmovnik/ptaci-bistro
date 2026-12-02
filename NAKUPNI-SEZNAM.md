@@ -90,7 +90,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 
 - **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) jsou odřezky. Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
 - **Barvy:** rozlij do **plastových šroubovacích dóz 100–150 ml** (bezpečnější než sklo; 3 dózy na sadu, celkem 15). Nalep na ně štítky z `Ptaci-bistro-stitky.pdf` (2. strana). **Barvy nesmí zmrznout** – krabici nenechávej přes noc v autě ani v garáži.
-- **Kolík H:** z bukové tyče ø8 nařež 5× 60 mm (1 na sadu).
+- **Kolík H:** z bukové tyče ø8 nařež 10× 60 mm (2 na sadu, 1 náhradní).
 - **Montážní linka:** 5 krabic vedle sebe, každý sáček plň přes všech 5 naráz. Sáčky s vruty (4, 5, 6) zkontroluj vážením proti jednomu správně napočítanému.
 - **Pořadí v krabici (shora):** list „Pro tátu – přečti první“ (`Ptaci-bistro-pro-tatu.pdf`), návod, sáčky 1–6 po pořadí (šablony jsou v sáčcích 1, 2 a 5), dole dřevo svázané provázkem.
 - **Slunečnice (sáček 7):** 3kg pytel nedávej do krabice – je těžký a krabici promáčkne. Zabal ho zvlášť jako „dárek pro první hosty“.
