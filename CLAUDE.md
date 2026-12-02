@@ -12,7 +12,7 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 | --- | --- |
 | `model.py` | **Jediný zdroj pravdy (Single Source of Truth)** pro všechny rozměry, díry, vruty, panty, očka a střešní výstupky (`A–H`, `P`, `STUD_X`, `STUD_D`, `E_SCREW_D`, `PIN_P`, `EYE_D`). |
 | `render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
-| `kroky.py` | Definice všech 63 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
+| `kroky.py` | Definice všech 62 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
 | `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `stitky.html` (štítky na sáčky) a `ptaci-bistro-tisk.html` (tisk, 51 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
 | `birds.py` | 7 druhů ptáků pro nauku o ptácích (vlastní tvar, postoj, znaky, velikost podle skutečné délky) – `birdsp(sp, w, rel)`. |
 | `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html`): **D, P, S** na A4 a **A, E, F** na A3. |
@@ -88,7 +88,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
 2. **Nářezový plán na jednu spárovku (`18 × 400 × 800 mm`):**
    - Všech 5 desek (`A`, `E`, `F`, `2× D`) se musí vejít na jednu desku `400 × 800 mm` včetně prořezu pily. Ověřuje `simulace.py`.
 3. **Přesah střechy proti dešti:**
-   - `E = 300 × 183 mm`, `F = 300 × 165 mm` — okapové hrany musí přesahovat vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu.
+   - `E = 300 × 210 mm`, `F = 300 × 195 mm` — okapové hrany musí přesahovat vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu.
 4. **Okrajové vzdálenosti vrutů a oček:**
    - Vruty `3,5 × 30` ze střechy `E` do horní hrany štítů `D` (`E_SCREW_D = [58, 95]`) musí držet bezpečnou vzdálenost od zadní hrany štítu (aktuálně 10,55 mm na osu vrutu), aby dřevo neprasklo.
    - Všechny 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).
@@ -100,7 +100,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
    - V `sablony.py` pracuj v milimetrech, zachovej kontrolní pravítko `100 mm` a minimální okraj čar střihu `≥ 5 mm` od okraje papíru na každém listu.
    - Na straně „Díly“ v `build.py` jsou siluety vrutů 1 : 1 — neměň tiskové měřítko ani velikost stránky A4.
 7. **3D řazení ploch v `render3d.py`:**
-   - **Nepoužívej `post=True`** na prvky, které mají být z některých úhlů zakryté jiným dílem (např. panty a hlavy jejich vrutů — jinak v krocích 62–63 prosvítají skrz střechu `E`).
+   - **Nepoužívej `post=True`** na prvky, které mají být z některých úhlů zakryté jiným dílem (např. panty a hlavy jejich vrutů — jinak v krocích 61–62 prosvítají skrz střechu `E`).
    - Když dva 3D objekty způsobují chybu řazení, zkontroluj, zda se geometricky neprotínají — oddělení o zlomek milimetru (např. zvednutí kloubu pantu a hlav vrutů nad povrch plechu) problém vyřeší čistě.
 8. **Synchronizace obsahu balení a nákupního seznamu:**
    - Když změníš materiál, nářadí nebo počty dílů, aktualizuj všechna 4 místa:

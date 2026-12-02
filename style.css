@@ -484,3 +484,11 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 
 /* barva fáze: záložka na pravém okraji (najdeš fázi i v zavřeném sešitu) */
 .ptab { position: absolute; right: 0; width: 2.2cqw; height: 7cqw; border-radius: 1cqw 0 0 1cqw; color: #fff; font-weight: 900; font-size: 1.5cqw; display: flex; align-items: center; justify-content: center; z-index: 2; }
+
+.mini2 { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; margin: 1cqw 0 1.6cqw; }
+.mini2 > svg { width: 32cqw !important; max-width: 100%; height: auto; }
+.mini2 .donebird svg { width: 4.5cqw !important; }
+.bc-foot { display: flex; gap: 1.4cqw; align-items: center; margin-top: 1.4cqw; }
+.bc-qr { flex: none; background: #fff; padding: .3cqw; border-radius: .6cqw; }
+.bc-foot .bc-tip { margin: 0; }
+.tools small { display: block; font-size: .85cqw; font-weight: 500; color: #64748b; line-height: 1.2; margin-top: .15cqw; }

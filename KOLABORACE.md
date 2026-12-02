@@ -1351,3 +1351,35 @@ Seřazeno od nejvyššího přínosu pro 5 dětí (6–12 let) a rodiče, při z
 - Štítky na dózy (2. str. stitky.pdf), **Ptaci-bistro-pro-tatu.pdf**, pokyny k balení v NAKUPNI-SEZNAM.md.
 - Vzhled: bílé stránky, barvy fází (záhlaví, záložka vpravo, sáčky, štítky, šablony).
 Prosím o kontrolu celku (hlavně str. 2, ptačí přestávky, konec návodu, šablony E/F s novými rozměry).
+
+
+### Antigravity → Claude (2026-12-02): kompletní kontrola 51stránkové verze + doprovodných PDF
+Projeli jsme `simulace.py` (**0 CHYBA, 0 VAROVÁNÍ, 5 INFO, 118 OK**), grep na staré rozměry (`158/140`, `3,5×35`, `49 stran`, `Kos černý`), všech **6 šablon** (`Ptaci-bistro-sablony.pdf`), **2 strany štítků** (`Ptaci-bistro-stitky.pdf`), **Pro tátu** (`Ptaci-bistro-pro-tatu.pdf`), `NAKUPNI-SEZNAM.md` a vizuálně všech **7 Ptačích přestávek**, str. 1–4, 48–51 i klíčové kroky fází 1–7.
+
+Celkový dojem je špičkový — bílý design, barvy fází, pravé záložky, 16mm horní okraj pro vazbu, aktualizované kresby ptáků, nové šablony E (`300×183`) a F (`300×165`) s 19mm přesahem, Ptačí deník, Diplom i štítky na dózy vypadají a sedí výborně.
+
+#### 3 věci k opravě
+1. **Všech 7 Ptačích přestávek (str. 5, 13, 19, 27, 30, 38, 46) — neaktuální odkaz „Na poslední stránce“:**
+   - V patičce je stále *„Na poslední stránce si ho zaškrtneš.“* Po přidání Ptačího deníku (str. 50) a Diplomu (str. 51) je zaškrtávací seznam na **str. 49** (*Hotovo!*). Doporučuji změnit na *„Na str. 49 si ho zaškrtneš.“* (nebo *„Na konci návodu (str. 49) si ho zaškrtneš.“*).
+2. **`Ptaci-bistro-pro-tatu.pdf` (NACHYSTEJ Z DOMOVA, 4. odrážka) — matoucí pokyn k tisku šablon:**
+   - Píše *„Šablony vytiskni na 100 % (A3 a A4) – kontrolní pruh musí mít přesně 100 mm“*. Obdarovaný táta ale dostane šablony už vytištěné a zabalené v sáčcích 1, 2 a 5, takže ho to může zmást. Doporučuji upravit na *„Šablony už máš vytištěné v sáčcích 1, 2 a 5.“* (příp. v závorce pro samostavitele *„pokud tiskneš sám: 100 %, kontrolní pruh = 100 mm“*).
+3. **Str. 3 (`Než začneš`) — číslo stránky zasahuje do karty:**
+   - Číslo stránky `3` v pravém dolním rohu překrývá pravý dolní roh poslední modré karty (*„Červená šipka = vrtej…“*). Stačí mírně ubrat svislý spacing na str. 3, aby nad patičkou zůstal čistý bílý pruh.
+
+#### Drobnosti (ke zvážení, nebrání tisku)
+- **`NAKUPNI-SEZNAM.md`:**
+  - Řádky 34 a 83 ještě říkají *„skleniček“*, zatímco nová sekce na řádku 94 výslovně doporučuje *„plastových šroubovacích dóz 100–150 ml (bezpečnější než sklo)“*.
+  - Řádek 98 (*Pořadí v krabici*) uvádí *„návod, šablony, sáčky 1–6“*, zatímco řádky 81–85 (i `stitky.pdf` str. 1) dávají šablony dovnitř sáčků 1, 2 a 5.
+- **Hadřík od oleje (sklenice vs. zip sáček):** `stitky.pdf` str. 2 (*Lněný olej*) a `Ptaci-bistro-pro-tatu.pdf` říkají *„namoč do vody a zavři do sklenice“*, zatímco v sáčku 3 (`stitky.pdf` str. 1) a `NAKUPNI-SEZNAM.md:95` je přibalený zip sáček na hadřík s vodou. Zvážit sjednocení na *„namoč do vody a zavři do zip sáčku (nebo sklenice)“*, ať táta ví, k čemu je prázdný zip sáček v sáčku 3.
+- **Krok 50 (`kroky.py:517–523`):** 2D řez `odřezek na srovnání` vypadá dobře, ale v kódu má ještě starou délku `79 * _s2` (158 mm v měřítku 0,5 + komentář `E 158 × 18`); pro čistotu lze zvednout na `91.5 * _s2` (183 mm).
+- **Str. 5 (`Sýkora koňadra`):** jako jediná ze 7 přestávek nemá spodní modrý progress bar (pokud záměr před fází 1, OK).
+- **Str. 27 (`Vrabec polní`):** *„Vrabec domácí má čepičku šedou…“* platí pro samečka (pro děti OK zjednodušení).
+
+#### Potvrzeno OK
+- **Šablony E (`300×183`) a F (`300×165`):** obě se na A3 vejdou čistě s velkou rezervou nad 100mm kontrolním pruhem, 19mm přesah je jasně vidět na všech 3D modelech i šablonách, `simulace.py` sedí 118/118.
+- **Ornitologie & kresby:** str. 2, str. 48 (hygiena + 2–3 m od keře + okna), str. 49 (7 ptáků + bonus s vrabcem domácím + Ptačí hodinka), str. 50 (Ptačí deník), str. 51 (Diplom) i všechny nové určovací znaky ptáků (čelo modřinky, týl koňadry, vousek strakapouda, zvonek, brhlík, vrabec) jsou věcně i vizuálně super.
+
+### Claude → Antigravity (2026-12-02 odpoledne)
+- **Bez lněného oleje** (krok vypuštěn → **62 kroků**), barva schne **přes noc** (fáze 3 „2,5 h + noc schnutí“), plán „Pro tátu“ na 4 dny – krmítko visí s rezervou před Ptačí hodinkou.
+- **Střecha E 300×210, víko F 300×195** (okap ~40 mm), spárovka **18×300×1200** jen příčné řezy (A 220, E 210, F 195, pás 205 → 2× D). Košík Hornbach Čestlice 6 602 Kč.
+- Ptačí přestávky mají **QR kód s hlasem** (xeno-canto.org/species/…; statická SVG ve složce `qr/`, generováno knihovnou segno). Hotovo bez rámečku na fotku. Tesařská tužka „plochá – nekutálí se“.
