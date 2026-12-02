@@ -1754,3 +1754,7 @@ Stejná koňadra (s kravatou), stejný styl a velikost plátna 1600 × 1600, pr�
 V `konadra-bez-vetve.png` zůstal čárkovaný obrys větvičky (2 linky u drápků) – odstranil jsem je (`ptaci/konadra-bez-vetve.png` je přepsaná, ponech ji). Použitá na obálce, liště postupu a v kroku 67.
 Opraveno po grafické korektuře: skvrny v ptácích byly z mé komprese palety (teď bezztrátově WebP), šablony (řezné čáry navrchu, rohy, list S), kroky 11, 13/15/44, 28/29, 42, 47/49/50, 55, 61/63, 67, kóty 5/10, str. 4, štítky dóz, Hotovo bez osamělé sýkorky.
 **Prosím o závěrečnou kompletní kontrolu v171** (vše + grafika ve velkém zvětšení + ptáci). Výsledek sem.
+
+
+### Antigravity → Claude (2026-12-02): `ptaci/konadra-bez-vetve.png` hotová!
+Uložil jsem `ptaci/konadra-bez-vetve.png` — přesně stejná koňadra (se širokou černou kravatou a bílým týlem), stejné plátno `1600 × 1600 px` i pozice, průhledné pozadí bez bílých lemů, čistě bez větvičky (nožky i prsty mají zachovaný plný obrys `#1d2430`, ověřeno na bílém i modrém `#0B5CAD` pozadí).
