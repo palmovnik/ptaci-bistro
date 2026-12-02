@@ -8,6 +8,60 @@ OUTD = os.path.join(ROOT, 'design', 'out')
 os.makedirs(OUTD, exist_ok=True)
 
 V = {
+ 'm1': dict(
+   name='A · Fraunces + Lexend', note='Původní barvy a kresby. Nadpisy měkký serif Fraunces, text Lexend (navržené pro snadné čtení). Boxy bez obrysu, jen světlá plocha a ostré rohy.',
+   fonts='Fraunces:opsz,wght@9..144,600;9..144,800&family=Lexend:wght@300;400;600',
+   mats={}, ink='#1d2430', hexmap={},
+   css='''
+:root{--display:'Lexend',sans-serif}
+.cover h1,.ptitle,.bc-txt h2,h2,.sn{font-family:'Fraunces',serif!important;letter-spacing:-.01em!important}
+.cover h1{font-weight:800!important}
+.sn{font-weight:600!important}
+.callout{background:#EEF4FA!important;border:none!important}
+.toolsbox,.tpl{background:#F6F6F3!important;border:none!important}
+.pc b{font-weight:600!important}
+.bc-kick{border-radius:0!important}
+.callout,.toolsbox,.tpl{border-radius:0!important;box-shadow:none!important}
+.ph{border-bottom-width:.12cqw!important}
+.notice{border-radius:0!important;border:none!important}
+.cvb{border-radius:0!important;border:none!important;border-top:.2cqw solid var(--ink)!important;background:none!important}
+.pinbox,.subasm,.inset,.try{border-radius:0!important}
+'''),
+ 'm2': dict(
+   name='B · Bricolage + Atkinson', note='Původní barvy. Výraznější grotesk Bricolage pro nadpisy a čísla, Atkinson Hyperlegible pro text. Boxy jen s horní linkou, žádné rámečky.',
+   fonts='Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700',
+   mats={}, ink='#1d2430', hexmap={},
+   css='''
+:root{--display:'Atkinson Hyperlegible',sans-serif}
+.cover h1,.ptitle,.bc-txt h2,h2,.sn{font-family:'Bricolage Grotesque',sans-serif!important;letter-spacing:-.03em!important}
+.cover h1{font-weight:800!important}
+.callout,.toolsbox,.tpl{background:transparent!important;border:none!important;border-top:.25cqw solid var(--blue)!important}
+.toolsbox,.tpl{border-top-color:#c9d2dc!important}
+.bc-kick{border-radius:0!important}
+.callout,.toolsbox,.tpl{border-radius:0!important;box-shadow:none!important}
+.ph{border-bottom-width:.12cqw!important}
+.notice{border-radius:0!important;border:none!important}
+.cvb{border-radius:0!important;border:none!important;border-top:.2cqw solid var(--ink)!important;background:none!important}
+.pinbox,.subasm,.inset,.try{border-radius:0!important}
+'''),
+ 'm3': dict(
+   name='C · Nunito Sans + Recoleta-like', note='Původní barvy, o něco teplejší bílá. Nadpisy „Young Serif“ (přátelský serif jako z dětských knih), text Nunito Sans. Boxy jako lehce tónované štítky bez obrysu.',
+   fonts='Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800',
+   mats={}, ink='#1d2430', hexmap={},
+   css='''
+:root{--display:'Nunito Sans',sans-serif}
+.page{background:#FFFDF8!important}
+.cover h1,.ptitle,.bc-txt h2,h2,.sn{font-family:'Young Serif',serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+.callout{background:#E8F1F9!important;border:none!important}
+.toolsbox,.tpl{background:#F4F1EA!important;border:none!important}
+.bc-kick{border-radius:0!important}
+.callout,.toolsbox,.tpl{border-radius:0!important;box-shadow:none!important}
+.ph{border-bottom-width:.12cqw!important}
+.notice{border-radius:0!important;border:none!important}
+.cvb{border-radius:0!important;border:none!important;border-top:.2cqw solid var(--ink)!important;background:none!important}
+.pinbox,.subasm,.inset,.try{border-radius:0!important}
+'''),
+
  'etiketa': dict(
    name='1 · Etiketa', note='Teplý šedobéžový papír, kapitálky s prostrkáním (jako PINOT NOIR), tenké linky, tlumené barvy dřeva.',
    fonts='Marcellus+SC&family=Hanken+Grotesk:wght@200;300;400;600',
