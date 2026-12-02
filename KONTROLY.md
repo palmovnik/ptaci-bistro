@@ -1,4 +1,4 @@
-# Přehled kontrol – Ptačí bistro (stav 2. 12. 2026, v168+)
+# Přehled kontrol – Ptačí bistro (stav 2. 12. 2026, v179)
 
 Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávislí pomocníci na Opusu (každé kolo 3–5 různých pohledů), Gemini (KOLABORACE.md). Kolo „čisté“ = nikdo nenašel chybu.
 
@@ -46,6 +46,13 @@ Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávisl�
 - Grafika zblízka: ptáci nahrazeni kresbami od Gemini (`ptaci/`, příprava `tools/ptaci_priprav.py`), poznávací znaky všech 7 druhů ověřeny (koňadra překreslena kvůli chybějící kravatě), použité ve všech místech (obálka, lišta postupu, str. 2, ptačí přestávky, Hotovo, diplom, kartička). Plaketka S TÁTOU s větším okrajem, rámečky „Všimni si“ nezakrývají obrázky.
 - Audit pokrytí (nezávislý kontrolor): doplněny pokyny k tisku (skutečná velikost, bílý okraj OK), teplota při natírání a lepení, záchrana zlomeného kolíku.
 - Nosnost (výpočet, EN 1995 vzorec pro vytažení vrutu): dno visí na 4 vrutech do čela štítů (10 mm závitu) – únosnost řádově stovky N na vrut, zatížení plného krmítka ~35 N celkem → rezerva > 10×.
+
+## 9. Kola D–J: grafika zblízka (9 pomocníků po dlaždicích ~360 dpi) + Gemini přísně
+- Každé kolo: všech 54 stran, 6 šablon, štítky, Pro tátu, kartička; sousední kroky po dvojicích; nálezy opraveny a znovu ověřeny na výřezech.
+- Kolo D (v171) 50+ nálezů → E/F (v174) 2 vážné (dírky 53/54, vruty přes kotoučky) → G (v175) 1 (krok 26) → H (v176) 1 (zrní 66) → I (v177) 0 v kategorii A → J (v178) 0 v kategorii A, 2 nejasnosti opraveny ve v179.
+- Gemini: v176, v177, v178 „0 chyb“ (krok 59 a štítek C v kroku 33 našel navíc – opraveno).
+- Plané poplachy ověřené výpočtem: barva štítu v kroku 42, víko na obálce (zepředu je E), spodní vruty E trefí štít (okraj 10,6 mm), šablona S v kroku 38.
+- Zbývá jen kosmetika (C) z kola J – nemá vliv na stavbu: velikost ikony vrtačky v kroku 49, poloha pilky v kroku 6, odstín hlav vrutů v kroku 59 vs. 64, šňůra k zadnímu očku v kroku 67 přes roh 1–2 mm, dírka očka na obrysu v kroku 53, odstín dírek pod modrým pruhem v krocích 39/42, páska u odřezku v kroku 44, poloha dírky v kroku 18, mezera nad číslem str. 4, barva pásky na štítech v kroku 26.
 
 ## Otevřené – ověří jen skutečná stavba a tisk (testovací kus)
 - Testovací tisk: pravítkem pruh 100 mm na šablonách (i svisle obrys A 300 × 220), měrky v krocích 7, 16, 60, vrut na str. 4; že se netisklo zmenšeně; vazba nahoře nezasahuje do textu; QR kódy naskenovat z papíru (iOS i Android); barvy ø2 / ø4 / ø8 rozlišitelné.
