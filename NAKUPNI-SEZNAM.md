@@ -5,7 +5,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 ## 1. Dřevo (hobbymarket s přířezem)
 
 - [ ] **Spárovka smrková Premium 18 × 300 × 1200 mm** — *365 Kč*  
-  Nařezat na: **A** 300 × 220 mm, **E** 300 × 210 mm, **F** 300 × 195 mm, **2× D** 130 × 205 mm (vše vyjde z jedné desky; zbydou 3 odřezky jako podložky při vrtání). Premium má méně suků než Standard.
+  Nařezat na: **A** 300 × 220 mm, **E** 300 × 185 mm, **F** 300 × 170 mm, **2× D** 130 × 205 mm (vše vyjde z jedné desky; zbydou 3 odřezky jako podložky při vrtání). Premium má méně suků než Standard.
 - [ ] **Hranolek napojovaný 20 × 20 × 2000 mm, smrk** — *125 Kč*  
   Na lišty dna (2× 240 mm + 2× 160 mm; zbyde cca 1 m).
 - [ ] **Tyč kulatá ø20 × 1000 mm, buk** — *75 Kč*  
@@ -88,7 +88,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu syp
 
 ## Příprava a balení (5 sad)
 
-- **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 210 mm, F 195 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 350 mm) jsou odřezky. Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
+- **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) jsou odřezky. Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
 - **Barvy:** rozlij do **plastových šroubovacích dóz 100–150 ml** (bezpečnější než sklo; 3 dózy na sadu, celkem 15). Nalep na ně štítky z `Ptaci-bistro-stitky.pdf` (2. strana). **Barvy nesmí zmrznout** – krabici nenechávej přes noc v autě ani v garáži.
 - **Kolík H:** z bukové tyče ø8 nařež 5× 60 mm (1 na sadu).
 - **Montážní linka:** 5 krabic vedle sebe, každý sáček plň přes všech 5 naráz. Sáčky s vruty (4, 5, 6) zkontroluj vážením proti jednomu správně napočítanému.

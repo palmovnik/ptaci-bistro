@@ -29,7 +29,7 @@ body { background: var(--desk); color: var(--ink); font-family: var(--display); 
 
 /* hlavička fáze */
 .ph { display: flex; align-items: center; gap: 1.2cqw; height: 5.2cqw; box-sizing: border-box; padding-bottom: 1cqw; margin-bottom: 1.4cqw; border-bottom: .18cqw solid var(--ink); }
-.pht { display: flex; align-items: baseline; gap: 1.1cqw; flex: 1; }
+.pht { display: flex; align-items: center; gap: 1.1cqw; flex: 1; }
 .phase { font-size: 1.25cqw; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
 .ptitle { font-size: 2.4cqw; font-weight: 800; letter-spacing: -.01em; }
 .phr { display: flex; align-items: center; gap: .5cqw; font-size: 1.25cqw; font-weight: 600; color: var(--muted); }

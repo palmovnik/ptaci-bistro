@@ -648,7 +648,7 @@ page(nbsp('''
 <div class="diary">
   <h2>Ptačí deník</h2>
   <p class="lead">Několikrát týdně se podívej z okna na krmítko. Zakroužkuj počasí a zapiš, kdo přiletěl.</p>
-  <table class="dtab"><thead><tr><th>Datum</th><th>Počasí</th><th>Mráz?</th><th>Kolik ptáků najednou</th><th>Kdo přiletěl</th></tr></thead><tbody>%s</tbody></table>
+  <table class="dtab"><thead><tr><th>Datum</th><th>Počasí</th><th>Mráz? ano/ne</th><th>Kolik ptáků najednou</th><th>Kdo přiletěl</th></tr></thead><tbody>%s</tbody></table>
   <div class="dq">
     <div><b>Otázka:</b> Kdy přiletělo nejvíc ptáků? Byl ten den mráz nebo sníh?</div>
     <div><b>Pokus:</b> Kdo je šéf bistra? Pozoruj, kdo koho od krmítka odhání.</div>
@@ -686,7 +686,7 @@ page('''
 
 # ================================================================== SHOPPING (screen only)
 shop = [
-    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 300 × 1200 mm', '365 Kč', 'Jen příčné řezy: A 300 × 220 · E 300 × 210 · F 300 × 195 · pás 205 mm na 2× D 130 × 205. Premium má méně suků než Standard.'),
+    ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 300 × 1200 mm', '365 Kč', 'Jen příčné řezy: A 300 × 220 · E 300 × 185 · F 300 × 170 · pás 205 mm na 2× D 130 × 205. Premium má méně suků než Standard.'),
                ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde cca 1 m.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 60 mm na zajišťovací kolík víka (z 1 m je 16 kolíků).')]),
@@ -757,7 +757,7 @@ page(nbsp('''
     <div class="tt"><h3>Plán na 4 dny (třeba přes svátky)</h3><ul>
       <li><b>Den 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
       <li><b>Den 2:</b> fáze 3 do kroku 29 – natírání (začni dopoledne, 2 vrstvy), přes noc schne</li>
-      <li><b>Den 3:</b> ráno kroky 30–32 – nalep kotoučky (2 hodiny schnou), pak fáze 4–6 – dno, zásobník, střecha; poslední kotoučky přes noc</li>
+      <li><b>Den 3:</b> ráno kroky 30–32 – nalep kotoučky (2 hodiny schnou), pak fáze&nbsp;4–6 – dno, zásobník, střecha; poslední kotoučky přes noc</li>
       <li><b>Den 4:</b> fáze 7 – nasypat a pověsit. Ptáci krmítko objeví za pár dní, proto ho pověs aspoň týden před lednovou Ptačí hodinkou.</li>
       <li>Barva je do druhého dne suchá. Kotoučky natři 2. den, 3. den ráno je nalep – lepidlo drží za 2 hodiny.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>

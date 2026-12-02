@@ -14,7 +14,7 @@ GABLE_X = [30, 252]
 def X(x): return (x, 0, 0)
 
 
-E_W, F_W = 210, 195   # šířka střechy E a víka F (okap ~40 mm za dno; spárovka 300 × 1200)
+E_W, F_W = 185, 170   # šířka střechy E a víka F (okap ~65 mm nad lištou – ptáci se vejdou; spárovka 300 × 1200)
 
 
 def Fpt(x, dist, h=0):
