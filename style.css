@@ -464,7 +464,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .dtab td { height: 3cqw; }
 
 /* štítky na dózy */
-.jars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; margin-top: 1.4cqw; }
+.jars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqw; margin-top: 1.4cqw; }
 .jar { display: flex; gap: 1cqw; align-items: center; border: .14cqw dashed #9aa3ad; border-radius: .8cqw; padding: .8cqw 1cqw; background: #fff; }
 .jar i { flex: none; width: 3.4cqw; height: 3.4cqw; border-radius: 50%; border: .16cqw solid var(--ink); }
 .jar b { display: block; font-size: 1.3cqw; }

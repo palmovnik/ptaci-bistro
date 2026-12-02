@@ -278,7 +278,7 @@ def _qr(sp):
 def cardpage(phase):
     sp, name, short, (look, fact, feeder) = CARDS[phase]
     rows = ''.join('<div class="bc-li"><b>%s</b><p>%s</p></div>' % (h, nbsp(t)) for h, t in
-                   (('Velikost', BIRD_SIZE[sp]), ('Jak ho poznáš', look), ('Zajímavost', fact), ('U krmítka', feeder)))
+                   (('Velikost', BIRD_SIZE[sp]), ('Jak ji poznáš' if name.startswith('Sýkora') else 'Jak ho poznáš', look), ('Zajímavost', fact), ('U krmítka', feeder)))
     return ('<div class="bcard"><div class="bc-art">%s</div>'
             '<div class="bc-txt"><span class="bc-kick">Ptačí přestávka %d / 7</span><h2>%s</h2><div class="bc-list">%s</div>'
             '<div class="bc-foot"><div class="bc-qr">%s</div><p class="bc-tip"><b>Poslechni si mě</b> – naskenuj mobilem.</p></div></div></div>'
@@ -753,16 +753,16 @@ page('''
       <li>Akuvrtačka (bez příklepu), vrtáky do dřeva ø2 a ø8, vrták do kovu ø4</li>
       <li>Křížový šroubovák PH2, ruční pila do pokosnice, metr, kladívko, nůžky</li>
       <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
-      <li>Šablony vytiskni na 100 % (A3 a A4) – kontrolní pruh musí mít přesně 100 mm</li></ul></div>
+      <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li></ul></div>
     <div class="tt"><h3>Plán na 4 dny (třeba přes svátky)</h3><ul>
       <li><b>Den 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
       <li><b>Den 2:</b> fáze 3 – barvy a kotoučky, přes noc schne</li>
       <li><b>Den 3:</b> ráno nalep kotoučky (2 hodiny schnou), pak fáze 4–6 – dno, zásobník, střecha; poslední kotoučky přes noc</li>
       <li><b>Den 4:</b> fáze 7 – nasypat a pověsit. Ptáci krmítko objeví za pár dní, proto ho pověs aspoň týden před lednovou Ptačí hodinkou.</li>
-      <li>Barva je do druhého dne suchá – kotoučky natři večer, ráno lep.</li></ul></div>
+      <li>Barva je do druhého dne suchá. Kotoučky natři 2. den, 3. den ráno je nalep – lepidlo drží za 2 hodiny.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
       <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukat – praskne.</li>
-      <li>Vruty šroubuj šroubovákem a přestaň, jakmile hlava dosedne – víc dřevo nebo plexi praskne.</li>
+      <li>Vruty šroubuj šroubovákem a přestaň, jakmile hlava dosedne – jinak dřevo nebo plexi praskne.</li>
       <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
       <li>Než vyvrtáš díru pro kolík, vyzkoušej, že se víko lehce otevře a samo zavře.</li></ul></div>
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
