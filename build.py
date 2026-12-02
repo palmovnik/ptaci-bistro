@@ -484,7 +484,7 @@ mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 �
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Kolík ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
        (icon('bit2', 3), '3×', 'Vrták ø2', '1 + 2 náhradní, je tenký a&nbsp;občas se zlomí (sáček 2)'),
-       (thumb([box(0, 80, 0, 60, 0, 18, 'wood2')], 3, 2), '6×', 'Odřezky desky', 'co zbyde po řezání – podložky při vrtání a natírání'),
+       (thumb([box(0, 300, 0, 75, 0, 18, 'wood2')], 3, 2), '6×', 'Odřezky desky', 'v krabici – podložky při vrtání a natírání'),
        (icon('string', 3), '2×', 'Šňůra 1 m', 'zavěšení – do každého očka jedna'),
               (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu (sáček 7, zabalený zvlášť)')]
 mat_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in m) for m in mat)
@@ -604,11 +604,11 @@ for _e in (eyeL, eyeR):
     for _dx in (-3.5, 2.5):   # šňůra 2× omotaná kolem větve: dva šikmé závity přes větev
         ov.append({'t': 'path', 'pts': [(_e[0] + _dx - 3, _e[1], _zb - 9), (_e[0] + _dx + 3, _e[1], _zb + 9)], 'col': INKC, 'w': 0.5})
         ov.append({'t': 'path', 'pts': [(_e[0] + _dx - 3, _e[1], _zb - 9), (_e[0] + _dx + 3, _e[1], _zb + 9)], 'col': '#B07A45', 'w': 0.3})
-    for _dz in (0, 5.5):   # dvojitý uzel na kroužku očka (2 závity s tmavým obrysem + krátký konec)
-        ov.append({'t': 'path', 'pts': [(_e[0] - 4.5, _e[1], _e[2] + _dz - 1.5), (_e[0] + 4.5, _e[1], _e[2] + _dz + 1.5)], 'col': INKC, 'w': 0.72})
-        ov.append({'t': 'path', 'pts': [(_e[0] - 4.5, _e[1], _e[2] + _dz - 1.5), (_e[0] + 4.5, _e[1], _e[2] + _dz + 1.5)], 'col': '#B07A45', 'w': 0.44})
-    ov.append({'t': 'path', 'pts': [(_e[0] + 3, _e[1], _e[2] + 2), (_e[0] + 9, _e[1], _e[2] - 4)], 'col': INKC, 'w': 0.45})
-    ov.append({'t': 'path', 'pts': [(_e[0] + 3, _e[1], _e[2] + 2), (_e[0] + 9, _e[1], _e[2] - 4)], 'col': '#B07A45', 'w': 0.25})
+    for _dz in (1.5, 6):   # dvojitý uzel těsně nad kroužkem očka (menší, ať je očko vidět)
+        ov.append({'t': 'path', 'pts': [(_e[0] - 3, _e[1], _e[2] + _dz - 1), (_e[0] + 3, _e[1], _e[2] + _dz + 1)], 'col': INKC, 'w': 0.55})
+        ov.append({'t': 'path', 'pts': [(_e[0] - 3, _e[1], _e[2] + _dz - 1), (_e[0] + 3, _e[1], _e[2] + _dz + 1)], 'col': '#B07A45', 'w': 0.32})
+    ov.append({'t': 'path', 'pts': [(_e[0] + 2.5, _e[1], _e[2] + 3), (_e[0] + 7, _e[1], _e[2] + 8)], 'col': INKC, 'w': 0.4})
+    ov.append({'t': 'path', 'pts': [(_e[0] + 2.5, _e[1], _e[2] + 3), (_e[0] + 7, _e[1], _e[2] + 8)], 'col': '#B07A45', 'w': 0.22})   # krátký konec uzlu nahoru (nezakrývá očko)
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6, extra_pts=[(_br[0][0] - 12, _br[0][1], _br[0][2] + 8), (_br[2][0] + 12, _br[2][1], _br[2][2] + 8)])
 tips = [('seeds', 'Co do bistra', 'Černá slunečnice nebo kvalitní směs semínek, sušení červíci. Lojovou kouli pověs zvlášť – jen když mrzne a&nbsp;bez síťky. Žádný chleba ani nic soleného.'),
         ('square', 'Kam pověsit', '1,5–2 m vysoko a&nbsp;2–3 m od keře – ptáci uletí, ale kočka se nemá kde schovat. Blízké okno přelep proužky nebo puntíky.'),
@@ -690,7 +690,7 @@ labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranole
           (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená (dózy)', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík ø8 × 60 (1 + 1 navíc)', 'Ze sáčku&nbsp;1: páska', 'Z&nbsp;krabice: odřezky']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (10 + 1 navíc)', 'Ze sáčku&nbsp;1: páska', 'Ze sáčku&nbsp;2: vrták ø2']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Ze sáčku&nbsp;1: páska, hřebík, houbička', 'Ze sáčku&nbsp;2: vrták ø2', 'Z&nbsp;krabice: odřezek']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Ze sáčku&nbsp;3: lepidlo', 'Ze sáčku&nbsp;1: páska, hřebík, houbička, tužka', 'Ze sáčku&nbsp;2: vrták ø2', 'Z&nbsp;krabice: dlouhý odřezek']),
+          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Ze sáčku&nbsp;1: páska, hřebík, houbička, tužka', 'Ze sáčku&nbsp;2: vrták ø2', 'Ze sáčku&nbsp;3: lepidlo', 'Z&nbsp;krabice: dlouhý odřezek']),
           (7, 'Ptačí&nbsp;menu', ['Černá slunečnice 3 kg', 'Šňůra PES 3–4&nbsp;mm (2×&nbsp;1&nbsp;m)', 'Kartička s ptáky (na parapet)'])]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d<br>%s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
 page('''
@@ -749,7 +749,7 @@ SHOP = '''
 </section>''' % shop_html
 
 # ================================================================== ŠTÍTKY NA DÓZY (barvy) – 5 sad
-_jars = [('#4E6E58', 'Zelená', 'dno A a lišty B, C'), ('#F0C74E', 'Žlutá', 'štíty D'), ('#B84A39', 'Červená', 'střechu E, víko F, kotoučky G, H')]
+_jars = [('#4E6E58', 'Zelená', 'dno A a lišty B, C'), ('#F0C74E', 'Žlutá', 'štíty D'), ('#B84A39', 'Červená', 'střechu E, víko F, kotoučky G, kolík H')]
 _jl = ''
 for _ in range(5):
     for col, nm, use in _jars:
@@ -779,11 +779,11 @@ page(nbsp('''
       <li><b>Den 4:</b> fáze 7 – nasypat a pověsit. Ptáci krmítko objeví za pár dní, proto ho pověs aspoň týden před lednovou Ptačí hodinkou.</li>
       <li>Barva je do druhého dne suchá. Kotoučky natři 2. den, 3. den ráno je nalep – lepidlo drží za 2 hodiny.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
-      <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukat – praskne.</li>
+      <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukej – praskne.</li>
       <li>Vruty šroubuj šroubovákem a přestaň, jakmile hlava dosedne – jinak dřevo nebo plexi praskne.</li>
       <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
       <li>Natírej a lep v teple (nad 10 °C), ne v zimní garáži – jinak barva ani lepidlo nezaschnou včas.</li>
-      <li>Vrták ø2 je tenký: nízké otáčky, rovně, netlačit. V&nbsp;sáčku 2 jsou 3 (1 + 2 náhradní).</li>
+      <li>Vrták ø2 je tenký: nízké otáčky, rovně, netlač. V&nbsp;sáčku 2 jsou 3 (1 + 2 náhradní).</li>
       <li>Než vyvrtáš díru pro kolík, vyzkoušej, že se víko lehce otevře a samo zavře.</li></ul></div>
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
       <li><b>Protočený vrut:</b> do díry dej třísku nebo sirku s lepidlem a zašroubuj znovu.</li>

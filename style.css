@@ -556,7 +556,9 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .notice + :not(.pinbox) { margin-top: 5cqw; }
 .kc li > .bi { width: 5.2cqw !important; aspect-ratio: 4 / 3 !important; background-position: center; }
 .hw:last-child { border-bottom: none; }
-.intro:has(.howto) { gap: .35cqw; } .intro:has(.howto) .bags { margin-bottom: .5cqw; }   /* str. 3: místo pod kartami nad číslem strany */
+.intro:has(.howto) { gap: 1.5cqw; } .intro:has(.howto) .bags { margin-bottom: .5cqw; }
+.intro:has(.howto) .hti { min-height: 4.5cqw; padding-top: .45cqw; padding-bottom: .45cqw; } .intro:has(.howto) .htv { height: 3.9cqw; }
+.intro:has(.howto) .tool > svg { height: 3cqw; }   /* str. 3: místo pod kartami nad číslem strany */
 
 /* str. 3: ikony nářadí ve stejně vysokém poli → popisky začínají na jedné linii; pravidla s jednotnou sazbou */
 .tool > svg { height: 3.4cqw; flex: none; }

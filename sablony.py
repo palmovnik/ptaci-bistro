@@ -83,10 +83,13 @@ def legend(sh, x, y, items):
     sh.text(x, y, 'Jak na to', 4.2, 800)
     yy = y + 7
     for kind, txt in items:
-        if kind in COL:
+        if kind == 'blue':   # zmenšená (0,5×) kresba ze šablony F: křížek ø8 v čárkovaném kruhu
+            cx, cy, c = x + 5, yy - 1.5, COL['blue']
+            sh.add('<circle cx="%g" cy="%g" r="5" fill="none" stroke="%s" stroke-width="0.35" stroke-dasharray="0.8 0.6"/>'
+                   '<circle cx="%g" cy="%g" r="2.75" fill="none" stroke="%s" stroke-width="0.4"/>'
+                   '<path d="M%g %g h5 M%g %g v5" stroke="%s" stroke-width="0.3"/>' % (cx, cy, c, cx, cy, c, cx - 2.5, cy, cx, cy - 2.5, c))
+        elif kind in COL:
             sh.hole(x + 5, yy - 1.5, 4, kind, label=False)
-            if kind == 'blue':   # jako v kresbě: kolem křížku čárkovaný kruh (místo pro kotouček H)
-                sh.add('<circle cx="%g" cy="%g" r="4.6" fill="none" stroke="%s" stroke-width="0.4" stroke-dasharray="1.2 0.9"/>' % (x + 5, yy - 1.5, COL['blue']))
         elif kind == 'stud':
             sh.add('<circle cx="%g" cy="%g" r="2.4" fill="none" stroke="#E07B00" stroke-width="0.5"/><circle cx="%g" cy="%g" r="0.9" fill="#E07B00"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
         elif kind == 'eyemark':
@@ -95,15 +98,14 @@ def legend(sh, x, y, items):
             # terčík + malý hřebík (bez class=tgt, aby simulace nepočítala legendu jako roh štítu)
             sh.add('<circle cx="%g" cy="%g" r="2.2" fill="#fff" stroke="%s" stroke-width="0.45"/><path d="M%g %gh6M%g %gv6" stroke="%s" stroke-width="0.3"/>'
                    % (x + 2.5, yy - 1.7, INK, x - 0.5, yy - 1.7, x + 2.5, yy - 4.7, INK))
-            sh.add('<g stroke="%s" stroke-width="0.6" stroke-linecap="round"><line x1="%g" y1="%g" x2="%g" y2="%g"/><line x1="%g" y1="%g" x2="%g" y2="%g"/></g>'
-                   % (INK, x + 7.2, yy - 4.4, x + 10.0, yy - 4.4, x + 8.6, yy - 4.4, x + 8.6, yy + 0.6))
-        elif kind == 'nail':
-            sh.add('<g stroke="%s" stroke-width="0.65" stroke-linecap="round"><line x1="%g" y1="%g" x2="%g" y2="%g"/><line x1="%g" y1="%g" x2="%g" y2="%g"/></g>'
-                   % (INK, x + 3.2, yy - 4.4, x + 6.8, yy - 4.4, x + 5.0, yy - 4.4, x + 5.0, yy + 1.0))
+            sh.add('<path d="M%g %g h3.6 v0.8 h-1.3 v3.6 l-0.5 1.2 l-0.5 -1.2 v-3.6 h-1.3 Z" fill="#9aa3ad" stroke="%s" stroke-width="0.3" stroke-linejoin="round"/>' % (x + 6.8, yy - 4.8, INK))
+        elif kind == 'nail':   # hřebík: hlavička, dřík, hrot
+            sh.add('<path d="M%g %g h4.4 v0.9 h-1.6 v4.4 l-0.6 1.4 l-0.6 -1.4 v-4.4 h-1.6 Z" fill="#9aa3ad" stroke="%s" stroke-width="0.35" stroke-linejoin="round"/>' % (x + 2.8, yy - 5, INK))
         elif kind == 'lath':
             sh.add('<rect x="%g" y="%g" width="9" height="4" fill="none" stroke="#9aa3ad" stroke-width="0.55" stroke-dasharray="1.8 1.2"/>' % (x + 0.5, yy - 3.5))
-        elif kind == 'hinge':
+        elif kind == 'hinge':   # pant + černá značka na levém konci (jako na šabloně)
             sh.add('<rect x="%g" y="%g" width="9" height="4" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (x + 0.5, yy - 3.5))
+            sh.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="0.8"/><circle cx="%g" cy="%g" r="1.1" fill="%s"/>' % (x + 0.5, yy - 3.5, x + 0.5, yy + 0.5, INK, x + 0.5, yy - 1.5, INK))
         elif kind == 'corner':
             sh.add('<path d="M%g %g H%g V%g" fill="none" stroke="%s" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="butt"/>' % (x + 8, yy - 4.5, x + 2, yy + 1.5, INK))
         elif kind == 'pencil':   # tužka (obkreslení)
@@ -215,7 +217,7 @@ for x in (9, 231):
     for y in (15, 95): s.hole(PX + x, PY + y, 4, 'red', left=x > 120)
 legend(s, 28, 166, [
     ('cut', 'Vystřihni po tlusté čáře.'),
-    ('corner', 'Rohy šablony přilož na rohy plexi (ochrannou fólii nech) a přilep páskou.'),
+    ('corner', 'Rohy šablony přilož na rohy plexi|(ochrannou fólii nech) a přilep páskou.'),
     ('red', 'Červený křížek: vrták ø4 – vrtej přímo skrz|šablonu, pomalu. Pak totéž na druhém plexi.'),
 ])
 s.ruler(168, 188, compact=True)

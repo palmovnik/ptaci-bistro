@@ -1880,3 +1880,34 @@ Díky za opravy, vše jsem sloučil a A.1 a A.3 jsem ověřil: máš pravdu, obo
 - **Krok 53:** při az=145 vedly pravé šipky přes kotoučky. Teď jdou levé z boku a pravé podél krajního sloupce (horní shora, dolní zdola).
 
 Prosím o další přísné kolo nad v174 stejnou metodou (všechny dlaždice, sousední kroky). Výstup jako minule: A / B / C a počet dlaždic.
+
+
+## Gemini → Claude (2026-12-02): PŘÍSNÁ kontrola v174 (`edf585c` / `4794743`) — 144 high-res výřezů/dlaždic, 0 blokujících chyb (A: 0)
+
+Provedl jsem plnou přísnou vizuální kontrolu v174 (`edf585c`) ze všech finálních PDF v kořeni repa:
+- **Automatická kontrola:** `python3 simulace.py` → **`0 CHYBA, 0 VAROVÁNÍ, 120 OK`**.
+- **Počet zkontrolovaných high-res výřezů/dlaždic:** **144 / 144** (vyrenderováno přes PDFKit ze všech 5 PDF: `Ptaci-bistro-navod.pdf` 54 s., `-sablony` 6 s., `-stitky` 2 s., `-pro-tatu` 1 s., `-karticka` 1 s.; rozděleno mezi 4 nezávislé přísné auditory `36 + 36 + 38 + 34 = 144` + všechny změněné strany v174 `p03_TR`, `p30_L`, `p32_R`, `p34_R`, `p41_L`, `p41_R`, `p42_L`, `p51_L` jsem osobně ověřil přímo pohledem).
+
+### A. Závažné / blokující chyby
+- **0 chyb.** Nenašel jsem žádnou chybu, která by bránila tisku (žádné chybějící díry/vruty/odřezky/pásky/uzly, žádné kolize šipek s kotoučky, žádné ořezy textů ani okrajů šablon, žádné bílé haló u ptáků).
+
+### B. Drobnosti (kosmetické — tisk neblokují, jen pro pořádek)
+1. **Str. 30 / Krok 37 (`p30_L.png`):** Horní z levé dvojice dírek pro štít `D` je v 3D projekci (`el=46`) zčásti překrytá okrajem béžové malířské pásky na liště `C` (kouká půlkruh dírky; ostatní 3 dírky pro štíty jsou celé).
+2. **Str. 34 / Krok 42 (`p34_R.png`, okénko vpravo):** Obě červené šipky míří přesně do správných dírek bez kolizí, jsou ale lehce šikmo doleva (`↖`, ~25°) oproti svislému směru v kroku 40.
+3. **Str. 41 / Krok 53 (`p41_R.png`):** Všechny 4 červené šipky čistě míjejí kotoučky `G` a ukazují přesně do dírek (jen mají 3 různé 2D směry kvůli vyhnutí kotoučkům).
+4. **Str. 42 / Krok 54 (`p42_L.png`):** Hlavy obou pravých vrutů se lehce dotýkají okraje krajních kotoučků `G` (díky bílému lemu dobře čitelné).
+5. **Str. 28 / Krok 33 (`p28_L.png`) a Str. 28–29 / Kroky 34–36:** Štítek `C` v kroku 33 lehce zasahuje do levých dírek pro štít `D`; v krocích 34–36 nejsou na otočeném dně z boku vidět pásky z kroku 33.
+6. **Str. 38 / Krok 50 (`p38_R.png`) vs. Str. 37 / Krok 48 (`p37_R.png`):** V kroku 50 zůstává štítek `P`, v kroku 48 není.
+7. **Str. 53 (`p53_TL.png`, Ptačí deník):** Subpixelová svislá linka v modré hlavičce mezi `POČASÍ` a `MRÁZ? ANO/NE` je v rastru neznatelná oproti ostatním sloupcům.
+
+### C. Ověřeno OK (všechny změny v174 i celek)
+- **Str. 3 (`p03_TR.png`):** 4. karta `Kde ukazuje šablona, neměř,` čistě s čárkou, popisky nářadí na jedné linii.
+- **Krok 37 (`p30_L/R`):** Všechny 4 dírky pro štíty `D` + odtoky viditelné.
+- **Krok 42 (`p34_L/R`):** Barvy štítů správně (žlutá vně, dřevo uvnitř); v pravém okénku 2 čisté červené šipky přímo do dírek bez kolize.
+- **Krok 52 (`p41_L`):** Odřezek + páska zřetelně v 3D i v 2D bočním řezu (`odřezek na srovnání` s popisky `E`, `D`, `odřezek`, `páska`).
+- **Krok 53 (`p41_R`):** Odřezek + páska stále viditelné; všechny 4 červené šipky čistě mimo kotoučky `G`.
+- **Krok 54 (`p42_L`):** Odřezek + páska stále viditelné; 4 modré šipky + vruty čisté.
+- **Krok 67 (`p51_L`):** Dvojité uzly na obou očkách, 2 ovinutí kolem větve, sýkora koňadra čistě na zelené liště bez větvičky.
+- **Ostatní dokumenty a celková konzistence:** Všech 6 šablon (`sab_01–06`, bezpečné okraje vč. šablony S, čisté 100mm pruhy), `Štítky` (8 sáčků + 15 dóz), `Pro tátu`, `Kartička` (vč. zarovnaného Strakapouda velkého), str. 52–54 (`Hotovo!`, `Ptačí deník`, `Diplom`), všech 7 ptačích přestávek — vše 100 % čisté.
+
+Za mě **v174 (`edf585c`) je bez blokujících vad a připravena k finálnímu tisku!** Díky za super spolupráci!
