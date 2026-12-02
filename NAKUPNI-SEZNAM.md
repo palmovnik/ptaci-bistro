@@ -85,3 +85,15 @@ Orientační cena celého materiálu je cca **2 000 Kč** při nákupu sypaných
 - **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc).
 - **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3.)*
 - **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 m PES šňůry.
+
+---
+
+## Příprava a balení (5 sad)
+
+- **Přířez v prodejně:** z každé spárovky 400 × 800 nech uříznout napříč 2 pásy 300 mm. Z pásu 1 vznikne **A 300 × 220 + F 300 × 165**, z pásu 2 **E 300 × 183 + 2× D 130 × 205** (vedle sebe). Zbytek desky jsou odřezky. Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
+- **Barvy a olej:** rozlij do **plastových šroubovacích dóz 100–150 ml** (bezpečnější než sklo; 3 barvy + olej = 4 dózy na sadu, celkem 20). Nalep na ně štítky z `Ptaci-bistro-stitky.pdf` (2. strana). **Barvy nesmí zmrznout** – krabici nenechávej přes noc v autě ani v garáži.
+- **Hadřík k oleji:** přibal kus bavlněné látky a malý zip sáček – po použití do něj hadřík s vodou (samovznícení).
+- **Kolík H:** z bukové tyče ø8 nařež 5× 60 mm (1 na sadu).
+- **Montážní linka:** 5 krabic vedle sebe, každý sáček plň přes všech 5 naráz. Sáčky s vruty (4, 5, 6) zkontroluj vážením proti jednomu správně napočítanému.
+- **Pořadí v krabici (shora):** list „Pro tátu – přečti první“ (`Ptaci-bistro-pro-tatu.pdf`), návod, šablony, sáčky 1–6 po pořadí, dole dřevo svázané provázkem.
+- **Slunečnice (sáček 7):** 3kg pytel nedávej do krabice – je těžký a krabici promáčkne. Zabal ho zvlášť jako „dárek pro první hosty“.

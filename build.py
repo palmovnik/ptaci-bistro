@@ -203,7 +203,11 @@ def icon(name, w=5):
     return '<svg class="ico" viewBox="0 0 40 40" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg">%s</svg>' % (w, p)
 
 
-def bag(n, w=4.2, col=BLUE):
+PHASE_COL = {1: '#E07B00', 2: '#0B5CAD', 3: '#B83280', 4: '#2E8B57', 5: '#0E8C8C', 6: '#C8402E', 7: '#7A55C2'}   # barva fáze = barva sáčku
+
+
+def bag(n, w=4.2, col=None):
+    col = col or PHASE_COL.get(n, BLUE)
     return ('<svg class="ico bag" viewBox="0 0 40 46" style="width:%.2fcqw" xmlns="http://www.w3.org/2000/svg">'
             '<path d="M6 9 h28 l3 31 a4 4 0 0 1 -4 4 h-26 a4 4 0 0 1 -4 -4 Z" fill="%s" stroke="%s" stroke-width="2" stroke-linejoin="round"/>'
             '<path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="%s" stroke-width="2"/>'
@@ -292,9 +296,11 @@ def page(body, phase=None, title=None, bagn=None, time=None, cls=''):
         if first and phase in CARDS:   # ptačí přestávka: samostatná stránka před začátkem fáze
             page(cardpage(phase), cls='p-bird')
             n = len(pages) + 1
-        head = ('<header class="ph">%s<div class="pht"><span class="phase">Fáze %s</span><span class="ptitle">%s</span>%s</div>'
+        pc = PHASE_COL.get(bagn or phase, BLUE)
+        tab = '<div class="ptab" style="background:%s;top:%.1f%%">%s</div>' % (pc, 12 + (phase - 1) * 11, phase)
+        head = (tab + '<header class="ph" style="border-bottom-color:%s">%s<div class="pht"><span class="phase" style="color:%s">Fáze %s</span><span class="ptitle">%s</span>%s</div>'
                 '<div class="phr">%s<span>%s</span></div></header>'
-                % (bag(bagn, 3.6) if bagn else '', phase, title, openbag, icon('clock', 2.2) if time else '', time or ''))
+                % (pc, bag(bagn, 3.6) if bagn else '', pc, phase, title, openbag, icon('clock', 2.2) if time else '', time or ''))
     # ukazatel postupu: modrá čára a sýkorka, která putuje stránku po stránce
     foot = ('<footer class="pf"><div class="prog"><i style="width:__P%d__%%"></i><span class="walker" style="left:__P%d__%%">%s</span></div>'
             '<span class="pn">%d</span></footer>' % (n, n, bird(0.42, flip=True), n))
@@ -647,7 +653,7 @@ page('''
 labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice', 'Odřezky desky (co zbyde)']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (bude se hodit i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', 'Hřebík a páska (ze sáčku&nbsp;1), odřezky (z krabice)']),
-          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík', 'Kolík ø8 × 60 (1×)', 'Páska (ze sáčku&nbsp;1)']),
+          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená (dózy)', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Lněný olej + hadřík + zip sáček', 'Kolík ø8 × 60 (1×)', 'Páska (ze sáčku&nbsp;1)']),
           (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (10 + 1 navíc)']),
           (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Páska (ze sáčku&nbsp;1), odřezek (z&nbsp;krabice)']),
           (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Lepidlo (ze sáčku&nbsp;3), páska (ze sáčku&nbsp;1), dlouhý odřezek (z&nbsp;krabice)']),
@@ -707,6 +713,51 @@ SHOP = '''
   </div>
 </section>''' % shop_html
 
+# ================================================================== ŠTÍTKY NA DÓZY (barvy + olej) – 5 sad
+_jars = [('#4E6E58', 'Zelená', 'dno A a lišty B, C'), ('#F0C74E', 'Žlutá', 'štíty D'), ('#B84A39', 'Červená', 'střechu E, víko F, kotoučky G, H')]
+_jl = ''
+for _ in range(5):
+    for col, nm, use in _jars:
+        _jl += ('<div class="jar"><i style="background:%s"></i><div><b>%s barva</b><span>na %s</span>'
+                '<small>Ředí se vodou · štětec umyj vodou a mýdlem · chraň před mrazem</small></div></div>' % (col, nm, nbsp(use)))
+    _jl += ('<div class="jar jar-oil"><i>!</i><div><b>Lněný olej</b><span>na holá místa dna a štítů (krok 27)</span>'
+            '<small><strong>POZOR – OHEŇ:</strong> hadřík po použití hned namoč do vody a zavři do sklenice.</small></div></div>')
+page('''
+<div class="labels-pg">
+  <div class="lab-h"><h2>Štítky na dózy</h2><p class="lead">Pro dárce. 5 sad: 3 barvy a lněný olej. Vystřihni a nalep na dózy.</p></div>
+  <div class="jars">%s</div>
+</div>''' % _jl, cls='p-labels p-jars')
+
+# ================================================================== PRO TÁTU – PŘEČTI PRVNÍ (samostatný list)
+page('''
+<div class="tata">
+  <div class="tt-h"><h2>Pro tátu – přečti první</h2><p class="lead">„Táta“ v návodu je kdokoli dospělý, kdo staví s dítětem. Dítě čte návod a dělá, ty pomáháš: držíš, řežeš pilou, vrtáš tam, kde je štítek S TÁTOU.</p></div>
+  <div class="tt-grid">
+    <div class="tt"><h3>Nachystej z domova</h3><ul>
+      <li>Akuvrtačka (bez příklepu), vrtáky do dřeva ø2 a ø8, vrták do kovu ø4</li>
+      <li>Křížový šroubovák PH2, ruční pila do pokosnice, metr, kladívko, nůžky</li>
+      <li>Noviny nebo igelit pod natírání, staré tričko, sklenice s vodou na hadřík od oleje</li>
+      <li>Šablony vytiskni na 100 % (A3 a A4) – kontrolní pruh musí mít přesně 100 mm</li></ul></div>
+    <div class="tt"><h3>Plán na 2 víkendy</h3><ul>
+      <li><b>So 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
+      <li><b>Ne 1:</b> fáze 3 – barvy a kotoučky, pak 2 dny schnutí</li>
+      <li><b>So 2:</b> fáze 4–5 – dno a zásobník</li>
+      <li><b>Ne 2:</b> fáze 6 – střecha (poslední kotoučky schnou přes noc), pak fáze 7 – zavěšení</li>
+      <li>Zrní nasyp nejdřív týden po natření olejem.</li></ul></div>
+    <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
+      <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukat – praskne.</li>
+      <li>Vruty dotahuj ručně a přestaň, jakmile hlava dosedne – víc dřevo nebo plexi praskne.</li>
+      <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
+      <li>Než vyvrtáš díru pro kolík, vyzkoušej, že se víko lehce otevře a samo zavře.</li></ul></div>
+    <div class="tt"><h3>Rychlé záchrany</h3><ul>
+      <li><b>Protočený vrut:</b> do díry dej třísku nebo sirku s lepidlem a zašroubuj znovu.</li>
+      <li><b>Kolík drhne:</b> obrus dřívko jemnou houbičkou a přejeď tužkou.</li>
+      <li><b>Víko drhne:</b> povol vruty pantů o čtvrt otáčky, posuň víko a dotáhni.</li>
+      <li><b>Barva:</b> chraň dózy před mrazem. Hadřík s olejem hned do vody – může sám začít hořet.</li></ul></div>
+  </div>
+</div>''', cls='p-tata')
+
+
 # ================================================================== CSS / HTML
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css')).read()
 # postup končí na stránce „Hotovo!“ (100 %); štítky pro dárce už ukazatel nemají
@@ -735,10 +786,12 @@ html = '''<title>Ptačí bistro</title>
 open(OUT, 'w').write(html)
 # standalone (pro tisk/PDF) — s hlavičkou dokumentu
 _lab = [pg for pg in pages if 'p-labels' in pg]
-_book = [pg for pg in pages if 'p-labels' not in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
+_book = [pg for pg in pages if 'p-labels' not in pg and 'p-tata' not in pg]
+_tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
 def _doc(pp, extra=''):
     return ('<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'
             + html.replace(''.join(pages), ''.join(pp)).replace(SHOP, extra) + '</body></html>')
 open(OUT.replace('.html', '-tisk.html'), 'w').write(_doc(_book))
 open(OUT.replace('ptaci-bistro.html', 'stitky.html'), 'w').write(_doc(_lab))
+open(OUT.replace('ptaci-bistro.html', 'pro-tatu.html'), 'w').write(_doc(_tata))
 print('pages', len(pages), 'parts', parts_total)
