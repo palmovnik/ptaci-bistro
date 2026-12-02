@@ -336,7 +336,7 @@ def nbsp(t):
 NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
     16: 'Vrták ø2 je tenký jako sirka a&nbsp;občas se zlomí. Proto máš v&nbsp;sáčku 2 ještě 2 náhradní. Vrtej rovně, pomalu a&nbsp;netlač.',
-    13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky: voda proteče, ale&nbsp;slunečnice&nbsp;ne.',
+    13: 'Deset dírek ve dvou vnitřních řadách jsou odtoky: voda proteče, slunečnice ne.',
     47: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
     52: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
     63: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
@@ -470,7 +470,7 @@ page('''
 
 # ================================================================== PAGE 3 — DÍLY
 wood = [('A', T_A(12, 7), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2, 'Dlouhá lišta', '240 × 20 × 20 mm', True),
-        ('C', T_C(7.3, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
+        ('C', T_C(5.9, 4), 2, 'Krátká lišta', '160 × 20 × 20 mm', True), ('D', T_D(6, 8), 2, 'Štít', '130 × 205 mm', True),
         ('E', T_E(12, 7), 1, 'Střecha', '300 × %d mm' % E_W, False), ('F', T_F(12, 7), 1, 'Víko', '300 × %d mm' % F_W, False),
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]

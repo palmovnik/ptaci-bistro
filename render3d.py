@@ -291,14 +291,17 @@ def render(solids, az=35, el=30, overlays=(), max_w=40, max_h=40, pad=6, extra_p
                 cid = 'sc%d' % _SEEDN
                 poly = [s.pv[j] for j in f]
                 xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
-                rnd = random.Random(fi * 7 + len(poly))
                 step = 11.0
                 dots = []
-                y = min(ys) - step
-                row = 0
+                # mřížka ukotvená v souřadnicích obrázku (ne v rohu plochy) a náhoda podle buňky mřížky:
+                # sousední plochy zrní na sebe navazují bez švu (stejné semínko na stejném místě)
+                row = math.floor((min(ys) - step) / 16.0)
+                y = row * 16.0
                 while y < max(ys) + step:
-                    x = min(xs) - step + (step / 2 if row % 2 else 0)
+                    ci = math.floor((min(xs) - step) / step)
+                    x = ci * step + (step / 2 if row % 2 else 0)
                     while x < max(xs) + step:
+                        rnd = random.Random(row * 100003 + ci); ci += 1
                         px, py = x + rnd.uniform(-.06, .06) * step, y + rnd.uniform(-.06, .06) * step
                         ang = rnd.uniform(-12, 12) + (10 if row % 2 else -10)
                         rx, ry = 4.4, 8.2
