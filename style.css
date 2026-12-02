@@ -509,3 +509,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 
 /* záhlaví podbarvené barvou fáze až k okrajům stránky */
 .ph { background: color-mix(in srgb, var(--pc, #0B5CAD) 13%, #fff); margin: -2.6cqw -3.2cqw 1.4cqw; padding: 1.4cqw 3.2cqw 1.1cqw; height: auto; min-height: 6.6cqw; border-bottom-width: .25cqw !important; }
+
+/* tisk: jezdec fáze 5 mm od okraje, místo pod legendou na str. 3 */
+.ptab { right: 1.7cqw !important; border-radius: 1cqw !important; }
+.howto { margin-bottom: 2.2cqw; }

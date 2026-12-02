@@ -13,7 +13,7 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 | `model.py` | **Jediný zdroj pravdy (Single Source of Truth)** pro všechny rozměry, díry, vruty, panty, očka a střešní výstupky (`A–H`, `P`, `STUD_X`, `STUD_D`, `E_SCREW_D`, `PIN_P`, `EYE_D`). |
 | `render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
 | `kroky.py` | Definice všech 62 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
-| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `stitky.html` (štítky na sáčky) a `ptaci-bistro-tisk.html` (tisk, 51 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
+| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `pro-tatu.html` (list pro tátu), `stitky.html` (štítky na sáčky) a `ptaci-bistro-tisk.html` (tisk, 51 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
 | `birds.py` | 7 druhů ptáků pro nauku o ptácích (vlastní tvar, postoj, znaky, velikost podle skutečné délky) – `birdsp(sp, w, rel)`. |
 | `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html`): **D, P, S** na A4 a **A, E, F** na A3. |
 | `simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
@@ -100,7 +100,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
    - Všechny 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).
    - Očka na zavěšení v bocích `E` jsou `EYE_D = 15 mm` od horní hrany.
 5. **Barevný kód vrtáků a struktura úvodu:**
-   - V celém návodu i šablonách platí jednotný barevný kód vrtáků: **`ø2` = zelená (`#1E8A3A`)**, **`ø4` = červená (`#C8102E`, dřevo i plexi)**, **`ø8` = modrá (`#0B5CAD`)**. Platí shodně pro křížky na šablonách (`sablony.py`), popisky u vrtačky (`kroky.py` / `DIA_COL`) i barevné proužky na ikonách vrtáků na str. 2 (`build.py`).
+   - V celém návodu i šablonách platí jednotný barevný kód vrtáků: **`ø2` = zelená (`#1E8A3A`)**, **`ø4` = červená (`#C8102E`, dřevo i plexi)**, **`ø8` = modrá (`#0B5CAD`)**. Platí shodně pro křížky na šablonách (`sablony.py`), popisky u vrtačky (`kroky.py` / `DIA_COL`) i barevné proužky na ikonách vrtáků na str. 3 (`build.py`).
    - Rozdělení úvodních stran: **str. 2 = Proč stavíme** (nauka o ptácích), **str. 3 = nářadí a pomůcky** (v balení + půjč si od táty, pravidla, sáčky, legenda), **str. 4 = díly, kování a materiál v krabici**.
 6. **Přesné měřítko 1 : 1:**
    - V `sablony.py` pracuj v milimetrech, zachovej kontrolní pravítko `100 mm` a minimální okraj čar střihu `≥ 5 mm` od okraje papíru na každém listu.

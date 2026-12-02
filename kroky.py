@@ -467,7 +467,7 @@ _TP = [box(x0, x0 + 14, y0, y1, 38, 38.6, 'tape') for x0 in (60, 226) for (y0, y
       [box(-1.6, -1, 100, 114, 6, 38.6, 'tape'), box(301, 301.6, 100, 114, 6, 38.6, 'tape')]   # páska přes vnější hranu lišty až na bok dna
 _f28 = render(bA() + holes(HD, 18) + R + _TP, az=35, el=34, max_w=W2 + 14, max_h=H2, pad=15,
               overlays=[tag3((150, 10, 60), 'B'), tag3((290, 110, 60), 'C'),
-                        {'t': 'dim', 'pts': [(0, -30, 18), (30, -30, 18)], 'text': '3 cm', 'col': BLUE, 'dy': 2.2}, {'t': 'path', 'pts': [(0, 0, 18.2), (0, -34, 18.2)], 'col': BLUE, 'w': 0.12}, {'t': 'path', 'pts': [(30, 0, 18.2), (30, -34, 18.2)], 'col': BLUE, 'w': 0.12}, {'t': 'dim', 'pts': [(-30, 0, 18), (-30, 30, 18)], 'text': '3 cm', 'col': BLUE, 'dx': -2.4}, {'t': 'path', 'pts': [(0, 0, 18.2), (-34, 0, 18.2)], 'col': BLUE, 'w': 0.12}, {'t': 'path', 'pts': [(0, 30, 18.2), (-34, 30, 18.2)], 'col': BLUE, 'w': 0.12}])
+                        {'t': 'dim', 'pts': [(0, -30, 18), (30, -30, 18)], 'text': '3 cm', 'col': BLUE, 'dy': -2.2}, {'t': 'path', 'pts': [(0, 0, 18.2), (0, -34, 18.2)], 'col': BLUE, 'w': 0.12}, {'t': 'path', 'pts': [(30, 0, 18.2), (30, -34, 18.2)], 'col': BLUE, 'w': 0.12}, {'t': 'dim', 'pts': [(-30, 0, 18), (-30, 30, 18)], 'text': '3 cm', 'col': BLUE, 'dx': -2.4}, {'t': 'path', 'pts': [(0, 0, 18.2), (-34, 0, 18.2)], 'col': BLUE, 'w': 0.12}, {'t': 'path', 'pts': [(0, 30, 18.2), (-34, 30, 18.2)], 'col': BLUE, 'w': 0.12}])
 _d = D2(-12, -16, 120, 70, 24); _k = _d.k
 _d.rect(0, 28, 110, 18, '#4E6E58', INKC, 0.16)            # dno A z boku
 _d.rect(0, 8, 20, 20, '#4E6E58', INKC, 0.16)              # lišta 20 × 20 na kraji
@@ -692,7 +692,7 @@ f_tapeoff = ('<div class="row2">' + fig_tapeoff + '<span class="zdrill" style="p
 def _dimx(x0, x1, y, z, t, dy=1.6): return {'t': 'dim', 'pts': [(x0, y, z), (x1, y, z)], 'text': t, 'col': BLUE, 'dy': dy}
 def _dimy(x, y0, y1, z, t, dx=-2.2): return {'t': 'dim', 'pts': [(x, y0, z), (x, y1, z)], 'text': t, 'col': BLUE, 'dx': dx}
 # krok 1: desky z krabice
-_B1 = [(0, 'A', 300, 220, 0), (340, 'E', 300, E_W, 0), (340, 'F', 300, F_W, E_W + 30), (690, 'D', 130, 205, 0), (870, 'D', 130, 205, 0)]
+_B1 = [(0, 'A', 300, 220, 0), (340, 'E', 300, E_W, 0), (340, 'F', 300, F_W, E_W + 55), (690, 'D', 130, 205, 0), (870, 'D', 130, 205, 0)]
 fig1 = render([box(x, x + w, y, y + h, 0, 18, 'wood') for x, n, w, h, y in _B1], az=200, el=42, max_w=62, max_h=30, pad=8,
               overlays=[tag3((x + w / 2, y + h / 2, 18), n) for x, n, w, h, y in _B1])
 # krok 3: šablona D na desce D, obkreslit tužkou
@@ -739,7 +739,7 @@ P1(1, step(1, c([(T_A(3, 2.2), '1×', 'A'), (T_E(3, 2.2), '1×', 'E'), (T_F(3, 2
            'Vybal desky z&nbsp;krabice. Podle obrázku najdi každou desku a&nbsp;napiš na ni tužkou její písmeno. A, E a&nbsp;F jsou skoro stejně velké. Polož je na sebe: nejširší je A, pak E, nejužší F.'))
 P2(1, step(2, '', f_cutD, 'Šablonu D vystřihni po tlusté čáře.', tpl=['D']),
       step(3, c([(T_DB(3, 3), '1×', 'D')]), rep2(fig_2), tpl=['D'], cap='Šablonu přilož na desku D a&nbsp;obkresli. Totéž s&nbsp;druhou deskou D.'))
-P2(1, step(4, c([(T_DB(3, 3), '1×', 'D')]), rep2(withtool(fig2, 'saw')), 'Červené rohy uřízni – řež těsně vedle čáry v&nbsp;červeném, táta drží desku. Pak oba štíty D přilož k&nbsp;sobě – musí být stejné.', dad=True),
+P2(1, step(4, c([(T_DB(3, 3), '1×', 'D')]), rep2(withtool(fig2, 'saw')), 'Rohy za čarou (na obrázku červeně) uřízni – řež těsně vedle čáry na straně odpadu, táta drží desku. Pak oba štíty D přilož k&nbsp;sobě – musí být stejné.', dad=True),
       step(5, c([(T_HR(), '1×', 'hranolek')]), withtool(fig_4, 'saw'), 'Metrem odměř 240&nbsp;mm, označ tužkou a&nbsp;v&nbsp;pokosnici uřízni. Dvakrát – to jsou lišty B, napiš na ně B.', dad=True))
 P2(1, step(6, c([(T_HR(), '1×', 'zbytek hranolku')]), withtool(fig_5, 'saw'), 'Teď odměř 160&nbsp;mm, označ tužkou a&nbsp;v&nbsp;pokosnici uřízni. Dvakrát – to jsou lišty C, napiš na ně C.', dad=True),
       step(7, '', f_tape7, 'Na vrták ø8 nalep pásku 8&nbsp;mm od špičky.'))
@@ -775,7 +775,7 @@ P2(3, step(27, c([(T_E(3, 2.2, RD), '1×', 'E'), (T_F(3, 2.2, RD), '1×', 'F'), 
 P2(3, step(29, c([(T_G(1.8, 1.8, RD), '30×', 'kotouček'), (pcan('#B84A39'), '1×', 'červená')]), painttool(fig_pg30),
            'Natři kotoučky červenou dvakrát, tence – mezi vrstvami 2–4 hodiny. Nech přes noc schnout, ráno je z&nbsp;pásky sundej.'),
       step(30, c([(T_F(4, 2.6, RD), '1×', 'F'), (T_G(2, 2, RD), '1×', 'G'), (icon('glue', 2.2), '1×', 'lepidlo')]), rep2(fig_sF, 13),
-           'Na víko F nalep 13 kotoučků G. Šablonou jsou důlky z&nbsp;kroku 20: každý důlek je střed jednoho kotoučku. Nenatřený spodek potři lepidlem, kotouček posaď doprostřed na důlek a&nbsp;přitlač. Kotouček s&nbsp;dírou si nech. Důlky pantů u&nbsp;horní hrany a&nbsp;důlek pro kolík nech volné.'))
+           'Na víko F nalep 13 kotoučků G. Důlky z&nbsp;kroku 20 ukazují, kam kotouček patří: každý důlek je jeho střed. Nenatřený spodek potři lepidlem, kotouček posaď doprostřed na důlek a&nbsp;přitlač. Kotouček s&nbsp;dírou si nech. Důlky pantů u&nbsp;horní hrany a&nbsp;důlek pro kolík nech volné.'))
 P2(3, step(31, c([(T_E(4, 2.6, RD), '1×', 'E'), (T_G(2, 2, RD), '1×', 'G'), (icon('glue', 2.2), '1×', 'lepidlo')]), rep2(fig_sE, 10),
            'Stejně na střechu E. 4 vyvrtané dírky nech prázdné – půjdou do nich vruty. Zbylých 6 kotoučků schovej (4 použiješ později, 2 jsou náhradní). Ten s&nbsp;dírou hned použiješ na kolík H.'),
       step(32, c([(T_G(2, 2, RD), '1×', 'G s dírou'), (T_PEG(), '1×', 'kolík ø8 × 60'), (icon('glue', 2.2), '1×', 'lepidlo')]), f_pinH,
