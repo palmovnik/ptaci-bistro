@@ -219,7 +219,7 @@ def bag(n, w=4.2, col=None):
 def bird(scale=1.0, flip=False):
     """Sýkora koňadra z boku (kresba z ptaci/, stejná jako v nauce o ptácích)."""
     from birds import bimg
-    return bimg('konadra', scale * 5.4, flip)
+    return bimg('konadra-bez-vetve', scale * 5.4, flip)
 
 
 # ------------------------------------------------------------------ ptáci (nauka o ptácích)
