@@ -353,7 +353,7 @@ d_min = min(abs(sx - x) for x in (39, 261) for sx in COLS[1:-1]) - 10
 log('OK' if d_min >= 15 else 'VAROVÁNÍ', '53', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
 log('INFO', '64', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
 # Předvrtání a štípání (EN 1995-1-1, tab. 8.2, smrk ρk ≤ 420): vzdálenosti vrutů od hran a konců.
-# Vruty 3,5×30 i 3×16: SPAX nerez A2 s hrotem 4CUT. Kde zbývá riziko, předvrtává se ø2.
+# Vruty 3,5×30: SPAX nerez A2 s hrotem 4CUT; 3×16: nerez A2 půlkulatá (vždy předvrtané). Kde zbývá riziko, předvrtává se ø2.
 # (spoj, kroky, d, k ploše/hraně mm, ke konci mm, předvrtáno, do čela vláken, důvod přijetí odchylky)
 JOINTS = [('dno → lišty B', '34–35', 3.5, 10, 40, False, False, 'hrot 4CUT, vrut do boku vláken, konec ≥ 10d'),
           ('dno → lišty C', '34–35', 3.5, 10, 40, False, False, 'hrot 4CUT, vrut do boku vláken, konec ≥ 10d'),

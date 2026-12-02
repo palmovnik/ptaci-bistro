@@ -444,7 +444,7 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint'}
 tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'),
-         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
+         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu'), ('driver', 'Šroubovák T15 a PH1'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
@@ -700,8 +700,8 @@ shop = [
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je 16 kolíků).')]),
     ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm', '199 Kč', 'Čiré nebo kouřově šedé. Akrylát venku nežloutne. Nařízni nožem podle pravítka na 2× 240 × 110 a zlom (z 1 tabule vyjdou 2 krmítka).')]),
-    ('Kování (jen 2 druhy vrutů – nerez A2)', [('Vrut SPAX 3,5 × 30, zápustná hlava, nerez A2, hrot 4CUT, 21 ks', '≈ 45 Kč', 'Hrot 4CUT dřevo navrtá a vlákna rozřízne – smrk se méně štípe (balení 200 ks stačí na 9 sad). Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
-                ('Vrut SPAX 3 × 16, půlkulatá hlava, nerez A2, hrot 4CUT, 18 ks', '≈ 27 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
+    ('Kování (jen 2 druhy vrutů – nerez A2)', [('Vrut SPAX 3,5 × 30, zápustná hlava, nerez A2, hrot 4CUT, T15, 21 ks (č. 0197000350303)', '≈ 45 Kč', 'Hrot 4CUT dřevo navrtá a vlákna rozřízne – smrk se méně štípe (balení 200 ks stačí na 9 sad). Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
+                ('Vrut 3 × 16, půlkulatá hlava, nerez A2, 18 ks', '≈ 24 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
                 ('Kloubový závěs (pant) 25 × 40 mm, pozinkovaný, 2 ks', '2× 13 Kč', 'Užší pant se vejde na 18mm hranu střechy; v nerezu je až 35 × 50.'),
                 ('Očko se závitem zavřené 30, pomosazené, 2 ks (balení 10 ks)', '27 Kč', 'Díra je předvrtaná 27 mm hluboko – delší závit by se nedotáhl. Krmítko na očkách visí.')]),
     ('Lepení, barvy a pomůcky', [                                 ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
@@ -718,7 +718,7 @@ shop = [
         ('Ruční pila do pokosnice', '—', ''),
         ('Svinovací metr', '—', ''),
         ('Vrtáky do dřeva ø2, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
-        ('Šroubovák PH2, nůžky, kladívko', '—', ''),
+        ('Šroubovák s bity T15 (SPAX) a PH1, nůžky, kladívko', '—', ''),
         ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 budou dřina.')]),
 ]
 shop_html = ''
@@ -760,7 +760,7 @@ page(nbsp('''
   <div class="tt-grid">
     <div class="tt"><h3>Nachystej z domova</h3><ul>
       <li>Akuvrtačka (bez příklepu), vrtáky do dřeva ø2 a ø8, vrták do kovu ø4</li>
-      <li>Křížový šroubovák PH2, ruční pila do pokosnice, metr, kladívko, nůžky</li>
+      <li>Šroubovák s bity T15 (vruty SPAX) a PH1 (vruty 3 × 16), ruční pila do pokosnice, metr, kladívko, nůžky</li>
       <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
       <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li>
       <li>Měrky na vrták v krocích 7, 16 a 59 jsou 1 : 1 jen při tisku návodu na 100&nbsp;%. Kontrola: vrut na straně 4 musí sednout na obrázek. Jinak pásku odměř metrem (8 / 27 / 58 mm).</li></ul></div>
