@@ -76,7 +76,7 @@ class Sheet:
             '<text x="117" y="24.2" font-size="3.8" font-weight="800" fill="#C8102E" text-anchor="middle" font-family="%s">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</text>'
             % (PHASE_COL.get(self.n, '#0B5CAD'), INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt, F)) + '</g>'
         return ('<section class="sheet %s"><svg viewBox="0 0 %g %g" width="%gmm" height="%gmm" xmlns="http://www.w3.org/2000/svg">%s%s</svg></section>'
-                % ('a4p' if (self.w, self.h) == (210, 297) else 'a4l' if (self.w, self.h) == (297, 210) else 'a3', self.w, self.h, self.w, self.h, head, ''.join(self.e + self.top)))
+                % ('a4p' if (self.w, self.h) == (210, 297) else 'a4l' if (self.w, self.h) == (297, 210) else 'a3', self.w, self.h, self.w, self.h, ''.join(self.e), head + ''.join(self.top)))
 
 
 def legend(sh, x, y, items):
@@ -85,6 +85,8 @@ def legend(sh, x, y, items):
     for kind, txt in items:
         if kind in COL:
             sh.hole(x + 5, yy - 1.5, 4, kind, label=False)
+            if kind == 'blue':   # jako v kresbě: kolem křížku čárkovaný kruh (místo pro kotouček H)
+                sh.add('<circle cx="%g" cy="%g" r="4.6" fill="none" stroke="%s" stroke-width="0.4" stroke-dasharray="1.2 0.9"/>' % (x + 5, yy - 1.5, COL['blue']))
         elif kind == 'stud':
             sh.add('<circle cx="%g" cy="%g" r="2.4" fill="none" stroke="#E07B00" stroke-width="0.5"/><circle cx="%g" cy="%g" r="0.9" fill="#E07B00"/>' % (x + 5, yy - 1.5, x + 5, yy - 1.5))
         elif kind == 'eyemark':
@@ -104,6 +106,10 @@ def legend(sh, x, y, items):
             sh.add('<rect x="%g" y="%g" width="9" height="4" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (x + 0.5, yy - 3.5))
         elif kind == 'corner':
             sh.add('<path d="M%g %g H%g V%g" fill="none" stroke="%s" stroke-width="1.6" stroke-linejoin="miter" stroke-linecap="butt"/>' % (x + 8, yy - 4.5, x + 2, yy + 1.5, INK))
+        elif kind == 'pencil':   # tužka (obkreslení)
+            sh.add('<g transform="rotate(-35 %g %g)"><rect x="%g" y="%g" width="7" height="2.4" fill="#F2B33D" stroke="%s" stroke-width="0.4"/>'
+                   '<path d="M%g %g l2.4 1.2 l-2.4 1.2 Z" fill="#f3dfbf" stroke="%s" stroke-width="0.4" stroke-linejoin="round"/></g>'
+                   % (x + 5, yy - 1.5, x + 0.8, yy - 2.7, INK, x + 7.8, yy - 2.7, INK))
         elif kind == 'cut':
             sh.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="%s" stroke-width="1.4"/>' % (x + 0.5, yy - 1.5, x + 9.5, yy - 1.5, INK))
         lines = txt.split('|')
@@ -124,8 +130,8 @@ for x0, x1, y0, y1 in [(30, 270, 0, 20), (30, 270, 200, 220), (0, 20, 30, 190), 
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="none" stroke="#9aa3ad" stroke-width="0.4" stroke-dasharray="2 1.5"/>' % (X0 + x0, Y0 + y0, x1 - x0, y1 - y0))
 for x in (70, 150, 230):
     for y in (10, 210): s.hole(X0 + x, Y0 + y, 4, 'red')
-for x in (10, 290):
-    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red', dx=-2, dy=-5.5)
+for x in (10, 290):   # popisek dovnitř pruhu lišty (dál od řezné čáry)
+    for y in (70, 150): s.hole(X0 + x, Y0 + y, 4, 'red', dx=2 if x < 150 else -2, dy=-5.5)
 for x, y in DRAIN: s.hole(X0 + x, Y0 + y, 4, 'red')
 for x in (39, 261):
     for y in (80, 140): s.hole(X0 + x, Y0 + y, 4, 'red')
@@ -147,7 +153,7 @@ s.text(X0 + 150, YE - 3, 'horní hrana (u hřebene)', 3.4, 700, '#5d6877', 'midd
 for x in STUD_X:
     for d in STUD_D: s.stud(X0 + x, YE + d + 18)
 for x in (39, 261):
-    for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', label=False, bg=True)
+    for d in E_SCREW_D: s.hole(X0 + x, YE + d, 4, 'red', bg=True)
 legend(s, 326, 48, [
     ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
@@ -165,7 +171,7 @@ s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
     s.add('<line x1="%g" y1="%g" x2="%g" y2="%g" stroke="#1d2430" stroke-width="1.2"/><circle cx="%g" cy="%g" r="1.8" fill="#1d2430"/><path d="M%g %g h7 M%g %g v7" stroke="#1d2430" stroke-width="0.45"/>'
-          % (X0 + hx, YF + 0.8, X0 + hx, YF + HINGE_LEAF - 0.8, X0 + hx, YF + 6.2, X0 + hx - 3.5, YF + 6.2, X0 + hx, YF + 2.7))
+          % (X0 + hx, YF + 0.8, X0 + hx, YF + HINGE_LEAF, X0 + hx, YF + 6.2, X0 + hx - 3.5, YF + 6.2, X0 + hx, YF + 2.7))
     s.text(X0 + hx + HINGE_L / 2, YF + 8.5, 'pant', 3.4, 700, '#5d6877', 'middle')
 # víko F je kreslené tak, jak ho vidíš zepředu: kolík (x=261 v modelu) je vlevo
 for x in STUD_X:
@@ -194,7 +200,7 @@ s.top.append('<path d="M%g %g L%g %g L%g %g L%g %g L%g %g Z" fill="none" stroke=
 s.text(X0 + 65, Y0 + 112, 'D', 14, 800, '#b9ab95', 'middle')
 legend(s, X0 + 18, Y0 + 132, [
     ('cut', 'Vystřihni po tlusté čáře.'),
-    ('corner', 'Přilož na desku D a obkresli|tužkou (použij 2×).'),
+    ('pencil', 'Přilož na desku D a obkresli|tužkou (použij 2×).'),
 ])
 s.text(X0 + 18, Y0 + 20, 'odpad', 3.4, 700, '#C8102E', 'middle')
 s.text(X0 + 112, Y0 + 20, 'odpad', 3.4, 700, '#C8102E', 'middle')
@@ -217,8 +223,8 @@ sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
 s = Sheet(5, 'Šablona S · poloha štítů D (krok 38)', 297, 210, 'A4')
-s.hpos, s.hscale = (8, 0.3), 0.65   # list S je téměř celý šablona: menší hlavička, celá v tisknutelné ploše
-SX, SY = 18.5, 24   # 24: hlavička má nad řeznou čarou ≥ 4 mm, dole zůstává okraj 5,4 mm
+SX, SY = 18.5, 15   # rámeček 260 × 180 svisle na střed listu: okraj 15 mm nahoře i dole
+s.hpos, s.hscale = (SX + 3 - 10 * 0.65, SY + 3 - 9 * 0.65), 0.65   # list S je skoro celý šablona: menší hlavička uvnitř rámečku vlevo nahoře
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC"/>' % (SX, SY))
 s.top.append('<rect x="%g" y="%g" width="260" height="180" fill="none" stroke="%s" stroke-width="1.2" stroke-linejoin="miter"/>' % (SX, SY, INK))
 def dashed(x1, y1, x2, y2, skip=3.6, d=2.0, g=1.5):

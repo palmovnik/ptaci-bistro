@@ -92,7 +92,7 @@ svg { display: block; max-width: 100%; height: auto; }
 .s-final .cap { grid-column: 1; grid-row: 3; align-self: start; margin-bottom: 0; max-width: none; }
 .s-final .tips { grid-column: 2; grid-row: 2 / 4; align-self: center; }
 .finalwrap { position: relative; }
-.fbird { position: absolute; right: 4cqw; bottom: 3.2cqw; }
+.fbird { position: absolute; right: 4cqw; bottom: 5.4cqw; }   /* prsty svírají přední lištu */
 .tips { display: flex; flex-direction: column; gap: 1.1cqw; }
 .tip { display: flex; gap: 1cqw; align-items: center; font-size: 1.15cqw; line-height: 1.35; color: #475569; }
 .tip b { display: block; font-size: 1.3cqw; font-weight: 800; color: var(--ink); }
@@ -228,6 +228,8 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
   .p-cover .in { padding-top: 0; }
   .p-cover .cover > div:first-child { padding-top: 16mm; }
   .intro { gap: 1.1cqw; }
+  /* samostatné listy (Pro tátu, kartička) se nevážou: souměrné okraje */
+  .p-tata .in { padding-top: 9mm; padding-bottom: 9mm; }
 }
 
 .check { list-style: none; padding: 0; margin: 1.2cqw 0 0; display: flex; gap: 2.2cqw; justify-content: center; }
@@ -524,9 +526,11 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 
 /* Kartička na parapet: 2× A5 na výšku na A4 na šířku */
 .p-card { padding: 0 !important; }
+.p-card .in { padding: 0; }
 .kcards { flex: 1; display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
-.kc { display: flex; flex-direction: column; padding: 3.2cqw 3.4cqw 2.6cqw; border-right: .12cqw dashed #9aa3ad; min-height: 0; }
-.kc:last-child { border-right: 0; }
+.kc { display: flex; flex-direction: column; padding: 3.2cqw 3.4cqw 2.6cqw; min-height: 0; }
+/* střih: čárkovaná čára přes celou výšku listu, přesně v polovině */
+.p-card::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: .12cqw dashed #9aa3ad; }
 .kc-h b { display: block; font-size: 2.3cqw; font-weight: 800; line-height: 1.1; }
 .kc-h span { font-size: 1.2cqw; color: #475569; }
 .kc ul { list-style: none; padding: 0; margin: 1.3cqw 0 0; display: flex; flex-direction: column; gap: .55cqw; flex: 1; justify-content: space-between; }
@@ -536,7 +540,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .kc li > div { flex: 1; min-width: 0; }
 .kc li b { display: block; font-size: 1.35cqw; font-weight: 700; }
 .kc li span { font-size: 1.05cqw; color: #475569; line-height: 1.25; }
-.kc li em { font-style: normal; font-size: 1cqw; color: #64748b; width: 8cqw; align-self: flex-end; border-bottom: .1cqw dashed #9aa3ad; padding-bottom: .2cqw; flex: none; }
+.kc li em { font-style: normal; font-size: 1cqw; color: #64748b; width: 8cqw; align-self: center; border-bottom: .1cqw dashed #9aa3ad; padding-bottom: .2cqw; flex: none; }
 .kc-b { margin-top: 1cqw; font-size: 1.05cqw; display: flex; flex-wrap: wrap; gap: .5cqw 1.2cqw; align-items: center; }
 .kc-b b { font-size: 1.05cqw; }
 .kc-b span { display: inline-flex; align-items: center; gap: .4cqw; }
@@ -545,9 +549,11 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .kc-f i { flex: 1; border-bottom: .1cqw solid #9aa3ad; }
 .p-card .pn, .p-card footer { display: none; }
 .d2box > svg { width: 4.6cqw; }
+.d2ic { flex: none; width: 5cqw; display: flex; justify-content: center; }   /* ikony obou karet stejně široké → text začíná na stejné svislici */
 .intro { gap: .9cqw; } .howto { margin-bottom: 3.2cqw; }
 .label ul { font-size: 1.18cqw; line-height: 1.36; }
 .notice + .pinbox { margin-top: 9cqw; }
 .notice + :not(.pinbox) { margin-top: 5cqw; }
 .kc li > .bi { width: 5.2cqw !important; aspect-ratio: 4 / 3 !important; background-position: center; }
 .hw:last-child { border-bottom: none; }
+.intro:has(.howto) { gap: .35cqw; } .intro:has(.howto) .bags { margin-bottom: .5cqw; }   /* str. 3: místo pod kartami nad číslem strany */

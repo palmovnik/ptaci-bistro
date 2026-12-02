@@ -1,4 +1,4 @@
-"""Připraví kresby ptáků od Gemini (ptaci/*.png, 1600 px) pro návod: ořez na obsah, 3 velikosti, menší paleta.
+"""Připraví kresby ptáků od Gemini (ptaci/*.png, 1600 px) pro návod: ořez na obsah + průhledný okraj, 3 velikosti, bezztrátové WebP.
 Spouští se jen po změně obrázků (potřebuje Pillow); build.py pak čte hotové ptaci/web/*.png bez externích knihoven."""
 import json, os
 from PIL import Image
@@ -11,6 +11,8 @@ for f in sorted(os.listdir(D)):
     sp = f[:-4]
     im = Image.open(os.path.join(D, f)).convert('RGBA')
     im = im.crop(im.getbbox())
+    # průhledný okraj 6 px: při zvětšení v PDF se krajní řádek obrázku „natahuje“ (výstupek na temeni / pod nohama)
+    pad = Image.new('RGBA', (im.width + 12, im.height + 12), (0, 0, 0, 0)); pad.paste(im, (6, 6)); im = pad
     meta[sp] = [im.width, im.height]
     for k, px in SIZES.items():
         r = im.copy()

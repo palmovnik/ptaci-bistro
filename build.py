@@ -379,7 +379,9 @@ cover_overlays = []
 def _eyes_final():
     return eye(300, 1) + eye(0, -1), [eye_ov(300, 1), eye_ov(0, -1)]
 _EYS, _EYO = _eyes_final()
-cover = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO)
+# obálka a Hotovo: zadní očko by z tohoto pohledu z větší části schovala střecha (useknutý kroužek) → jen přední
+_EYS1, _EYO1 = eye(300, 1), [eye_ov(300, 1)]
+cover = render(full(painted=True, with_seeds=True) + _EYS1, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO1)
 parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 2 + 2 + (21 + 18 + 2 + 2)   # kolík 2× (1 náhradní)
 page('''
 <div class="cover">
@@ -432,7 +434,7 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint', 'bit2', 'saw'}
 tools = [('mitre', 'Pokosnice'), ('saw', 'Pilka'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'), ('bit2', 'Vrták ø2 (3&nbsp;ks)'),
-         ('drill', 'Vrtačka'), ('bit8', 'Vrták do dřeva ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
+         ('drill', 'Vrtačka'), ('bit8', 'Vrták do dřeva ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták do kovu ø4'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
@@ -594,6 +596,15 @@ ov = rope + _EYO + [{'t': 'path', 'pts': [eyeL, (eyeL[0], eyeL[1], RIDGE_TOP + 2
 _br = [(eyeL[0] - 90, eyeL[1], RIDGE_TOP + 212), (150, eyeL[1], RIDGE_TOP + 208), (eyeR[0] + 90, eyeR[1], RIDGE_TOP + 212)]
 ov.insert(0, {'t': 'path', 'pts': _br, 'curve': True, 'col': '#6B4A2B', 'w': 1.4})
 ov.insert(0, {'t': 'path', 'pts': _br, 'curve': True, 'col': INKC, 'w': 1.75})   # obrys větve
+def _brz(x):   # výška osy větve (kvadratická Bézierova křivka _br) v místě x
+    t = (x - _br[0][0]) / (_br[2][0] - _br[0][0])
+    return (1 - t) ** 2 * _br[0][2] + 2 * t * (1 - t) * _br[1][2] + t ** 2 * _br[2][2]
+for _e in (eyeL, eyeR):
+    _zb = _brz(_e[0])
+    for _dx in (-3.5, 2.5):   # šňůra 2× omotaná kolem větve: dva šikmé závity přes větev
+        ov.append({'t': 'path', 'pts': [(_e[0] + _dx - 3, _e[1], _zb - 9), (_e[0] + _dx + 3, _e[1], _zb + 9)], 'col': INKC, 'w': 0.5})
+        ov.append({'t': 'path', 'pts': [(_e[0] + _dx - 3, _e[1], _zb - 9), (_e[0] + _dx + 3, _e[1], _zb + 9)], 'col': '#B07A45', 'w': 0.3})
+    ov.append({'t': 'dot', 'pts': [_e], 'r': 0.3, 'col': '#8B5A2B'})   # uzel na kroužku očka
 fig15 = render(sol, az=35, el=24, overlays=ov, max_w=42, max_h=41, pad=6, extra_pts=[(_br[0][0] - 12, _br[0][1], _br[0][2] + 8), (_br[2][0] + 12, _br[2][1], _br[2][2] + 8)])
 tips = [('seeds', 'Co do bistra', 'Černá slunečnice nebo kvalitní směs semínek, sušení červíci. Lojovou kouli pověs zvlášť – jen když mrzne a&nbsp;bez síťky. Žádný chleba ani nic soleného.'),
         ('square', 'Kam pověsit', '1,5–2 m vysoko a&nbsp;2–3 m od keře – ptáci uletí, ale kočka se nemá kde schovat. Blízké okno přelep proužky nebo puntíky.'),
@@ -605,7 +616,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kroky.py'), 
 
 # ================================================================== PAGE 14 — HOTOVO (fotka, kdo přiletěl, Ptačí hodinka)
 _seven = [(sp, nm) for sp, nm, short, _ in CARDS.values()]
-mini = render(full(painted=True, with_seeds=True) + _EYS, az=35, el=27, max_w=34, max_h=30, pad=6, overlays=_EYO)
+mini = render(full(painted=True, with_seeds=True) + _EYS1, az=35, el=27, max_w=34, max_h=30, pad=6, overlays=_EYO1)
 _bonus = ['Vrabec domácí', 'Pěnkava obecná', 'Stehlík obecný', 'Dlask tlustozobý', 'Sýkora uhelníček']
 page('''
 <div class="done2">
@@ -620,8 +631,8 @@ page('''
     </div>
   </div>
   <div class="d2-r">
-    <div class="d2box">%s<div><b>Podepiš své dílo</b><span>Otevři víko a&nbsp;na štít uvnitř, nahoru pod střechu, napiš tužkou své jméno a&nbsp;rok. Kdykoli víko otevřeš, uvidíš, kdo krmítko postavil.</span></div></div>
-    <div class="d2box">%s<div><b>Kartička na parapet</b><span>V&nbsp;sáčku 7 máš kartičku s&nbsp;ptáky. Dej si ji k&nbsp;oknu, zaškrtávej, kdo přiletěl, a&nbsp;napiš datum první návštěvy.</span></div></div>
+    <div class="d2box"><div class="d2ic">%s</div><div><b>Podepiš své dílo</b><span>Otevři víko a&nbsp;na štít uvnitř, nahoru pod střechu, napiš tužkou své jméno a&nbsp;rok. Kdykoli víko otevřeš, uvidíš, kdo krmítko postavil.</span></div></div>
+    <div class="d2box"><div class="d2ic">%s</div><div><b>Kartička na parapet</b><span>V&nbsp;sáčku 7 máš kartičku s&nbsp;ptáky. Dej si ji k&nbsp;oknu, zaškrtávej, kdo přiletěl, a&nbsp;napiš datum první návštěvy.</span></div></div>
     <div class="hodinka"><b>V lednu se zapoj do Ptačí hodinky</b><span>Celé Česko počítá ptáky na krmítkách, obvykle druhý lednový víkend. Hodinu pozoruj, zapiš, kdo přiletěl, a&nbsp;pošli to ornitologům na ptacihodinka.birdlife.cz. Pomůžeš vědě!</span></div>
   </div>
 </div>''' % (mini, icon('pencil', 4.6), birdsp('konadra', 4.6, rel=False)), cls='p-done')
@@ -739,7 +750,7 @@ _jl = ''
 for _ in range(5):
     for col, nm, use in _jars:
         _jl += ('<div class="jar"><i style="background:%s"></i><div><b>%s barva</b><span>na %s</span>'
-                '<small>Ředí se vodou&nbsp;· štětec umyj vodou a&nbsp;mýdlem&nbsp;· chraň před mrazem</small></div></div>' % (col, nm, nbsp(use)))
+                '<small>Ředí se vodou · štětec umyj vodou a&nbsp;mýdlem<br>Chraň před mrazem.</small></div></div>' % (col, nm, nbsp(use)))
 page('''
 <div class="labels-pg">
   <div class="lab-h"><h2>Štítky na dózy</h2><p class="lead">Pro dárce. 5 sad po 3 barvách. Vystřihni a nalep na dózy.</p></div>
@@ -794,7 +805,7 @@ def _prog(i, pg):
         return _re.sub(r'<div class="prog">.*?</div>', '<div class="prog prog-off"></div>', pg, flags=_re.S)
     v = 100 * (i - FIRST) / (LAST - FIRST)
     pg = pg.replace('width:__P%d__%%' % (i + 1), 'width:%.1f%%' % v)
-    return pg.replace('left:__P%d__%%' % (i + 1), 'left:%.1f%%' % min(max(v, 1.2), 97.5))   # sýkorka na konci nesmí vypadnout z lišty
+    return pg.replace('left:__P%d__%%' % (i + 1), 'left:%.1f%%' % min(max(v, 1.2), 98.5))   # sýkorka na konci nesmí vypadnout z lišty (98,5 = prsty na konci pruhu)
 pages = [_prog(i, pg) for i, pg in enumerate(pages)]
 html = '''<title>Ptačí bistro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
