@@ -344,25 +344,25 @@ USED['kotouček G'] = G_used + 1
 # ================================================================= pořadí prací (fáze 2 → 3 → 4–6)
 # Návod: všechny díry podle šablon (A, E, F) se vrtají PŘED barvením, pak barvy, pak lepení výstupků,
 # pak montáž. Po barvení se vrtá jen skrz hotovou díru do skryté plochy štítu nebo lišty.
-after_paint = [('60', 'kolmo skrz zavřené víko do štítu (ø8 pro kolík)')]
-after_paint += [('46, 48', 'skrz díru v plexi do hran štítů (ø2)'), ('56', 'skrz díru v pantu do hrany E (ø2)')]
+after_paint = [('61', 'kolmo skrz zavřené víko do štítu (ø8 pro kolík)')]
+after_paint += [('47, 49', 'skrz díru v plexi do hran štítů (ø2)'), ('57', 'skrz díru v pantu do hrany E (ø2)')]
 for st, what in after_paint:
     log('OK', st, 'vrtání po barvení jen %s – na viditelné barvě vrták ani páska nejsou' % what)
-log('INFO', '30–31', '23 kotoučků G (13 + 10; další 4 v kroku 64) se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku')
+log('INFO', '30–31', '23 kotoučků G (13 + 10; další 4 v kroku 65) se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku')
 d_min = min(abs(sx - x) for x in (39, 261) for sx in COLS[1:-1]) - 10
-log('OK' if d_min >= 15 else 'VAROVÁNÍ', '53', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
-log('INFO', '64', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
+log('OK' if d_min >= 15 else 'VAROVÁNÍ', '54', 'od díry pro vrut E k nejbližšímu nalepenému výstupku je %d mm volno – šroubovák se vejde' % d_min)
+log('INFO', '65', 'poslední 4 výstupky se lepí na hlavu vrutu a natřené dřevo kolem (Mamut Glue, MS polymer); lepí se nenatřený spodek kotoučku')
 # Předvrtání a štípání (EN 1995-1-1, tab. 8.2, smrk ρk ≤ 420): vzdálenosti vrutů od hran a konců.
-# Vruty 3,5×30: SPAX nerez A2 s hrotem 4CUT; 3×16: nerez A2 půlkulatá (vždy předvrtané). Kde zbývá riziko, předvrtává se ø2.
+# Vruty nerez A2; každý vrut se předvrtává ø2. Kde zbývá riziko, předvrtává se ø2.
 # (spoj, kroky, d, k ploše/hraně mm, ke konci mm, předvrtáno, do čela vláken, důvod přijetí odchylky)
-JOINTS = [('dno → lišty B', '34–35', 3.5, 10, 40, False, False, 'hrot 4CUT, vrut do boku vláken, konec ≥ 10d'),
-          ('dno → lišty C', '34–35', 3.5, 10, 40, False, False, 'hrot 4CUT, vrut do boku vláken, konec ≥ 10d'),
-          ('dno → spodek štítů D', '39–41', 3.5, 9, None, True, True, 'předvrtáno ø2, čelo vláken'),
-          ('střecha E → šikmá hrana štítů', '52–53', 3.5, 9, None, True, False, 'předvrtáno ø2'),
-          ('plexi → hrana štítů', '46–49', 3.0, 9, 25, True, False, ''),
-          ('pant → víko F', '54–55', 3.0, 18, 6, True, False, 'předvrtáno ø2, rozteč děr daná pantem'),
-          ('pant → horní hrana E', '56–57', 3.0, 6, None, True, True, 'předvrtáno ø2, čelo vláken, malé zatížení'),
-          ('očko → bok E', '16–18, 63', 3.0, 9, EYE_D, True, False, 'předvrtáno ø2')]
+JOINTS = [('dno → lišty B', '34–36', 3.5, 10, 40, True, False, 'předvrtáno ø2, vrut do boku vláken'),
+          ('dno → lišty C', '34–36', 3.5, 10, 40, True, False, 'předvrtáno ø2, vrut do boku vláken'),
+          ('dno → spodek štítů D', '40–42', 3.5, 9, None, True, True, 'předvrtáno ø2, čelo vláken'),
+          ('střecha E → šikmá hrana štítů', '53–54', 3.5, 9, None, True, False, 'předvrtáno ø2'),
+          ('plexi → hrana štítů', '47–50', 3.0, 9, 25, True, False, ''),
+          ('pant → víko F', '55–56', 3.0, 18, 6, True, False, 'předvrtáno ø2, rozteč děr daná pantem'),
+          ('pant → horní hrana E', '57–58', 3.0, 6, None, True, True, 'předvrtáno ø2, čelo vláken, malé zatížení'),
+          ('očko → bok E', '16–18, 64', 3.0, 9, EYE_D, True, False, 'předvrtáno ø2')]
 for name, st, d, side, end, pre, eg, why in JOINTS:
     need_side = (3 if pre else 5) * d
     need_end = (7 if pre else 10) * d
@@ -377,11 +377,11 @@ for name, st, d, side, end, pre, eg, why in JOINTS:
     else:
         log('OK', st, '%s: vzdálenosti splňují EN 1995 %s' % (name, 's předvrtáním' if pre else 'bez předvrtání'))
 lath_margin = 20 - (30 - 18)
-log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '34–35', 'vrut 3,5×30 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
+log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '35–36', 'vrut 3,5×30 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
 hinge_margin = 18 - (16 - 1)
-log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '54–55', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
+log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '55–56', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)
 G_need = 13 + 10 + 4 + 1
-log('OK' if G_need <= 30 else 'CHYBA', '10, 30–31, 64', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
+log('OK' if G_need <= 30 else 'CHYBA', '10, 30–31, 65', 'kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = %d z 30, 2 náhradní' % G_need)
 
 # ================================================================= KROK 15: zrní
 vol = (252 - 48) * (175 - 45) * (zt - 18) / 1e6
@@ -429,7 +429,7 @@ inner = (280 - 20, 200 - 20)
 log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '37',
     'šablona S %s × %s mm přesně vyplní vnitřek dna mezi lištami (%d × %d)' % (_w.group(1) if _w else '?', _w.group(2) if _w else '?', inner[0], inner[1]))
 marks = {(round(float(a) - _sx + 20, 1), round(float(b) - _sy + 20, 1)) for a, b in re.findall(r'<circle class="tgt" cx="([\d.]+)" cy="([\d.]+)"', _s)}
-cmp('37–38', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
+cmp('38–39', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
 
 # ================================================================= spotřeba vs. balení
 for k in INV:
@@ -440,8 +440,8 @@ for k in INV:
     log('OK' if ok else 'CHYBA', 'Σ', '%s: použito %d, v balení %d' % (k, USED[k], INV[k]))
 
 # ================================================================= výpis
-# simulace vznikla podle 15 velkých kroků; návod je teď rozdělený na 66 malých – převod čísel kroků
-NOVE = {1: '1', 2: '4', 3: '5–6', 4: '7–10, 32', 6: '12–13, 33–35', 7: '37–41', 8: '42–50', 9: '14–18, 51–53', 10: '19, 54–58', 11: '19, 59–62', 12: '16–18, 63', 13: '30–31, 64', 15: '65', 'Σ': 'Σ'}
+# simulace vznikla podle 15 velkých kroků; návod je teď rozdělený na 67 malých – převod čísel kroků
+NOVE = {1: '1', 2: '4', 3: '5–6', 4: '7–10, 32', 6: '12–13, 33–36', 7: '38–42', 8: '43–51', 9: '14–18, 52–54', 10: '19, 55–59', 11: '19, 60–63', 12: '16–18, 64', 13: '30–31, 65', 15: '66', 'Σ': 'Σ'}
 REPORT[:] = [(l, NOVE.get(st, st), m) for l, st, m in REPORT]
 order = {'CHYBA': 0, 'MEZERA': 1, 'VAROVÁNÍ': 2, 'INFO': 3, 'OK': 4}
 for lvl in ('CHYBA', 'MEZERA', 'VAROVÁNÍ', 'INFO', 'OK'):

@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro
 
-Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při ceně vrutů SPAX přepočtené na kus, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l plechovkami cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
+Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při nákupu sypaných nerez vrutů na váhu, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l plechovkami cca 2 200 Kč). Vše seženeš v běžném hobbymarketu (Hornbach, Bauhaus, OBI) a železářství.
 
 ## 1. Dřevo (hobbymarket s přířezem)
 
@@ -20,10 +20,10 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při ceně vrut�
 
 ## 3. Kování (jen 2 druhy vrutů – nerez A2)
 
-- [ ] **Vrut SPAX 3,5 × 30 mm, zápustná hlava, částečný závit, T-STAR plus T15, hrot 4CUT, nerez A2, 21 ks** — *≈ 2 Kč/ks (balení 200 ks, č. 0197000350303, stačí na 9 sad)*  
-  Hrot 4CUT dřevo navrtá a vlákna rozřízne – smrk se méně štípe. Jiný vrut bez řezného hrotu nekupuj. Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní (sáček 4: 11 ks, sáček 5: 5 ks, sáček 6: 5 ks).
+- [ ] **Vrut 3,5 × 30 mm, zápustná hlava, nerez A2, 21 ks** — *100 Kč / 100 ks*  
+  Všechny vruty se předvrtávají ø2, stačí obyčejný nerezový vrut do dřeva. Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní (sáček 4: 11 ks, sáček 5: 5 ks, sáček 6: 5 ks).
 - [ ] **Vrut 3 × 16 mm, půlkulatá hlava, nerez A2 (do dřeva), 18 ks** — *≈ 24 Kč*  
-  SPAX v nerezu s půlkulatou hlavou v tomhle rozměru nevyrábí; nevadí – všechny tyto vruty se předvrtávají ø2, řezný hrot tu není potřeba. Hlava musí být půlkulatá (zápustná by plexi rozštípla).
+  Předvrtává se ø2. Hlava musí být půlkulatá (zápustná by plexi rozštípla).
   Plexi (8×) + panty (8×) + 2 náhradní (sáček 5: 9 ks, sáček 6: 9 ks).
 - [ ] **Kloubový závěs (pant) 25 × 40 mm, pozinkovaný, 2 ks** — *2× 13 Kč*  
   Užší pant se vejde na 18mm hranu střechy (v nerezu Hornbach má až 35 × 50).
@@ -67,7 +67,7 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při ceně vrut�
 - Vrtáky do dřeva **ø2, ø8 mm**
 - Kladívko
 - Vrták do kovu **ø4 mm** (na průchozí díry ve dřevě i na plexi — vrták do dřeva by plexi mohl prasknout)
-- Šroubovák s bity **Torx T15** (SPAX) a podle vrutů 3 × 16 (obvykle **PH1**)
+- Šroubovák **PH2**
 - Nůžky
 
 ---
@@ -89,10 +89,10 @@ Orientační cena materiálu na jednu sadu je cca **1 900 Kč** při ceně vrut�
 
 ## Příprava a balení (5 sad)
 
-- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut SPAX 3,5 × 30 4CUT **105 ks** (1 balení 200 ks), vrut 3 × 16 nerez půlkulatý **90 ks**, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, pokosnice 5×, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, sada 3 štětců 5×.
+- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 nerez A2 **105 ks** (2 balení po 100 ks), vrut 3 × 16 nerez půlkulatý **90 ks**, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, pokosnice 5×, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, sada 3 štětců 5×.
 - **Tisk pro 5 sad:** návod 5×, šablony 5×, štítky – 1. stranu 5×, 2. stranu 1× (je na ní všech 15 dóz); kartičku 3× A4 (do každého sáčku 7 jedna, 1 navíc); list Pro tátu 5×.
 
-- **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – spolu s úzkým pásem od D je to 6 odřezků (při natírání je potřeba 6 podložek naráz: dno, štíty a střecha po 2; těch 5 je 30 cm dlouhých, takže poslouží i jako dlouhý odřezek v kroku 51). Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
+- **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – spolu s úzkým pásem od D je to 6 odřezků (při natírání je potřeba 6 podložek naráz: dno, štíty a střecha po 2; těch 5 je 30 cm dlouhých, takže poslouží i jako dlouhý odřezek v kroku 52). Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
 - **Barvy:** rozlij do **plastových šroubovacích dóz 100–150 ml** (bezpečnější než sklo; 3 dózy na sadu, celkem 15). Nalep na ně štítky z `Ptaci-bistro-stitky.pdf` (2. strana). **Barvy nesmí zmrznout** – krabici nenechávej přes noc v autě ani v garáži.
 - **Kolík H:** z bukové tyče ø8 nařež 10× 60 mm (2 na sadu, 1 náhradní).
 - **Montážní linka:** 5 krabic vedle sebe, každý sáček plň přes všech 5 naráz. Sáčky s vruty (4, 5, 6) zkontroluj vážením proti jednomu správně napočítanému.

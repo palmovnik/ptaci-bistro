@@ -349,9 +349,9 @@ def nbsp(t):
 NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
     13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky: voda proteče, ale slunečnice ne.',
-    46: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
-    51: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
-    62: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
+    47: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
+    52: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
+    63: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
 }
 _EYE = ('<svg viewBox="0 0 24 24" style="width:1.6cqw;flex:none"><circle cx="10" cy="10" r="6.5" fill="#fff" stroke="#0B5CAD" stroke-width="2.4"/>'
         '<path d="M15 15 L21 21" stroke="#0B5CAD" stroke-width="3" stroke-linecap="round"/></svg>')
@@ -402,7 +402,7 @@ page('''
     <div class="cv-badges">
       <div class="cvb"><b>%d</b><span>dílů</span></div>
       <div class="cvb"><b>7</b><span>sáčků</span></div>
-      <div class="cvb"><b>66</b><span>kroků</span></div>
+      <div class="cvb"><b>67</b><span>kroků</span></div>
     </div>
   </div>
   <div class="cv-r">
@@ -444,7 +444,7 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint'}
 tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'),
-         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu'), ('driver', 'Šroubovák T15 a PH1'), ('scissors', 'Nůžky')]
+         ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
@@ -700,7 +700,7 @@ shop = [
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je 16 kolíků).')]),
     ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm', '199 Kč', 'Čiré nebo kouřově šedé. Akrylát venku nežloutne. Nařízni nožem podle pravítka na 2× 240 × 110 a zlom (z 1 tabule vyjdou 2 krmítka).')]),
-    ('Kování (jen 2 druhy vrutů – nerez A2)', [('Vrut SPAX 3,5 × 30, zápustná hlava, nerez A2, hrot 4CUT, T15, 21 ks (č. 0197000350303)', '≈ 45 Kč', 'Hrot 4CUT dřevo navrtá a vlákna rozřízne – smrk se méně štípe (balení 200 ks stačí na 9 sad). Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
+    ('Kování (jen 2 druhy vrutů – nerez A2)', [('Vrut 3,5 × 30, zápustná hlava, nerez A2, 21 ks (balení 100 ks)', '100 Kč', 'Všechny vruty se předvrtávají ø2, takže stačí obyčejný nerezový vrut do dřeva. Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
                 ('Vrut 3 × 16, půlkulatá hlava, nerez A2, 18 ks', '≈ 24 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
                 ('Kloubový závěs (pant) 25 × 40 mm, pozinkovaný, 2 ks', '2× 13 Kč', 'Užší pant se vejde na 18mm hranu střechy; v nerezu je až 35 × 50.'),
                 ('Očko se závitem zavřené 30, pomosazené, 2 ks (balení 10 ks)', '27 Kč', 'Díra je předvrtaná 27 mm hluboko – delší závit by se nedotáhl. Krmítko na očkách visí.')]),
@@ -718,7 +718,7 @@ shop = [
         ('Ruční pila do pokosnice', '—', ''),
         ('Svinovací metr', '—', ''),
         ('Vrtáky do dřeva ø2, ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
-        ('Šroubovák s bity T15 (SPAX) a PH1, nůžky, kladívko', '—', ''),
+        ('Šroubovák PH2, nůžky, kladívko', '—', ''),
         ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 budou dřina.')]),
 ]
 shop_html = ''
@@ -731,12 +731,12 @@ SHOP = '''
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků (soubor Ptaci-bistro-stitky.pdf). Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>≈ 1 900 Kč</b><span>orientační cena při ceně vrutů SPAX přepočtené na kus, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l barvami cca 2 200 Kč)</span></div>
+    <div class="total"><b>≈ 1 900 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l barvami cca 2 200 Kč)</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a tátovu pilku. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>
-    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;59. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě nahoře (oboustranně: otáčet po krátké hraně). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
+    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě nahoře (oboustranně: otáčet po krátké hraně). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
   </div>
 </section>''' % shop_html
 
@@ -760,10 +760,10 @@ page(nbsp('''
   <div class="tt-grid">
     <div class="tt"><h3>Nachystej z domova</h3><ul>
       <li>Akuvrtačka (bez příklepu), vrtáky do dřeva ø2 a ø8, vrták do kovu ø4</li>
-      <li>Šroubovák s bity T15 (vruty SPAX) a PH1 (vruty 3 × 16), ruční pila do pokosnice, metr, kladívko, nůžky</li>
+      <li>Křížový šroubovák PH2, ruční pila do pokosnice, metr, kladívko, nůžky</li>
       <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
       <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li>
-      <li>Měrky na vrták v krocích 7, 16 a 59 jsou 1 : 1 jen při tisku návodu na 100&nbsp;%. Kontrola: vrut na straně 4 musí sednout na obrázek. Jinak pásku odměř metrem (8 / 27 / 58 mm).</li></ul></div>
+      <li>Měrky na vrták v krocích 7, 16 a 60 jsou 1 : 1 jen při tisku návodu na 100&nbsp;%. Kontrola: vrut na straně 4 musí sednout na obrázek. Jinak pásku odměř metrem (8 / 27 / 58 mm).</li></ul></div>
     <div class="tt"><h3>Plán na 4 dny (třeba přes svátky)</h3><ul>
       <li><b>Den 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
       <li><b>Den 2:</b> fáze 3 do kroku 29 – natírání (začni dopoledne, 2 vrstvy), přes noc schne</li>

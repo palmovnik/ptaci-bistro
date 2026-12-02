@@ -136,7 +136,7 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 2: střecha E (A3)
 s = Sheet(2, 'Šablona E · střecha (kroky 14–18)')
 X0, YE = 14, 46
-s.part(X0, YE, 300, E_W, 'E', 'střecha · pohled zvenku · kroky 14–18, 31 a 51–53', ty=26)
+s.part(X0, YE, 300, E_W, 'E', 'střecha · pohled zvenku · kroky 14–18, 31 a 52–54', ty=26)
 s.text(X0 + 150, YE - 3, 'horní hrana (u hřebene)', 3.4, 700, '#5d6877', 'middle')
 for x in STUD_X:
     for d in STUD_D: s.stud(X0 + x, YE + d + 18)
@@ -145,7 +145,7 @@ for x in (39, 261):
 legend(s, 326, 48, [
     ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('red', 'Červený křížek: VRTÁ SE – vrták ø4|(krok 15). Kotouček na něj přilepíš|až na konci (krok 64).'),
+    ('red', 'Červený křížek: VRTÁ SE – vrták ø4|(krok 15). Kotouček na něj přilepíš|až na konci (krok 65).'),
     ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 31 sem přilepíš kotouček G.'),
 ])
 s.ruler(14, 268)
@@ -154,7 +154,7 @@ sheets.append(s)
 # ------------------------------------------------------------------ LIST 3: víko F (A3)
 s = Sheet(2, 'Šablona F · víko (kroky 19–20)')
 X0, YF = 14, 52
-s.part(X0, YF, 300, F_W, 'F', 'víko · pohled zvenku · kroky 19–20, 30, 54–57 a 60', ty=16)
+s.part(X0, YF, 300, F_W, 'F', 'víko · pohled zvenku · kroky 19–20, 30, 55–58 a 61', ty=16)
 s.text(X0 + 150, YF - 3, 'horní hrana (u pantů)', 3.4, 700, '#5d6877', 'middle')
 for hx in HINGE_X:
     s.add('<rect x="%g" y="%g" width="%g" height="%g" fill="#e9edf2" stroke="#5d6877" stroke-width="0.5"/>' % (X0 + hx, YF, HINGE_L, HINGE_LEAF))
@@ -170,9 +170,9 @@ s.hole(X0 + 300 - PIN_P[0], YF + PIN_P[1], 8, 'blue', dx=11.5, dy=-6)
 legend(s, 326, 48, [
     ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy přilož na rohy desky.|Horní hrana nahoře!'),
-    ('blue', 'Modrý křížek: ZATÍM NEVRTEJ – jen důlek,|díra pro kolík H se vrtá až v kroku 60.'),
+    ('blue', 'Modrý křížek: ZATÍM NEVRTEJ – jen důlek,|díra pro kolík H se vrtá až v kroku 61.'),
     ('stud', 'Oranžová tečka: NEVRTÁ SE – jen důlek,|v kroku 30 sem přilepíš kotouček G.'),
-    ('hinge', 'Pant (kroky 54–57): u obou pantů|ťukni hřebíkem do černé značky|na levém konci pantu (jen důlek).'),
+    ('hinge', 'Pant (kroky 55–58): u obou pantů|ťukni hřebíkem do černé značky|na levém konci pantu (jen důlek).'),
 ])
 s.ruler(14, 268)
 sheets.append(s)
@@ -194,7 +194,7 @@ s.ruler(40, 262)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: plexi P (A4 na šířku)
-s = Sheet(5, 'Šablona P · plexi (kroky 42–43)', 297, 210, 'A4')
+s = Sheet(5, 'Šablona P · plexi (kroky 43–44)', 297, 210, 'A4')
 PX, PY = 28, 43
 s.part(PX, PY, 240, 110, 'P', 'plexi · použij 2×')
 for x in (9, 231):
@@ -208,7 +208,7 @@ s.ruler(168, 188, compact=True)
 sheets.append(s)
 
 # ------------------------------------------------------------------ SÁČEK 5: poloha štítů S (A4 na šířku, 260 × 180 mm dovnitř mezi lišty)
-s = Sheet(5, 'Šablona S · poloha štítů D (krok 37)', 297, 210, 'A4')
+s = Sheet(5, 'Šablona S · poloha štítů D (krok 38)', 297, 210, 'A4')
 s.hpos, s.hscale = (8, 0.3), 0.65   # list S je téměř celý šablona: menší hlavička, celá v tisknutelné ploše
 SX, SY = 18.5, 20
 s.add('<rect x="%g" y="%g" width="260" height="180" fill="#FFF8EC" stroke="%s" stroke-width="1.2"/>' % (SX, SY, INK))
@@ -218,7 +218,7 @@ for gx in (10, 232):
         s.mark(SX + cx, SY + cy)
     s.text(SX + gx + 9, SY + 90, 'štít D', 6.2, 700, '#5d6877', 'middle', -90)
 s.text(SX + 130, SY + 46, 'S', 14, 800, '#b9ab95', 'middle')
-s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 37', 3.6, 600, '#6e604b', 'middle')
+s.text(SX + 130, SY + 58, 'poloha štítů D na dně · krok 38', 3.6, 600, '#6e604b', 'middle')
 legend(s, SX + 58, SY + 76, [
     ('cut', 'Vystřihni po tlusté čáře a polož|na dno přesně mezi lišty.'),
     ('mark', 'Do středu každého terčíku (8×)|ťukni hřebíkem důlek – to jsou rohy štítů D.'),
