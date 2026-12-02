@@ -349,8 +349,8 @@ NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to d�
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
     13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky: voda proteče, ale slunečnice ne.',
     45: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
-    49: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
-    58: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
+    50: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
+    59: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
 }
 _EYE = ('<svg viewBox="0 0 24 24" style="width:1.6cqw;flex:none"><circle cx="10" cy="10" r="6.5" fill="#fff" stroke="#0B5CAD" stroke-width="2.4"/>'
         '<path d="M15 15 L21 21" stroke="#0B5CAD" stroke-width="3" stroke-linecap="round"/></svg>')
@@ -401,7 +401,7 @@ page('''
     <div class="cv-badges">
       <div class="cvb"><b>%d</b><span>dílů</span></div>
       <div class="cvb"><b>7</b><span>sáčků</span></div>
-      <div class="cvb"><b>62</b><span>kroků</span></div>
+      <div class="cvb"><b>63</b><span>kroků</span></div>
     </div>
   </div>
   <div class="cv-r">
@@ -735,7 +735,7 @@ SHOP = '''
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>
-    <p>Tiskni na A4 na šířku, měřítko <b>100 %%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;55. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě nahoře (oboustranně: otáčet po krátké hraně). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
+    <p>Tiskni na A4 na šířku, měřítko <b>100 %%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;56. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě nahoře (oboustranně: otáčet po krátké hraně). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
   </div>
 </section>''' % shop_html
 
@@ -762,7 +762,7 @@ page(nbsp('''
       <li>Křížový šroubovák PH2, ruční pila do pokosnice, metr, kladívko, nůžky</li>
       <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
       <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li>
-      <li>Měrky na vrták v krocích 7, 16 a 55 jsou 1 : 1 jen při tisku návodu na 100 %. Kontrola: vrut na straně 4 musí sednout na obrázek. Jinak pásku odměř metrem (8 / 27 / 58 mm).</li></ul></div>
+      <li>Měrky na vrták v krocích 7, 16 a 56 jsou 1 : 1 jen při tisku návodu na 100 %. Kontrola: vrut na straně 4 musí sednout na obrázek. Jinak pásku odměř metrem (8 / 27 / 58 mm).</li></ul></div>
     <div class="tt"><h3>Plán na 4 dny (třeba přes svátky)</h3><ul>
       <li><b>Den 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
       <li><b>Den 2:</b> fáze 3 do kroku 29 – natírání (začni dopoledne, 2 vrstvy), přes noc schne</li>
