@@ -455,7 +455,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 /* Diplom */
 .diploma { flex: 1; display: flex; padding: 1cqw; }
 .dp-in { flex: 1; border: .5cqw double #0B5CAD; border-radius: 2cqw; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1cqw; padding: 2cqw; }
-.dp-birds { display: flex; gap: 2cqw; align-items: flex-end; margin-bottom: 1cqw; }
+.dp-birds { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; gap: 1cqw; align-items: end; width: 80%; margin-bottom: 1cqw; }
 .diploma h2 { font-size: 4.6cqw; line-height: 1.05; margin: 0; }
 .diploma p { font-size: 1.6cqw; color: #475569; max-width: 60cqw; margin: .4cqw 0 1.6cqw; }
 .dp-sign { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4cqw; width: 80%; }
@@ -510,6 +510,9 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .p-bird .body { align-items: flex-start; }
 .bcard { align-self: stretch; }
 .bc-txt { align-self: start; margin-top: 5cqw; }
+
+/* záhlaví podbarvené barvou fáze až k okrajům stránky */
+.ph { background: color-mix(in srgb, var(--pc, #0B5CAD) 13%, #fff); margin: -2.6cqw -3.2cqw 1.4cqw; padding: 1.4cqw 3.2cqw 1.1cqw; height: auto; min-height: 6.6cqw; border-bottom-width: .25cqw !important; }
 </style>
 <main class="book"><section class="page p-tata" id="p54"><div class="in"><div class="body">
 <div class="tata">

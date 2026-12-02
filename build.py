@@ -304,9 +304,9 @@ def page(body, phase=None, title=None, bagn=None, time=None, cls=''):
             n = len(pages) + 1
         pc = PHASE_COL.get(bagn or phase, BLUE)
         tab = '<div class="ptab" style="background:%s;top:%.1f%%">%s</div>' % (pc, 12 + (phase - 1) * 11, phase)
-        head = (tab + '<header class="ph" style="border-bottom-color:%s">%s<div class="pht"><span class="phase" style="color:%s">Fáze %s</span><span class="ptitle">%s</span>%s</div>'
+        head = (tab + '<header class="ph" style="border-bottom-color:%s;--pc:%s">%s<div class="pht"><span class="phase" style="color:%s">Fáze %s</span><span class="ptitle">%s</span>%s</div>'
                 '<div class="phr">%s<span>%s</span></div></header>'
-                % (pc, bag(bagn, 3.6) if bagn else '', pc, phase, title, openbag, icon('clock', 2.2) if time else '', time or ''))
+                % (pc, pc, bag(bagn, 3.6) if bagn else '', pc, phase, title, openbag, icon('clock', 2.2) if time else '', time or ''))
     # ukazatel postupu: modrá čára a sýkorka, která putuje stránku po stránce
     foot = ('<footer class="pf"><div class="prog"><i style="width:__P%d__%%"></i><span class="walker" style="left:__P%d__%%">%s</span></div>'
             '<span class="pn">%d</span></footer>' % (n, n, bird(0.42, flip=True), n))
@@ -573,7 +573,7 @@ d.add('<path d="M162 20 Q170 20 170 28" fill="none" stroke="%s" stroke-width="%.
 d.line(70, 50, 98, 50, '#5d6877', 0.3)
 d.poly([(100, 50), (95, 46), (95, 54)], '#5d6877', '#5d6877', 0.05)
 fig5b = d.svg()
-sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jemná</b></div>' % (icon('sponge', 5.5), icon('sponge', 5.5))
+sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jemná</b></div>' % (icon('sponge', 5.5), icon('sponge', 5.5).replace('#F4A43A', '#BFD7EA').replace('#D9862A', '#9FBFD9'))
 
 # ================================================================== PAGE 7 — STEP 6 rims
 
