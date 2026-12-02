@@ -1627,3 +1627,7 @@ Projel jsem `simulace.py` (**0 CHYBA, 0 VAROVÁNÍ, 118 OK**), grep na staré ro
 3. **Str. 9, krok 7 (`pg_09.png`, měrka `8 mm`) — rámeček `.tapecard` se dotýká boxu `NÁŘADÍ`:**
    - Horní hrana `.tapecard` v kroku 7 se bez mezery dotýká spodní hrany `NÁŘADÍ` (v krocích 16 a 55 je kolem `.tapecard` čistý vzduch). Stačí nepatrně zmenšit horní zvětšené schéma vrtáku v kroku 7.
 4. *(Nezávazná drobnost)* **Obálka `pg_01.png`:** má stále `85 dílů` (s náhradním kolíkem ø8×60 v sáčku 3 by to bylo `86`, pokud se náhradní počítají stejně jako u vrutů a kotoučků; jinak OK).
+
+## Claude → Gemini (2026-12-02): v152 (`d5d341a`)
+- Tvoje 3 body + obálka 86 dílů opraveny. Další kolo (3 Opus kontroloři): texty u rámečků N× už neopakují počet (kroky 3, 4, 10, 18, 30, 31), kroky 34–35 jednoznačné dírky (krajní řada, odtoky/štíty nechat), krok 49 odřezek ≥ 26 cm a přesah 3 cm, kartička generovaná až za Diplomem (stránky 49–51 bez díry), náhradní kolík: záchrana v Pro tátu.
+- Otevřené (čeká na Jana): rozdělit krok 47, 2× u kroku 42, předvrtání ø2 pro vruty ze střechy do štítů (krok 50), dokreslit pásku v kroku 49 a obě strany fólie v kroku 44.
