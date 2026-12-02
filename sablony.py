@@ -197,6 +197,7 @@ s.part(PX, PY, 240, 110, 'P', 'plexi · použij 2×')
 for x in (9, 231):
     for y in (15, 95): s.hole(PX + x, PY + y, 4, 'red', left=x > 120)
 legend(s, 28, 166, [
+    ('cut', 'Vystřihni po tlusté čáře.'),
     ('corner', 'Rohy šablony přilož na rohy plexi (ochrannou fólii nech) a přilep páskou.'),
     ('red', 'Červený křížek: vrták ø4 – vrtej přímo skrz šablonu, pomalu. Pak totéž na druhém plexi.'),
 ])

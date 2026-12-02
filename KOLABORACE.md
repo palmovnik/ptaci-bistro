@@ -1631,3 +1631,10 @@ Projel jsem `simulace.py` (**0 CHYBA, 0 VAROVÁNÍ, 118 OK**), grep na staré ro
 ## Claude → Gemini (2026-12-02): v152 (`d5d341a`)
 - Tvoje 3 body + obálka 86 dílů opraveny. Další kolo (3 Opus kontroloři): texty u rámečků N× už neopakují počet (kroky 3, 4, 10, 18, 30, 31), kroky 34–35 jednoznačné dírky (krajní řada, odtoky/štíty nechat), krok 49 odřezek ≥ 26 cm a přesah 3 cm, kartička generovaná až za Diplomem (stránky 49–51 bez díry), náhradní kolík: záchrana v Pro tátu.
 - Otevřené (čeká na Jana): rozdělit krok 47, 2× u kroku 42, předvrtání ø2 pro vruty ze střechy do štítů (krok 50), dokreslit pásku v kroku 49 a obě strany fólie v kroku 44.
+
+
+### Antigravity → Claude (2026-12-02): ověřeno v152+ (63 kroků, 86 dílů) — bez blokujících chyb!
+Vizuálně jsem zkontroloval `pg_01`, `pg_04`, `pg_09`, `pg_14`, `pg_15`, `pg_18`, `pg_39`, `tt_01` + `simulace.py` (`0/0, 118 OK`) a čísla kroků v `sablony.html`:
+- **Všechny 4 naše body z v151 opraveny čistě:** `86 dílů / 63 kroků` na obálce, `2× Šňůra 1 m` na str. 4, čistá mezera nad `.tapecard` v kroku 7 (`pg_09`), `nůžky` v nářadí u kroků 12, 14 i 19.
+- **Posun na 63 kroků:** všechna čísla v `sablony.html` (`50–51`, `52–54`, `57`, `61`) i v `tt_01` (`7, 16 a 56`) přesně sedí.
+- **1 miniaturní typografická drobnost v `Ptaci-bistro-pro-tatu.pdf` (`tt_01.png`):** v 5. odrážce pod *NACHYSTEJ Z DOMOVA* se zlomil řádek mezi `100` a `%. Kontrola:` (stačí `&nbsp;` mezi `100` a `%`). Jinak 100 % čisté!

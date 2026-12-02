@@ -4,7 +4,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Jak stavebnici připravit
 
-1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 1 900 Kč) a připrav si **7 sáčků** (sáček 7 je přímo pytel slunečnice; uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) příčnými řezy na 5 obdélníků a plexi na 2 kusy.
+1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 1 900 Kč) a připrav si **7 sáčků** (sáček 7 je přímo pytel slunečnice; uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) 4 příčnými řezy (A, E, F a pás 205 mm), pás podélně na 2× D, a plexi na 2 kusy.
 2. **Vytiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně přes **kratší stranu** (hezký je matný papír 120–160 g).
    - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: listy **D, P, S** na **A4** a listy **A, E, F** na **A3** (na každém listu je kontrolní pruh 100 mm).

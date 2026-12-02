@@ -99,7 +99,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
 1. **Rozměry měň jen v `model.py`:**
    - Nikdy nepiš rozměry natvrdo jen do textů v `kroky.py` nebo do souřadnic v `sablony.py`. Všechny souřadnice děr, výstupků a šablon musí vycházet z `model.py` (a `simulace.py` ověřuje, že šablony přesně odpovídají 3D modelu).
 2. **Nářezový plán na jednu spárovku (`18 × 300 × 1200 mm`):**
-   - Všech 5 desek (`A`, `E`, `F`, `2× D`) se musí vejít na jednu desku `300 × 1200 mm` příčnými řezy včetně prořezu pily. Ověřuje `simulace.py`.
+   - Všech 5 desek (`A`, `E`, `F`, `2× D`) se musí vejít na jednu desku `300 × 1200 mm` příčnými řezy (pás D pak podélně na 2× 130) včetně prořezu pily. Ověřuje `simulace.py`.
 3. **Přesah střechy proti dešti:**
    - `E = 300 × 185 mm`, `F = 300 × 170 mm` — okapové hrany přesahují vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu, a zároveň jsou asi 65 mm nad lištami, aby se ptáci na liště vešli pod okap (delší střecha je moc nízko).
 4. **Okrajové vzdálenosti vrutů a oček:**

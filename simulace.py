@@ -281,7 +281,7 @@ for deg in range(0, 181, 2):
     max_open = deg
 log('OK' if max_open >= 90 else 'CHYBA', 10, 'víko se otevře bez nárazu do %d°%s' % (max_open, '' if max_open >= 180 else ' (pak narazí: %s)' % ', '.join(sorted(set(hits)))))
 
-# ================================================================= KROK 55–58: kolík H (kolmo k víku, vrtá se přes zavřené víko do štítu)
+# ================================================================= KROK 56–59: kolík H (kolmo k víku, vrtá se přes zavřené víko do štítu)
 from model import PIN_LEN, PIN_TAPE
 px = 300 - 39
 top_pt = add(add(add(peak, mul(nF, 18)), mul(uF, 40)), (px, 0, 0))
