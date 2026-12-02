@@ -542,8 +542,8 @@ sG = [q for y in (80, 140) for q in screw((39, y, -70), (0, 0, -1), 30, 3.6)]
 f_scG = under(39, sG, [arrow((39, y, -66), (39, y, -3)) for y in (80, 140)], az=215)
 f_scGd = drillfig(under(39, [], [arrow((39, y, -66), (39, y, -3), RED) for y in (80, 140)], az=215), 'ø2')
 sG2 = [q for y in (80, 140) for q in screw((261, y, -70), (0, 0, -1), 30, 3.6)]
-_f34u = render(bA() + R[:2] + R[3:] + G + [cyl((xx, yy, -0.05), (0, 0, -1), 2.2, 0.35, 'dark', n=14) for xx, yy in HD if xx > 150] + [cyl((xx, yy, -0.05), (0, 0, -1), 3, 1.2, 'metal', n=16) for xx, yy in HB + HC + [p for p in HD if p[0] < 150]] + [cyl((xx, yy, -0.05), (0, 0, -1), 2, 0.35, 'dark', n=16) for xx, yy in DRAIN] + sG2,
-               az=35, el=-26, max_w=20, max_h=24, pad=8, overlays=[arrow((261, y, -66), (261, y, -2)) for y in (80, 140)] + [arrow((261 + 26, y, -62), (261 + 14, y, -6), RED) for y in (80, 140)])   # modré svisle zespodu s vruty, červené (předvrtání) rovnoběžně zespodu vedle – bez kolize hrotů
+_f34u = render(bA() + R[:2] + R[3:] + G + [cyl((xx, yy, -0.05), (0, 0, -1), 2.2, 0.35, 'dark', n=14) for xx, yy in HD if xx > 150] + [cyl((xx, yy, -0.05), (0, 0, -1), 3, 1.2, 'metal', n=16) for xx, yy in HB + HC + [p for p in HD if p[0] < 150]] + [cyl((xx, yy, -0.05), (0, 0, -1), 2, 0.35, 'dark', n=16) for xx, yy in DRAIN],
+               az=35, el=-26, max_w=20, max_h=24, pad=8, overlays=[arrow((261 - 34, y, -48), (261 - 1, y, -2), RED) for y in (80, 140)])   # okénko jen ukazuje, kam zespodu předvrtat (červená přímo do dírky); vruty říká popisek a box dílů – v tomto pohledu se šipky s vruty nedají čistě nakreslit
 f_34 = '<div class="row2">' + fig_15 + '<div class="pinbox">' + _f34u + '<small>pak zespodu předvrtej ø2<br>a&nbsp;zašroubuj 2 vruty</small></div></div>'
 # plexi: díry v plexi (vidět, než se zašroubuje) a hlavy vrutů potom
 PZ = [(x, z) for x in (39, 261) for z in (53, 133)]
@@ -609,7 +609,8 @@ f_E1 = ('<div class="row2">' +
 f_E3 = render(BODY + [GAUGE] + GAUGE_TAPE + RE + EH + [q.moved(sc(nE, 82)) for q in SCRE_FULL], az=145, el=28, max_w=W2, max_h=H2, pad=8,
               overlays=[arrow(Ept(x, dd, 48), Ept(x, dd, 3)) for x in (39, 261) for dd in E_SCREW_D])   # šipka vedle vrutu, ať je vrut vidět
 f_E3d = drillfig(render(BODY + [GAUGE] + GAUGE_TAPE + RE + EH, az=145, el=28, max_w=36, max_h=H2, pad=8,
-                        overlays=[arrow(Ept(x, dd, 58), Ept(x, dd, 2), RED) for x in (39, 261) for dd in E_SCREW_D]), 'ø2')
+                        overlays=[arrow(add(Ept(x, dd, 50), X(-40)), Ept(x, dd, 2), RED) for x in (39,) for dd in E_SCREW_D] +
+                                 [arrow(Ept(261, dd + (-38 if dd == E_SCREW_D[0] else 38), 40), Ept(261, dd, 2), RED) for dd in E_SCREW_D]), 'ø2')   # vlevo z boku, vpravo podél krajního sloupce (kotoučky tam ještě nejsou) – nevedou přes kotoučky
 # panty: dva samostatné kroky (velké obrázky)
 # kolík a očka – se šrouby ve střeše a hlavami vrutů na plexi
 base24 = BODY + RE + SCRE + RF + hinges()
