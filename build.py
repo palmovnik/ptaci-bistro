@@ -433,15 +433,15 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 # ================================================================== PAGE 2 — NEŽ ZAČNETE
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint', 'bit2', 'saw'}
-tools = [('mitre', 'Pokosnice'), ('saw', 'Pilka'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'), ('bit2', 'Vrták ø2 (3&nbsp;ks)'),
-         ('drill', 'Vrtačka'), ('bit8', 'Vrták do dřeva ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták do kovu ø4'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
+tools = [('mitre', 'Pokosnice'), ('saw', 'Pilka'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3&nbsp;barvy'), ('glue', 'Lepidlo'), ('bit2', 'Vrták&nbsp;ø2 (3&nbsp;ks)'),
+         ('drill', 'Vrtačka'), ('bit8', 'Vrták do dřeva&nbsp;ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták do kovu&nbsp;ø4'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
               '<div class="tgrp borrow"><h4>Půjč si od táty</h4><div class="tools t8">%s</div></div>') % (
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_INCLUDED), ''.join(_ti(i, t) for i, t in tools if i not in TOOLS_INCLUDED))
 TOOLS_H = 'Nářadí'
-rules = [('dad', 'Pila a vrtačka', 'jen s tátou · vrtačka bez&nbsp;příklepu'), ('twice', 'Měř dvakrát,', 'řež jednou'),
-         ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak dřevo nebo plexi praskne'), ('nail', 'Kde ukazuje šablona, neměř', 'přilož, ťukni, vrtej')]
+rules = [('dad', 'Pila a vrtačka', 'jen s&nbsp;tátou'), ('twice', 'Měř dvakrát,', 'řež jednou'),
+         ('predrill', 'Předvrtej, kde to návod ukáže,', 'jinak to praskne'), ('nail', 'Kde ukazuje šablona, neměř', 'přilož, ťukni, vrtej')]
 rules_html = ''.join('<div class="rule">%s<div><b>%s</b><span>%s</span></div></div>' % (icon(i, 4.6), a, b) for i, a, b in rules)
 bags = [(1, 'Řezání', '2,5–3,5 h'), (2, 'Šablony a vrtání', '1–1,5 h'), (3, 'Barvy a výstupky', '2,5 h + noc schnutí'), (4, 'Dno', '30–40 min'), (5, 'Zásobník', '1,5–2 h'), (6, 'Střecha', '1,5–2 h + noc schnutí'), (7, 'Ptačí menu', '15 min')]
 _arr = '<svg class="ico" viewBox="0 0 40 40" style="width:3.4cqw"><line x1="20" y1="4" x2="20" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M11 25 L29 25 L20 37 Z" fill="#0B5CAD"/></svg>'
