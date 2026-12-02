@@ -96,7 +96,7 @@ DRAIN = [(x, y) for x in (70, 110, 150, 190, 230) for y in (31, 189)]   # 10 odt
 
 PIN_LIFT = 0           # kolík kolmo k víku: hlavička ø20 leží celou plochou na víku
 PIN_LEN = 60           # kolík ø8 × 60: v hlavičce plným průměrem jen ~5,5 mm (páska 8 mm minus špička vrtáku)
-PIN_TAPE = 58          # páska na vrtáku ø8 v kroku 56 (měřeno od špičky, kolmo k víku)
+PIN_TAPE = 58          # páska na vrtáku ø8 v kroku 60 (měřeno od špičky, kolmo k víku)
 
 
 def slope_hole(p, r=4, out=0.05, m='dark', n=16):

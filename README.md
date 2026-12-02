@@ -6,8 +6,8 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 1 900 Kč) a připrav si **7 sáčků** (sáček 7 je přímo pytel slunečnice; uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) 4 příčnými řezy (A, E, F a pás 205 mm), zbytek napříč na 5 odřezků, pás podélně na 2× D, a plexi na 2 kusy.
 2. **Vytiskni návod a šablony:**
-   - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), oboustranně přes **kratší stranu** (hezký je matný papír 120–160 g).
-   - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: listy **D, P, S** na **A4** a listy **A, E, F** na **A3** (na každém listu je kontrolní pruh 100 mm).
+   - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** (ne „přizpůsobit stránce“, aby seděla měřítka vrutů 1 : 1), **jednostranně** (54 listů), kroužková vazba na horní dlouhé straně (hezký je matný papír 120–160 g).
+   - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: strany 1, 5, 6 (listy **D, P, S**) na **A4** a strany 2–4 (listy **A, E, F**) na **A3** (na každém listu je kontrolní pruh 100 mm).
    - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 1 list A4, dej ho do krabice nahoru.
    - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — na tvrdší papír, 2 kartičky na A4, rozstřihni a dej do sáčku 7.
 3. **Rozděl do 7 sáčků:** vytiskni štítky ([Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)), vystřihni je, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.
@@ -15,7 +15,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Hotové soubory k použití
 
-- **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (54 stran, 67 kroků, seznam dílů 1 : 1, Ptačí přestávky s QR hlasy, Ptačí deník a diplom).
+- **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (54 stran, 67 kroků, seznam dílů s vruty 1 : 1, měrky na vrták 1 : 1, Ptačí přestávky s QR hlasy, Ptačí deník a diplom).
 - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 1stránkový přehled „Pro tátu – přečti první“ (nářadí z domova, plán na 4 dny, rychlé záchrany).
 - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — kartička s ptáky na parapet (2× A5 na A4, tvrdší papír, rozstřihni; do sáčku 7).
 - **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a dózy s barvami (tiskne se zvlášť, do návodu nepatří).

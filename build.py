@@ -634,7 +634,7 @@ page('''
     <div class="d2box">%s<div><b>Kartička na parapet</b><span>V&nbsp;sáčku 7 máš kartičku s&nbsp;ptáky. Dej si ji k&nbsp;oknu, zaškrtávej, kdo přiletěl, a&nbsp;napiš datum první návštěvy.</span></div></div>
     <div class="hodinka"><b>V lednu se zapoj do Ptačí hodinky</b><span>Celé Česko počítá ptáky na krmítkách, obvykle druhý lednový víkend. Hodinu pozoruj, zapiš, kdo přiletěl, a&nbsp;pošli to ornitologům na ptacihodinka.birdlife.cz. Pomůžeš vědě!</span></div>
   </div>
-</div>''' % (mini, icon('pencil', 4.2), birdsp('konadra', 4.6, rel=False)), cls='p-done')
+</div>''' % (mini, icon('pencil', 4.6), birdsp('konadra', 4.6, rel=False)), cls='p-done')
 
 
 
@@ -662,7 +662,7 @@ page('''
     <div class="dp-birds">%s</div>
     <div class="eyebrow">Diplom</div>
     <h2>Mistr stavitel<br>Ptačího bistra</h2>
-    <p>Postavil(a) vlastními rukama krmítko pro ptáky a&nbsp;pomáhá jim přečkat zimu.</p>
+    <p>Postavil(a) vlastníma rukama krmítko pro ptáky a&nbsp;pomáhá jim přečkat zimu.</p>
     <div class="dp-sign"><div><i></i><span>Jméno stavitele</span></div><div><i></i><span>Datum</span></div><div><i></i><span>Podpis pomocníka</span></div></div>
   </div>
 </div>''' % ''.join(birdsp(sp, 14) for sp, _ in _seven), cls='p-diploma')
@@ -738,7 +738,7 @@ SHOP = '''
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>
-    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: D, P a S na A4, A, E a F na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě nahoře (oboustranně: otáčet po krátké hraně). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
+    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> (ne „přizpůsobit stránce“) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: strany 1, 5 a 6 (D, P, S) na A4, strany 2–4 (A, E, F) na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě na horní dlouhé straně, tiskni jednostranně (54 listů). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
   </div>
 </section>''' % shop_html
 

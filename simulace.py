@@ -426,7 +426,7 @@ _sx, _sy = 18.5, float(_re2.search(r'SX, SY = ([\d.]+), ([\d.]+)', open(os.path.
 _s = _sheets[SHEET['S']]
 _w = re.search(r'<rect x="18.5" y="%g" width' % _sy + r'="([\d.]+)" height="([\d.]+)"', _s)
 inner = (280 - 20, 200 - 20)
-log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '37',
+log('OK' if _w and (float(_w.group(1)), float(_w.group(2))) == inner else 'CHYBA', '38',
     'šablona S %s × %s mm přesně vyplní vnitřek dna mezi lištami (%d × %d)' % (_w.group(1) if _w else '?', _w.group(2) if _w else '?', inner[0], inner[1]))
 marks = {(round(float(a) - _sx + 20, 1), round(float(b) - _sy + 20, 1)) for a, b in re.findall(r'<circle class="tgt" cx="([\d.]+)" cy="([\d.]+)"', _s)}
 cmp('38–39', 'S (rohy štítů)', marks, {(float(x), float(y)) for g in (30, 252) for x in (g, g + 18) for y in (45, 175)})
