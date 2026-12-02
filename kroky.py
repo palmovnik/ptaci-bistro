@@ -547,7 +547,7 @@ base24 = base24 + [PINHOLE]
 _pinfly = [q.moved(sc(nF, 62)) for q in pin(m=RD, shaft=True)]
 for _q in _pinfly: _q.post = True   # letící kolík je nad víkem – kreslit navrch (z tohoto pohledu je čelo vidět)
 f_pinsand = ('<div class="row2">' + render(pin(m=RD, shaft=True), az=35, el=20, max_w=12, max_h=H2, pad=8, overlays=[tag3(add(Fpt(PIN_P[0], PIN_P[1]), sc(nF, 14)), 'H')]) +
-             '<span class="zdrill" style="position:static">' + icon('sponge', 5).replace('#F4A43A', '#BFD7EA').replace('#D9862A', '#9FBFD9') + '<b style="color:#1d2430">jemná</b></span></div>')
+             '<span class="zdrill" style="position:static">' + icon('sponge', 5) + '<b style="color:#1d2430">jemná</b></span></div>')
 f_pin = render(base24_side + _pinfly,
                overlays=[arrow(add(add(PINPT, sc(nF, 50)), sc(uF, 16)), add(add(PINPT, sc(nF, 14)), sc(uF, 16))), tag3(add(add(PINPT, sc(nF, 70)), sc(uF, -22)), 'H')], az=78, el=18, max_w=W2, max_h=H2, pad=10)
 f_eyes = render(base24 + pin(m=RD, shaft='stub') + eyes27, az=145, el=24, max_w=W2, max_h=H2, pad=8, overlays=ov27,
@@ -676,7 +676,7 @@ f_pD = painttool(fig_py)
 f_offP = tview(240, 110, mP, 'paperplexi', disp=26, peel=True, label='šablona P')
 f_flipA = ('<div class="row2">' + render(bA() + holes(HD, 18) + R + _TP, az=35, el=30, max_w=36, max_h=H2, pad=8, overlays=[arrow((x, y, 40), (x, y + dy, 75), '#5d6877') for x, y, dy in ((67, 10, -40), (233, 10, -40), (67, 210, 40), (233, 210, 40))]) + '<span class="zdrill" style="position:static">' + icon('mask', 5) +
            '<b style="color:#1d2430">pásky<br>sundej</b></span></div>')
-f_sandP = ('<div class="row2">' + tview(240, 110, mP, 'foil', disp=26, holes_done=set(mP)) + '<span class="zdrill" style="position:static">' + icon('sponge', 5).replace('#F4A43A', '#BFD7EA').replace('#D9862A', '#9FBFD9') + '<b style="color:#1d2430">jemná<br>hrany</b></span></div>')
+f_sandP = ('<div class="row2">' + tview(240, 110, mP, 'foil', disp=26, holes_done=set(mP)) + '<span class="zdrill" style="position:static">' + icon('sponge', 5) + '<b style="color:#1d2430">jemná<br>hrany</b></span></div>')
 _TAPE_A = [box(0, 300, 0, 12, 18, 18.6, 'tape'), box(0, 300, 208, 220, 18, 18.6, 'tape'), box(0, 12, 12, 208, 18, 18.6, 'tape'), box(288, 300, 12, 208, 18, 18.6, 'tape')]
 _GIN = [(57, 30), (163, 30), (163, 153), (110, 206), (57, 153)]   # vnitřní holá plocha štítu uvnitř pásky (páska ≈ 12 mm)
 def _gable_taped(x0):

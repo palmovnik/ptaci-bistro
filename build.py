@@ -573,7 +573,7 @@ d.add('<path d="M162 20 Q170 20 170 28" fill="none" stroke="%s" stroke-width="%.
 d.line(70, 50, 98, 50, '#5d6877', 0.3)
 d.poly([(100, 50), (95, 46), (95, 54)], '#5d6877', '#5d6877', 0.05)
 fig5b = d.svg()
-sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jemná</b></div>' % (icon('sponge', 5.5), icon('sponge', 5.5).replace('#F4A43A', '#BFD7EA').replace('#D9862A', '#9FBFD9'))
+sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jemná</b></div>' % (icon('sponge', 5.5), icon('sponge', 5.5))
 
 # ================================================================== PAGE 7 — STEP 6 rims
 
