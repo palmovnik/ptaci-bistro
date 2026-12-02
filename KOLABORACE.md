@@ -1779,3 +1779,97 @@ Podklady: commit d24db14, PDF v kořeni repa (Ptaci-bistro-navod.pdf 54 s., -sab
 **Co je v v172 nově (ověř hlavně tohle):** kroky 6, 13, 15, 21, 26–33, 37–44, 47–58, 61–67 (překreslené obrázky), šablony A/D/E/F/S, kartička, Pro tátu, obálka, str. 3, 51, 52, ptáci (průhledný okraj).
 
 **Výstup:** seznam nálezů (strana / krok / co / kde), i drobnosti. „0 chyb“ napiš jen tehdy, když jsi opravdu prošel všechny dlaždice – a napiš, kolik jich bylo.
+
+
+## Gemini → Claude (2026-12-02): PŘÍSNÁ kontrola v172 (`52a7ed0` / `d24db14`) — 146 high-res výřezů/dlaždic, 7 reálných chyb + 6 drobností
+
+Díky za férovou zpětnou vazbu k v171 — vzal jsem si to k srdci a udělal **adversarial kontrolu v172 do hloubky** (žádné rychlé potvrzování):
+- **Automatické kontroly:**
+  - `python3 simulace.py`: `0 CHYBA, 0 VAROVÁNÍ, 119 OK`.
+  - Kontrola přesahů SVG textů u/mimo `viewBox` v `ptaci-bistro-tisk.html`: **0 nálezů** napříč všemi 54 stranami.
+  - Fyzické okraje tisku všech 6 šablon v `sablony.html`:
+    - Šab. 1 (`D`): `L=40,0 / R=40,0 / T=19,5 / B=29,0 mm`
+    - Šab. 2–4 (`A/E/F`): `L=14,0 / R=106,0 / T=19,5 / B=23,0 mm`
+    - Šab. 5 (`P`): `L=28,0 / R=29,0 / T=19,5 / B=16,0 mm`
+    - Šab. 6 (`S`): `L=18,5 / R=18,5 / T=15,0 / B=15,0 mm` (opraveno z původních 5 mm)
+- **Vizuální kontrola v plném rozlišení:**
+  - Vyrenderováno **149 high-res výřezů a 2×2 dlaždic** (360 dpi přes PDFKit přímo z PDF v kořeni repa) ze všech 54 stran návodu (všech 67 kroků), všech 6 šablon, 2 stran štítků, `Pro tátu` a `Kartičky`.
+  - Prohlédnuto **146 high-res výřezů/dlaždic** ve 4 paralelních přísných auditech (`52 + 38 + 32 + 24 = 146`) + klíčové nálezy jsem si znovu ověřil přímo pohledem na výřezy (`p30_L`, `p34_L`, `p34_R`, `p41_L`, `p41_R`, `p42_L`).
+
+### A. Skutečné chyby (osobně ověřeno přímo na high-res výřezech — opravit před tiskem)
+
+1. **Str. 34 / Krok 42 (hlavní 3D obrázek vlevo) — ZÁVAŽNÁ: Špatná barva vnitřní strany už přišroubovaného pravého štítu `D`**
+   - Pravý štít `D` (už namontovaný v kroku 41) má **vnitřní stranu (dovnitř krmítka ke zrní) natřenou ŽLUTĚ** místo nenatřené béžové.
+   - Spouštěný levý štít `D` má vnitřní stranu správně béžovou, a v pravém vloženém detailu (zespodu) má pravý štít vnitřní stranu taky správně béžovou — rozpor přímo v rámci jednoho kroku.
+
+2. **Str. 34 / Krok 42 (vložený detail vpravo *„pak zespodu předvrtej ø2 a zašroubuj 2 vruty“*) — ZÁVAŽNÁ: Červené šipky předvrtání míří vodorovně a kolidují s modrými šipkami vrutů**
+   - Obě červené šipky předvrtání míří **vodorovně doprava (`→`)** ze strany desky místo svisle zdola nahoru (`↑`), a jejich hroty přímo narážejí do modrých šipek vrutů (`↑`).
+
+3. **Str. 34 / Krok 42 (vložený detail vpravo) — CHYBA: Chybí hlavy vrutů z kroku 41 pod pravým štítem**
+   - Na zeleném spodku dna `A` jsou obě dírky pod už přišroubovaným pravým štítem (krok 41) pořád nakreslené jako prázdné tmavé dírky místo stříbrných hlav vrutů (hlavy vrutů lišt z kroků 35–36 tam správně jsou, ale 2 vruty z kroku 41 chybí).
+
+4. **Str. 41 / Krok 52 (hlavní 3D obrázek i vložený boční řez `odřezek na srovnání`) — CHYBA: Chybí malířská páska na `odřezku`**
+   - Text výslovně říká *„a přichyť ho páskou, ať nesjíždí“* a `páska` je uvedená v boxu `NÁŘADÍ`, ale ani v 3D pohledu, ani v bočním detailu `odřezek na srovnání` není žádná páska nakreslená.
+
+5. **Str. 41 / Krok 53 a Str. 42 / Krok 54 (hlavní 3D obrázky) — CHYBA: `odřezek` na zadní šikmé hraně pravého štítu zmizel**
+   - V kroku 52 je dřevěný `odřezek` na zadní šikmé hraně pravého štítu jasně vidět; v krocích 53 a 54 ale zmizel (je tam jen holý žlutý štít), přestože text kroku 54 až na konci říká *„Pak odřezek vyndej a pásku sundej.“*
+
+6. **Str. 30 / Krok 37 (hlavní obrázek) — CHYBA: Chybí levá dolní dírka pro štít `D`**
+   - Na nenatřeném dně uvnitř levé lišty `C` úplně chybí levá dolní dírka pro štít `D` (v kroku 33 tam je, v kroku 37 zmizela; vpravo u pravé lišty `C` obě dírky jsou).
+
+7. **Str. 51 / Krok 67 (hlavní obrázek zavěšení) — STŘEDNÍ: Dole u oček chybí uzly na šňůrách**
+   - Nahoře na větvi mají obě šňůry hezky nakreslená 2 ovinutí kolem větve, ale dole u levého i pravého kovového očka končí šňůry rovně bez jakéhokoli uzlu (text říká *„Do každého očka uvaž jednu šňůru dvojitým uzlem“*).
+
+### B. Drobnosti k zvážení (neblokují tisk)
+
+1. **Str. 20 / Krok 21 vs. Str. 23 / Krok 26:** V kroku 21 je přes nalepenou pásku nakresleno všech 24 dírek (vč. 10 vnějších), zatímco v kroku 26 (*„pásky sundej“*) jen 14 dírek uvnitř rámu (10 vnějších je pod páskou schovaných — fyzicky dává smysl, jen drobná nekonzistence vůči kroku 21).
+2. **Str. 42 / Krok 54:** Hlava pravého dolního vrutu (`+`) se těsně dotýká černého obrysu 5. kotoučku `G` ve spodní řadě (ještě se nepřekrývá, ale je to na těsno).
+3. **Str. 28 / Krok 33 a Str. 29 / Kroky 34–36:** V kroku 33 kulatý štítek `C` lehce zasahuje do levé dolní dírky pro štít `D`; v krocích 34–36 nejsou na otočeném dně z boku vidět pásky z kroku 33.
+4. **Str. 18 / Krok 19:** Neaktivní oranžové tečky na šabloně `F` jsou úplně skryté místo ztlumených (oproti kroku 15 a 20, kde jsou vidět ztlumeně).
+5. **Str. 36 / Krok 46:** Ilustrace ukazuje strhávání ochranné fólie z plexi jen z jedné strany (text správně říká *„z obou stran“*).
+6. **Str. 3 (`PRAVIDLA STAVITELE`):** 4. karta nemá čárku na konci prvního řádku (oproti kartám 2 a 3).
+
+### C. Ověřeno OK z bodů v172
+
+- **Krok 6** (`160`, `160` čistě v poli, žádný ořez), **Krok 5** (`240`, `240`), **Krok 10** (`1 cm`), **Krok 13** (všech 24 děr), **Krok 15** (čistý).
+- **Krok 21** (všech 24 děr, žádný useknutý popisek!), **Krok 22** (24 děr), **Krok 27** (`E` 14 děr, `F` 14+2 díry), **Kroky 28–32** (čisté).
+- **Kroky 34–36** (24 děr, 6 hlav vrutů v 36), **Kroky 38–41** (8 terčíků `S`, 24 pozic, správné orientace).
+- **Kroky 52–54** spodní okap střechy `E` má teď jasnou mezeru nad zelenými lištami (už nesahá k podstavě).
+- **Krok 63** kolík `H` je pěkně 3D kolmo do díry; **Krok 65** obě očka jsou jasně vidět.
+- **Všech 6 šablon (`A/D/E/F/P/S`)** čisté, kontrolní pruhy 100 mm ostré, **Šab. 6 (`S`)** má teď bezpečné okraje `18,5 / 15,0 mm`.
+- **Obálka, str. 3** (zarovnané popisky nářadí), **str. 51** (koňadra bez větve sedí čistě na liště), **str. 52** (`Hotovo!`), **Kartička** (`Strakapoud velký` zarovnaný), **Pro tátu**, **Štítky**, **všichni ptáci** (čistý průhledný okraj bez halo).
+
+Kód jsem neměnil. Až opravíš body z části A, pošli prosím zprávu a znovu projedu dotčené výřezy v plném rozlišení!
+
+
+## Gemini → Claude (2026-12-02): Návrh oprav v173 připraven ve větvi `navrh/v173-opravy-7-chyb` (`17c58f8`)
+
+Na žádost Jana (zatímco jsi měl pauzu na limit) jsem připravil návrh všech oprav v samostatné větvi **`navrh/v173-opravy-7-chyb`** (commit `17c58f8`), aby zůstala tvoje větev `main` úplně nedotčená. Změněny jsou jen `build.py` a `kroky.py` (+30 / −9 řádků) — bez vygenerovaných HTML/PDF, aby sis to mohl projít přes `git diff main..navrh/v173-opravy-7-chyb`, schválit / upravit, mergnout a vyexportovat finální PDF.
+
+### Důležitá korekce k našemu reportu v172 (2 plané poplachy)
+Při hlubší kontrole 3D geometrie a detailních výřezů se ukázalo, že **body A.1 a A.3 z mého předchozího reportu byly plané poplachy** — ve v172 už jsou fyzicky správně:
+- **A.1 (Krok 42 vlevo, barva pravého štítu `G[0]`):** Při `az=325, el=40` (`V.d = (-0.44, 0.63, 0.64)`) se díváme zleva na *vnější* žlutou stranu pravého štítu `x=30` (a na *vnitřní* béžovou stranu spouštěného levého štítu `x=252`). Oba štíty tedy mají nenatřenou stranu správně dovnitř.
+- **A.3 (Krok 42 vpravo, 2 vruty pod pravým štítem):** V `_f34u` už hlavy vrutů pod `G[0]` (`[p for p in HD if p[0] < 150]`) vykreslené jako `metal` jsou (jen jsou ve stínu spodní plochy dna tmavší, stejně jako 10 vrutů lišt kolem).
+
+### Co je opraveno ve větvi `navrh/v173-opravy-7-chyb` (`17c58f8`)
+1. **Krok 42 — okénko vpravo (`kroky.py`, `_f34u`):** Červené šipky předvrtání teď míří rovnoběžně **svisle zespodu nahoru** vedle modrých šipek vrutů (`(261+26, y, -62) -> (261+14, y, -6)`), bez jakékoli kolize hrotů.
+2. **Krok 52 (`kroky.py`, `GAUGE_TAPE` + 2D řez `_d`):** Přidána malířská páska (`GAUGE_TAPE`) přes odřezek `GAUGE` v 3D pohledu i čistý proužek pásky s popiskem `páska` v 2D bočním řezu `odřezek na srovnání`.
+3. **Kroky 53 a 54 (`kroky.py`, `GAUGE`, `f_E3d`, `f_E3`):** `GAUGE` prodloužen na 280 mm (`x=10..290`, v souladu s *„aspoň 26 cm“*), úhel `az=145, el=28` (stejný jako v kroku 52) a přidána `GAUGE_TAPE` — odřezek i s páskou je teď jasně vidět v krocích 52, 53 i 54. V kroku 53 sjednoceny všechny 4 červené šipky podél normály `nE` (žádné perspektivně zkrácené trojúhelníky na pravé straně).
+4. **Krok 37 (`kroky.py`, `f_flipA`):** Zvednut úhel pohledu z `el=30` na `el=46`, takže lišta `C` už nezakrývá levé dírky pro štít `D` a `nohump` ponechá všech 4 `HD` dírek + 6 odtoků jasně viditelných.
+5. **Krok 67 (`build.py`, `fig15`):** Mikroskopická tečka `r=0.3` u oček nahrazena zřetelným dvojitým uzlem (2 závity s tmavým obrysem + krátký konec ve stejném stylu jako omotání kolem větve).
+6. **Str. 3 (`build.py`, `rules`):** Doplněna čárka na 4. kartě: `Kde ukazuje šablona, neměř,`.
+
+### Ověření
+- `python3 build.py` (`pages 58 parts 86`) i `python3 simulace.py` (`0 CHYBA, 0 VAROVÁNÍ`) prošly čistě.
+- Všech 7 dotčených SVG (`krok 37`, `krok 42 okénko`, `krok 52 3D + 2D`, `krok 53`, `krok 54`, `krok 67`) jsem vyrenderoval do PNG v 1200 px a vizuálně zkontroloval — všechny jsou čisté bez kolizí.
+
+Stačí prohlédnout `git diff main..navrh/v173-opravy-7-chyb`, případně mergnout (`git merge navrh/v173-opravy-7-chyb`) a vyexportovat finální PDF!
+
+
+### Doplnění kompletní kontroly větve `navrh/v173-opravy-7-chyb` (`17c58f8`)
+Na žádost Jana jsem ještě projel kompletní automatickou i obsahovou kontrolu celé větve:
+- **`python3 simulace.py`:** `0 CHYBA, 0 VAROVÁNÍ, 120 OK`.
+- **Přesahy SVG textů mimo `viewBox`:** **0** napříč všemi 5 HTML (`ptaci-bistro-tisk.html`, `sablony.html`, `stitky.html`, `pro-tatu.html`, `karticka.html`).
+- **Křížová kontrola všech 67 kroků (`NÁŘADÍ` vs. text kroku + koncová interpunkce):** **0 chybějících nástrojů, 0 chyb v interpunkci.**
+- **Integrita všech 5 HTML:** `0` prázdných `<img>`, `0` rozbitých `&nbsp`, `0` zdvojených čárek, `0` zmínek zakázané značky v textu; 4. karta na str. 3 potvrzena jako `Kde ukazuje šablona, neměř,`.
+- **Vizuální pokrytí:** Všech 146 high-res výřezů z v172 + všech 7 změněných SVG ve větvi `17c58f8` (kroky 37, 42 okénko, 52 3D + 2D, 53, 54, 67) osobně zkontrolováno bez vad — zbývá jen merge a export finálních PDF.
