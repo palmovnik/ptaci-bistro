@@ -281,7 +281,7 @@ def cardpage(phase):
                    (('Velikost', BIRD_SIZE[sp]), ('Jak ho poznáš', look), ('Zajímavost', fact), ('U krmítka', feeder)))
     return ('<div class="bcard"><div class="bc-art">%s</div>'
             '<div class="bc-txt"><span class="bc-kick">Ptačí přestávka %d / 7</span><h2>%s</h2><div class="bc-list">%s</div>'
-            '<div class="bc-foot"><div class="bc-qr">%s</div><p class="bc-tip"><b>Poslechni si ho:</b> naskenuj kód mobilem.<br>Až bude krmítko viset, zkus ho zahlédnout – na poslední stránce si ho zaškrtneš.</p></div></div></div>'
+            '<div class="bc-foot"><div class="bc-qr">%s</div><p class="bc-tip"><b>Poslechni si mě</b> – naskenuj mobilem.</p></div></div></div>'
             % (birdscene(sp, 48), phase, name, rows, _qr(sp)))
 
 
@@ -345,8 +345,21 @@ def nbsp(t):
     return _re_nb.sub(r' ([^\s<>&]{1,9}[.!?]?(?:</b>)?[.!?]?)$', r'&nbsp;\1', t)   # poslední slovo nezůstane samo na řádku
 
 
+NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
+    1: 'Tesařská tužka je plochá – z desky se nekutálí.',
+    13: 'Deset dírek u okrajů dna jsou odtoky: voda proteče, ale slunečnice ne.',
+    45: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
+    49: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
+    58: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
+}
+_EYE = ('<svg viewBox="0 0 24 24" style="width:1.6cqw;flex:none"><circle cx="10" cy="10" r="6.5" fill="#fff" stroke="#0B5CAD" stroke-width="2.4"/>'
+        '<path d="M15 15 L21 21" stroke="#0B5CAD" stroke-width="3" stroke-linecap="round"/></svg>')
+
+
 def step(n, cal='', fig='', cap='', dad=False, cls='', extra='', tpl=None):
     cap = nbsp(cap)
+    if n in NOTICE:
+        fig = '<div class="notice">%s<span><b>Všimni si:</b> %s</span></div>' % (_EYE, nbsp(NOTICE[n])) + fig
     return ('<div class="step %s"><div class="sh"><div class="sn">%d</div>%s%s</div>'
             '<div class="fig">%s</div>%s<p class="cap">%s%s</p></div>'
             % (cls, n, cal, tplchip(tpl) if tpl else '', fig, extra, ('<span class="dad">%s S TÁTOU</span>' % icon('dad', 1.6)) if dad else '', cap))
@@ -429,7 +442,7 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 # ================================================================== PAGE 2 — NEŽ ZAČNETE
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint'}
-tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka<small>plochá – nekutálí se</small>'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'),
+tools = [('mitre', 'Pokosnice'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3 barvy'), ('glue', 'Lepidlo'),
          ('saw', 'Pila'), ('drill', 'Vrtačka'), ('bits28', 'Vrtáky do dřeva ø2, ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták ø4 do kovu (dřevo i&nbsp;plexi)'), ('driver', 'Křížový šroubovák PH2'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 tools_html = ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
