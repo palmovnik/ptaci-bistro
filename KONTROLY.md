@@ -32,7 +32,7 @@ Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávisl�
 ## 5. Ostatní strany a listy
 - Obálka, Proč stavíme, Než začneš, Díly, 7 ptačích přestávek (fakta, velikosti, QR kódy dekódovány → správný druh na xeno-canto), Hotovo, Ptačí deník, Diplom.
 - Kartička na parapet (poznávací znaky 7 druhů ověřeny), Pro tátu (plán 4 dnů po krocích, rychlé záchrany), štítky na dózy.
-- Ptačí hodinka – termín ověřen (druhý lednový víkend).
+- Ptačí hodinka – termín 8.–10. ledna 2027 (potvrdil Jan).
 - Česká typografie (nedělitelné mezery, pomlčky, uvozovky, „ד, jednotky), sazba (přetékání, srážky, prázdná místa, čísla stran bez děr).
 
 ## 6. Dokumentace

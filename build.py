@@ -638,7 +638,7 @@ page('''
   <div class="d2-r">
     <div class="d2box"><div class="d2ic">%s</div><div><b>Podepiš své dílo</b><span>Otevři víko a&nbsp;na štít uvnitř, nahoru pod střechu, napiš tužkou své jméno a&nbsp;rok. Kdykoli víko otevřeš, uvidíš, kdo krmítko postavil.</span></div></div>
     <div class="d2box"><div class="d2ic">%s</div><div><b>Kartička na parapet</b><span>V&nbsp;sáčku 7 máš kartičku s&nbsp;ptáky. Dej si ji k&nbsp;oknu, zaškrtávej, kdo přiletěl, a&nbsp;napiš datum první návštěvy.</span></div></div>
-    <div class="hodinka"><b>V lednu se zapoj do Ptačí hodinky</b><span>Celé Česko počítá ptáky na krmítkách, obvykle druhý lednový víkend. Hodinu pozoruj, zapiš, kdo přiletěl, a&nbsp;pošli to ornitologům na ptacihodinka.birdlife.cz. Pomůžeš vědě!</span></div>
+    <div class="hodinka"><b>8.–10. ledna 2027 se zapoj do Ptačí hodinky</b><span>Celé Česko počítá ptáky na krmítkách. Hodinu pozoruj, zapiš, kdo přiletěl, a&nbsp;pošli to ornitologům na ptacihodinka.birdlife.cz. Pomůžeš vědě!</span></div>
   </div>
 </div>''' % (mini, icon('pencil', 4.6), birdsp('konadra', 4.6, rel=False)), cls='p-done')
 
@@ -745,7 +745,7 @@ SHOP = '''
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>
-    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> / „skutečná velikost“ (ne „přizpůsobit stránce“ ani „tisknutelná oblast“ – bílý proužek na kraji stránek je v pořádku) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony (soubor Ptaci-bistro-sablony.pdf) tiskni taky na 100 %%: strany 1, 5 a 6 (D, P, S) na A4, strany 2–4 (A, E, F) na A3 (v copy centru pár korun). Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě na horní dlouhé straně, tiskni jednostranně (54 listů). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
+    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> / „skutečná velikost“ (ne „přizpůsobit stránce“ ani „tisknutelná oblast“ – bílý proužek na kraji stránek je v pořádku) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony tiskni taky na 100 %%: soubor Ptaci-bistro-sablony-A4.pdf (D, P, S) na A4, Ptaci-bistro-sablony-A3.pdf (A, E, F) na A3 (v copy centru pár korun). Šablony se neořezávají – děti je vystřihnou po tlusté čáře až v daném kroku. Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě na horní dlouhé straně, tiskni jednostranně (54 listů). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
   </div>
 </section>''' % shop_html
 
@@ -777,7 +777,7 @@ page(nbsp('''
       <li><b>Den 1:</b> fáze 1–2 – řezání, šablony a vrtání</li>
       <li><b>Den 2:</b> fáze 3 do kroku 29 – natírání (začni dopoledne, 2 vrstvy), přes noc schne</li>
       <li><b>Den 3:</b> ráno kroky 30–32 – nalep kotoučky (2 hodiny schnou), pak fáze&nbsp;4–6 – dno, zásobník, střecha; poslední kotoučky přes noc</li>
-      <li><b>Den 4:</b> fáze 7 – nasypat a pověsit. Ptáci krmítko objeví za pár dní, proto ho pověs aspoň týden před lednovou Ptačí hodinkou.</li>
+      <li><b>Den 4:</b> fáze 7 – nasypat a pověsit. Ptáci krmítko objeví za pár dní, proto ho pověs aspoň týden před Ptačí hodinkou (8.–10.&nbsp;ledna 2027).</li>
       <li>Barva je do druhého dne suchá. Kotoučky natři 2. den, 3. den ráno je nalep – lepidlo drží za 2 hodiny.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
       <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukej – praskne.</li>

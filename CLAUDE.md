@@ -17,7 +17,7 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 | `birds.py` | Ptáci pro nauku o ptácích: kresby od Gemini z `ptaci/web/` (CSS třídy `.bi-<druh>-sm/md/lg`, vložené jednou), velikost podle skutečné délky – `birdsp(sp, w, rel)`, `birdscene`, `bimg`; vektorová kresba v SVG je jen záloha. |
 | `ptaci/` | 7 kreseb ptáků od Gemini (zdroj, 1600 px, průhledné PNG); `ptaci/web/` = zmenšené PNG (sm/md/lg) a `meta.json`, které čte `birds.py`. |
 | `tools/` | `ptaci_priprav.py` (připraví `ptaci/web/`, Pillow), `vyrenderuj_kontrolu.sh` (vše přegeneruje, exportuje PDF a připraví PNG pro kontrolu), `krokove_vyrezy.py` (výřezy kroků). |
-| `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html`): **D, P, S** na A4 a **A, E, F** na A3. |
+| `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`): **D, P, S** na A4 a **A, E, F** na A3. |
 | `simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
 | `style.css` | Kompletní vzhled i tiskové styly (`@page` A4 na šířku). |
 | `NAKUPNI-SEZNAM.md` | Samostatný nákupní seznam a rozdělení do 7 sáčků (udržovat v souladu s `build.py`). |
@@ -64,8 +64,8 @@ python3 sablony.py && python3 build.py && python3 simulace.py | tee simulace-vys
 # Šablony 1 : 1 (6 listů: D, P, S na A4; A, E, F na A3)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-sablony.pdf" \
-  "file://$PWD/sablony.html"
+  --print-to-pdf="Ptaci-bistro-sablony-A4.pdf" \
+  "file://$PWD/sablony-A4.html"   # a stejně A3 (sablony-A3.html → Ptaci-bistro-sablony-A3.pdf)
 ```
 *(Na Linuxu použij `google-chrome` nebo `chromium` se stejnými přepínači.)*
 

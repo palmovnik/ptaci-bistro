@@ -70,11 +70,8 @@ class Sheet:
             '<path d="M12 12 h14 l1.5 14 a2 2 0 0 1 -2 2 h-13 a2 2 0 0 1 -2 -2 Z" fill="%s" stroke="%s" stroke-width="0.8"/>'
             '<path d="M12 12 h14 v-2 a1 1 0 0 0 -1 -1 h-12 a1 1 0 0 0 -1 1 Z" fill="#fff" stroke="%s" stroke-width="0.8"/>'
             '<text x="19" y="23.6" font-size="9" font-weight="800" fill="#fff" text-anchor="middle" font-family="%s">%d</text>'
-            '<text x="33" y="17" font-size="5.5" font-weight="800" fill="%s" font-family="%s">%s</text>'
-            '<text x="33" y="24.2" font-size="3.4" font-weight="500" fill="#5d6877" font-family="%s">do sáčku %d · tisk %s</text>'
-            '<rect x="69" y="19.5" width="96" height="6.8" rx="1.4" fill="#FDECEC" stroke="#C8102E" stroke-width="0.5"/>'
-            '<text x="117" y="24.2" font-size="3.8" font-weight="800" fill="#C8102E" text-anchor="middle" font-family="%s">TISKNI VE SKUTEČNÉ VELIKOSTI 100 %%</text>'
-            % (PHASE_COL.get(self.n, '#0B5CAD'), INK, INK, F, self.n, INK, F, self.title, F, self.n, self.fmt, F)) + '</g>'
+            '<text x="33" y="21" font-size="5.5" font-weight="800" fill="%s" font-family="%s">%s</text>'
+            % (PHASE_COL.get(self.n, '#0B5CAD'), INK, INK, F, self.n, INK, F, self.title)) + '</g>'   # jen sáček a název: číslo sáčku je v ikoně, formát v názvu souboru, 100 % řeší dospělý (pokyny k tisku)
         return ('<section class="sheet %s"><svg viewBox="0 0 %g %g" width="%gmm" height="%gmm" xmlns="http://www.w3.org/2000/svg">%s%s</svg></section>'
                 % ('a4p' if (self.w, self.h) == (210, 297) else 'a4l' if (self.w, self.h) == (297, 210) else 'a3', self.w, self.h, self.w, self.h, ''.join(self.e), head + ''.join(self.top)))
 
@@ -270,5 +267,9 @@ html, body { margin: 0; background: #fff; }
 html = ('<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Ptačí bistro – šablony</title>'
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&display=swap">'
         '<style>%s</style></head><body>%s</body></html>' % (CSS, ''.join(sh.svg() for sh in sheets)))
-open(OUT, 'w').write(html)
+open(OUT, 'w').write(html)   # všechny listy (pro simulaci a kontrolu)
+# k tisku dva soubory podle formátu papíru: A4 (D, P, S) a A3 (A, E, F)
+for fmt in ('A4', 'A3'):
+    part = [sh for sh in sheets if sh.fmt == fmt]
+    open(OUT.replace('sablony.html', 'sablony-%s.html' % fmt), 'w').write(html.replace(''.join(sh.svg() for sh in sheets), ''.join(sh.svg() for sh in part)))
 print('sheets', len(sheets))

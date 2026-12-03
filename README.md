@@ -7,7 +7,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 2 000 Kč) a připrav si **7 sáčků** (sáček 7 je přímo pytel slunečnice; uzavíratelné zip sáčky nebo papírové pytlíky) a krabici. Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) 4 příčnými řezy (A, E, F a pás 205 mm), zbytek napříč na 5 odřezků, pás podélně na 2× D, a plexi na 2 kusy.
 2. **Vytiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** / skutečná velikost (ne „přizpůsobit stránce“ ani „tisknutelná oblast“; bílý proužek na kraji stránek je v pořádku, aby seděla měřítka vrutů 1 : 1), **jednostranně** (54 listů), kroužková vazba na horní dlouhé straně (hezký je matný papír 120–160 g).
-   - **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — vždy **100 %**: strany 1, 5, 6 (listy **D, P, S**) na **A4** a strany 2–4 (listy **A, E, F**) na **A3** (na každém listu je kontrolní pruh 100 mm).
+   - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** (listy **D, P, S**) na **A4** a **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** (listy **A, E, F**) na **A3** — vždy **100 %** (na každém listu je kontrolní pruh 100 mm).
    - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 1 list A4, dej ho do krabice nahoru.
    - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — na tvrdší papír, 2 kartičky na A4, rozstřihni a dej do sáčku 7.
 3. **Rozděl do 7 sáčků:** vytiskni štítky ([Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)), vystřihni je, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.
@@ -19,7 +19,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 1stránkový přehled „Pro tátu – přečti první“ (nářadí z domova, plán na 4 dny, rychlé záchrany).
 - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — kartička s ptáky na parapet (2× A5 na A4, tvrdší papír, rozstřihni; do sáčku 7).
 - **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a dózy s barvami (tiskne se zvlášť, do návodu nepatří).
-- **[Ptaci-bistro-sablony.pdf](Ptaci-bistro-sablony.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
+- **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** + **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
 - **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
 - **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu.
 
@@ -41,7 +41,7 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 | `kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D obrázků a piktogramů |
 | `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) a samostatných listů (`stitky.html`, `pro-tatu.html`, `karticka.html`) |
 | `ptaci/`, `birds.py` | Kresby 7 ptáků od Gemini (`ptaci/*.png`) a jejich zmenšeniny pro návod (`ptaci/web/`, připraví `tools/ptaci_priprav.py`) |
-| `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html`) |
+| `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`) |
 | `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (120× OK) |
 | `style.css` | Vzhled a tiskové styly návodu |
 | `CLAUDE.md` | Instrukce pro AI agenty (Claude / Gemini): pracovní postup, povinné kontroly a konstrukční pravidla |
@@ -63,8 +63,8 @@ python3 simulace.py | tee simulace-vysledek.txt
 # 3. Export šablon do PDF
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-sablony.pdf" \
-  "file://$PWD/sablony.html"
+  --print-to-pdf="Ptaci-bistro-sablony-A4.pdf" \
+  "file://$PWD/sablony-A4.html"   # a stejně A3 (sablony-A3.html → Ptaci-bistro-sablony-A3.pdf)
 
 # 4. Štítky, list Pro tátu a kartička (stejně: stitky.html → Ptaci-bistro-stitky.pdf,
 #    pro-tatu.html → Ptaci-bistro-pro-tatu.pdf, karticka.html → Ptaci-bistro-karticka.pdf)
