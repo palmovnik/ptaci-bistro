@@ -569,3 +569,4 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .hti .tpl { background: #fff; border: .16cqw dashed var(--sheet-line); }
 .hti .tpl > svg { flex: none; display: block; }
 .dtab thead tr { background: #0B5CAD; }   /* bez světlé spáry mezi buňkami hlavičky */
+.p-tata2 .tt li { font-size: 1.5cqw; line-height: 1.5; margin-bottom: .6cqw; } .p-tata2 .tt h3 { font-size: 1.75cqw; }   /* 2. strana Pro tátu: méně textu → větší písmo */

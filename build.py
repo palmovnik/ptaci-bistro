@@ -795,6 +795,30 @@ page(nbsp('''
   </div>
 </div>'''), cls='p-tata')
 
+# 2. strana listu Pro tátu: s malým dítětem (4–6 let) – návod je psaný pro 6–12 let
+page(nbsp('''
+<div class="tata">
+  <div class="tt-h"><h2>S malým dítětem (4–6 let)</h2><p class="lead">Návod je psaný pro děti od 6 do 12 let. S menším dítětem stavte podle stejného návodu – jen si nudnější část můžeš udělat sám předem. Nic z toho není povinné.</p></div>
+  <div class="tt-grid">
+    <div class="tt"><h3>Předem sám (jestli chceš)</h3><ul>
+      <li><b>Fáze 1 a 2, kroky 1–20:</b> řezání lišt a kotoučků, šablony a vrtání. Asi 4 hodiny, klidně večer.</li>
+      <li>Ťukání hřebíkem do křížků na šablonách (kroky 12–20) malé baví – to mu nech.</li>
+      <li>Hotové díly polož na stůl podle písmen – malý je pak pozná podle obrázků.</li></ul></div>
+    <div class="tt"><h3>Spolu od kroku 21</h3><ul>
+      <li><b>Malý:</b> natírá štětcem, lepí kotoučky, brousí houbičkou, ťuká hřebíkem, dotahuje poslední otáčky šroubů, sype zrní a podepíše se na štít.</li>
+      <li><b>Ty:</b> vrtáš, držíš díly a šroubuješ – štítek S&nbsp;TÁTOU platí dvojnásob.</li>
+      <li>Návod nečti celý nahlas: ukaž obrázek a řekni, co teď spolu uděláte.</li></ul></div>
+    <div class="tt"><h3>Krátce a s radostí</h3><ul>
+      <li>Sezení po 20–30 minutách. Natírání a lepení stejně schne přes noc, takže si stavbu klidně rozložte do týdne.</li>
+      <li>Co malého nebaví, udělej sám a ukaž mu výsledek – hlavní je, že krmítko staví „on“.</li>
+      <li>Nejlepší na konec: nasypat zrní, pověsit a z okna čekat na první ptáky s kartičkou v ruce.</li></ul></div>
+    <div class="tt"><h3>Bezpečnost</h3><ul>
+      <li>Vruty, očka, kotoučky a kolík jsou malé díly – ukládej je zpátky do sáčku, ať nejdou do pusy.</li>
+      <li>Pila, vrtačka, nůžky na šablony a lepidlo zůstávají u tebe. Lepidlo nanášej ty, malý kotouček jen přitiskne.</li>
+      <li>Barvy jsou na vodní bázi – staré tričko, pod stůl noviny a po práci umýt ruce.</li></ul></div>
+  </div>
+</div>'''), cls='p-tata p-tata2')
+
 
 # ================================================================== CSS / HTML
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css')).read()

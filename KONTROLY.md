@@ -17,7 +17,7 @@ Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávisl�
 - Vruty: SPAX / WIROX / Eurotec / samovrtné do oceli posouzeny a zamítnuty; obyčejné nerez A2 + předvrtání.
 
 ## 3. Tisk
-- Formáty stran všech PDF (návod 54× A4 na šířku, šablony D A4 na výšku, A/E/F A3, P/S A4 na šířku, štítky 2×, Pro tátu, kartička).
+- Formáty stran všech PDF (návod 54× A4 na šířku, šablony D A4 na výšku, A/E/F A3, P/S A4 na šířku, štítky 2×, Pro tátu 2×, kartička).
 - Měřítko 1 : 1 změřené v PDF: měrky kroky 7 / 16 / 60 (8 / 27 / 58 mm), vruty na str. 4, kontrolní pruhy 100 mm na všech šablonách.
 - Okraje šablon ≥ 5 mm, nic se neořízne; pás pro děrování vazby nahoře.
 - Pokyny k tisku (jednostranně, kroužková vazba na horní dlouhé straně, 100 %, strany šablon na A4 / A3) – stejné v build.py, README, NAKUPNI-SEZNAM, Pro tátu.
@@ -31,7 +31,7 @@ Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávisl�
 
 ## 5. Ostatní strany a listy
 - Obálka, Proč stavíme, Než začneš, Díly, 7 ptačích přestávek (fakta, velikosti, QR kódy dekódovány z PDF → vlastní stránka se zvukem správného druhu na palmovnik.github.io/ptaci-bistro/z/…, nahrávky CC BY-SA z Wikimedia Commons, autor uveden), Hotovo, Ptačí deník, Diplom.
-- Kartička na parapet (poznávací znaky 7 druhů ověřeny), Pro tátu (plán 4 dnů po krocích, rychlé záchrany), štítky na dózy.
+- Kartička na parapet (poznávací znaky 7 druhů ověřeny), Pro tátu (plán 4 dnů po krocích, rychlé záchrany; 2. strana S malým dítětem 4–6 let: táta může předem fáze 1–2, spolu od kroku 21), štítky na dózy.
 - Ptačí hodinka – termín 8.–10. ledna 2027 (potvrdil Jan).
 - Česká typografie (nedělitelné mezery, pomlčky, uvozovky, „ד, jednotky), sazba (přetékání, srážky, prázdná místa, čísla stran bez děr).
 
