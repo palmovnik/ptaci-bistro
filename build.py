@@ -765,7 +765,7 @@ page('''
 # ================================================================== PRO TÁTU – PŘEČTI PRVNÍ (samostatný list)
 page(nbsp('''
 <div class="tata">
-  <div class="tt-h"><h2>Pro tátu – přečti první</h2><p class="lead">„Táta“ v návodu je kdokoli dospělý, kdo staví s dítětem. Dítě čte návod a dělá, ty pomáháš: držíš, řežeš pilou, vrtáš tam, kde je štítek S TÁTOU.</p></div>
+  <div class="tt-h"><h2>Pro tátu – přečti první</h2><p class="lead">„Táta“ v návodu je kdokoli dospělý, kdo staví s dítětem. Dítě čte návod a dělá, ty pomáháš: držíš, řežeš pilou, vrtáš tam, kde je štítek S TÁTOU. S dítětem, které ještě nečte, viz druhá strana.</p></div>
   <div class="tt-grid">
     <div class="tt"><h3>Nachystej z domova</h3><ul>
       <li>Akuvrtačka (bez příklepu), vrták do dřeva ø8, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku 2)</li>
@@ -798,7 +798,7 @@ page(nbsp('''
 # 2. strana listu Pro tátu: s malým dítětem (4–6 let) – návod je psaný pro 6–12 let
 page(nbsp('''
 <div class="tata">
-  <div class="tt-h"><h2>S malým dítětem (4–6 let)</h2><p class="lead">Návod je psaný pro děti od 6 do 12 let. S menším dítětem stavte podle stejného návodu – jen si nudnější část můžeš udělat sám předem. Nic z toho není povinné.</p></div>
+  <div class="tt-h"><h2>S malým dítětem (4–6 let)</h2><p class="lead">Návod je psaný pro děti od 6 do 12 let, které si ho samy čtou. S menším dítětem stavte podle stejného návodu – čteš ho ty a nudnější část si můžeš udělat sám předem.</p></div>
   <div class="tt-grid">
     <div class="tt"><h3>Předem sám (jestli chceš)</h3><ul>
       <li><b>Fáze 1 a 2, kroky 1–20:</b> řezání lišt a kotoučků, šablony a vrtání. Asi 4 hodiny, klidně večer.</li>
@@ -807,7 +807,7 @@ page(nbsp('''
     <div class="tt"><h3>Spolu od kroku 21</h3><ul>
       <li><b>Malý:</b> natírá štětcem, lepí kotoučky, brousí houbičkou, ťuká hřebíkem, dotahuje poslední otáčky šroubů, sype zrní a podepíše se na štít.</li>
       <li><b>Ty:</b> vrtáš, držíš díly a šroubuješ – štítek S&nbsp;TÁTOU platí dvojnásob.</li>
-      <li>Návod nečti celý nahlas: ukaž obrázek a řekni, co teď spolu uděláte.</li></ul></div>
+      <li>Malý ještě nečte – návod čteš ty. Ukaž mu obrázek kroku a řekni, co teď spolu uděláte. Obrázky jsou kreslené tak, aby se daly pochopit i bez čtení.</li></ul></div>
     <div class="tt"><h3>Krátce a s radostí</h3><ul>
       <li>Sezení po 20–30 minutách. Natírání a lepení stejně schne přes noc, takže si stavbu klidně rozložte do týdne.</li>
       <li>Co malého nebaví, udělej sám a ukaž mu výsledek – hlavní je, že krmítko staví „on“.</li>
