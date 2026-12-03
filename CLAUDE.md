@@ -128,3 +128,6 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
    - Piš česky, stručně, věcně a srozumitelně (obrázkový styl stavebnice: krátké věty, jasné piktogramy, bez dlouhých odstavců).
    - Negeneruj černobílou verzi návodu — udržujeme pouze barevné PDF a HTML.
    - Do gitu necommituj dočasné PNG náhledy, `__pycache__` ani poznámkové soubory.
+
+## ⚠️ QR kódy – zvuky ptáků
+QR kódy v tištěném návodu vedou na `https://palmovnik.github.io/ptaci-bistro/z/<druh>` (GitHub Pages z větve `main`, kořen). **Nepřejmenovávat účet ani repozitář, nepřepínat repozitář na soukromý, nevypínat Pages a nepřesouvat ani nepřejmenovávat složku `z/` a soubory v ní** – vytištěné QR kódy by přestaly fungovat. Stránky generuje `tools/zvuky.py`, zdroje a licence nahrávek jsou v `z/zdroje.json`.

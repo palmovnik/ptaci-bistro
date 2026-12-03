@@ -70,3 +70,6 @@ python3 simulace.py | tee simulace-vysledek.txt
 #    pro-tatu.html → Ptaci-bistro-pro-tatu.pdf, karticka.html → Ptaci-bistro-karticka.pdf)
 # Všechno najednou i s PNG náhledy pro kontrolu: tools/vyrenderuj_kontrolu.sh <dočasná složka>
 ```
+
+## ⚠️ QR kódy – zvuky ptáků
+QR kódy v tištěném návodu vedou na `https://palmovnik.github.io/ptaci-bistro/z/<druh>` (GitHub Pages z větve `main`, kořen). **Nepřejmenovávat účet ani repozitář, nepřepínat repozitář na soukromý, nevypínat Pages a nepřesouvat ani nepřejmenovávat složku `z/` a soubory v ní** – vytištěné QR kódy by přestaly fungovat. Stránky generuje `tools/zvuky.py`, zdroje a licence nahrávek jsou v `z/zdroje.json`.
