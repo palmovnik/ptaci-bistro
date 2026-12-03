@@ -30,7 +30,7 @@ Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávisl�
 - Počty stran / kroků / dílů všude (54 / 67 / 86).
 
 ## 5. Ostatní strany a listy
-- Obálka, Proč stavíme, Než začneš, Díly, 7 ptačích přestávek (fakta, velikosti, QR kódy dekódovány → správný druh na xeno-canto), Hotovo, Ptačí deník, Diplom.
+- Obálka, Proč stavíme, Než začneš, Díly, 7 ptačích přestávek (fakta, velikosti, QR kódy dekódovány z PDF → vlastní stránka se zvukem správného druhu na palmovnik.github.io/ptaci-bistro/z/…, nahrávky CC BY-SA z Wikimedia Commons, autor uveden), Hotovo, Ptačí deník, Diplom.
 - Kartička na parapet (poznávací znaky 7 druhů ověřeny), Pro tátu (plán 4 dnů po krocích, rychlé záchrany), štítky na dózy.
 - Ptačí hodinka – termín 8.–10. ledna 2027 (potvrdil Jan).
 - Česká typografie (nedělitelné mezery, pomlčky, uvozovky, „ד, jednotky), sazba (přetékání, srážky, prázdná místa, čísla stran bez děr).
