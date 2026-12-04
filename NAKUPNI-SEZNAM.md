@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro (7 sad)
 
-Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 210 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz) a dózy (handymade.cz); ostatní je v košících. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
+Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 360 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz) a dózy (handymade.cz); ostatní je v košících. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
 
 ---
 
@@ -36,7 +36,8 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | **Pant (kloubový závěs) 25 × 40 mm, pozinkovaný** | 2 | **14 ks** | 180 Kč |
 | **Očko se závitem zavřené 30, pomosazené** | 2 | **14 ks** → 2 balení po 10 | 54 Kč |
 | **Lepidlo Mamut Glue High Tack 25 ml** | 1 | **7 tub** | 476 Kč |
-| **Houba brusná oboustranná střední/jemná 100 × 75 × 25** (Hornbach 3885433) | 1 | **7 ks** | 154 Kč |
+| **Houba brusná hrubá – zrnitost 80/46, 100 × 75 × 25** (Hornbach 3885434) | 1 | **7 ks** | 154 Kč |
+| **Houba brusná jemná – zrnitost 120/80, 100 × 75 × 25** (Hornbach 3885433) | 1 | **7 ks** | 154 Kč |
 | **Pokosnice plastová 285 × 60 mm** (Hornbach 6483367) | 1 | **7 ks** | 385 Kč |
 | **Tesařská tužka** | 3 | **21 ks** → 7 balení po 3 | 119 Kč |
 | **Maskovací páska 48 mm × 50 m** | 1 role | **7 rolí** (balení 3 ks za 169 Kč, když je skladem) | 410–483 Kč |
@@ -50,7 +51,7 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | **Balicí páska průhledná 50 mm × 66 m** (Hornbach 10705942) – sáček 7 na pytel, zalepit krabice | kousek | **1 role** | 45 Kč |
 | **Jen sada PLUS:** svinovací metr Assistent 3 m (5166913, 49 Kč), kladivo zámečnické 200 g (12713943, 68 Kč – násada musí být ≤ 28 cm, jinak větší kladívko nevejde do sáčku), CV vrták do dřeva Alpen ø8 × 117 mm (4049440, 45 Kč – pracovní délka 75 mm, vrtá se 58 mm), vrták do kovu Alpen HSS Cobalt ø4 (4049606, 88 Kč) | — | po 1 ks | 250 Kč |
 
-Košík Hornbach (rezervace Čestlice, vyzvednutí zdarma, 26 položek): **9 628 Kč**. Míchané barvy jsou připravené do 2 hodin, ale **nejdou vrátit**.
+Košík Hornbach (rezervace Čestlice, vyzvednutí zdarma, 27 položek, zkontrolováno proti návodu 4. 12.): **9 782 Kč**. Míchané barvy jsou připravené do 2 hodin, ale **nejdou vrátit**.
 
 **Barvy – aby nikomu nedošly.** Spotřebu jsem spočítal z natíraných ploch (2 vrstvy, střecha a víko zespodu 1) a vynásobil dvěma – děti natírají hustě, syrové dřevo první vrstvu nasaje a něco zůstane v dóze:
 
