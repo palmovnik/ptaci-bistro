@@ -13,10 +13,11 @@ for F in A4 A3; do timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-heade
 timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-stitky.pdf" "file://$PWD/stitky.html" 2>/dev/null
 timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-pro-tatu.pdf" "file://$PWD/pro-tatu.html" 2>/dev/null
 timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-karticka.pdf" "file://$PWD/karticka.html" 2>/dev/null
-rm -rf "$OUT/pg" "$OUT/kroky" "$OUT/sab" "$OUT/sab3" "$OUT/st" "$OUT/tt" "$OUT/kk"; mkdir -p "$OUT/pg" "$OUT/sab" "$OUT/sab3" "$OUT/st" "$OUT/tt" "$OUT/kk"
+timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-dopis.pdf" "file://$PWD/dopis.html" 2>/dev/null
+rm -rf "$OUT/pg" "$OUT/kroky" "$OUT/sab" "$OUT/sab3" "$OUT/st" "$OUT/tt" "$OUT/kk" "$OUT/dd"; mkdir -p "$OUT/pg" "$OUT/sab" "$OUT/sab3" "$OUT/st" "$OUT/tt" "$OUT/kk" "$OUT/dd"
 swift -e '
 import PDFKit; import AppKit
-for (f, dir) in [("Ptaci-bistro-navod.pdf","pg"),("Ptaci-bistro-sablony-A4.pdf","sab"),("Ptaci-bistro-sablony-A3.pdf","sab3"),("Ptaci-bistro-stitky.pdf","st"),("Ptaci-bistro-pro-tatu.pdf","tt"),("Ptaci-bistro-karticka.pdf","kk")] {
+for (f, dir) in [("Ptaci-bistro-navod.pdf","pg"),("Ptaci-bistro-sablony-A4.pdf","sab"),("Ptaci-bistro-sablony-A3.pdf","sab3"),("Ptaci-bistro-stitky.pdf","st"),("Ptaci-bistro-pro-tatu.pdf","tt"),("Ptaci-bistro-karticka.pdf","kk"),("Ptaci-bistro-dopis.pdf","dd")] {
 let doc = PDFDocument(url: URL(fileURLWithPath: f))!
 print(f, doc.pageCount)
 if dir == "pg" { for i in 0..<doc.pageCount { if (doc.page(at: i)!.string ?? "").count < 30 { print("CHYBA: prázdná strana", i + 1) } } }

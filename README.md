@@ -8,7 +8,8 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 2. **Vytiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** / skutečná velikost (ne „přizpůsobit stránce“ ani „tisknutelná oblast“; bílý proužek na kraji stránek je v pořádku, aby seděla měřítka vrutů 1 : 1), **jednostranně** (54 listů), kroužková vazba na horní dlouhé straně (hezký je matný papír 120–160 g).
    - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** (listy **D, P, S**) na **A4** a **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** (listy **A, E, F**) na **A3** — vždy **100 %** (na každém listu je kontrolní pruh 100 mm).
-   - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 2 listy A4 (2. list: s malým dítětem 4–6 let), dej je do krabice nahoru.
+   - **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku (gratulace, Ptačí hodinka 8.–10. 1. 2027), 1 list A4 úplně navrch krabice; dole napiš „Od“.
+   - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 2 listy A4 (2. list: s malým dítětem 4–6 let), dej je do krabice nahoru (pod dopis).
    - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — na tvrdší papír, 2 kartičky na A4, rozstřihni a dej do sáčku 7.
 3. **Rozděl do 7 sáčků:** vytiskni štítky ([Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)), vystřihni je, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.
 4. **Daruj (nebo rovnou stavěj):** vlož sáčky, nařezané desky, návod a navrch list Pro tátu do krabice. Všechno potřebné je uvnitř — ze základního domácího nářadí stačí metr, vrtačka s vrtáky (ø4 do kovu, ø8), kladívko, křížový šroubovák PH2 a nůžky.
@@ -18,6 +19,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — kompletní barevný návod (54 stran, 67 kroků, seznam dílů s vruty 1 : 1, měrky na vrták 1 : 1, Ptačí přestávky s QR hlasy, Ptačí deník a diplom).
 - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 2stránkový přehled „Pro tátu – přečti první“ + „S malým dítětem (4–6 let)“ (nářadí z domova, plán na 4 dny, rychlé záchrany).
 - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — kartička s ptáky na parapet (2× A5 na A4, tvrdší papír, rozstřihni; do sáčku 7).
+- **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku pro dítě a tátu (gratulace, kolik to zabere, Ptačí hodinka 8.–10. ledna 2027; pokud to nestihnou, nevadí).
 - **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a dózy s barvami (tiskne se zvlášť, do návodu nepatří).
 - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** + **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
 - **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
@@ -39,7 +41,7 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 | `model.py` | Jediný zdroj pravdy pro všechny rozměry, díry, vruty, panty a výstupky |
 | `render3d.py` | 3D SVG renderer s řazením ploch a viditelným řešením průniků |
 | `kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D obrázků a piktogramů |
-| `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) a samostatných listů (`stitky.html`, `pro-tatu.html`, `karticka.html`) |
+| `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) a samostatných listů (`stitky.html`, `pro-tatu.html`, `karticka.html`, `dopis.html`) |
 | `ptaci/`, `birds.py` | Kresby 7 ptáků od Gemini (`ptaci/*.png`) a jejich zmenšeniny pro návod (`ptaci/web/`, připraví `tools/ptaci_priprav.py`) |
 | `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`) |
 | `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (120× OK) |

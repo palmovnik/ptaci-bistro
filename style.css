@@ -571,3 +571,18 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .dtab thead tr { background: #0B5CAD; }   /* bez světlé spáry mezi buňkami hlavičky */
 .p-tata2 .tt li { font-size: 1.5cqw; line-height: 1.5; margin-bottom: .6cqw; } .p-tata2 .tt h3 { font-size: 1.75cqw; }   /* 2. strana Pro tátu: méně textu → větší písmo */
 .tt-h .lead { max-width: none; }   /* Pro tátu: úvod přes celou šířku (2 řádky) */
+
+/* Dopis k dárku (samostatný list navrch krabice) */
+.dopis { flex: 1; display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 4cqw; align-items: center; }
+.dp-l { display: flex; flex-direction: column; align-items: center; gap: 2cqw; }
+.dp-b { display: flex; gap: 1.6cqw; }
+.dp-r { display: flex; flex-direction: column; gap: 1.3cqw; }
+.dp-r h2 { font-size: 3.6cqw; line-height: 1.1; margin: 0; }
+.dp-r p { font-size: 1.5cqw; line-height: 1.5; margin: 0; }
+.dp-r .hodinka { margin-top: .4cqw; }
+.dp-r .hodinka b { font-size: 1.6cqw; } .dp-r .hodinka span { font-size: 1.3cqw; }
+.dp-end { font-weight: 700; color: var(--red); }
+.dp-od { display: flex; align-items: flex-end; gap: 1cqw; margin-top: 1cqw; }
+.dp-od span { font-size: 1.1cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #475569; }
+.dp-od i { display: block; flex: 0 0 22cqw; border-bottom: .14cqw solid var(--ink); height: 2.2cqw; }
+.p-dopis .pf { display: none; }

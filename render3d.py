@@ -382,6 +382,11 @@ def _overlay(o, V, k):
         L = math.hypot(dx, dy)
         ux, uy = dx / L, dy / L
         hl, hw = 1.3 * k, 0.75 * k
+        # mezera jako u Lega: díra – mezera – šipka – mezera – vrut (Jan: ~3 mm na obou koncích)
+        gt, ga = (g * k for g in o.get('gap', (1.1, 1.1)))
+        if L - gt - ga < hl + 1.6 * k:   # krátká šipka: mezera u hrotu zůstává vždy, zkrátí se jen ta u konce
+            ga = max(0.0, L - gt - hl - 1.6 * k)
+        a = (a[0] + ux * ga, a[1] + uy * ga); b = (b[0] - ux * gt, b[1] - uy * gt)
         bx, by = b[0] - ux * hl, b[1] - uy * hl
         col = o.get('col', '#0B5CAD')
         return ('<g><line x1="%.2f" y1="%.2f" x2="%.2f" y2="%.2f" stroke="#fff" stroke-width="%.3f" stroke-linecap="round"/>'

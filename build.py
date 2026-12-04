@@ -638,9 +638,10 @@ page('''
   <div class="d2-r">
     <div class="d2box"><div class="d2ic">%s</div><div><b>Podepiš své dílo</b><span>Otevři víko a&nbsp;na štít uvnitř, nahoru pod střechu, napiš tužkou své jméno a&nbsp;rok. Kdykoli víko otevřeš, uvidíš, kdo krmítko postavil.</span></div></div>
     <div class="d2box"><div class="d2ic">%s</div><div><b>Kartička na parapet</b><span>V&nbsp;sáčku 7 máš kartičku s&nbsp;ptáky. Dej si ji k&nbsp;oknu, zaškrtávej, kdo přiletěl, a&nbsp;napiš datum první návštěvy.</span></div></div>
-    <div class="hodinka"><b>8.–10. ledna 2027 se zapoj do Ptačí hodinky</b><span>Celé Česko počítá ptáky na krmítkách. Hodinu pozoruj, zapiš, kdo přiletěl, a&nbsp;pošli to ornitologům na ptacihodinka.birdlife.cz. Pomůžeš vědě!</span></div>
+    <div class="d2box"><div class="d2ic">%s</div><div><b>Ptačí deník</b><span>Na další straně je deník. Několikrát týdně se podívej z&nbsp;okna a&nbsp;zapiš, kdo přiletěl a&nbsp;jaké bylo počasí.</span></div></div>
   </div>
-</div>''' % (mini, icon('pencil', 4.6), birdsp('konadra', 4.6, rel=False)), cls='p-done')
+</div>''' % (mini, icon('pencil', 4.6), birdsp('konadra', 4.6, rel=False), icon('paper', 4.6)), cls='p-done')
+
 
 
 
@@ -669,7 +670,7 @@ page('''
     <div class="eyebrow">Diplom</div>
     <h2>Mistr stavitel<br>Ptačího bistra</h2>
     <p>Postavil(a) vlastníma rukama krmítko pro ptáky a&nbsp;pomáhá jim přečkat zimu.</p>
-    <div class="dp-sign"><div><i></i><span>Jméno stavitele</span></div><div><i></i><span>Datum</span></div><div><i></i><span>Podpis pomocníka</span></div></div>
+    <div class="dp-sign"><div><i></i><span>Stavitel (jméno)</span></div><div><i></i><span>Datum</span></div><div><i></i><span>Pomocník – táta (podpis)</span></div></div>
   </div>
 </div>''' % ''.join(birdsp(sp, 14) for sp, _ in _seven), cls='p-diploma')
 
@@ -755,7 +756,7 @@ _jl = ''
 for _ in range(5):
     for col, nm, use in _jars:
         _jl += ('<div class="jar"><i style="background:%s"></i><div><b>%s barva</b><span>na %s</span>'
-                '<small>Ředí se vodou, štětec umyj vodou a&nbsp;mýdlem.<br>Chraň před mrazem.</small></div></div>' % (col, nm, nbsp(use)))
+                '<small>Neřeď, jen zamíchej. Štětec hned umyj vodou a&nbsp;mýdlem.<br>Chraň před mrazem.</small></div></div>' % (col, nm, nbsp(use)))
 page('''
 <div class="labels-pg">
   <div class="lab-h"><h2>Štítky na dózy</h2><p class="lead">Pro dárce. 5 sad po 3 barvách. Vystřihni a nalep na dózy.</p></div>
@@ -836,6 +837,22 @@ def _prog(i, pg):
     pg = pg.replace('width:__P%d__%%' % (i + 1), 'width:%.1f%%' % v)
     return pg.replace('left:__P%d__%%' % (i + 1), 'left:%.1f%%' % min(max(v, 1.2), 98.5))   # sýkorka na konci nesmí vypadnout z lišty (98,5 = prsty na konci pruhu)
 pages = [_prog(i, pg) for i, pg in enumerate(pages)]
+# ================================================================== DOPIS K DÁRKU (samostatný list navrch krabice; Ptačí hodinka je tady, ne na konci)
+page(nbsp('''
+<div class="dopis">
+  <div class="dp-l">%s<div class="dp-b">%s</div></div>
+  <div class="dp-r">
+    <div class="eyebrow">Gratulujeme!</div>
+    <h2>Tohle krmítko si<br>postavíte sami</h2>
+    <p>V&nbsp;krabici je Ptačí bistro – krmítko pro ptáky. Zatím je to hromádka prkének, vrutů a&nbsp;barev. Postavíš ho s&nbsp;tátou podle návodu, krok za krokem: budeš řezat, vrtat, natírat a&nbsp;šroubovat.</p>
+    <p>Nespěchejte. Stavba zabere pár odpolední – barva a&nbsp;lepidlo musí přes noc schnout. Dělejte to po kouscích, kdy vás to baví. Táta si nejdřív přečte list Pro tátu.</p>
+    <div class="hodinka"><b>Zkuste to stihnout do Ptačí hodinky 8.–10. ledna 2027</b><span>Celé Česko tehdy hodinu pozoruje ptáky na krmítkách a&nbsp;posílá ornitologům, kdo přiletěl (ptacihodinka.birdlife.cz). Pověste krmítko aspoň týden předem, ať ho ptáci stihnou objevit. A&nbsp;když to nestihnete? Nic se neděje – ptáci chodí na krmítko celou zimu.</span></div>
+    <p class="dp-end">Užijte si to spolu – a&nbsp;ať k&nbsp;vám chodí spousta ptáků!</p>
+    <div class="dp-od"><span>Od</span><i></i></div>
+  </div>
+</div>''') % (mini, ''.join(birdsp(sp, 6, rel=False) for sp in ('konadra', 'modrinka', 'brhlik', 'hyl'))), cls='p-dopis')
+pages.insert(0, pages.pop())   # na webu úplně nahoře, před obálkou (v krabici leží navrchu)
+
 html = '''<title>Ptačí bistro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -850,7 +867,8 @@ html = '''<title>Ptačí bistro</title>
 open(OUT, 'w').write(html)
 # standalone (pro tisk/PDF) — s hlavičkou dokumentu
 _lab = [pg for pg in pages if 'p-labels' in pg]
-_book = [pg for pg in pages if 'p-labels' not in pg and 'p-tata' not in pg and 'p-card' not in pg]
+_book = [pg for pg in pages if 'p-labels' not in pg and 'p-tata' not in pg and 'p-card' not in pg and 'p-dopis' not in pg]
+_dopis = [pg for pg in pages if 'p-dopis' in pg]
 _card = [pg for pg in pages if 'p-card' in pg]
 _tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
 def _doc(pp, extra=''):
@@ -860,4 +878,5 @@ open(OUT.replace('.html', '-tisk.html'), 'w').write(_doc(_book))
 open(OUT.replace('ptaci-bistro.html', 'stitky.html'), 'w').write(_doc(_lab))
 open(OUT.replace('ptaci-bistro.html', 'pro-tatu.html'), 'w').write(_doc(_tata))
 open(OUT.replace('ptaci-bistro.html', 'karticka.html'), 'w').write(_doc(_card))
+open(OUT.replace('ptaci-bistro.html', 'dopis.html'), 'w').write(_doc(_dopis))
 print('pages', len(pages), 'parts', parts_total)
