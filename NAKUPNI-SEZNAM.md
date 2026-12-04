@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro (7 sad)
 
-Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 148 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz), dózy (handymade.cz) a Hornbach; ostatní je v košících. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
+Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 148 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz), dózy (handymade.cz), Hornbach a plexi (Dencop, 1 137 Kč); zbývá top-obaly.cz (krabice, samolepky) a Alza (zip sáčky). Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
 
 ---
 
@@ -13,7 +13,7 @@ Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** p
 | Krabice klopová pětivrstvá 5VVL 600 × 400 × 300 (kód 5BOX016) | **1 balení 10 ks** – po kusech se neprodávají | 7 (3 zbudou) | top-obaly.cz *(v košíku správně)* | 640 Kč |
 | Etikety S&K 1 ks na A4 210 × 297 (celoplošné samolepky, pro laser i inkoust) | 100 listů – nejmenší balení | 15 | top-obaly.cz *(v košíku)* | 298 Kč + doprava 120 Kč (krabice nejdou do výdejen, jen kurýr na adresu) |
 | **Dóza 150 ml se šroubovacím víčkem a vložkou** (PET, víčko PP), handymade.cz „průhledná plastová dóza na tablety, bílý uzávěr, indukční těsnění 150 ml“ | **23 ks** (2 rezerva) | 21 (3 na sadu) | handymade.cz – **objednáno 4. 12.** | 826 Kč i s dopravou |
-| **Plexisklo ClearCut lité, čiré 3 mm**, deska 1020 × 1010 (kód 308034), **nařezat na 16× 240 × 110 mm** (konfigurátor řezání na stránce produktu, 5,6 m řezu) | 1 deska + řezání | 14 (2 na sadu) + 2 rezerva | [eshop.dencop.cz](https://eshop.dencop.cz/plexisklo-clearcut-lite-3x1020x1010mm-cire/) *(v košíku)* | 786 Kč (deska 492 + řezání 203 + karton 91) + Toptrans 351 Kč |
+| **Plexisklo ClearCut lité, čiré 3 mm**, deska 1020 × 1010 (kód 308034), **nařezat na 16× 240 × 110 mm** (konfigurátor řezání na stránce produktu, 5,6 m řezu) | 1 deska + řezání | 14 (2 na sadu) + 2 rezerva | [eshop.dencop.cz](https://eshop.dencop.cz/plexisklo-clearcut-lite-3x1020x1010mm-cire/) – **objednáno 4. 12.** | 786 Kč (deska 492 + řezání 203 + karton 91) + Toptrans 351 Kč |
 | **Japonská pilka Pebaro**, list 150 mm, dřevěná rukojeť (kód BPEB76) – dětská, řeže tahem, bez hřbetu (v pokosnici dořízne až na dno) | 7 ks | 7 | [batnaradi.cz](https://www.batnaradi.cz/pebaro-japonska-pilka-p33799/) – **objednáno 4. 12.** (dárkem zdarma svinovací metr 2 m) | 1 253 Kč i s dopravou |
 
 Mezisoučet ≈ **5 590 Kč** i s dopravou.
