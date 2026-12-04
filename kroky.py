@@ -353,7 +353,7 @@ fig_pg30 = render(tapes + discs,
                   az=35, el=40, max_w=W2, max_h=H2, pad=8,
                   overlays=_TAG_H + _TAG_G,
                   extra_pts=[(-15, 212, 0), (290, 212, 0), (-45, 24, 0), (126, -42, 0)])
-sw3 = [('#4E6E58', 'zelená', 'dno A + lišty B, C'), ('#F0C74E', 'žlutá', 'štíty D'), ('#B84A39', 'červená', 'střecha, víko, kotoučky')]
+sw3 = [('#758264', 'zelená', 'dno A + lišty B, C'), ('#E0B33E', 'žlutá', 'štíty D'), ('#925948', 'červená', 'střecha, víko, kotoučky')]
 legend3 = '<div class="legend">%s<div class="sw no"><i></i><span><b>Nebarvi</b> horní plochu dna a&nbsp;vnitřní stranu štítů – tam je zrní</span></div></div>' % ''.join(
     '<div class="sw"><i style="background:%s"></i><span><b>%s</b> %s</span></div>' % q for q in sw3)
 # 32: nasypat zrní
@@ -576,8 +576,8 @@ _f28 = render(bA() + holes(HD, 18) + R + _TP, az=35, el=46, max_w=W2 + 14, max_h
               overlays=[tag3((150, 10, 38.5), 'B'), tag3((296, 172, 38.5), 'C'),
                         {'t': 'dim', 'pts': [(0, -30, 38), (30, -30, 38)], 'text': '3 cm', 'col': BLUE, 'dy': -2.2}, {'t': 'path', 'pts': [(0, 0, 38), (0, -30, 38)], 'col': BLUE, 'w': 0.12}, {'t': 'path', 'pts': [(30, 0, 38), (30, -30, 38)], 'col': BLUE, 'w': 0.12}, {'t': 'dim', 'pts': [(-30, 0, 38), (-30, 30, 38)], 'text': '3 cm', 'col': BLUE, 'dx': 2.6, 'dy': -2.2}, {'t': 'path', 'pts': [(0, 0, 38), (-30, 0, 38)], 'col': BLUE, 'w': 0.12}, {'t': 'path', 'pts': [(0, 30, 38), (-30, 30, 38)], 'col': BLUE, 'w': 0.12}, {'t': 'path', 'pts': [(0, 0, 18), (0, 0, 38)], 'col': BLUE, 'w': 0.12}])   # kóty v úrovni horní plochy lišt – vynášecí čáry z horních rohů konců lišt; svislá spojnice z rohu desky nahoru, ať kóta navazuje na roh (krok 33)
 _d = D2(-12, -16, 120, 70, 24); _k = _d.k
-_d.rect(0, 28, 110, 18, '#4E6E58', INKC, 0.16)            # dno A z boku
-_d.rect(0, 8, 20, 20, '#4E6E58', INKC, 0.16)              # lišta 20 × 20 na kraji
+_d.rect(0, 28, 110, 18, '#758264', INKC, 0.16)            # dno A z boku
+_d.rect(0, 8, 20, 20, '#758264', INKC, 0.16)              # lišta 20 × 20 na kraji
 _d.line(0, -8, 0, 52, BLUE, 0.14, (0.8, 0.5))
 _d.text(26, 4, 'stejně s hranou', 1.6, BLUE, 800, anchor='start', halo=False)
 _d.text(60, 41, 'dno', 1.6, '#fff', 700, halo=False)
@@ -644,13 +644,13 @@ GAUGE_TAPE = [q for xs, xe, xo in ((29.3, 29.9, 14), (270.1, 270.7, 271)) for q 
 _d = D2(0, -10, 140, 150, 14)   # řez hřebenem v měřítku 0,5: štít D 130 × 205, E (E_W) × 18, odřezek 45 × 18
 _pk = (70, 22)
 _s2 = 1 / S2
-_d.poly([_pk, (102.5, 54.5), (102.5, 124.5), (37.5, 124.5), (37.5, 54.5)], '#F0C74E', INKC, 0.16)
+_d.poly([_pk, (102.5, 54.5), (102.5, 124.5), (37.5, 124.5), (37.5, 54.5)], '#E0B33E', INKC, 0.16)
 _d.poly([_pk, (_pk[0] + 22 * _s2, _pk[1] + 22 * _s2), (_pk[0] + 22 * _s2 + 9 * _s2, _pk[1] + 22 * _s2 - 9 * _s2), (_pk[0] + 9 * _s2, _pk[1] - 9 * _s2)], '#EDC98F', INKC, 0.16)
 # páska na boku štítu D (rovina obrázku) – přes spodní hranu odřezku dolů na štít
 _tp = lambda s, tt: (_pk[0] + _s2 * (s + tt), _pk[1] + _s2 * (s - tt))
 _d.poly([_tp(8, 3), _tp(14.5, 3), _tp(14.5, -13), _tp(8, -13)], '#EDE2C2', INKC, 0.11, op=0.95)
 _ep0 = (_pk[0] + 9 * _s2, _pk[1] - 9 * _s2)
-_d.poly([_ep0, (_ep0[0] - (E_W / 2) * _s2, _ep0[1] + (E_W / 2) * _s2), (_ep0[0] - (E_W / 2) * _s2 - 9 * _s2, _ep0[1] + (E_W / 2) * _s2 - 9 * _s2), (_ep0[0] - 9 * _s2, _ep0[1] - 9 * _s2)], '#B84A39', INKC, 0.16)
+_d.poly([_ep0, (_ep0[0] - (E_W / 2) * _s2, _ep0[1] + (E_W / 2) * _s2), (_ep0[0] - (E_W / 2) * _s2 - 9 * _s2, _ep0[1] + (E_W / 2) * _s2 - 9 * _s2), (_ep0[0] - 9 * _s2, _ep0[1] - 9 * _s2)], '#925948', INKC, 0.16)
 _d.text(70, 95, 'D', 1.3, INKC, 800, halo=False)
 _d.text(30, 34, 'E', 1.0, INKC, 800, halo=True)
 _d.text(100, 4, 'odřezek', 1.0, '#56606e', 700, anchor='middle', halo=True)
@@ -812,7 +812,7 @@ fig_32 = render(bA() + R + G + plexi() + plexi_screws() + RE + SE4 + hinges_open
 d = D2(-12, -12, 324, 244, 28)
 d.rect(0, 0, 300, 220, '#F4D7A6', INKC, 0.18)
 for x0, x1, y0, y1 in [(30, 270, 0, 20), (30, 270, 200, 220), (0, 20, 30, 190), (280, 300, 30, 190)]:
-    d.rect(x0, y0, x1 - x0, y1 - y0, '#4E6E58', INKC, 0.15)
+    d.rect(x0, y0, x1 - x0, y1 - y0, '#758264', INKC, 0.15)
 d.rect(20, 20, 260, 180, '#FFF8EC', INKC, 0.2)
 for gx in (30, 252):
     d.add('<rect x="%g" y="45" width="18" height="130" fill="none" stroke="#5d6877" stroke-width="%.2f" stroke-dasharray="%.2f %.2f"/>' % (gx, 0.1 * d.k, 0.5 * d.k, 0.35 * d.k))
@@ -980,19 +980,19 @@ P2(2, step(19, c([gF()]), f_tF19, 'Šablonu F vystřihni po tlusté čáře, př
 
 P1(3, step(21, c([(T_A(3, 2.2), '1×', 'A')]), f_tapeA,
            'Horní plochu dna (kde byla šablona) olep po okrajích páskou – zůstane bez barvy, bude na ní zrní.'))
-P2(3, step(22, c([(T_A(3, 2.2), '1×', 'A'), (T_ODR(), '2×', 'odřezek'), (pcan('#4E6E58'), '1×', 'zelená')]), f_pA,
+P2(3, step(22, c([(T_A(3, 2.2), '1×', 'A'), (T_ODR(), '2×', 'odřezek'), (pcan('#758264'), '1×', 'zelená')]), f_pA,
            'Dno otoč páskou dolů a&nbsp;podlož dvěma odřezky. Zelenou&nbsp;natři spodek a&nbsp;hrany. Dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout.'),
-      step(23, c([(T_B(3, 1.4), '2×', 'B'), (T_C(2.2, 1.4), '2×', 'C'), (pcan('#4E6E58'), '1×', 'zelená')]), f_pBC,
+      step(23, c([(T_B(3, 1.4), '2×', 'B'), (T_C(2.2, 1.4), '2×', 'C'), (pcan('#758264'), '1×', 'zelená')]), f_pBC,
            'Zelenou natři lišty, spodní stranu nech holou – na ní bude lišta ležet na dně. Dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout.'))
 P2(3, step(24, c([(T_D(2.4, 3), '1×', 'D')]), f_tapeD,
            'Na jedné straně štítu olep okraje páskou. Tahle strana bude uvnitř u&nbsp;zrní – zůstane bez barvy.'),
-      step(25, c([(T_D(2.4, 3), '2×', 'D'), (T_ODR(), '2×', 'odřezek'), (pcan('#F0C74E'), '1×', 'žlutá')]), f_pD,
+      step(25, c([(T_D(2.4, 3), '2×', 'D'), (T_ODR(), '2×', 'odřezek'), (pcan('#E0B33E'), '1×', 'žlutá')]), f_pD,
            'Štíty polož páskou dolů na odřezky. Žlutou natři druhou stranu a&nbsp;hrany. Dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout.'))
 P1(3, step(26, c([(T_A(3, 2.2, GR), '1×', 'A'), (T_D(2.4, 3, YE), '2×', 'D')]), f_tapeoff, 'Až barva zaschne, sundej pásky ze štítů i&nbsp;dna.'))
-P2(3, step(27, c([(T_E(3, 2.2), '1×', 'E'), (T_F(3, 2.2), '1×', 'F'), (T_ODR(), '2×', 'odřezek'), (pcan('#B84A39'), '1×', 'červená')]), painttool(fig_pr, 'důlky + hrany 2×<br>spodek 1×'),
+P2(3, step(27, c([(T_E(3, 2.2), '1×', 'E'), (T_F(3, 2.2), '1×', 'F'), (T_ODR(), '2×', 'odřezek'), (pcan('#925948'), '1×', 'červená')]), painttool(fig_pr, 'důlky + hrany 2×<br>spodek 1×'),
            'Střechu E&nbsp;a&nbsp;víko F polož důlky dolů na odřezky a&nbsp;spodek natři červenou jednou. Po zaschnutí je otoč a&nbsp;natři stranu s&nbsp;důlky a&nbsp;hrany – dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout.'),
       step(28, c([(T_G(1.8, 1.8), '30×', 'kotouček')]), fig_pg30w, 'Na stůl dej 3 pásky lepivou stranou nahoru, konce přichyť ke stolu kouskem pásky. Postav na ně kotoučky, ten s&nbsp;dírou postav dírou dolů.'))
-P2(3, step(29, c([(T_G(1.8, 1.8), '30×', 'kotouček'), (pcan('#B84A39'), '1×', 'červená')]), painttool(fig_pg30),
+P2(3, step(29, c([(T_G(1.8, 1.8), '30×', 'kotouček'), (pcan('#925948'), '1×', 'červená')]), painttool(fig_pg30),
            'Natři kotoučky červenou. Dvě tenké vrstvy, mezi nimi nech 2–4 hodiny schnout. Pak nech přes noc schnout a&nbsp;ráno je z&nbsp;pásky sundej.'),
       step(30, c([(T_F(4, 2.6, RD), '1×', 'F'), (T_G(2, 2, RD), '1×', 'G'), (icon('glue', 2.2), '1×', 'lepidlo')]), rep2(fig_sF, 13),
            'Víko F (to bez vyvrtaných dírek) leží hranou s&nbsp;důlky pantů od tebe, důlek pro kolík vlevo. Nenatřený spodek kotoučku G potři lepidlem, posaď ho středem na důlek z&nbsp;kroku 20 a&nbsp;přitlač. Důlky pantů a&nbsp;důlek pro kolík nech volné.'))

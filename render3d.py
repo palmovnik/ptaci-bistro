@@ -22,9 +22,9 @@ MATS = {
     'seed':   ('#4A4038', 1.0),
     'rubber': ('#474c55', 1.0),
     'dark':   ('#3b4250', 1.0),
-    'green':  ('#4E6E58', 1.0),   # zelená (RAL 6011)
-    'yellow': ('#F0C74E', 1.0),   # žlutá / okrová (RAL 1002)
-    'red':    ('#B84A39', 1.0),   # červená (RAL 8004)
+    'green':  ('#758264', 1.0),   # zelená (RAL 6011)
+    'yellow': ('#E0B33E', 1.0),   # žlutá (RAL 1012) – odstíny podle náhledu Hornbach MIX
+    'red':    ('#925948', 1.0),   # červená (RAL 8004)
     'blue':   ('#0A6CC4', 1.0),
     'ghost':  ('#E9EEF3', 1.0),
     'hi':     ('#FFE27A', 1.0),

@@ -726,7 +726,7 @@ shop = [
                  ('Tesařská tužka, 1 ks', '17 Kč / 3 ks', ''),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
-                 ('Krycí barva na dřevo, míchaná, 0,75 l, 3 odstíny', '≈ 3× 335 Kč', 'Tlumené odstíny namíchané v Hornbachu (Krycí barva na dřevo Plus HORNBACH MIX, vodou ředitelná, hedvábně matná): šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Barva nesmí zmrznout. Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
+                 ('Krycí barva na dřevo, míchaná, 0,75 l, 3 odstíny', '≈ 3× 335 Kč', 'Tlumené odstíny namíchané v Hornbachu (Krycí barva na dřevo Plus HORNBACH MIX, vodou ředitelná, hedvábně matná): šalvějová zelená (RAL 6011), tlumená citronová (RAL 1012, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Barva nesmí zmrznout. Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
                  ('Sada štětců univerzálních, 3 ks', '90 Kč', ''),
                  ('Vrták HSS ø2, 3 ks (Alpen DIN 338 RN, balení 10 ks)', '113 Kč / 10 ks', 'Předvrtává se jím 36 dírek do dřeva; tenký vrták se občas zlomí – 1 hlavní + 2 náhradní.'),
                  ('Balení a tisk: 8 papírových sáčků se zipem, 5 malých zip sáčků na vruty, krabice, papír', '≈ 160 Kč + tisk', 'Sáčky: neprůhledný kraft doypack 3000 ml (250 × 340 + dno 130), na 7 fází a nářadí stejný. Krabice: pětivrstvá klopová 600 × 400 × 300 mm. Polep krabice na celoplošnou samolepku A4 (Ptaci-bistro-krabice.pdf), štítky sáčků a dóz taky na samolepku. Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
@@ -771,7 +771,7 @@ PACK = [('Volně v krabici', 'desky A, E, F, 2× D, 2 hranolky 20 × 20 × 50 cm
 SHOP = SHOP.replace('__PACK__', ''.join('<li><b>%s:</b> %s</li>' % (h, nbsp(t)) for h, t in PACK))
 
 # ================================================================== ŠTÍTKY NA DÓZY (barvy) – 7 sad
-_jars = [('#4E6E58', 'Zelená', 'dno A a lišty B, C'), ('#F0C74E', 'Žlutá', 'štíty D'), ('#B84A39', 'Červená', 'střechu E, víko F, kotoučky G (i hlavičku kolíku H)')]
+_jars = [('#758264', 'Zelená', 'dno A a lišty B, C'), ('#E0B33E', 'Žlutá', 'štíty D'), ('#925948', 'Červená', 'střechu E, víko F, kotoučky G (i hlavičku kolíku H)')]
 _jl = ''
 for _ in range(7):
     for col, nm, use in _jars:

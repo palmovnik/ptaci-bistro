@@ -44,7 +44,7 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | **Hřebík 3 × 80 mm** (důlčík) | 1 | **7 ks** – **z domova** (není v košíku, kupovat 1 kg je zbytečné) | – |
 | **Vrták HSS ø2 Alpen DIN 338 RN, balení 10 ks** | 3 ks | **3 balení** (21 potřeba) | 339 Kč |
 | **Sada štětců univerzálních, 3 ks** | 1 sada | **7 sad** | 630 Kč |
-| **Krycí barva na dřevo Plus HORNBACH MIX, 0,75 l, míchaná** – viz Barvy níže | — | **5 plechovek**: 2× RAL 8004, 2× RAL 6011, 1× RAL 1002 | 1 675 Kč |
+| **Krycí barva na dřevo Plus HORNBACH MIX, 0,75 l, míchaná** – viz Barvy níže | — | **5 plechovek**: 2× RAL 8004, 2× RAL 6011, 1× RAL 1012 | 1 675 Kč |
 | **Slunečnice černá Vita Garden 3 kg** | 1 pytel (sada PLUS ne) | **6 pytlů** | 834 Kč |
 | **Šňůra na prádlo PPV 3 mm, 20 m** (Hornbach 10308420 – PES 3 mm Hornbach nemá) | 2× 1 m | **1 balení** (14 m potřeba) | 85 Kč |
 | **Provázek na svázání dřeva** – druhé balení šňůry PPV (jutový provázek v Čestlicích není) | 1,5 m | **+1 balení šňůry** (v košíku jsou 2) | 85 Kč |
@@ -59,9 +59,9 @@ Košík Hornbach (rezervace Čestlice, vyzvednutí zdarma, 25 položek, zkontrol
 |---|---|---|---|---|---|
 | Červená – cihlová (RAL 8004) | střecha E, víko F, 30 kotoučků | 0,45 m² | **140 ml** | 980 ml | **2** (1,5 l) |
 | Zelená – šalvějová (RAL 6011) | dno A, lišty B, C | 0,27 m² | **120 ml** | 840 ml | **2** (1,5 l) |
-| Žlutá – písková (RAL 1002) | štíty D | 0,13 m² | **70 ml** | 490 ml | **1** (0,75 l) |
+| Žlutá – tlumená citronová (RAL 1012) | štíty D | 0,13 m² | **70 ml** | 490 ml | **1** (0,75 l) |
 
-Rozlévej odměrkou z kuchyně. Co zbyde, rozděl rovnoměrně. Skutečná spotřeba je při běžné vydatnosti asi 45 ml červené, 27 ml zelené a 16 ml žluté – v dózách je 3–5× víc, nikomu nedojde. Barvy jsou **namíchané přesně na tlumené odstíny RAL** (cihlová, šalvějová, písková), ne křiklavé. Krycí barva na dřevo Plus je vodou ředitelná, hedvábně matná, do exteriéru, 8 m²/l, schne 12 h. Kdyby míchání nevyšlo, záloha je Balakryl UNI 0840 červenohnědá, 0535 tmavě zelená a 0215 béžová.
+Rozlévej odměrkou z kuchyně. Co zbyde, rozděl rovnoměrně. Skutečná spotřeba je při běžné vydatnosti asi 45 ml červené, 27 ml zelené a 16 ml žluté – v dózách je 3–5× víc, nikomu nedojde. Barvy jsou **namíchané přesně na tlumené odstíny RAL** (cihlová, šalvějová, tlumená citronová), ne křiklavé. Žlutá byla původně písková RAL 1002, ale ta je skoro stejná jako smrkové dřevo – natřené štíty by vypadaly nenatřené; 1012 je pořád tlumená, ale opravdu žlutá (v Hornbachu se míchá z báze C). Krycí barva na dřevo Plus je vodou ředitelná, hedvábně matná, do exteriéru, 8 m²/l, schne 12 h. Kdyby míchání nevyšlo, záloha je Balakryl UNI 0840 červenohnědá, 0535 tmavě zelená a žlutá (vybrat ve vzorníku co nejblíž RAL 1012).
 
 **Proč právě tohle:**
 - Spárovka **Premium** má méně suků než Standard (ta je o 106 Kč levnější, ale nechci kompromis).
