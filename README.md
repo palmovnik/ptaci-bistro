@@ -4,7 +4,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Jak stavebnici připravit
 
-1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 2 000 Kč) a připrav si **7 neprůhledných papírových sáčků se zipem** (kraft doypack 3000 ml) a pevnou krabici 600 × 400 × 300 mm. Hranolek nařež na 2× 50 cm (celý metr by se do krabice nevešel). Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) 4 příčnými řezy (A, E, F a pás 205 mm), zbytek napříč na 5 odřezků, pás podélně na 2× D, a plexi na 2 kusy.
+1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 2 000 Kč) a připrav si **7 neprůhledných papírových sáčků se zipem** (kraft doypack 3000 ml) a pevnou krabici 600 × 400 × 300 mm. Hranolek nařež na 2× 50 cm (celý metr by se do krabice nevešel). Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) 4 příčnými řezy (A, E, F a pás 205 mm), zbytek napříč na 5 odřezků, pás podélně na 2× D, a plexi objednej čiré, rovnou nařezané na 2× 240 × 110.
 2. **Vytiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** / skutečná velikost (ne „přizpůsobit stránce“ ani „tisknutelná oblast“; bílý proužek na kraji stránek je v pořádku, aby seděla měřítka vrutů 1 : 1), **jednostranně** (54 listů), kroužková vazba na horní dlouhé straně (hezký je matný papír 120–160 g).
    - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** (listy **D, P, S**) na **A4** a **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** (listy **A, E, F**) na **A3** — vždy **100 %** (na každém listu je kontrolní pruh 100 mm).
@@ -20,8 +20,9 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 2stránkový přehled „Pro tátu – přečti první“ + „S malým dítětem (4–6 let)“ (nářadí z domova, plán na 4 dny, rychlé záchrany).
 - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — kartička s ptáky na parapet (2× A5 na A4, tvrdší papír, rozstřihni; do sáčku 7).
 - **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku pro dítě a tátu (gratulace, kolik to zabere, Ptačí hodinka 8.–10. ledna 2027; pokud to nestihnou, nevadí).
-- **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a 6 sad dóz s barvami (na celoplošnou samolepku, do návodu nepatří).
+- **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a 7 sad dóz s barvami (na celoplošnou samolepku, do návodu nepatří).
 - **[Ptaci-bistro-krabice.pdf](Ptaci-bistro-krabice.pdf)** — polep krabice (celoplošná samolepka A4, ořez 280 × 190 mm na horní klopu).
+- **[Ptaci-bistro-plus.pdf](Ptaci-bistro-plus.pdf)** a **[Ptaci-bistro-stitky-plus.pdf](Ptaci-bistro-stitky-plus.pdf)** — sada PLUS pro rodinu bez dílny (metr, kladívko a vrtáky ø4 a ø8 v balení): náhrada strany 3 návodu, list Pro tátu a štítky sáčků.
 - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** + **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
 - **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
 - **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu.

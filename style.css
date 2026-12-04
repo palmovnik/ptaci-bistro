@@ -596,3 +596,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .p-jars .jars { gap: .7cqw 1.2cqw; margin-top: .8cqw; }
 .p-jars .jar { padding: .45cqw 1cqw; }
 .p-jars .jar small { margin-top: .15cqw; line-height: 1.2; }
+.p-jars .jar { padding: .3cqw 1cqw; }
+.p-jars .jar i { width: 2.6cqw; height: 2.6cqw; }
+.tools.t8.tplus { grid-template-columns: repeat(9, 1fr); }
+.tool em.pj { background: var(--blue); }
