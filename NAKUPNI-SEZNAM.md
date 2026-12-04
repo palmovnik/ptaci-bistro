@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro (7 sad)
 
-Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 148 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz), dózy (handymade.cz), Hornbach, plexi (Dencop, 1 137 Kč) a krabice se samolepkami (top-obaly.cz, 1 057 Kč); zbývá jen Alza (zip sáčky, 39 Kč). Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
+Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 148 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz), dózy (handymade.cz), Hornbach, plexi (Dencop, 1 137 Kč) a krabice se samolepkami (top-obaly.cz, 1 057 Kč) a zip sáčky (Alza) – **vše objednáno**; v Hornbachu dokoupit očka, hřebíky z domova. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
 
 ---
 
@@ -9,7 +9,7 @@ Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** p
 | Co | Kolik koupit | Potřeba na 7 sad | Obchod | ≈ Cena |
 |---|---|---|---|---|
 | Kraft doypack se zipem 3000 ml, 250 × 340 + dno 130 (neprůhledný, s hliníkovou vrstvou) | 100 ks (kód 74699) – nejmenší balení | 56 (8 na sadu: 7 fází + Nářadí) | doypacky.cz – **objednáno 4. 12.** | 1 281 Kč i s dopravou |
-| Zip sáček 8 × 12 cm (DONAU) | 100 ks | 35 (5 na sadu, na vruty) | Alza *(v košíku)* | 39 Kč |
+| Zip sáček 8 × 12 cm (DONAU) | 100 ks | 35 (5 na sadu, na vruty) | Alza – **objednáno 4. 12.** | 39 Kč |
 | Krabice klopová pětivrstvá 5VVL 600 × 400 × 300 (kód 5BOX016) | **1 balení 10 ks** – po kusech se neprodávají | 7 (3 zbudou) | top-obaly.cz – **objednáno 4. 12.** | 640 Kč |
 | Etikety S&K 1 ks na A4 210 × 297 (celoplošné samolepky, pro laser i inkoust) | 100 listů – nejmenší balení | 15 | top-obaly.cz – **objednáno 4. 12.** (s krabicemi a dopravou 1 057 Kč) | 298 Kč + doprava 120 Kč (krabice nejdou do výdejen, jen kurýr na adresu) |
 | **Dóza 150 ml se šroubovacím víčkem a vložkou** (PET, víčko PP), handymade.cz „průhledná plastová dóza na tablety, bílý uzávěr, indukční těsnění 150 ml“ | **23 ks** (2 rezerva) | 21 (3 na sadu) | handymade.cz – **objednáno 4. 12.** | 826 Kč i s dopravou |
