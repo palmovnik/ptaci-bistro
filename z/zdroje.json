@@ -1,11 +1,11 @@
 {
  "konadra": {
-  "title": "Parus major - Great Tit XC538934.mp3",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Parus_major_-_Great_Tit_XC538934.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "page": "https://commons.wikimedia.org/wiki/File:Parus_major_-_Great_Tit_XC538934.mp3",
-  "artist": "Benoît Van Hecke",
-  "license": "CC BY-SA 4.0",
-  "xc": "538934"
+  "title": "xeno-canto XC1137711",
+  "url": "https://xeno-canto.org/1137711/download",
+  "page": "https://xeno-canto.org/1137711",
+  "artist": "Dimitri",
+  "license": "CC BY-NC-SA 4.0",
+  "xc": "1137711"
  },
  "strakapoud": {
   "title": "Great Spotted Woodpecker (Picoides major) (W1CDR0001405 BD15).ogg",
@@ -15,43 +15,43 @@
   "license": "CC BY-SA 4.0"
  },
  "hyl": {
-  "title": "Pyrrhula pyrrhula - Eurasian Bullfinch XC539302.mp3",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Pyrrhula_pyrrhula_-_Eurasian_Bullfinch_XC539302.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "page": "https://commons.wikimedia.org/wiki/File:Pyrrhula_pyrrhula_-_Eurasian_Bullfinch_XC539302.mp3",
-  "artist": "Benoît Van Hecke",
-  "license": "CC BY-SA 4.0",
-  "xc": "539302"
+  "title": "xeno-canto XC938052",
+  "url": "https://xeno-canto.org/938052/download",
+  "page": "https://xeno-canto.org/938052",
+  "artist": "Lars Edenius",
+  "license": "CC BY-NC-SA 4.0",
+  "xc": "938052"
  },
  "vrabec": {
-  "title": "Passer montanus - Eurasian Tree Sparrow XC347807.mp3",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Passer_montanus_-_Eurasian_Tree_Sparrow_XC347807.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "page": "https://commons.wikimedia.org/wiki/File:Passer_montanus_-_Eurasian_Tree_Sparrow_XC347807.mp3",
-  "artist": "Derek Paulo",
-  "license": "CC BY-SA 4.0",
-  "xc": "347807"
+  "title": "xeno-canto XC1062520",
+  "url": "https://xeno-canto.org/1062520/download",
+  "page": "https://xeno-canto.org/1062520",
+  "artist": "János Schadl",
+  "license": "CC BY-NC-SA 4.0",
+  "xc": "1062520"
  },
  "brhlik": {
-  "title": "Sitta europaea - Eurasian Nuthatch XC528003.mp3",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Sitta_europaea_-_Eurasian_Nuthatch_XC528003.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "page": "https://commons.wikimedia.org/wiki/File:Sitta_europaea_-_Eurasian_Nuthatch_XC528003.mp3",
-  "artist": "Benoît Van Hecke",
-  "license": "CC BY-SA 4.0",
-  "xc": "528003"
+  "title": "xeno-canto XC1084328",
+  "url": "https://xeno-canto.org/1084328/download",
+  "page": "https://xeno-canto.org/1084328",
+  "artist": "wu555",
+  "license": "CC BY-NC-SA 4.0",
+  "xc": "1084328"
  },
  "modrinka": {
-  "title": "Cyanistes caeruleus - Eurasian Blue Tit XC539315.mp3",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Cyanistes_caeruleus_-_Eurasian_Blue_Tit_XC539315.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "page": "https://commons.wikimedia.org/wiki/File:Cyanistes_caeruleus_-_Eurasian_Blue_Tit_XC539315.mp3",
-  "artist": "Benoît Van Hecke",
-  "license": "CC BY-SA 4.0",
-  "xc": "539315"
+  "title": "xeno-canto XC1083558",
+  "url": "https://xeno-canto.org/1083558/download",
+  "page": "https://xeno-canto.org/1083558",
+  "artist": "Lars Edenius",
+  "license": "CC BY-NC-SA 4.0",
+  "xc": "1083558"
  },
  "zvonek": {
-  "title": "Chloris chloris - European Greenfinch XC482886.mp3",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Chloris_chloris_-_European_Greenfinch_XC482886.mp3?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-  "page": "https://commons.wikimedia.org/wiki/File:Chloris_chloris_-_European_Greenfinch_XC482886.mp3",
-  "artist": "Marie-Lan Taÿ Pamart",
-  "license": "CC BY-SA 4.0",
-  "xc": "482886"
+  "title": "xeno-canto XC1168692",
+  "url": "https://xeno-canto.org/1168692/download",
+  "page": "https://xeno-canto.org/1168692",
+  "artist": "Stanislas Wroza",
+  "license": "CC BY-NC-SA 4.0",
+  "xc": "1168692"
  }
 }

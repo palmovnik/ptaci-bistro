@@ -1,5 +1,5 @@
 """Stránky se zvuky ptáků pro QR kódy (GitHub Pages: https://palmovnik.github.io/ptaci-bistro/z/<druh>).
-Jen kresba, jméno a velké tlačítko ▶. Nahrávky z Wikimedia Commons (kopie xeno-canto), licence v z/zdroje.json,
+Jen kresba, jméno a velké tlačítko ▶. Nahrávky z xeno-canto (vybrané podle spektrogramu: jen jeden druh, bez šumu) a Wikimedia Commons, licence v z/zdroje.json,
 zkrácené a srovnané na stejnou hlasitost (ffmpeg loudnorm). Spouští se jen po změně (potřebuje kresby z ptaci/web)."""
 import json, os, shutil
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -26,7 +26,7 @@ small a{color:inherit}
 <button id="b" aria-label="Přehrát"><svg viewBox="0 0 24 24" id="i"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
 <audio id="a" src="%(sp)s.mp3" preload="auto"></audio>
 </main>
-<small>Nahrávka: %(artist)s, %(zdroj)s, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a> (zkráceno)</small>
+<small>Nahrávka: %(artist)s, %(zdroj)s, <a href="%(licurl)s">%(lic)s</a> (zkráceno)</small>
 <script>
 var a=document.getElementById('a'),b=document.getElementById('b'),i=document.getElementById('i');
 var P='<path d="M8 5v14l11-7z" fill="#fff"/>',S='<rect x="6" y="5" width="4" height="14" fill="#fff"/><rect x="14" y="5" width="4" height="14" fill="#fff"/>';
@@ -36,9 +36,9 @@ a.onpause=a.onended=function(){i.innerHTML=P;b.setAttribute('aria-label','Přehr
 </script></body></html>'''
 for sp, (name, typ) in NAME.items():
     s = src[sp]
-    assert s['license'] == 'CC BY-SA 4.0'
+    LIC = {'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/deed.cs', 'CC BY-NC-SA 4.0': 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.cs'}   # NC stačí: nekomerční dárek; ND ne (nahrávky se zkracují)
     shutil.copy(os.path.join(R, 'ptaci', 'web', sp + '-md.webp'), os.path.join(Z, sp + '.webp'))
-    open(os.path.join(Z, sp + '.html'), 'w', encoding='utf-8').write(PAGE % dict(sp=sp, name=name, typ=typ, artist=s['artist'],
+    open(os.path.join(Z, sp + '.html'), 'w', encoding='utf-8').write(PAGE % dict(sp=sp, name=name, typ=typ, artist=s['artist'], lic=s['license'], licurl=LIC[s['license']],
         zdroj=('<a href="https://xeno-canto.org/%s">xeno-canto XC%s</a>' % (s['xc'], s['xc'])) if 'xc' in s else '<a href="%s">Wikimedia Commons</a>' % s['page']))
 open(os.path.join(R, '.nojekyll'), 'w').close()
 print('stránky:', ', '.join(NAME))
