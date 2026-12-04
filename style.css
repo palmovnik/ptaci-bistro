@@ -133,9 +133,9 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .rule { display: flex; gap: 1cqw; align-items: center; background: var(--callout); border-radius: 1cqw; padding: 1cqw; }
 .rule b { display: block; font-size: 1.35cqw; font-weight: 800; }
 .rule span { font-size: 1.15cqw; color: var(--muted); }
-.bags { display: grid; grid-template-columns: repeat(7, 1fr); gap: .8cqw; }
+.bags { display: grid; grid-template-columns: repeat(8, 1fr); gap: .8cqw; }
 .bagc { display: flex; flex-direction: column; align-items: center; gap: .3cqw; text-align: center; }
-.bagc b { font-size: 1.3cqw; font-weight: 800; }
+.bagc b { font-size: 1.2cqw; font-weight: 800; white-space: nowrap; }
 .bagc span { font-size: 1.1cqw; color: var(--muted); }
 .intro { justify-content: space-between; }
 .howto { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8cqw 1cqw; }
@@ -600,3 +600,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .p-jars .jar i { width: 2.6cqw; height: 2.6cqw; }
 .tools.t8.tplus { grid-template-columns: repeat(9, 1fr); }
 .tool em.pj { background: var(--blue); }
+/* štítky bez obsahu (překvapení): velký sáček, číslo a název fáze */
+.label.lab1 { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.2cqw; }
+.label.lab1 b { font-size: 2.6cqw; min-height: 0; margin: 0; }
+.label.lab1 span { display: block; font-size: 2cqw; font-weight: 700; color: var(--ink, #1d2530); }

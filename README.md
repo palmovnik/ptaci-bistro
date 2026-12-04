@@ -22,7 +22,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku pro dítě a tátu (gratulace, kolik to zabere, Ptačí hodinka 8.–10. ledna 2027; pokud to nestihnou, nevadí).
 - **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a 7 sad dóz s barvami (na celoplošnou samolepku, do návodu nepatří).
 - **[Ptaci-bistro-krabice.pdf](Ptaci-bistro-krabice.pdf)** — polep krabice (celoplošná samolepka A4, ořez 280 × 190 mm na horní klopu).
-- **[Ptaci-bistro-plus.pdf](Ptaci-bistro-plus.pdf)** a **[Ptaci-bistro-stitky-plus.pdf](Ptaci-bistro-stitky-plus.pdf)** — sada PLUS pro rodinu bez dílny (metr, kladívko a vrtáky ø4 a ø8 v balení): náhrada strany 3 návodu, list Pro tátu a štítky sáčků.
+- **[Ptaci-bistro-plus.pdf](Ptaci-bistro-plus.pdf)** — sada PLUS pro rodinu bez dílny (metr, kladívko a vrtáky ø4 a ø8 v balení): náhrada stran 3 a 4 návodu (nářadí, díly bez slunečnice) a list Pro tátu.
 - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** + **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
 - **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
 - **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu.

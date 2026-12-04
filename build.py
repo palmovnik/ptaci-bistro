@@ -213,7 +213,8 @@ def bag(n, w=4.2, col=None):
             '<path d="M6 9 h28 v-4 a2 2 0 0 0 -2 -2 h-24 a2 2 0 0 0 -2 2 Z" fill="#fff" stroke="%s" stroke-width="2"/>'
             '<path d="M8 6 h24" stroke="%s" stroke-width="1" stroke-dasharray="2 1.5"/>'
             '<text x="20" y="29" font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central" font-family="Rubik,sans-serif" fill="#fff">%s</text></svg>'
-            % (w, col, INKC, INKC, INKC, n))
+            % (w, col, INKC, INKC, INKC, n)).replace('</text></svg>', '</text>%s</svg>' % (
+            '<g fill="#fff" transform="rotate(-35 20 27)"><rect x="11" y="15" width="18" height="7" rx="2"/><rect x="18" y="20" width="4" height="17" rx="1.6"/></g>' if n == '' else ''))   # šedý sáček Nářadí: kladívko místo čísla
 
 
 def bird(scale=1.0, flip=False):
@@ -391,7 +392,7 @@ page('''
     <p class="sub">Krmítko se zásobníkem,<br>otevírací střechou a&nbsp;výstupky.</p>
     <div class="cv-badges">
       <div class="cvb"><b>%d</b><span>dílů</span></div>
-      <div class="cvb"><b>7</b><span>sáčků</span></div>
+      <div class="cvb"><b>8</b><span>sáčků</span></div>
       <div class="cvb"><b>67</b><span>kroků</span></div>
     </div>
   </div>
@@ -461,7 +462,8 @@ HOWTO = ''.join('<div class="hti"><div class="htv">%s</div><span>%s</span></div>
     (tplchip(['A']), 'Šablona 1 : 1 – přilož a&nbsp;ťukni hřebíkem'),
     ('<span class="rep" style="position:static;font-size:2cqw">2×</span>', 'Opakuj tolikrát'),
     ('<svg class="ico" viewBox="0 0 94 40" style="width:6.5cqw"><line x1="12" y1="4" x2="12" y2="26" stroke="#C8102E" stroke-width="4.4" stroke-linecap="round"/><path d="M3 25 L21 25 L12 37 Z" fill="#C8102E"/><line x1="46" y1="4" x2="46" y2="26" stroke="#0B5CAD" stroke-width="4.4" stroke-linecap="round"/><path d="M37 25 L55 25 L46 37 Z" fill="#0B5CAD"/><line x1="80" y1="4" x2="80" y2="26" stroke="#5d6877" stroke-width="4.4" stroke-linecap="round"/><path d="M71 25 L89 25 L80 37 Z" fill="#5d6877"/></svg>', 'Červená = vrtej, modrá = polož nebo šroubuj, šedá = ukazuje')])
-bags_html = ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(n, 4.4), t, tm) for n, t, tm in bags)
+TOOLBAG = '#5d6877'   # šedý sáček Nářadí – věci na víc fází
+bags_html = '<div class="bagc">%s<b>Nářadí</b><span>vždy vrať</span></div>' % bag('', 4.4, TOOLBAG) + ''.join('<div class="bagc">%s<b>%s</b><span>%s</span></div>' % (bag(n, 4.4), t, tm) for n, t, tm in bags)
 page('''
 <div class="intro">
   <div class="intro-top">
@@ -491,7 +493,7 @@ hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><
 mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '2×', 'Hranolek 20 × 20, 50 cm', 'z jednoho uřežeš lišty B, z druhého C'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Kolík ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
-       (icon('bit2', 3), '3×', 'Vrták ø2', '1 + 2 náhradní, je tenký a&nbsp;občas se zlomí (sáček 2)'),
+       (icon('bit2', 3), '3×', 'Vrták ø2', '1 + 2 náhradní, je tenký a&nbsp;občas se zlomí (sáček Nářadí)'),
        (thumb([box(0, 300, 0, 75, 0, 18, 'wood2')], 3, 2), '6×', 'Odřezky desky', 'v krabici – podložky při vrtání a natírání'),
        (icon('string', 3), '2×', 'Šňůra 1 m', 'zavěšení – do každého očka jedna'),
               (icon('seeds', 3), '1×', 'Slunečnice 3 kg', 'ptačí menu (sáček 7 je na pytli)')]
@@ -505,6 +507,9 @@ page('''
     <h3 style="margin-top:1.6cqw">Materiál v krabici</h3>
     <div class="hwgrid">%s</div></div>
 </div>''' % (wood_html, hw_html, mat_html))
+import re as _re0
+PLUS_DILY = _re0.sub(r'<div class="hw"><div class="hwimg">(?:(?!<div class="hw">).)*?Slunečnice 3&nbsp;kg.*?</small></div></div>', '', pages[-1], count=1, flags=_re0.S)   # sada PLUS jde do Anglie bez slunečnice
+if PLUS_DILY == pages[-1]: raise SystemExit('PLUS: slunečnice na straně Díly nenalezena')
 
 _real_page = page
 # ================================================================== PAGE 4 — STEP 1 cutting plan
@@ -694,40 +699,21 @@ _kc = ('<div class="kc"><div class="kc-h"><b>Kdo k nám chodí na oběd</b><span
 page('<div class="kcards">%s%s</div>' % (_kc, _kc), cls='p-card')
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20, 2×&nbsp;50&nbsp;cm', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice a japonská pilka', 'Odřezky desky: 5× 75&nbsp;×&nbsp;300 + úzký pás']),
-          (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (bude se hodit i dál)']),
-          (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', '3 vrtáky ø2 (1 + 2 náhradní)', 'Ze sáčku&nbsp;1: hřebík, páska, tužka', 'Z&nbsp;krabice: odřezky']),
-          (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená (dózy)', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík ø8 × 60 (1 + 1 navíc)', 'Ze sáčku&nbsp;1: páska', 'Z&nbsp;krabice: odřezky']),
-          (4, 'Dno', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (10 + 1 navíc)', 'Ze sáčku&nbsp;1: páska', 'Ze sáčku&nbsp;2: vrták ø2']),
-          (5, 'Zásobník', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Plexi 240 × 110 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Šablona P (A4)', 'Šablona S (A4)', 'Ze sáčku&nbsp;1: páska, hřebík, houbička', 'Ze sáčku&nbsp;2: vrták ø2', 'Z&nbsp;krabice: odřezek']),
-          (6, 'Střecha', ['Vrut 3,5&nbsp;×&nbsp;30, nerez (4 + 1 navíc)', 'Pant 25 × 40 (2×)', 'Vrut 3&nbsp;×&nbsp;16, nerez (8 + 1 navíc)', 'Očko se závitem (2×)', 'Ze sáčku&nbsp;1: páska, hřebík, houbička, tužka', 'Ze sáčku&nbsp;2: vrták ø2', 'Ze sáčku&nbsp;3: lepidlo', 'Z&nbsp;krabice: dlouhý odřezek']),
-          (7, 'Ptačí&nbsp;menu', ['Pytel slunečnice 3 kg (sáček je na něm přilepený)', 'Šňůra PES 3–4&nbsp;mm (2×&nbsp;1&nbsp;m)', 'Kartička s ptáky (na parapet)'])]
-def _plus(n, items):   # nářadí navíc vlož za vlastní obsah sáčku, před odkazy „Ze sáčku…/Z krabice…“
-    add = {1: ['Svinovací metr', 'Kladívko', 'Vrták do dřeva ø8'], 2: ['Vrták do kovu ø4']}.get(n, [])
-    k = next((i for i, x in enumerate(items) if x.startswith('Z')), len(items))
-    items = [('Bez slunečnice – do Anglie nesmí, rodina ji dostane na místě' if x.startswith('Pytel slunečnice') else x) for x in items]   # sada PLUS jde do Anglie
-    return items[:k] + add + items[k:]
-labels_plus = [(n, t, _plus(n, items)) for n, t, items in labels]
-lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d<br>%s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
-lab_html_plus = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d<br>%s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels_plus)
+# Štítky jen s číslem a názvem fáze – obsah je překvapení. Co do kterého sáčku patří, je v NAKUPNI-SEZNAM.md (sekce E).
+labels = [(0, 'Nářadí', 'vracej sem po každé fázi')] + [(n, t, tm) for n, t, tm in bags]
+lab_html = ''.join('<div class="label lab1">%s<div><b>%s</b><span>%s</span></div></div>' % (bag(n, 9) if n else bag('', 9, TOOLBAG), ('Sáček&nbsp;%d' % n) if n else 'Sáček', t) for n, t, _ in labels)
 page('''
 <div class="labels-pg">
-  <div class="lab-h"><h2>Štítky na sáčky</h2><p class="lead">Pro dárce. Vystřihni a nalep na sáčky.</p></div>
+  <div class="lab-h"><h2>Štítky na sáčky</h2><p class="lead">Pro dárce, 1 list na sadu. Vystřihni a nalep na sáčky – obsah je překvapení, co kam patří, je v nákupním seznamu.</p></div>
   <div class="labels">%s</div>
 </div>''' % lab_html, cls='p-labels')
-page('''
-<div class="labels-pg">
-  <div class="lab-h"><h2>Štítky na sáčky – sada PLUS</h2><p class="lead">Pro dárce. Jen pro sadu s&nbsp;nářadím navíc (metr, kladívko, vrtáky ø4 a ø8). Vystřihni a nalep na sáčky.</p></div>
-  <div class="labels">%s</div>
-</div>''' % lab_html_plus, cls='p-labels')
-PLUS_LAB = pages.pop()
 
 # ================================================================== SHOPPING (screen only)
 shop = [
     ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 300 × 1200 mm', '365 Kč', 'Jen příčné řezy: A 300 × 220 · E 300 × 185 · F 300 × 170 · pás 205 mm na 2× D 130 × 205. Zbytek (asi 40 cm) nech napříč rozříznout na 5 odřezků 75 × 300 – s úzkým pásem od D je to 6 podložek při vrtání a natírání. Premium má méně suků než Standard.'),
-               ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Nařež na 4× 50 cm – do krabice patří 2 kusy (z jednoho lišty B, z druhého C), hranolek tedy stačí na 2 sady. Celý metr by se do krabice nevešel.'),
+               ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Nařež na 4× 50 cm – do krabice patří 2 kusy (z jednoho lišty B, z druhého C), hranolek tedy stačí na 2 sady. Celý hranolek by se do krabice nevešel.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
-               ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je 16 kolíků).')]),
+               ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je asi 15 kolíků).')]),
     ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) čiré 3 mm, 2× 240 × 110', '≈ 200 Kč', 'Musí být čiré, ať je vidět, kolik zbývá zrní (Hornbach má 3mm akrylát jen barevný a opálový). Objednej v e-shopu s plasty rovnou nařezané na míru; akrylát venku nežloutne.')]),
     ('Kování (jen 2 druhy vrutů – nerez A2)', [('Vrut 3,5 × 30, zápustná hlava, nerez A2, 21 ks (balení 100 ks)', '100 Kč', 'Všechny vruty se předvrtávají ø2, takže stačí obyčejný nerezový vrut do dřeva. Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
                 ('Vrut 3 × 16, půlkulatá hlava, nerez A2, 18 ks (balení 40 ks)', '44 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
@@ -740,16 +726,16 @@ shop = [
                  ('Tesařská tužka, 3 ks', '17 Kč / 3 ks', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
-                 ('Balakryl UNI mat 0,7 kg, 3 odstíny', '≈ 3× 300 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 (bezpečnost hraček). Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 75 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
+                 ('Balakryl UNI mat 0,7 kg, 3 odstíny', '≈ 3× 300 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 (bezpečnost hraček). Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
                  ('Sada štětců univerzálních, 3 ks', '90 Kč', ''),
                  ('Vrták HSS ø2, 3 ks (Alpen DIN 338 RN, balení 10 ks)', '113 Kč / 10 ks', 'Předvrtává se jím 36 dírek do dřeva; tenký vrták se občas zlomí – 1 hlavní + 2 náhradní.'),
-                 ('Balení a tisk: 7 papírových sáčků se zipem, 5 malých zip sáčků na vruty, krabice, papír', '≈ 160 Kč + tisk', 'Sáčky: neprůhledný kraft doypack 3000 ml (250 × 340 + dno 130), na všech 7 fází stejný. Krabice: pětivrstvá klopová 600 × 400 × 300 mm. Polep krabice na celoplošnou samolepku A4 (Ptaci-bistro-krabice.pdf), štítky sáčků a dóz taky na samolepku. Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
+                 ('Balení a tisk: 8 papírových sáčků se zipem, 5 malých zip sáčků na vruty, krabice, papír', '≈ 160 Kč + tisk', 'Sáčky: neprůhledný kraft doypack 3000 ml (250 × 340 + dno 130), na 7 fází a nářadí stejný. Krabice: pětivrstvá klopová 600 × 400 × 300 mm. Polep krabice na celoplošnou samolepku A4 (Ptaci-bistro-krabice.pdf), štítky sáčků a dóz taky na samolepku. Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
                     ('Šňůra polyesterová (PES) 3 mm, 2 m', '85 Kč / 20 m', 'Rozstřihni na 2× 1 m. PES na slunci nekřehne jako PP, venku neshnije.')]),
     ('Nářadí od táty (není v balení)', [
         ('Svinovací metr', '—', ''),
         ('Vrták do dřeva ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
-        ('Šroubovák PH2, nůžky, kladívko', '—', ''),
+        ('Šroubovák PH2 a malý PH1 (na vruty 3 × 16), nůžky, kladívko', '—', ''),
         ('Noviny nebo igelit pod natírání, staré oblečení', '—', ''),
         ('Akuvrtačka', '—', 'Bez ní to jde ruční vrtačkou, ale díry ø8 budou dřina.')]),
 ]
@@ -762,15 +748,27 @@ SHOP = '''
   <div class="shop-in">
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
-    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků (soubor Ptaci-bistro-stitky.pdf). Desky, 2 hranolky, kulatina, odřezky a pokosnice jsou volně v krabici, sáčky na nich. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>≈ 2 150 Kč</b><span>na jedno krmítko při výrobě 7 sad naráz (barvy, vruty a vrtáky se dělí); jedno samotné vyjde kvůli celým balením asi na 3 000 Kč</span></div>
+    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků fází a šedého sáčku Nářadí podle seznamu „Co patří do sáčků“ níže; štítky (Ptaci-bistro-stitky.pdf) mají jen číslo a název, obsah je překvapení. Desky, 2 hranolky, kulatina, odřezky a pokosnice jsou volně v krabici, sáčky na nich. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
+    <div class="total"><b>≈ 2 300 Kč</b><span>na jedno krmítko při výrobě 7 sad naráz (barvy, vruty a vrtáky se dělí); jedno samotné vyjde kvůli celým balením asi na 3 000 Kč</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a japonskou pilku z balení. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
+    <h3>Co patří do sáčků</h3>
+    <ul>__PACK__</ul>
     <h3>Tisk</h3>
     <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> / „skutečná velikost“ (ne „přizpůsobit stránce“ ani „tisknutelná oblast“ – bílý proužek na kraji stránek je v pořádku) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony tiskni taky na 100 %%: soubor Ptaci-bistro-sablony-A4.pdf (D, P, S) na A4, Ptaci-bistro-sablony-A3.pdf (A, E, F) na A3 (v copy centru pár korun). Šablony se neořezávají – děti je vystřihnou po tlusté čáře až v daném kroku. Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě na horní dlouhé straně, tiskni jednostranně (54 listů). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni). Polep krabice je v&nbsp;Ptaci-bistro-krabice.pdf: tiskni na celoplošnou samolepku A4, ořízni po čárkované čáře (280 × 190 mm) a nalep na jednu horní klopu krabice.</p>
   </div>
 </section>''' % shop_html
+PACK = [('Volně v krabici', 'desky A, E, F, 2× D, 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, 6 odřezků desky, pokosnice a japonská pilka'),
+        ('Šedý sáček Nářadí', 'maskovací páska, 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík), 3 vrtáky ø2, lepidlo Mamut'),
+        ('Sáček 1 · Řezání', 'šablona D (A4)'),
+        ('Sáček 2 · Šablony a vrtání', 'šablony A, E, F (A3)'),
+        ('Sáček 3 · Barvy a výstupky', '3 dózy barvy, sada 3 štětců, 2 kolíky ø8 × 60'),
+        ('Sáček 4 · Dno', 'vruty 3,5 × 30 (11×)'),
+        ('Sáček 5 · Zásobník', '2× plexi 240 × 110, šablony P a S (A4), vruty 3,5 × 30 (5×) a 3 × 16 (9×)'),
+        ('Sáček 6 · Střecha', '2 panty 25 × 40, 2 očka se závitem, vruty 3,5 × 30 (5×) a 3 × 16 (9×)'),
+        ('Sáček 7 · Ptačí menu', '2 šňůry po 1 m a kartička s ptáky; sáček přilep na pytel slunečnice 3 kg')]
+SHOP = SHOP.replace('__PACK__', ''.join('<li><b>%s:</b> %s</li>' % (h, nbsp(t)) for h, t in PACK))
 
 # ================================================================== ŠTÍTKY NA DÓZY (barvy) – 7 sad
 _jars = [('#4E6E58', 'Zelená', 'dno A a lišty B, C'), ('#F0C74E', 'Žlutá', 'štíty D'), ('#B84A39', 'Červená', 'střechu E, víko F, kotoučky G (i hlavičku kolíku H)')]
@@ -885,7 +883,7 @@ page('''
     <p class="bx-keep">Krabici si nech. Schovávej v&nbsp;ní všechno, dokud krmítko nedostavíš.</p>
     <div class="cv-badges">
       <div class="cvb"><b>%d</b><span>dílů</span></div>
-      <div class="cvb"><b>7</b><span>sáčků</span></div>
+      <div class="cvb"><b>8</b><span>sáčků</span></div>
       <div class="cvb"><b>67</b><span>kroků</span></div>
     </div>
   </div>
@@ -936,6 +934,6 @@ open(OUT.replace('ptaci-bistro.html', 'karticka.html'), 'w').write(_doc(_card))
 open(OUT.replace('ptaci-bistro.html', 'dopis.html'), 'w').write(_doc(_dopis))
 open(OUT.replace('ptaci-bistro.html', 'krabice.html'), 'w').write(_doc(_box))
 # sada PLUS: náhrada strany „Než začneš“ v návodu + Pro tátu s nářadím v balení; štítky sáčků zvlášť
-open(OUT.replace('ptaci-bistro.html', 'plus.html'), 'w').write(_doc([PLUS_PAGE] + _tata_plus))
-open(OUT.replace('ptaci-bistro.html', 'stitky-plus.html'), 'w').write(_doc([PLUS_LAB]))
+_off = lambda pg: _re.sub(r'<div class="prog">.*?</div>', '<div class="prog prog-off"></div>', pg, flags=_re.S)
+open(OUT.replace('ptaci-bistro.html', 'plus.html'), 'w').write(_doc([_off(PLUS_PAGE), _off(PLUS_DILY)] + _tata_plus))
 print('pages', len(pages), 'parts', parts_total)
