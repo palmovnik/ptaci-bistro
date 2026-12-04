@@ -130,7 +130,7 @@ Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 =
 
 ## F. Příprava a balení
 
-- **Přířez v prodejně:** spárovku nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – s úzkým pásem od D je to 6 odřezků (podložky při vrtání a natírání; 30 cm dlouhé poslouží i jako dlouhý odřezek v kroku 52). Doma přeměř (pila v obchodě mívá odchylku 1–2 mm) a na každý díl napiš tužkou písmeno.
+- **Přířez v prodejně:** spárovku nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – s úzkým pásem od D je to 6 odřezků (podložky při vrtání a natírání; 30 cm dlouhé poslouží i jako dlouhý odřezek v kroku 52). Doma přeměř (pila v obchodě mívá odchylku 1–2 mm). Díly **nepopisuj** – písmena na ně píšou děti v kroku 4.
 - **Hranolky:** každý 2m hranolek nařež na 4× 50 cm (16 kusů, 2 do sady, 2 zbudou).
 - **Kulatina ø20:** každou rozřízni na 2× 50 cm (8 kusů, 1 do sady, 1 zbude).
 - **Kolíky H:** z tyče ø8 nařež 14× 60 mm (2 do sady).
