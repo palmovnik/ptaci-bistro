@@ -7,7 +7,7 @@ Orientační cena materiálu na jednu sadu je cca **2 000 Kč** (včetně sáčk
 - [ ] **Spárovka smrková Premium 18 × 300 × 1200 mm** — *365 Kč*  
   Nařezat na: **A** 300 × 220 mm, **E** 300 × 185 mm, **F** 300 × 170 mm, **2× D** 130 × 205 mm (vše vyjde z jedné desky; zbude 6 odřezků jako podložky při vrtání a natírání). Premium má méně suků než Standard.
 - [ ] **Hranolek napojovaný 20 × 20 × 2000 mm, smrk** — *125 Kč*  
-  Na lišty dna (2× 240 mm + 2× 160 mm; zbyde cca 1 m).
+  Nařež na **4× 50 cm** – do krabice patří 2 kusy (z jednoho děti uříznou 2× B 240 mm, z druhého 2× C 160 mm). Jeden hranolek tak stačí na 2 sady; celý metr by se do krabice nevešel.
 - [ ] **Tyč kulatá ø20 × 1000 mm, buk** — *75 Kč*  
   Na 30 kotoučků tl. 10 mm (1 cm) — 27 výstupků + 1 hlavička kolíku + 2 náhradní.
 - [ ] **Tyč kulatá ø8 × 1000 mm, buk** — *21 Kč*  
@@ -77,23 +77,25 @@ Orientační cena materiálu na jednu sadu je cca **2 000 Kč** (včetně sáčk
 
 ## Rozdělení do 7 sáčků (pro dárce)
 
-Štítky k vystřižení jsou v samostatném souboru [Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf) (do návodu nepatří, ať je dítě nenajde). Velké dřevo a pokosnice se do pytlíku nevejdou — stačí je nechat volně v krabici (svázané provázkem/gumičkou), takže reálně potřebuješ jen **6 zip sáčků** (4× formát A4 + 2× malý sáček na vruty) a 3kg pytel slunečnice už slouží jako sáček 7 sám o sobě:
+Štítky k vystřižení jsou v samostatném souboru [Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf) (do návodu nepatří, ať je dítě nenajde) – tiskni je na celoplošnou samolepku A4. Každá fáze je v **neprůhledném hnědém papírovém sáčku se zipem** (kraft doypack 3000 ml, 250 × 340 mm + dno 130 mm; na všech 7 fází stejný), aby děti neviděly dopředu, co je čeká. Vruty uvnitř sáčků 4, 5 a 6 dej do malých zip sáčků 8 × 12 cm, ať se nerozsypou. Velké dřevo a pokosnice leží volně na dně krabice, sáčky na nich:
 
-- **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), hranolek 20 × 20 (1 m stačí s rezervou), kulatina ø20 (50 cm stačí s rezervou), odřezky desky (co zbyde po řezání), pilka s pokosnicí.
+- **Volně v krabici (svázané k sobě):** desky A, E, F, 2× D (nařezané), 2 hranolky 20 × 20 × 50 cm, kulatina ø20 (50 cm), odřezky desky (co zbyde po řezání), pilka s pokosnicí.
 - **Sáček 1 · Řezání (zip A4 — drobnosti pro celou stavbu):** Šablona D (A4), 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 mm (důlčík), maskovací páska. *(Zůstávají na stole po celou stavbu.)*
 - **Sáček 2 · Šablony a vrtání (zip A4):** Šablona A (A3), Šablona E (A3), Šablona F (A3) — přeložené, 3 vrtáky ø2 (1 + 2 náhradní). *(Hřebík, páska a tužka ze sáčku 1, odřezky z krabice.)*
 - **Sáček 3 · Barvy a výstupky (zip A4 — pojistka proti protečení):** 3 barvy (zelená, žlutá, červená — při výrobě více sad stačí 1 sada plechovek 0,75 l rozlitá do malých plastových dóz 100–150 ml), sada 3 štětců, lepidlo Mamut (1 tuba), kolík ø8 × 60 (2×, 1 náhradní). *(Páska ze sáčku 1, odřezky z krabice.)*
 - **Sáček 4 · Dno (malý zip):** vrut 3,5 × 30 nerez (11× = 10 + 1 navíc). *(Páska ze sáčku 1, vrták ø2 ze sáčku 2.)*
 - **Sáček 5 · Zásobník (zip A4):** 2× plexi 240 × 110 (chráněné proti poškrábání), Šablona P (A4), Šablona S (A4), vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Páska, hřebík a jemná houbička ze sáčku 1, vrták ø2 ze sáčku 2, odřezek z krabice.)*
 - **Sáček 6 · Střecha (malý zip):** 2× pant 25 × 40, 2× očko se závitem, vrut 3,5 × 30 nerez (5× = 4 + 1 navíc), vrut 3 × 16 nerez (9× = 8 + 1 navíc). *(Lepidlo ze sáčku 3, páska, hřebík, jemná houbička a tužka ze sáčku 1, vrták ø2 ze sáčku 2, dlouhý odřezek aspoň 26 cm z krabice.)*
-- **Sáček 7 · Ptačí menu:** štítek **7** nalep rovnou na 3kg pytel černé slunečnice a přilep/přivaž k němu 2 kusy PES šňůry po 1 m a kartičku s ptáky (Ptaci-bistro-karticka.pdf, tvrdší papír).
+- **Sáček 7 · Ptačí menu:** do sáčku 7 dej 2 kusy PES šňůry po 1 m a kartičku s ptáky (Ptaci-bistro-karticka.pdf, tvrdší papír) a přilep ho páskou na 3kg pytel černé slunečnice.
+
+**Krabice:** pětivrstvá klopová 600 × 400 × 300 mm (vnitřek 586 × 386 × 272 – vejdou se 50cm hranolky i kulatina, ležící sáčky i pytel slunečnice). Navrch návod, list Pro tátu a úplně nahoru dopis. **Polep krabice** je v [Ptaci-bistro-krabice.pdf](Ptaci-bistro-krabice.pdf): vytiskni na celoplošnou samolepku A4, ořízni po čárkované čáře (280 × 190 mm) a nalep na jednu horní klopu – krabice se pak dá opakovaně otvírat a děti v ní celou stavbu všechno schovávají.
 
 ---
 
-## Příprava a balení (5 sad)
+## Příprava a balení (6 sad)
 
-- **Nákup pro 5 sad (souhrn):** spárovka 300 × 1200 5×, hranolek 2 m 3×, kulatina ø20 × 1000 3×, tyč ø8 × 1000 1× (10 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 nerez A2 **105 ks** (2 balení po 100 ks), vrut 3 × 16 nerez půlkulatý **90 ks**, pant 10×, očko 10×, šňůra 10 m, slunečnice 5 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 5 sad), 15 plastových dóz 100–150 ml, lepidlo Mamut 5 tub, brusné houbičky 5× hrubá + 5× jemná, tesařské tužky 15 ks, maskovací páska 5 rolí, hřebík 3 × 80 5 ks, vrták HSS ø2 5 balení po 3 ks, pilka s pokosnicí 5×, zip sáčky 20× A4 + 10× malý, krabice 5×, sada 3 štětců 5×.
-- **Tisk pro 5 sad:** vše na 100 % / skutečná velikost (ne „přizpůsobit stránce“), návod A4 na šířku; návod 5× (jednostranně, kroužková vazba nahoře), šablony 5× (strany 1, 5, 6 na A4, strany 2–4 na A3), štítky – 1. stranu 5×, 2. stranu 1× (je na ní všech 15 dóz); kartičku 3× A4 (do každého sáčku 7 jedna, 1 navíc); list Pro tátu 5×.
+- **Nákup pro 6 sad (souhrn):** spárovka 300 × 1200 6×, hranolek 2 m 3× (každý na 4× 50 cm = 2 sady), kulatina ø20 × 1000 3× (každá na 2× 50 cm), tyč ø8 × 1000 1× (12 kolíků), plexi 500 × 250 3× (z jedné tabule jsou 4 kusy 240 × 110 = 2 sady), vrut 3,5 × 30 nerez A2 **126 ks** (2 balení po 100 ks), vrut 3 × 16 nerez půlkulatý **108 ks**, pant 12×, očko 12×, šňůra 12 m, slunečnice 6 × 3 kg; barvy 3 odstíny po 1 plechovce 0,75 l (stačí na všech 6 sad), 18 plastových dóz 100 ml se šroubovacím víčkem (+ pár navíc), lepidlo Mamut 6 tub, brusné houbičky 6× hrubá + 6× jemná, tesařské tužky 18 ks, maskovací páska 6 rolí, hřebík 3 × 80 6 ks, vrták HSS ø2 6 balení po 3 ks, pilka s pokosnicí 6×, sada 3 štětců 6×; balení: kraft doypack se zipem 3000 ml 42 ks (prodávají se po 100), zip sáček 8 × 12 cm 24 ks (balení 100), klopová krabice 5VVL 600 × 400 × 300 6× (balení 10), celoplošné samolepky A4 (na polep krabice a štítky).
+- **Tisk pro 6 sad:** vše na 100 % / skutečná velikost (ne „přizpůsobit stránce“), návod A4 na šířku; návod 5× (jednostranně, kroužková vazba nahoře), šablony 5× (strany 1, 5, 6 na A4, strany 2–4 na A3), štítky – 1. stranu 5×, 2. stranu 1× (je na ní všech 15 dóz); kartičku 3× A4 (do každého sáčku 7 jedna, 1 navíc); list Pro tátu 5×.
 
 - **Přířez v prodejně:** spárovku 300 × 1200 nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – spolu s úzkým pásem od D je to 6 odřezků (při natírání je potřeba 6 podložek naráz: dno, štíty a střecha po 2; těch 5 je 30 cm dlouhých, takže poslouží i jako dlouhý odřezek v kroku 52). Doma přeměř – pila v obchodě mívá odchylku 1–2 mm – a na každý díl napiš tužkou písmeno.
 - **Barvy:** rozlij do **plastových šroubovacích dóz 100–150 ml** (bezpečnější než sklo; 3 dózy na sadu, celkem 15). Nalep na ně štítky z `Ptaci-bistro-stitky.pdf` (2. strana). **Barvy nesmí zmrznout** – krabici nenechávej přes noc v autě ani v garáži.

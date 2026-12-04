@@ -480,7 +480,7 @@ hw = [(screw_svg(30, 3.5), '21×', 'Vrut 3,5 × 30 (z toho 3 náhradní)', 'liš
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in h) for h in hw)
-mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '1×', 'Hranolek 20 × 20, 1 m', 'z něj uřežeš lišty B a C'),
+mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '2×', 'Hranolek 20 × 20, 50 cm', 'z jednoho uřežeš lišty B, z druhého C'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Kolík ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
        (icon('bit2', 3), '3×', 'Vrták ø2', '1 + 2 náhradní, je tenký a&nbsp;občas se zlomí (sáček 2)'),
@@ -686,7 +686,7 @@ _kc = ('<div class="kc"><div class="kc-h"><b>Kdo k nám chodí na oběd</b><span
 page('<div class="kcards">%s%s</div>' % (_kc, _kc), cls='p-card')
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20 (1&nbsp;m&nbsp;stačí)', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice s pilkou', 'Odřezky desky 75&nbsp;×&nbsp;300 (6×)']),
+labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranolek 20&nbsp;×&nbsp;20, 2×&nbsp;50&nbsp;cm', 'Kulatina ø20 (50&nbsp;cm&nbsp;stačí)', 'Pokosnice s pilkou', 'Odřezky desky 75&nbsp;×&nbsp;300 (6×)']),
           (1, 'Řezání', ['2 brusné houbičky (hrubá + jemná)', 'Šablona D (A4)', '3 tesařské tužky', 'Hřebík (důlčík na šablony, nech na stole)', 'Maskovací páska (bude se hodit i dál)']),
           (2, 'Šablony a&nbsp;vrtání', ['Šablona A (A3)', 'Šablona E (A3)', 'Šablona F (A3)', '3 vrtáky ø2 (1 + 2 náhradní)', 'Ze sáčku&nbsp;1: hřebík, páska, tužka', 'Z&nbsp;krabice: odřezky']),
           (3, 'Barvy a&nbsp;výstupky', ['Barva zelená, žlutá, červená (dózy)', 'Sada 3 štětců', 'Lepidlo Mamut, 1 tuba', 'Kolík ø8 × 60 (1 + 1 navíc)', 'Ze sáčku&nbsp;1: páska', 'Z&nbsp;krabice: odřezky']),
@@ -704,7 +704,7 @@ page('''
 # ================================================================== SHOPPING (screen only)
 shop = [
     ('Dřevo (Hornbach / Bauhaus / OBI s přířezem)', [('Spárovka smrková Premium 18 × 300 × 1200 mm', '365 Kč', 'Jen příčné řezy: A 300 × 220 · E 300 × 185 · F 300 × 170 · pás 205 mm na 2× D 130 × 205. Zbytek (asi 40 cm) nech napříč rozříznout na 5 odřezků 75 × 300 – s úzkým pásem od D je to 6 podložek při vrtání a natírání. Premium má méně suků než Standard.'),
-               ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Lišty; zbyde cca 1 m.'),
+               ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Nařež na 4× 50 cm – do krabice patří 2 kusy (z jednoho lišty B, z druhého C), hranolek tedy stačí na 2 sady. Celý metr by se do krabice nevešel.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je 16 kolíků).')]),
     ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) 500 × 250 × 3 mm', '199 Kč', 'Čiré nebo kouřově šedé. Akrylát venku nežloutne. Nařízni nožem podle pravítka na 2× 240 × 110 a zlom (z 1 tabule vyjdou 2 krmítka).')]),
@@ -721,7 +721,7 @@ shop = [
                  ('Balakryl UNI mat 0,35 kg (nebo tónovaná venkovní barva), 3 odstíny', '≈ 3× 135 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 (bezpečnost hraček); spotřeba pod 0,1 l na barvu.'),
                  ('Sada štětců univerzálních, 3 ks', '90 Kč', ''),
                  ('Vrták HSS ø2, 3 ks (Alpen DIN 338)', '60 Kč / 3 ks', 'Předvrtává se jím 36 dírek do dřeva; tenký vrták se občas zlomí – 1 hlavní + 2 náhradní.'),
-                 ('Balení a tisk: zip sáčky 4× A4 + 2× malý, krabice, papír', '≈ 60 Kč + tisk', 'Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
+                 ('Balení a tisk: 7 papírových sáčků se zipem, 4 malé zip sáčky na vruty, krabice, papír', '≈ 160 Kč + tisk', 'Sáčky: neprůhledný kraft doypack 3000 ml (250 × 340 + dno 130), na všech 7 fází stejný. Krabice: pětivrstvá klopová 600 × 400 × 300 mm. Polep krabice na celoplošnou samolepku A4 (Ptaci-bistro-krabice.pdf), štítky sáčků a dóz taky na samolepku. Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
                     ('Šňůra polyesterová (PES) 3–4 mm, 2 m (v metráži)', '≈ 20 Kč', 'Rozstřihni na 2× 1 m. Koupíš na metry v hobbymarketu; PES na slunci nekřehne jako PP, venku neshnije.')]),
     ('Nářadí od táty (není v balení)', [
@@ -740,26 +740,26 @@ SHOP = '''
   <div class="shop-in">
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
-    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků (soubor Ptaci-bistro-stitky.pdf). Desky, hranolek, kulatina, odřezky a pokosnice jsou volně v krabici. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
+    <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků podle štítků (soubor Ptaci-bistro-stitky.pdf). Desky, 2 hranolky, kulatina, odřezky a pokosnice jsou volně v krabici, sáčky na nich. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
     <div class="total"><b>≈ 2 000 Kč</b><span>orientační cena při nákupu sypaných nerez vrutů, 0,35 kg barev a metrážové šňůry (s celými krabičkami vrutů a 0,75l barvami cca 2 200 Kč)</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici s pilkou z balení. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
     <h3>Tisk</h3>
-    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> / „skutečná velikost“ (ne „přizpůsobit stránce“ ani „tisknutelná oblast“ – bílý proužek na kraji stránek je v pořádku) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony tiskni taky na 100 %%: soubor Ptaci-bistro-sablony-A4.pdf (D, P, S) na A4, Ptaci-bistro-sablony-A3.pdf (A, E, F) na A3 (v copy centru pár korun). Šablony se neořezávají – děti je vystřihnou po tlusté čáře až v daném kroku. Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě na horní dlouhé straně, tiskni jednostranně (54 listů). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni).</p>
+    <p>Tiskni na A4 na šířku, měřítko <b>100&nbsp;%%</b> / „skutečná velikost“ (ne „přizpůsobit stránce“ ani „tisknutelná oblast“ – bílý proužek na kraji stránek je v pořádku) – jinak nebudou sedět vruty 1 : 1 na straně Díly ani měrky na vrták v&nbsp;krocích 7, 16 a&nbsp;60. Šablony tiskni taky na 100 %%: soubor Ptaci-bistro-sablony-A4.pdf (D, P, S) na A4, Ptaci-bistro-sablony-A3.pdf (A, E, F) na A3 (v copy centru pár korun). Šablony se neořezávají – děti je vystřihnou po tlusté čáře až v daném kroku. Každý list vlož do svého sáčku – číslo sáčku je v jeho rohu. Na každém listu je kontrolní pruh 100 mm, přeměř ho. Hezky vypadá na matném papíře 120–160 g v kroužkové vazbě na horní dlouhé straně, tiskni jednostranně (54 listů). Štítky na sáčky jsou v samostatném souboru Ptaci-bistro-stitky.pdf, kartička s&nbsp;ptáky v&nbsp;Ptaci-bistro-karticka.pdf (na tvrdší papír, 2 kartičky na A4, rozstřihni). Polep krabice je v&nbsp;Ptaci-bistro-krabice.pdf: tiskni na celoplošnou samolepku A4, ořízni po čárkované čáře (280 × 190 mm) a nalep na jednu horní klopu krabice.</p>
   </div>
 </section>''' % shop_html
 
-# ================================================================== ŠTÍTKY NA DÓZY (barvy) – 5 sad
+# ================================================================== ŠTÍTKY NA DÓZY (barvy) – 6 sad
 _jars = [('#4E6E58', 'Zelená', 'dno A a lišty B, C'), ('#F0C74E', 'Žlutá', 'štíty D'), ('#B84A39', 'Červená', 'střechu E, víko F, kotoučky G (i hlavičku kolíku H)')]
 _jl = ''
-for _ in range(5):
+for _ in range(6):
     for col, nm, use in _jars:
         _jl += ('<div class="jar"><i style="background:%s"></i><div><b>%s barva</b><span>na %s</span>'
                 '<small>Neřeď, jen zamíchej. Štětec hned umyj vodou a&nbsp;mýdlem.<br>Chraň před mrazem.</small></div></div>' % (col, nm, nbsp(use)))
 page('''
 <div class="labels-pg">
-  <div class="lab-h"><h2>Štítky na dózy</h2><p class="lead">Pro dárce. 5 sad po 3 barvách. Vystřihni a nalep na dózy.</p></div>
+  <div class="lab-h"><h2>Štítky na dózy</h2><p class="lead">Pro dárce. 6 sad po 3 barvách. Vystřihni a nalep na dózy.</p></div>
   <div class="jars">%s</div>
 </div>''' % _jl, cls='p-labels p-jars')
 
@@ -851,6 +851,30 @@ page(nbsp('''
   </div>
 </div>''') % (mini, ''.join(birdsp(sp, 6, rel=False) for sp in ('konadra', 'modrinka', 'brhlik', 'hyl'))), cls='p-dopis')
 pages.insert(0, pages.pop())   # na webu úplně nahoře, před obálkou (v krabici leží navrchu)
+# ================================================================== POLEP KRABICE (celoplošná samolepka A4, ořez 280 × 190 mm – vejde se na klopu krabice 600 × 400)
+page('''
+<div class="bx">
+<div class="cover">
+  <div class="cv-l">
+    <div class="eyebrow">Stavebnice ze dřeva</div>
+    <h1>Ptačí<br>bistro</h1>
+    <p class="sub">Krmítko, které si postavíš<br>s&nbsp;tátou, krok za krokem.</p>
+    <p class="bx-keep">Krabici si nech. Schovávej v&nbsp;ní všechno, dokud krmítko nedostavíš.</p>
+    <div class="cv-badges">
+      <div class="cvb"><b>%d</b><span>dílů</span></div>
+      <div class="cvb"><b>7</b><span>sáčků</span></div>
+      <div class="cvb"><b>67</b><span>kroků</span></div>
+    </div>
+  </div>
+  <div class="cv-r">
+    <div class="cv-sky"></div>
+    <div class="cv-art">%s</div>
+    <div class="cv-bird">%s</div>
+    <div class="cv-bird2">%s</div>
+  </div>
+</div>
+</div>''' % (parts_total, cover, bird(1.25), bird(0.8, flip=True)), cls='p-cover p-box')
+pages.insert(0, pages.pop())   # na webu úplně nahoře: nejdřív krabice, pak dopis
 
 html = '''<title>Ptačí bistro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -866,7 +890,8 @@ html = '''<title>Ptačí bistro</title>
 open(OUT, 'w').write(html)
 # standalone (pro tisk/PDF) — s hlavičkou dokumentu
 _lab = [pg for pg in pages if 'p-labels' in pg]
-_book = [pg for pg in pages if 'p-labels' not in pg and 'p-tata' not in pg and 'p-card' not in pg and 'p-dopis' not in pg]
+_book = [pg for pg in pages if 'p-labels' not in pg and 'p-tata' not in pg and 'p-card' not in pg and 'p-dopis' not in pg and 'p-box' not in pg]
+_box = [pg for pg in pages if 'p-box' in pg]
 _dopis = [pg for pg in pages if 'p-dopis' in pg]
 _card = [pg for pg in pages if 'p-card' in pg]
 _tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
@@ -878,4 +903,5 @@ open(OUT.replace('ptaci-bistro.html', 'stitky.html'), 'w').write(_doc(_lab))
 open(OUT.replace('ptaci-bistro.html', 'pro-tatu.html'), 'w').write(_doc(_tata))
 open(OUT.replace('ptaci-bistro.html', 'karticka.html'), 'w').write(_doc(_card))
 open(OUT.replace('ptaci-bistro.html', 'dopis.html'), 'w').write(_doc(_dopis))
+open(OUT.replace('ptaci-bistro.html', 'krabice.html'), 'w').write(_doc(_box))
 print('pages', len(pages), 'parts', parts_total)

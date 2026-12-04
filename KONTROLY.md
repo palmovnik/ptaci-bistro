@@ -1,4 +1,4 @@
-# Přehled kontrol – Ptačí bistro (stav 4. 12. 2026, v186)
+# Přehled kontrol – Ptačí bistro (stav 4. 12. 2026, v187)
 
 Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávislí pomocníci na Opusu (každé kolo 3–5 různých pohledů), Gemini (KOLABORACE.md). Kolo „čisté“ = nikdo nenašel chybu.
 
@@ -51,6 +51,7 @@ Co bylo zkontrolováno, kým a kolikrát. Kontroloři: Claude (sám), nezávisl�
 - Každé kolo: všech 54 stran, 6 šablon, štítky, Pro tátu, kartička; sousední kroky po dvojicích; nálezy opraveny a znovu ověřeny na výřezech.
 - Kolo D (v171) 50+ nálezů → E/F (v174) 2 vážné (dírky 53/54, vruty přes kotoučky) → G (v175) 1 (krok 26) → H (v176) 1 (zrní 66) → I (v177) 0 v kategorii A → J (v178) 0 v kategorii A, 2 nejasnosti opraveny ve v179.
 - v180–v186 (Janovy připomínky 4. 12.): šipky mají mezeru na obou koncích (render3d, díra–mezera–šipka–mezera–vrut), 41/42 svisle zespodu, 50/54 vruty dál, 52 páska z boku štítu, 65 dotáhnout vrut, 66 víko překlopené na střechu, dopis k dárku (samostatný list, Ptačí hodinka přesunuta z Hotovo), diplom „Stavitel / Pomocník – táta“, štítek barvy „Neřeď“. Kolo K (3 Opus pomocníci): krátké šipky 34–36, 42, 53 prodlouženy, číslování po vložení dopisu opraveno. Zbývá C: 57/58 zdvojené šipky, 65 čtvrtá šipka šikmo zprava (záměr – svisle by vedla přes kotouček), 66 krátká šedá šipka kolíku.
+- v187 (balení): hranolek předřezaný na 2× 50 cm (kroky 5–6, díly, štítky, simulace), krabice 600 × 400 × 300 s polepem (krabice.html), sáčky = neprůhledné kraft doypacky, štítky dóz na 6 sad.
 - Gemini: v176, v177, v178 „0 chyb“ (krok 59 a štítek C v kroku 33 našel navíc – opraveno).
 - Plané poplachy ověřené výpočtem: barva štítu v kroku 42, víko na obálce (zepředu je E), spodní vruty E trefí štít (okraj 10,6 mm), šablona S v kroku 38.
 - Zbývá jen kosmetika (C) z kola J – nemá vliv na stavbu: velikost ikony vrtačky v kroku 49, poloha pilky v kroku 6, odstín hlav vrutů v kroku 59 vs. 64, šňůra k zadnímu očku v kroku 67 přes roh 1–2 mm, dírka očka na obrysu v kroku 53, odstín dírek pod modrým pruhem v krocích 39/42, páska u odřezku v kroku 44, poloha dírky v kroku 18, mezera nad číslem str. 4, barva pásky na štítech v kroku 26.

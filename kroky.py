@@ -916,19 +916,18 @@ fig2 = render([prism([(u, v, 0) for u, v in _DPROF], (0, 0, 18), 'wood'), prism(
               az=200, el=40, max_w=W2 - 6, max_h=H2, pad=8,
               overlays=[{'t': 'path', 'pts': [(0, 140, 18.2), (65, 205, 18.2), (130, 140, 18.2)], 'col': RED, 'w': 0.3}, tag3((65, 70, 18), 'D'),
                         _dimx(0, 65, 235, 18, '65'), _dimy(150, 140, 205, 18, '65', dx=2.2), _dimx(0, 130, -40, 0, '130'), _dimy(-22, 0, 205, 18, '205', dx=-2.2)])
-# kroky 5 a 6: hranolek 20 × 20 × 1000 – stejný rám, ať je měřítko v obou krocích stejné
-_LEXT = [(0, -95, 0), (1000, 60, 60)]
-def _lath3d(start, L, name, note):
-    sol, ov, x = [], [], 0
-    sol.append(box(0, 1000 if start == 0 else 514, 0, 20, 0, 20, 'wood2'))   # krok 5: celý metrový hranolek, krok 6: zbytek 514 mm
+# kroky 5 a 6: dva hranolky 20 × 20 × 500 – stejný rám, ať je měřítko v obou krocích stejné
+def _lath3d(L, name, note):
+    sol, ov, x = [box(0, 500, 0, 20, 0, 20, 'wood2')], [], 0
     for i in range(2):
         ov += [tag3((x + L / 2, 10, 20), name), _dimx(i * L, (i + 1) * L, -28, 0, str(L), dy=2.4),
                {'t': 'path', 'pts': [(x + L, 0, 0), (x + L, 0, 20), (x + L, 20, 20)], 'col': RED, 'w': 0.3}]   # řez: přední hrana + horní plocha
         x += L + 3
-    ov.append({'t': 'text', 'pts': [(1000 if start == 0 else 514, 10, 60)], 'text': note, 'size': 1.15, 'col': '#56606e', 'anchor': 'end'})
-    return render(sol, az=230 if start == 0 else 190, el=38 if start == 0 else 35, max_w=W2, max_h=H2, pad=8, overlays=ov, extra_pts=_LEXT if start == 0 else [(0, -60, 0), (560, 60, 60), (0, -28, -45), (160, -28, -45)])
-fig_4 = _lath3d(0, 240, 'B', 'zbytek (asi 51 cm) schovej – krok 6')
-fig_5 = _lath3d(486, 160, 'C', '')
+    if note:
+        ov.append({'t': 'text', 'pts': [(500, 10, 60)], 'text': note, 'size': 1.15, 'col': '#56606e', 'anchor': 'end'})
+    return render(sol, az=200, el=35, max_w=W2, max_h=H2, pad=8, overlays=ov, extra_pts=[(0, -60, 0), (540, 60, 60), (0, -28, -45), (160, -28, -45)])
+fig_4 = _lath3d(240, 'B', '')
+fig_5 = _lath3d(160, 'C', '')
 # krok 10: kulatina ø20 – řezy po 1 cm, první kotouček má díru
 _rod = [cyl((0, 0, 0), (1, 0, 0), 10, 260, 'wood2', n=24), cyl((260.05, 0, 0), (1, 0, 0), 4, 0.3, 'dark', n=16)]
 _discs = [cyl((60 + i * 34, 0, -70), (1, 0, 0), 10, 10, 'wood2', n=24) for i in range(5)] + [cyl((206.05, 0, -70), (1, 0, 0), 4, 0.3, 'dark', n=16)]   # H (s dírou) je nejblíž vyvrtanému konci
@@ -961,8 +960,8 @@ P1(1, step(1, c([(T_A(3, 2.2), '1×', 'A'), (T_E(3, 2.2), '1×', 'E'), (T_F(3, 2
 P2(1, step(2, '', f_cutD, 'Šablonu D vystřihni po tlusté čáře.', tpl=['D']),
       step(3, c([(T_DB(3, 3), '1×', 'D')]), rep2(fig_2), tpl=['D'], cap='Šablonu přilož přesně na hrany desky D a&nbsp;obkresli.'))
 P2(1, step(4, c([(T_DB(3, 3), '1×', 'D')]), rep2(withtool(fig2, 'saw')), 'Rohy za čarou (na obrázku červeně) uřízni – řež těsně vedle čáry na straně odpadu, táta drží desku.', dad=True),
-      step(5, c([(T_HR(), '1×', 'hranolek')]), withtool(fig_4, 'saw', side='left', pos=(31, 46)), 'Metrem odměř od konce 240&nbsp;mm, označ tužkou a&nbsp;v&nbsp;pokosnici uřízni. Druhou lištu odměř stejně od nového konce. Obě jsou lišty B – napiš na ně B.', dad=True))
-P2(1, step(6, c([(T_HR(), '1×', 'zbytek hranolku')]), withtool(fig_5, 'saw'), 'Metrem odměř od konce 160&nbsp;mm, označ tužkou a&nbsp;v&nbsp;pokosnici uřízni. Druhou lištu odměř stejně od nového konce. Obě jsou lišty C – napiš na ně C.', dad=True),
+      step(5, c([(T_HR(), '1×', 'hranolek')]), withtool(fig_4, 'saw'), 'Vezmi jeden hranolek. Metrem odměř od konce 240&nbsp;mm, označ tužkou a&nbsp;v&nbsp;pokosnici uřízni. Druhou lištu odměř stejně od nového konce. Obě jsou lišty B – napiš na ně B.', dad=True))
+P2(1, step(6, c([(T_HR(), '1×', 'hranolek')]), withtool(fig_5, 'saw'), 'Vezmi druhý hranolek. Metrem odměř od konce 160&nbsp;mm, označ tužkou a&nbsp;v&nbsp;pokosnici uřízni. Druhou lištu odměř stejně od nového konce. Obě jsou lišty C – napiš na ně C.', dad=True),
       step(7, '', f_tape7, 'Vrták ø8 polož na měrku, špičkou na černou čáru. Pásku nalep od červené čáry – 8&nbsp;mm od špičky.'))
 P2(1, step(8, c([(T_ROD(), '1×', 'kulatina ø20')]), fig_7a, 'Kulatinu postav svisle na zem, táta ji drží. Do středu horního konce ťukni hřebíkem a&nbsp;kladívkem – vznikne důlek.', dad=True),
       step(9, c([(T_ROD(), '1×', 'kulatina ø20')]), fig_7, 'Táta drží kulatinu. Vrtej do důlku, dokud se páska nedotkne dřeva – <b>ne hlouběji</b>. Pak pásku z&nbsp;vrtáku sundej.', dad=True))

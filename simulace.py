@@ -145,9 +145,10 @@ slope = math.degrees(math.atan2(H - SIDE, W / 2))
 log('OK' if abs(slope - 45) < .01 else 'CHYBA', 2, 'Sklon střechy na štítu = %.1f° (víko i střecha pak leží v pravém úhlu)' % slope)
 SLOPE_LEN = math.hypot(W / 2, H - SIDE)
 
-# krok 5–6: lišty B 2×240, C 2×160 z hranolku 1000 mm (v krabici)
-need = 2 * 240 + 2 * 160 + 4 * 2
-log('OK' if need <= 1000 else 'CHYBA', 3, 'Lišty B, B, C, C = %d mm z hranolku 1000 mm' % need)
+# krok 5–6: lišty B 2×240 z prvního, C 2×160 z druhého hranolku 500 mm (předřezané, ať se vejdou do krabice 600 × 400 × 300, vnitřek 586 mm)
+needB, needC = 2 * 240 + 2 * 2 + 5, 2 * 160 + 2 * 2 + 5   # 2 řezy + zarovnání konce
+log('OK' if max(needB, needC) <= 500 else 'CHYBA', 3, 'Lišty B, B = %d mm a C, C = %d mm z hranolků 2× 500 mm' % (needB, needC))
+log('OK' if 500 <= 586 - 20 else 'CHYBA', 3, 'Hranolky a kulatina 500 mm se vejdou do krabice (vnitřek 586 mm)')
 
 # krok 10: 30 kotoučků po 10 mm (1 cm) z kulatiny 500 mm (v krabici), prořez 1,5
 need = 30 * (10 + 1.5)

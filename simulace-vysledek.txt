@@ -12,11 +12,12 @@
   [krok 57–58] pant → horní hrana E: pod normou EN 1995 (k hraně 6 < 9.0 mm), přijato: předvrtáno ø2, čelo vláken, malé zatížení
   [krok 66] zásobník pojme ~3.4 l (~1.4 kg slunečnice); v balení 3 kg = asi 2 plnění
 
-== OK (120)
+== OK (121)
   [krok 1] Přířezy A, E, F, 2× D se vejdou do spárovky 300 × 1200 (příčné řezy, spotřeba 792 mm z 1200)
   [krok 1, 22–27] Odřezky: zbytek 408 mm → 5× 75 × 300 + úzký pás od D = 6 podložek (kroky 22, 25, 27 potřebují 6 naráz)
   [krok 4] Sklon střechy na štítu = 45.0° (víko i střecha pak leží v pravém úhlu)
-  [krok 5–6] Lišty B, B, C, C = 808 mm z hranolku 1000 mm
+  [krok 5–6] Lišty B, B = 489 mm a C, C = 329 mm z hranolků 2× 500 mm
+  [krok 5–6] Hranolky a kulatina 500 mm se vejdou do krabice (vnitřek 586 mm)
   [krok 7–10, 32] 30 kotoučků (10 mm) potřebuje 345 mm z kulatiny 500 mm
   [krok 7–10, 32] Díra v hlavičce kolíku H (páska 8 mm od špičky) neprojde skrz 10mm kotouček (rezerva 2 mm)
   [krok 12–13, 33–36] dno A sedí bez kolize

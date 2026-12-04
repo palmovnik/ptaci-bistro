@@ -586,3 +586,13 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .dp-od span { font-size: 1.1cqw; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #475569; }
 .dp-od i { display: block; flex: 0 0 22cqw; border-bottom: .14cqw solid var(--ink); height: 2.2cqw; }
 .p-dopis .pf { display: none; }
+/* polep krabice: celoplošná samolepka A4, čárkovaný ořez 280 × 190 mm (na klopu krabice 600 × 400) */
+.p-box .bx { position: absolute; inset: 3.37cqw 2.86cqw; display: flex; outline: .14cqw dashed #9aa3ad; outline-offset: 0; border-radius: 1.2cqw; overflow: hidden; }
+.p-box .cover { flex: 1; }
+.p-box .cv-l { padding: 3.4cqw 2.6cqw 2.8cqw 3.6cqw; }
+.p-box .cover h1 { font-size: 7.6cqw; margin: 1.4cqw 0 1.4cqw; }
+.bx-keep { margin: 1.6cqw 0 0; font-size: 1.35cqw; line-height: 1.4; font-weight: 700; color: var(--red); }
+/* 6 sad štítků na dózy (18 ks) musí vyjít na 1 list */
+.p-jars .jars { gap: .7cqw 1.2cqw; margin-top: .8cqw; }
+.p-jars .jar { padding: .45cqw 1cqw; }
+.p-jars .jar small { margin-top: .15cqw; line-height: 1.2; }
