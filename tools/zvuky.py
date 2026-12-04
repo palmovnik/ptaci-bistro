@@ -26,7 +26,7 @@ small a{color:inherit}
 <button id="b" aria-label="Přehrát"><svg viewBox="0 0 24 24" id="i"><path d="M8 5v14l11-7z" fill="#fff"/></svg></button>
 <audio id="a" src="%(sp)s.mp3" preload="auto"></audio>
 </main>
-<small>Nahrávka: %(artist)s, <a href="https://xeno-canto.org/%(xc)s">xeno-canto XC%(xc)s</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a> (zkráceno)</small>
+<small>Nahrávka: %(artist)s, %(zdroj)s, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs">CC BY-SA 4.0</a> (zkráceno)</small>
 <script>
 var a=document.getElementById('a'),b=document.getElementById('b'),i=document.getElementById('i');
 var P='<path d="M8 5v14l11-7z" fill="#fff"/>',S='<rect x="6" y="5" width="4" height="14" fill="#fff"/><rect x="14" y="5" width="4" height="14" fill="#fff"/>';
@@ -38,6 +38,7 @@ for sp, (name, typ) in NAME.items():
     s = src[sp]
     assert s['license'] == 'CC BY-SA 4.0'
     shutil.copy(os.path.join(R, 'ptaci', 'web', sp + '-md.webp'), os.path.join(Z, sp + '.webp'))
-    open(os.path.join(Z, sp + '.html'), 'w', encoding='utf-8').write(PAGE % dict(sp=sp, name=name, typ=typ, artist=s['artist'], xc=s['xc']))
+    open(os.path.join(Z, sp + '.html'), 'w', encoding='utf-8').write(PAGE % dict(sp=sp, name=name, typ=typ, artist=s['artist'],
+        zdroj=('<a href="https://xeno-canto.org/%s">xeno-canto XC%s</a>' % (s['xc'], s['xc'])) if 'xc' in s else '<a href="%s">Wikimedia Commons</a>' % s['page']))
 open(os.path.join(R, '.nojekyll'), 'w').close()
 print('stránky:', ', '.join(NAME))
