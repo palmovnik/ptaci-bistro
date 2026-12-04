@@ -336,7 +336,7 @@ def nbsp(t):
 
 NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
-    16: 'Vrták ø2 je tenký jako sirka a&nbsp;občas se zlomí. Proto máš v&nbsp;sáčku 2 ještě 2 náhradní. Vrtej rovně, pomalu a&nbsp;netlač.',
+    16: 'Vrták ø2 je tenký jako sirka a&nbsp;občas se zlomí. Proto máš v&nbsp;šedém sáčku Nářadí ještě 2 náhradní. Vrtej rovně, pomalu a&nbsp;netlač.',
     13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky – voda proteče, slunečnice ne.',
     47: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
     52: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
@@ -714,24 +714,24 @@ shop = [
                ('Hranolek napojovaný 20 × 20 × 2000 mm, smrk', '125 Kč', 'Nařež na 4× 50 cm – do krabice patří 2 kusy (z jednoho lišty B, z druhého C), hranolek tedy stačí na 2 sady. Celý hranolek by se do krabice nevešel.'),
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je asi 15 kolíků).')]),
-    ('Plexi (Hornbach / Bauhaus / e-shop)', [('Plexisklo akrylátové (PMMA) čiré 3 mm, 2× 240 × 110', '≈ 200 Kč', 'Musí být čiré, ať je vidět, kolik zbývá zrní (Hornbach má 3mm akrylát jen barevný a opálový). Objednej v e-shopu s plasty rovnou nařezané na míru; akrylát venku nežloutne.')]),
+    ('Plexi (e-shop s řezáním na míru)', [('Plexisklo akrylátové (PMMA) lité, čiré 3 mm, 2× 240 × 110', '≈ 100 Kč', 'Musí být čiré, ať je vidět, kolik zbývá zrní (Hornbach má 3mm akrylát jen kouřový a opálový). Celou desku 1020 × 1010 nech v e-shopu (Dencop) rovnou nařezat na 16 kusů – vystačí na 7 sad i se 2 náhradními. Akrylát venku nežloutne.')]),
     ('Kování (jen 2 druhy vrutů – nerez A2)', [('Vrut 3,5 × 30, zápustná hlava, nerez A2, 21 ks (balení 100 ks)', '100 Kč', 'Všechny vruty se předvrtávají ø2, takže stačí obyčejný nerezový vrut do dřeva. Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + 3 náhradní.'),
                 ('Vrut 3 × 16, půlkulatá hlava, nerez A2, 18 ks (balení 40 ks)', '44 Kč', 'Plexi (8×) i panty (8×) + 2 náhradní (v sáčku 5 i 6). Delší vrut by u pantu prošel víkem skrz.'),
                 ('Kloubový závěs (pant) 25 × 40 mm, pozinkovaný, 2 ks', '2× 13 Kč', 'Užší pant se vejde na 18mm hranu střechy; v nerezu je až 35 × 50.'),
                 ('Očko se závitem zavřené 30, pomosazené, 2 ks (balení 10 ks)', '27 Kč', 'Díra je předvrtaná 27 mm hluboko – delší závit by se nedotáhl. Krmítko na očkách visí.')]),
     ('Lepení, barvy a pomůcky', [                                 ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
-                 ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', ''),
-                 ('Pokosnice (Hornbach 3161102, sada s pilkou)', '129 Kč', 'Na přesné řezy 90° – lišty i kotoučky. Do krabice dej jen pokosnici, pilka ze sady se nepoužije.'),
+                 ('Houba brusná oboustranná, střední/jemná', '22 Kč', ''),
+                 ('Pokosnice plastová 285 × 60 mm', '55 Kč', 'Na přesné řezy 90° – lišty i kotoučky.'),
                  ('Japonská pilka Pebaro, list 150 mm (BAT nářadí)', '179 Kč', 'Dětská pilka, řeže tahem – stačí málo síly a nevzpříčí se. Nemá hřbet, takže v pokosnici dořízne až na dno.'),
                  ('Tesařská tužka, 3 ks', '17 Kč / 3 ks', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
-                 ('Balakryl UNI mat 0,7 kg, 3 odstíny', '≈ 3× 300 Kč', 'Šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Atest EN 71-3 (bezpečnost hraček). Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
+                 ('Krycí barva na dřevo, míchaná, 0,75 l, 3 odstíny', '≈ 3× 335 Kč', 'Tlumené odstíny namíchané v Hornbachu (Krycí barva na dřevo Plus HORNBACH MIX, vodou ředitelná, hedvábně matná): šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Barva nesmí zmrznout. Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
                  ('Sada štětců univerzálních, 3 ks', '90 Kč', ''),
                  ('Vrták HSS ø2, 3 ks (Alpen DIN 338 RN, balení 10 ks)', '113 Kč / 10 ks', 'Předvrtává se jím 36 dírek do dřeva; tenký vrták se občas zlomí – 1 hlavní + 2 náhradní.'),
                  ('Balení a tisk: 8 papírových sáčků se zipem, 5 malých zip sáčků na vruty, krabice, papír', '≈ 160 Kč + tisk', 'Sáčky: neprůhledný kraft doypack 3000 ml (250 × 340 + dno 130), na 7 fází a nářadí stejný. Krabice: pětivrstvá klopová 600 × 400 × 300 mm. Polep krabice na celoplošnou samolepku A4 (Ptaci-bistro-krabice.pdf), štítky sáčků a dóz taky na samolepku. Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
     ('Ptačí menu', [('Slunečnice černá 3 kg', '139 Kč', 'Vystačí na cca 2 plnění zásobníku.'),
-                    ('Šňůra polyesterová (PES) 3 mm, 2 m', '85 Kč / 20 m', 'Rozstřihni na 2× 1 m. PES na slunci nekřehne jako PP, venku neshnije.')]),
+                    ('Šňůra na prádlo 3 mm, 2 m', '85 Kč / 20 m', 'Rozstřihni na 2× 1 m. Na slunci po pár letech zkřehne – pak ji vyměň.')]),
     ('Nářadí od táty (není v balení)', [
         ('Svinovací metr', '—', ''),
         ('Vrták do dřeva ø8 a vrták do kovu ø4', '≈ 150–250 Kč', 'ø4 do kovu se použije na dřevo (průchozí díry) i na plexi – vrták do dřeva by plexi mohl prasknout.'),
@@ -749,7 +749,7 @@ SHOP = '''
     <div class="eyebrow">Jen pro tebe · netiskne se</div>
     <h2>Nákupní seznam a&nbsp;balení</h2>
     <p class="lead">Všechno seženeš v hobbymarketu (Hornbach, Bauhaus, OBI) a v železářství. Materiál rozděl do 7 sáčků fází a šedého sáčku Nářadí podle seznamu „Co patří do sáčků“ níže; štítky (Ptaci-bistro-stitky.pdf) mají jen číslo a název, obsah je překvapení. Desky, 2 hranolky, kulatina, odřezky a pokosnice jsou volně v krabici, sáčky na nich. Pár vrutů je navíc – jako náhradní díl u stavebnice.</p>
-    <div class="total"><b>≈ 2 300 Kč</b><span>na jedno krmítko při výrobě 7 sad naráz (barvy, vruty a vrtáky se dělí); jedno samotné vyjde kvůli celým balením asi na 3 000 Kč</span></div>
+    <div class="total"><b>≈ 2 200 Kč</b><span>na jedno krmítko při výrobě 7 sad naráz (barvy, vruty a vrtáky se dělí); jedno samotné vyjde kvůli celým balením asi na 3 000 Kč</span></div>
     <p>Desky nech nařezat na obdélníky v prodejně. Doma se řežou štíty do špičky, lišty a 30 kotoučků – to je ruční práce akorát pro pokosnici a japonskou pilku z balení. Vrtání, broušení, sestavení, výstupky a barvy jsou celé na staviteli.</p>
     <p>S nerezovými vruty a dvěma vrstvami venkovní barvy vydrží krmítko venku roky. Jednou za 2–3 roky přetři střechu.</p>
     %s
@@ -789,7 +789,7 @@ page(nbsp('''
   <div class="tt-h"><h2>Pro tátu – přečti první</h2><p class="lead">„Táta“ v návodu je kdokoli dospělý, kdo staví s dítětem. Dítě čte návod a dělá, ty pomáháš: držíš, řežeš pilou, vrtáš tam, kde je štítek S TÁTOU. S dítětem, které ještě nečte, viz druhá strana.</p></div>
   <div class="tt-grid">
     <div class="tt"><h3>Nachystej z domova</h3><ul>
-      <li>Akuvrtačka (bez příklepu), vrták do dřeva ø8, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku 2)</li>
+      <li>Akuvrtačka (bez příklepu), vrták do dřeva ø8, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)</li>
       <li>Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)</li>
       <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
       <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li>
@@ -805,7 +805,7 @@ page(nbsp('''
       <li>Vruty šroubuj šroubovákem a přestaň, jakmile hlava dosedne – jinak dřevo nebo plexi praskne.</li>
       <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
       <li>Natírej a lep v teple (nad 10 °C), ne v zimní garáži – jinak barva ani lepidlo nezaschnou včas.</li>
-      <li>Vrták ø2 je tenký: nízké otáčky, rovně, netlač (v&nbsp;sáčku 2 jsou 3).</li>
+      <li>Vrták ø2 je tenký: nízké otáčky, rovně, netlač (v&nbsp;sáčku Nářadí jsou 3).</li>
       <li>Japonská pilka řeže tahem – netlač, jen táhni.</li>
       <li>Než vyvrtáš díru pro kolík, vyzkoušej, že se víko lehce otevře a samo zavře.</li></ul></div>
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
@@ -916,12 +916,13 @@ _box = [pg for pg in pages if 'p-box' in pg]
 _dopis = [pg for pg in pages if 'p-dopis' in pg]
 _card = [pg for pg in pages if 'p-card' in pg]
 _tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
-_L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku 2)'
+_L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)'
 _L2 = 'Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)'
 _tata_plus = [re.sub(r'<li>Akuvrtačka.*?</li>', '<li>' + nbsp('Akuvrtačka (bez příklepu) – vrtáky ø2, ø4 i&nbsp;ø8 jsou v&nbsp;balení') + '</li>', pg, count=1).replace(nbsp(_L2), nbsp('Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16) a&nbsp;nůžky (metr, kladívko, pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)')) for pg in _tata]
-_SEED_UK = '<li>' + nbsp('Slunečnice v balíku není (do Anglie nesmí) – kupte 2–3 kg black sunflower seeds.') + '</li>'
+_SEED_UK = '<li>' + nbsp('Slunečnice v balíku není (do Anglie nesmí) – kupte 2–3 kg black sunflower seeds. Kdyby barva cestou zmrzla (má hrudky), kupte 3 malé barvy na dřevo.') + '</li>'
 _tata_plus = [re.sub(r'(<li>Noviny nebo igelit.*?</li>)', lambda m: m.group(1) + _SEED_UK, pg, count=1) for pg in _tata_plus]
 if sum(_SEED_UK in pg for pg in _tata_plus) != 1: raise SystemExit('PLUS: chybí věta o slunečnici')
+_tata_plus = [re.sub(r'<li>Měrky na vrták.*?</li>', '<li>' + nbsp('Měrky na vrták (kroky 7, 16, 60) sedí jen při tisku na 100&nbsp;%. Jinak pásku odměř metrem (8 / 27 / 58 mm).') + '</li>', pg, count=1) for pg in _tata_plus]
 _tata_plus = [re.sub(r'<li>Šablony jsou vytištěné.*?</li>', '<li>' + nbsp('Šablony (sáčky 1, 2 a 5): kontrolní pruh má přesně 100 mm') + '</li>', pg, count=1) for pg in _tata_plus]
 if sum(a != b for a, b in zip(_tata, _tata_plus)) < 1 or any('vrták do dřeva ø8' in re.sub('&nbsp;|\u00a0', ' ', pg) for pg in _tata_plus): raise SystemExit('PLUS: Pro tátu se nezměnil')
 def _doc(pp, extra=''):

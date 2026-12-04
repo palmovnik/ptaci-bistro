@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro (7 sad)
 
-Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **16 100 Kč včetně dopravy, bez tisku** (≈ 2 300 Kč na sadu); s plexi z Hornbachu asi 15 450 Kč. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
+Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 200 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Všechno je v košících, nic není objednané. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
 
 ---
 
@@ -13,14 +13,14 @@ Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** p
 | Krabice klopová pětivrstvá 5VVL 600 × 400 × 300 (kód 5BOX016) | **1 balení 10 ks** – po kusech se neprodávají | 7 (3 zbudou) | top-obaly.cz *(v košíku správně)* | 640 Kč |
 | Etikety S&K 1 ks na A4 210 × 297 (celoplošné samolepky, pro laser i inkoust) | 100 listů – nejmenší balení | 15 | top-obaly.cz *(v košíku)* | 298 Kč + doprava 120 Kč (krabice nejdou do výdejen, jen kurýr na adresu) |
 | **Dóza 150 ml se šroubovacím víčkem a vložkou** (PET, víčko PP), handymade.cz „průhledná plastová dóza na tablety, bílý uzávěr, indukční těsnění 150 ml“ | **23 ks** (2 rezerva) | 21 (3 na sadu) | handymade.cz *(místo Antonelly 100 ml – ta je na červenou malá; z košíku lahve-a-sklenice.cz odebrat)* | 667 Kč + doprava ≈ 100 Kč |
-| **Plexisklo PMMA čiré 3 mm**, nechat nařezat na **14× 240 × 110 mm** (vejde se do 1000 × 500) | 1 objednávka | 14 (2 na sadu) | plast-shop.cz – **doprava 900 Kč bez DPH**, viz níže | ≈ 330 Kč + doprava ≈ 1 090 Kč |
+| **Plexisklo ClearCut lité, čiré 3 mm**, deska 1020 × 1010 (kód 308034), **nařezat na 16× 240 × 110 mm** (konfigurátor řezání na stránce produktu, 5,6 m řezu) | 1 deska + řezání | 14 (2 na sadu) + 2 rezerva | [eshop.dencop.cz](https://eshop.dencop.cz/plexisklo-clearcut-lite-3x1020x1010mm-cire/) *(v košíku)* | 786 Kč (deska 492 + řezání 203 + karton 91) + Toptrans 351 Kč |
 | **Japonská pilka Pebaro**, list 150 mm, dřevěná rukojeť (kód BPEB76) – dětská, řeže tahem, bez hřbetu (v pokosnici dořízne až na dno) | 7 ks | 7 | [batnaradi.cz](https://www.batnaradi.cz/pebaro-japonska-pilka-p33799/) | 1 253 Kč + doprava ≈ 100 Kč |
 
-Mezisoučet ≈ **5 870 Kč** i s dopravou (s plexi z Hornbachu místo plast-shopu ≈ 5 250 Kč).
+Mezisoučet ≈ **5 580 Kč** i s dopravou.
 
 - **Dózy:** handymade.cz má skladem 402 ks, odesílá v pondělí 7. 12., doručení 8.–10. 12. Na zkušební objednávku už není čas – objednej rovnou 23 ks a po doručení 2 naplň vodou, převrať a nech přes noc. Kdyby tekly, záloha je Antonella 150 ml z lahve-a-sklenice.cz. **Z košíku lahve-a-sklenice.cz odeber Antonellu 100 ml (21 dóz + 21 víček, 1 161 Kč) – na červenou je malá.**
 - **Pilka:** u batnaradi.cz je „skladem“ bez počtu kusů – před objednáním ověř, že jich mají 7.
-- **Plexi:** musí být průhledné, ať je v zásobníku vidět, kolik zbývá zrní. plast-shop.cz řeže na míru zdarma, ale doprava je 900 Kč bez DPH a Prahu na odběr nemá. Levnější varianty: **Hornbach GUTTA akrylát (PMMA) 500 × 250 × 3 mm kouřově šedý** – průhledný, 4 ks na desku, tedy **4 desky = 796 Kč** (v košíku jsou 3 – přidat 1); nebo čirý polystyren GUTTA hobbyglas 1000 × 500 × 4 mm za 494 Kč (Černý Most skladem), ten je ale křehčí a při vrtání ø4 může prasknout. Hornbach desky nařežeš doma: rýhovat nožem na plexi podél pravítka a zlomit přes hranu stolu, 2 kusy navíc na zkoušku.
+- **Plexi:** musí být průhledné, ať je v zásobníku vidět, kolik zbývá zrní. Dencop (Zlín) ho nařeže na míru a pošle Toptransem (1–3 dny); skladem mají jen **2 desky**, tak neotálej. Před objednáním zkontroluj v košíku, že u desky zůstala poznámka „16ks 240 × 110 mm“. plast-shop.cz by stál s dopravou o 300 Kč víc, Hornbach má jen kouřově šedé.
 
 ---
 
@@ -37,32 +37,31 @@ Mezisoučet ≈ **5 870 Kč** i s dopravou (s plexi z Hornbachu místo plast-sho
 | **Pant (kloubový závěs) 25 × 40 mm, pozinkovaný** | 2 | **14 ks** | 180 Kč |
 | **Očko se závitem zavřené 30, pomosazené** | 2 | **14 ks** → 2 balení po 10 | 54 Kč |
 | **Lepidlo Mamut Glue High Tack 25 ml** | 1 | **7 tub** | 476 Kč |
-| **Houba brusná střední (hrubá)** | 1 | **7 ks** | 154 Kč |
-| **Houba brusná jemná** | 1 | **7 ks** | 154 Kč |
-| **Ruční pilka s pokosnicí 250 mm** (Hornbach 3161102) – kvůli pokosnici, do krabice jen pokosnice | 1 | **7 ks** | 903 Kč |
+| **Houba brusná oboustranná střední/jemná 100 × 75 × 25** (Hornbach 3885433) | 1 | **7 ks** | 154 Kč |
+| **Pokosnice plastová 285 × 60 mm** (Hornbach 6483367) | 1 | **7 ks** | 385 Kč |
 | **Tesařská tužka** | 3 | **21 ks** → 7 balení po 3 | 119 Kč |
 | **Maskovací páska 48 mm × 50 m** | 1 role | **7 rolí** (balení 3 ks za 169 Kč, když je skladem) | 410–483 Kč |
 | **Hřebík 3 × 80 mm** (důlčík) | 1 | **7 ks** + pár navíc | 15 Kč |
 | **Vrták HSS ø2 Alpen DIN 338 RN, balení 10 ks** | 3 ks | **3 balení** (21 potřeba) | 339 Kč |
 | **Sada štětců univerzálních, 3 ks** | 1 sada | **7 sad** | 630 Kč |
-| **Balakryl UNI mat 0,7 kg** – viz Barvy níže | — | **5 plechovek**: 2× červená, 2× zelená, 1× žlutá | 1 575 Kč |
+| **Krycí barva na dřevo Plus HORNBACH MIX, 0,75 l, míchaná** – viz Barvy níže | — | **5 plechovek**: 2× RAL 8004, 2× RAL 6011, 1× RAL 1002 | 1 675 Kč |
 | **Slunečnice černá Vita Garden 3 kg** | 1 pytel (sada PLUS ne) | **6 pytlů** | 834 Kč |
 | **Šňůra na prádlo PPV 3 mm, 20 m** (Hornbach 10308420 – PES 3 mm Hornbach nemá) | 2× 1 m | **1 balení** (14 m potřeba) | 85 Kč |
-| **Provázek** (juta nebo sisal, na svázání dřeva) | 1,5 m | **1 klubko** | 50 Kč |
-| **Lepicí páska průhledná** (přilepit sáček 7 na pytel slunečnice) | kousek | **1 role** | 40 Kč |
-| **Jen sada PLUS:** svinovací metr 3 m, kladívko, vrták do dřeva ø8 (délka aspoň 110 mm – vrtá se 58 mm hluboko), vrták do kovu HSS ø4 | — | po 1 ks | ≈ 360 Kč |
+| **Provázek na svázání dřeva** – druhé balení šňůry PPV (jutový provázek v Čestlicích není) | 1,5 m | **+1 balení šňůry** (v košíku jsou 2) | 85 Kč |
+| **Balicí páska průhledná 50 mm × 66 m** (Hornbach 10705942) – sáček 7 na pytel, zalepit krabice | kousek | **1 role** | 45 Kč |
+| **Jen sada PLUS:** svinovací metr Assistent 3 m (5166913, 49 Kč), kladivo zámečnické 200 g (12713943, 68 Kč – násada musí být ≤ 28 cm, jinak větší kladívko nevejde do sáčku), CV vrták do dřeva Alpen ø8 × 117 mm (4049440, 45 Kč – pracovní délka 75 mm, vrtá se 58 mm), vrták do kovu Alpen HSS Cobalt ø4 (4049606, 88 Kč) | — | po 1 ks | 250 Kč |
 
-Mezisoučet ≈ **10 200 Kč** (Balakryl UNI je teď 315 Kč za plechovku).
+Košík Hornbach (rezervace Čestlice, vyzvednutí zdarma, 26 položek): **9 628 Kč**. Míchané barvy jsou připravené do 2 hodin, ale **nejdou vrátit**.
 
 **Barvy – aby nikomu nedošly.** Spotřebu jsem spočítal z natíraných ploch (2 vrstvy, střecha a víko zespodu 1) a vynásobil dvěma – děti natírají hustě, syrové dřevo první vrstvu nasaje a něco zůstane v dóze:
 
-| Barva | Natírá se | Plocha × vrstvy | Do dózy na sadu | 7 sad | Plechovky 0,7 kg (≈ 0,55 l) |
+| Barva | Natírá se | Plocha × vrstvy | Do dózy na sadu | 7 sad | Plechovky 0,75 l |
 |---|---|---|---|---|---|
-| Červená – cihlová (RAL 8004) | střecha E, víko F, 30 kotoučků | 0,45 m² | **140 ml** | 980 ml | **2** (1,1 l) |
-| Zelená – šalvějová (RAL 6011) | dno A, lišty B, C | 0,27 m² | **120 ml** | 840 ml | **2** (1,1 l) |
-| Žlutá – písková (RAL 1002) | štíty D | 0,13 m² | **70 ml** | 490 ml | **1** (0,55 l) |
+| Červená – cihlová (RAL 8004) | střecha E, víko F, 30 kotoučků | 0,45 m² | **140 ml** | 980 ml | **2** (1,5 l) |
+| Zelená – šalvějová (RAL 6011) | dno A, lišty B, C | 0,27 m² | **120 ml** | 840 ml | **2** (1,5 l) |
+| Žlutá – písková (RAL 1002) | štíty D | 0,13 m² | **70 ml** | 490 ml | **1** (0,75 l) |
 
-Rozlévej odměrkou z kuchyně. Žlutá vychází nejtěsněji: co zbyde, rozděl rovnoměrně. Skutečná spotřeba je při běžné vydatnosti asi 45 ml červené, 27 ml zelené a 16 ml žluté – v dózách je 3–5× víc, nikomu nedojde. Hornbach Balakryl UNI netónuje – vyber hotové odstíny co nejblíž paletě. Ověř v technickém listu atest EN 71-3 (bezpečnost hraček).
+Rozlévej odměrkou z kuchyně. Co zbyde, rozděl rovnoměrně. Skutečná spotřeba je při běžné vydatnosti asi 45 ml červené, 27 ml zelené a 16 ml žluté – v dózách je 3–5× víc, nikomu nedojde. Barvy jsou **namíchané přesně na tlumené odstíny RAL** (cihlová, šalvějová, písková), ne křiklavé. Krycí barva na dřevo Plus je vodou ředitelná, hedvábně matná, do exteriéru, 8 m²/l, schne 12 h. Kdyby míchání nevyšlo, záloha je Balakryl UNI 0840 červenohnědá, 0535 tmavě zelená a 0215 béžová.
 
 **Proč právě tohle:**
 - Spárovka **Premium** má méně suků než Standard (ta je o 106 Kč levnější, ale nechci kompromis).
@@ -144,6 +143,6 @@ Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 =
 ## G. Sada PLUS do Anglie
 
 - **Bez slunečnice** – semena se do Velké Británie posílat nesmějí. List Pro tátu to říká („kupte 2–3 kg black sunflower seeds“), štítek sáčku 7 obsah neuvádí. Kdo chce, objedná slunečnici z britského e-shopu přímo na jejich adresu.
-- Poslat **kurýrem do ~11. 12.**, ať to dojde do 23. 12. Na celní prohlášce zaškrtnout **Gift**, rozepsat obsah anglicky (wooden parts, tools, acrylic paint, 3 small jars ≈ 330 ml, screws, plastic sheets) a hodnotu. Nad ~£39 může příjemce platit VAT.
-- Barva v dózách je vodou ředitelná akrylová (nehořlavá) – u kurýra ji uveď jako „water-based acrylic paint, non-hazardous“.
+- Poslat **kurýrem do ~11. 12.**, ať to dojde do 23. 12. Na celní prohlášce zaškrtnout **Gift**, rozepsat obsah anglicky (wooden parts, tools, water-based wood paint, 3 small jars ≈ 330 ml, screws, plastic sheets) a hodnotu. Nad ~£39 může příjemce platit VAT.
+- Barva v dózách je vodou ředitelná (nehořlavá) – u kurýra ji uveď jako „water-based paint, non-hazardous“.
 
