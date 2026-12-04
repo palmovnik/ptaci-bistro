@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro (7 sad)
 
-Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 200 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Všechno je v košících, nic není objednané. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
+Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 250 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz; ostatní je v košících. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
 
 ---
 
@@ -8,7 +8,7 @@ Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** p
 
 | Co | Kolik koupit | Potřeba na 7 sad | Obchod | ≈ Cena |
 |---|---|---|---|---|
-| Kraft doypack se zipem 3000 ml, 250 × 340 + dno 130 (neprůhledný, s hliníkovou vrstvou) | 100 ks (kód 74699) – nejmenší balení | 56 (8 na sadu: 7 fází + Nářadí) | doypacky.cz *(v košíku)* | 1 150 Kč + doprava ≈ 80 Kč |
+| Kraft doypack se zipem 3000 ml, 250 × 340 + dno 130 (neprůhledný, s hliníkovou vrstvou) | 100 ks (kód 74699) – nejmenší balení | 56 (8 na sadu: 7 fází + Nářadí) | doypacky.cz – **objednáno 4. 12.** | 1 281 Kč i s dopravou |
 | Zip sáček 8 × 12 cm (DONAU) | 100 ks | 35 (5 na sadu, na vruty) | Alza *(v košíku)* | 39 Kč |
 | Krabice klopová pětivrstvá 5VVL 600 × 400 × 300 (kód 5BOX016) | **1 balení 10 ks** – po kusech se neprodávají | 7 (3 zbudou) | top-obaly.cz *(v košíku správně)* | 640 Kč |
 | Etikety S&K 1 ks na A4 210 × 297 (celoplošné samolepky, pro laser i inkoust) | 100 listů – nejmenší balení | 15 | top-obaly.cz *(v košíku)* | 298 Kč + doprava 120 Kč (krabice nejdou do výdejen, jen kurýr na adresu) |
@@ -16,7 +16,7 @@ Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** p
 | **Plexisklo ClearCut lité, čiré 3 mm**, deska 1020 × 1010 (kód 308034), **nařezat na 16× 240 × 110 mm** (konfigurátor řezání na stránce produktu, 5,6 m řezu) | 1 deska + řezání | 14 (2 na sadu) + 2 rezerva | [eshop.dencop.cz](https://eshop.dencop.cz/plexisklo-clearcut-lite-3x1020x1010mm-cire/) *(v košíku)* | 786 Kč (deska 492 + řezání 203 + karton 91) + Toptrans 351 Kč |
 | **Japonská pilka Pebaro**, list 150 mm, dřevěná rukojeť (kód BPEB76) – dětská, řeže tahem, bez hřbetu (v pokosnici dořízne až na dno) | 7 ks | 7 | [batnaradi.cz](https://www.batnaradi.cz/pebaro-japonska-pilka-p33799/) | 1 253 Kč + doprava ≈ 100 Kč |
 
-Mezisoučet ≈ **5 580 Kč** i s dopravou.
+Mezisoučet ≈ **5 630 Kč** i s dopravou.
 
 - **Dózy:** handymade.cz má skladem 402 ks, odesílá v pondělí 7. 12., doručení 8.–10. 12. Na zkušební objednávku už není čas – objednej rovnou 23 ks a po doručení 2 naplň vodou, převrať a nech přes noc. Kdyby tekly, záloha je Antonella 150 ml z lahve-a-sklenice.cz. **Z košíku lahve-a-sklenice.cz odeber Antonellu 100 ml (21 dóz + 21 víček, 1 161 Kč) – na červenou je malá.**
 - **Pilka:** u batnaradi.cz je „skladem“ bez počtu kusů – před objednáním ověř, že jich mají 7.
