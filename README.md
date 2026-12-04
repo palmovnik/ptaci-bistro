@@ -8,7 +8,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 2. **Vytiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** / skutečná velikost (ne „přizpůsobit stránce“ ani „tisknutelná oblast“; bílý proužek na kraji stránek je v pořádku, aby seděla měřítka vrutů 1 : 1), **jednostranně** (54 listů), kroužková vazba na horní dlouhé straně (hezký je matný papír 120–160 g).
    - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** (listy **D, P, S**) na **A4** a **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** (listy **A, E, F**) na **A3** — vždy **100 %** (na každém listu je kontrolní pruh 100 mm).
-   - **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku (gratulace, Ptačí hodinka 8.–10. 1. 2027), 1 list A4 úplně navrch krabice; dole napiš „Od“.
+   - **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku (gratulace, Ptačí hodinka 8.–10. 1. 2027), 1 list A4 úplně navrch krabice (anonymní, bez podpisu).
    - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 2 listy A4 (2. list: s malým dítětem 4–6 let), dej je do krabice nahoru (pod dopis).
    - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — na tvrdší papír, 2 kartičky na A4, rozstřihni a dej do sáčku 7.
 3. **Rozděl do 7 sáčků:** vytiskni štítky ([Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)), vystřihni je, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.

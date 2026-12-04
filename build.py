@@ -848,7 +848,6 @@ page(nbsp('''
     <p>Nespěchejte. Stavba zabere pár odpolední – barva a&nbsp;lepidlo musí přes noc schnout. Dělejte to po kouscích, kdy vás to baví. Táta si nejdřív přečte list Pro tátu.</p>
     <div class="hodinka"><b>Zkuste to stihnout do Ptačí hodinky 8.–10. ledna 2027</b><span>Celé Česko tehdy hodinu pozoruje ptáky na krmítkách a&nbsp;posílá ornitologům, kdo přiletěl (ptacihodinka.birdlife.cz). Pověste krmítko aspoň týden předem, ať ho ptáci stihnou objevit. A&nbsp;když to nestihnete? Nic se neděje – ptáci chodí na krmítko celou zimu.</span></div>
     <p class="dp-end">Užijte si to spolu – a&nbsp;ať k&nbsp;vám chodí spousta ptáků!</p>
-    <div class="dp-od"><span>Od</span><i></i></div>
   </div>
 </div>''') % (mini, ''.join(birdsp(sp, 6, rel=False) for sp in ('konadra', 'modrinka', 'brhlik', 'hyl'))), cls='p-dopis')
 pages.insert(0, pages.pop())   # na webu úplně nahoře, před obálkou (v krabici leží navrchu)
