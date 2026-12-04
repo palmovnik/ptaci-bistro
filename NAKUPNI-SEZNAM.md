@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro (7 sad)
 
-Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti štítkům sáčků, stránce „Díly“ v návodu, nářadí v krabici a spotřebě barvy. Celkem asi **15 000 Kč včetně dopravy, bez tisku** (≈ 2 150 Kč na sadu).
+Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti štítkům sáčků, stránce „Díly“ v návodu, nářadí v krabici a spotřebě barvy. Celkem asi **14 900 Kč včetně dopravy, bez tisku** (≈ 2 130 Kč na sadu). Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
 
 ---
 
@@ -46,13 +46,13 @@ Mezisoučet ≈ **4 680 Kč** i s dopravou.
 | **Vrták HSS ø2 Alpen DIN 338 RN, balení 10 ks** | 3 ks | **3 balení** (21 potřeba) | 339 Kč |
 | **Sada štětců univerzálních, 3 ks** | 1 sada | **7 sad** | 630 Kč |
 | **Balakryl UNI mat 0,7 kg** – viz Barvy níže | — | **5 plechovek**: 2× červená, 2× zelená, 1× žlutá | ≈ 1 500 Kč |
-| **Slunečnice černá Vita Garden 3 kg** | 1 pytel | **7 pytlů** | 973 Kč |
+| **Slunečnice černá Vita Garden 3 kg** | 1 pytel (sada PLUS ne) | **6 pytlů** | 834 Kč |
 | **Šňůra na prádlo PES 3 mm, 20 m** | 2× 1 m | **1 balení** (14 m potřeba) | 85 Kč |
 | **Provázek** (juta nebo sisal, na svázání dřeva) | 1,5 m | **1 klubko** | 50 Kč |
 | **Lepicí páska průhledná** (přilepit sáček 7 na pytel slunečnice) | kousek | **1 role** | 40 Kč |
 | **Jen sada PLUS:** svinovací metr 3 m, kladívko, vrták do dřeva ø8 (délka aspoň 110 mm – vrtá se 58 mm hluboko), vrták do kovu HSS ø4 | — | po 1 ks | ≈ 360 Kč |
 
-Mezisoučet ≈ **10 270 Kč**.
+Mezisoučet ≈ **10 130 Kč**.
 
 **Barvy – aby nikomu nedošly.** Spotřebu jsem spočítal z natíraných ploch (2 vrstvy, střecha a víko zespodu 1) a vynásobil dvěma – děti natírají hustě, syrové dřevo první vrstvu nasaje a něco zůstane v dóze:
 
@@ -123,7 +123,7 @@ Samolepek je potřeba 15 listů (100 v košíku).
 - **Sáček 4 · Dno:** 1 malý zip sáček – vrut 3,5 × 30 (11×).
 - **Sáček 5 · Zásobník:** 2× plexi 240 × 110 (s ochrannou fólií), šablony P a S (A4), malý zip sáček s vruty 3,5 × 30 (5×), malý zip sáček s vruty 3 × 16 (9×).
 - **Sáček 6 · Střecha:** 2 panty 25 × 40, 2 očka se závitem, malý zip sáček s vruty 3,5 × 30 (5×), malý zip sáček s vruty 3 × 16 (9×).
-- **Sáček 7 · Ptačí menu:** 2 šňůry PES po 1 m a kartička s ptáky; sáček přilep páskou na pytel slunečnice 3 kg.
+- **Sáček 7 · Ptačí menu:** 2 šňůry PES po 1 m a kartička s ptáky; sáček přilep páskou na pytel slunečnice 3 kg. *Sada PLUS (Anglie): bez slunečnice, sáček 7 leží volně.*
 
 Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 = **18**, malé zip sáčky = 1 + 2 + 2 = **5**.
 
@@ -137,6 +137,13 @@ Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 =
 - **Kolíky H:** z tyče ø8 nařež 14× 60 mm (2 do sady).
 - **Barvy:** rozlij do 21 dóz podle tabulky (červená 140 ml, zelená 120 ml, žlutá 75 ml), dobře zašroubuj a nalep štítky z 2. strany `Ptaci-bistro-stitky.pdf`. **Barvy nesmí zmrznout** – krabice nenechávej přes noc v autě ani v garáži.
 - **Šňůra:** nastříhej 14× 1 m.
-- **Montážní linka:** 7 krabic vedle sebe, každý sáček plň přes všech 7 naráz. Sadu PLUS označ hned na začátku (jiné štítky sáčků 1 a 2, jiná strana 3 v návodu a jiný list Pro tátu). Sáčky s vruty zkontroluj vážením proti jednomu správně napočítanému.
+- **Montážní linka:** 7 krabic vedle sebe, každý sáček plň přes všech 7 naráz. Sadu PLUS označ hned na začátku (jiné štítky sáčků 1 a 2, jiná strana 3 v návodu, jiný list Pro tátu a štítek sáčku 7 bez slunečnice). Sáčky s vruty zkontroluj vážením proti jednomu správně napočítanému.
 - **Krabice a polep:** polep z `Ptaci-bistro-krabice.pdf` ořízni po čárkované čáře (280 × 190 mm) a nalep na jednu horní klopu – krabice se pak dá opakovaně otvírat a děti v ní celou stavbu všechno schovávají. Krabice (vnitřek asi 586 × 386 × 272 mm) pojme 50cm dřevo, ležící sáčky i pytel slunečnice.
 - **Pořadí v krabici (odspodu):** dřevo svázané provázkem, pokosnice a pilka, vedle pytel slunečnice se sáčkem 7, na ně sáčky 6 → 1 (sáček 1 nahoře), návod, list „Pro tátu – přečti první“ a úplně navrch dopis.
+
+## G. Sada PLUS do Anglie
+
+- **Bez slunečnice** – semena se do Velké Británie posílat nesmějí. List Pro tátu i štítek sáčku 7 to už říkají („kupte 2–3 kg black sunflower seeds“). Kdo chce, objedná slunečnici z britského e-shopu přímo na jejich adresu.
+- Poslat **kurýrem do ~11. 12.**, ať to dojde do 23. 12. Na celní prohlášce zaškrtnout **Gift**, rozepsat obsah anglicky (wooden parts, tools, acrylic paint 3× 150 ml, screws, plastic sheets) a hodnotu. Nad ~£39 může příjemce platit VAT.
+- Barva v dózách je vodou ředitelná akrylová (nehořlavá) – u kurýra ji uveď jako „water-based acrylic paint, non-hazardous“.
+

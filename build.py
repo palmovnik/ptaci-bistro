@@ -705,6 +705,7 @@ labels = [(0, 'Volně v krabici', ['Desky A, E, F, 2× D (nařezané)', 'Hranole
 def _plus(n, items):   # nářadí navíc vlož za vlastní obsah sáčku, před odkazy „Ze sáčku…/Z krabice…“
     add = {1: ['Svinovací metr', 'Kladívko', 'Vrták do dřeva ø8'], 2: ['Vrták do kovu ø4']}.get(n, [])
     k = next((i for i, x in enumerate(items) if x.startswith('Z')), len(items))
+    items = [('Bez slunečnice – do Anglie nesmí, rodina ji dostane na místě' if x.startswith('Pytel slunečnice') else x) for x in items]   # sada PLUS jde do Anglie
     return items[:k] + add + items[k:]
 labels_plus = [(n, t, _plus(n, items)) for n, t, items in labels]
 lab_html = ''.join('<div class="label">%s<div><b>%s</b><ul>%s</ul></div></div>' % (bag(n, 5.4) if n else thumb([box(0, 120, 0, 90, 0, 60, 'wood2')], 5.4, 5), ('Sáček&nbsp;%d<br>%s' % (n, t)) if n else t, ''.join('<li>%s</li>' % nbsp(i) for i in items)) for n, t, items in labels)
@@ -920,6 +921,10 @@ _tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v 
 _L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku 2)'
 _L2 = 'Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)'
 _tata_plus = [re.sub(r'<li>Akuvrtačka.*?</li>', '<li>' + nbsp('Akuvrtačka (bez příklepu) – vrtáky ø2, ø4 i&nbsp;ø8 jsou v&nbsp;balení') + '</li>', pg, count=1).replace(nbsp(_L2), nbsp('Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16) a&nbsp;nůžky (metr, kladívko, pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)')) for pg in _tata]
+_SEED_UK = '<li>' + nbsp('Slunečnice v balíku není (do Anglie nesmí) – kupte 2–3 kg black sunflower seeds.') + '</li>'
+_tata_plus = [re.sub(r'(<li>Noviny nebo igelit.*?</li>)', lambda m: m.group(1) + _SEED_UK, pg, count=1) for pg in _tata_plus]
+if sum(_SEED_UK in pg for pg in _tata_plus) != 1: raise SystemExit('PLUS: chybí věta o slunečnici')
+_tata_plus = [re.sub(r'<li>Šablony jsou vytištěné.*?</li>', '<li>' + nbsp('Šablony (sáčky 1, 2 a 5): kontrolní pruh má přesně 100 mm') + '</li>', pg, count=1) for pg in _tata_plus]
 if sum(a != b for a, b in zip(_tata, _tata_plus)) < 1 or any('vrták do dřeva ø8' in re.sub('&nbsp;|\u00a0', ' ', pg) for pg in _tata_plus): raise SystemExit('PLUS: Pro tátu se nezměnil')
 def _doc(pp, extra=''):
     return ('<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'
