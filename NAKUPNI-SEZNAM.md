@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro (7 sad)
 
-Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 360 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz) a dózy (handymade.cz); ostatní je v košících. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
+Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 290 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz) a dózy (handymade.cz); ostatní je v košících. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
 
 ---
 
@@ -39,7 +39,7 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | **Houba brusná hrubá – zrnitost 80/46, 100 × 75 × 25** (Hornbach 3885434) | 1 | **7 ks** | 154 Kč |
 | **Houba brusná jemná – zrnitost 120/80, 100 × 75 × 25** (Hornbach 3885433) | 1 | **7 ks** | 154 Kč |
 | **Pokosnice plastová 285 × 60 mm** (Hornbach 6483367) | 1 | **7 ks** | 385 Kč |
-| **Tesařská tužka** | 3 | **21 ks** → 7 balení po 3 | 119 Kč |
+| **Tesařská tužka** | 1 | **7 ks** → 3 balení po 3 (2 zbydou) | 51 Kč |
 | **Maskovací páska 48 mm × 50 m** | 1 role | **7 rolí** (balení 3 ks za 169 Kč, když je skladem) | 410–483 Kč |
 | **Hřebík 3 × 80 mm** (důlčík) | 1 | **7 ks** + pár navíc | 15 Kč |
 | **Vrták HSS ø2 Alpen DIN 338 RN, balení 10 ks** | 3 ks | **3 balení** (21 potřeba) | 339 Kč |
@@ -51,7 +51,7 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | **Balicí páska průhledná 50 mm × 66 m** (Hornbach 10705942) – sáček 7 na pytel, zalepit krabice | kousek | **1 role** | 45 Kč |
 | **Jen sada PLUS:** svinovací metr Assistent 3 m (5166913, 49 Kč), kladivo zámečnické 200 g (12713943, 68 Kč – násada musí být ≤ 28 cm, jinak větší kladívko nevejde do sáčku), CV vrták do dřeva Alpen ø8 × 117 mm (4049440, 45 Kč – pracovní délka 75 mm, vrtá se 58 mm), vrták do kovu Alpen HSS Cobalt ø4 (4049606, 88 Kč) | — | po 1 ks | 250 Kč |
 
-Košík Hornbach (rezervace Čestlice, vyzvednutí zdarma, 26 položek, zkontrolováno proti návodu 4. 12.): **9 728 Kč** + očka koupená v prodejně. Míchané barvy jsou připravené do 2 hodin, ale **nejdou vrátit**.
+Košík Hornbach (rezervace Čestlice, vyzvednutí zdarma, 26 položek, zkontrolováno proti návodu 4. 12.): **9 660 Kč** + očka koupená v prodejně. Míchané barvy jsou připravené do 2 hodin, ale **nejdou vrátit**.
 
 **Barvy – aby nikomu nedošly.** Spotřebu jsem spočítal z natíraných ploch (2 vrstvy, střecha a víko zespodu 1) a vynásobil dvěma – děti natírají hustě, syrové dřevo první vrstvu nasaje a něco zůstane v dóze:
 
@@ -115,7 +115,7 @@ Samolepek je potřeba 15 listů (100 v košíku).
 Štítky na sáčcích mají **jen číslo a název fáze** – obsah je překvapení. Co kam patří, je jen tady. Každá fáze je v **neprůhledném hnědém papírovém sáčku se zipem** (kraft doypack 3000 ml, všech 8 stejných). Nářadí, které se používá ve víc fázích, je v **šedém sáčku Nářadí** (štítek s kladívkem); do sáčků fází patří jen to, co se v dané fázi spotřebuje. Vruty dej uvnitř sáčků do **malých zip sáčků 8 × 12 cm**, každý druh zvlášť.
 
 - **Volně v krabici (svázané provázkem):** desky A, E, F, 2× D (nařezané), 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, odřezky desky (5× 75 × 300 + úzký pás od D), pokosnice a japonská pilka Pebaro.
-- **Sáček Nářadí:** maskovací páska, 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík), 3 vrtáky ø2 (1 + 2 náhradní), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
+- **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík), 3 vrtáky ø2 (1 + 2 náhradní), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
 - **Sáček 1 · Řezání:** šablona D (A4).
 - **Sáček 2 · Šablony a vrtání:** šablony A, E, F (A3, přeložené).
 - **Sáček 3 · Barvy a výstupky:** 3 dózy s barvou (se štítky), sada 3 štětců, 2 kolíky ø8 × 60 (1 náhradní).

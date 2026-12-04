@@ -723,7 +723,7 @@ shop = [
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', 'Hrubá (zrnitost 80) na dřevo, jemná (120) na hrany plexi a kolík.'),
                  ('Pokosnice plastová 285 × 60 mm', '55 Kč', 'Na přesné řezy 90° – lišty i kotoučky.'),
                  ('Japonská pilka Pebaro, list 150 mm (BAT nářadí)', '179 Kč', 'Dětská pilka, řeže tahem – stačí málo síly a nevzpříčí se. Nemá hřbet, takže v pokosnici dořízne až na dno.'),
-                 ('Tesařská tužka, 3 ks', '17 Kč / 3 ks', 'Jedna pro stavitele, jedna pro tátu, jedna náhradní.'),
+                 ('Tesařská tužka, 1 ks', '17 Kč / 3 ks', ''),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
                  ('Krycí barva na dřevo, míchaná, 0,75 l, 3 odstíny', '≈ 3× 335 Kč', 'Tlumené odstíny namíchané v Hornbachu (Krycí barva na dřevo Plus HORNBACH MIX, vodou ředitelná, hedvábně matná): šalvějová zelená (RAL 6011), písková (RAL 1002, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Barva nesmí zmrznout. Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
@@ -760,7 +760,7 @@ SHOP = '''
   </div>
 </section>''' % shop_html
 PACK = [('Volně v krabici', 'desky A, E, F, 2× D, 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, 6 odřezků desky, pokosnice a japonská pilka'),
-        ('Šedý sáček Nářadí', 'maskovací páska, 3 tesařské tužky, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík), 3 vrtáky ø2, lepidlo Mamut'),
+        ('Šedý sáček Nářadí', 'maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík), 3 vrtáky ø2, lepidlo Mamut'),
         ('Sáček 1 · Řezání', 'šablona D (A4)'),
         ('Sáček 2 · Šablony a vrtání', 'šablony A, E, F (A3)'),
         ('Sáček 3 · Barvy a výstupky', '3 dózy barvy, sada 3 štětců, 2 kolíky ø8 × 60'),
