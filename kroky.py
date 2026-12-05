@@ -1,3 +1,4 @@
+import math
 # NOVÉ KROKY – jeden úkon = jeden krok, dva kroky na stránku (jako u stavebnice).
 # Spouští se z build.py (exec), takže vidí všechny jeho funkce a hotové obrázky.
 
@@ -805,7 +806,7 @@ _PIN66 = [q.moved(sc(nF, _PIN66D)) for q in pin_g(m=RD, shaft=True)]
 for _q in _PIN66: _q.post = True
 SEEDS66 = [box(48, 252, 45, 175, 18, 145, 'seed')] + seeds()[1:]   # zásobník nasypaný po horní hranu plexi (148): jedna hladina těsně pod ní
 GHOLE = pin_hole(top=False, out=0.0)        # díra pro kolík v šikmé hraně štítu (kolmo k ní)
-A66 = 4.5   # víko překlopené přes hřeben dozadu – kotoučky víka se opřou o kotoučky střechy E (klín je správně), drží samo (Jan)
+A66 = math.pi   # víko otevřené na doraz pantů (listy na sobě): stojí šikmo dozadu nad hřebenem a drží samo. Dál nejde – víc by prošlo střechou E (kontrola kolo 4)
 fig_32 = render(bA() + R + G + plexi() + plexi_screws() + RE + SE4 + hinges_open(A66) + EYES_IN + [GHOLE] + _PIN66 + [q.rotx(AX[1], AX[2], A66) for q in RF + _RF_DRILLED] + SEEDS66,
                 az=35, el=30, max_w=54, max_h=37, pad=8, overlays=EYES_OV + [arrow((150, 140, 300), (150, 120, 190)), arrow(add(PINPT, sc(nF, -14)), add(PINPT, sc(nF, _PIN66D + 8 - PIN_LEN - 16)), '#5d6877')])   # šňůra je až v kroku 67 (zavěšené krmítko)
 # 32: šablona S vložená do dna mezi lišty – terčíky = rohy štítů
@@ -1044,7 +1045,7 @@ P2(6, step(63, c([(T_Hg(2, 3, RD), '1×', 'H')]), f_pin, 'Zastrč kolík H do d�
 P1(6, step(65, c([(T_G(2, 2, RD), '4×', 'G'), (icon('glue', 2.2), '1×', 'lepidlo')]), f_last4x,
            'Nejdřív zkontroluj 4 vruty ve střeše E: když hlava trčí, dotáhni ji šroubovákem, až se schová do dřeva – jinak kotouček nedosedne. Pak na každý vrut přilep kotouček G (lepidlo na spodek). Přelep ho páskou, ať nesjede, a&nbsp;nech přes noc schnout. Ráno pásku sundej.'))
 
-P1(7, step(66, c([(icon('seeds', 3), '1×', 'slunečnice')]), fig_32, 'Vytáhni kolík a&nbsp;víko překlop až dozadu na střechu – opře se o&nbsp;kotoučky a&nbsp;drží samo. Nasyp slunečnici asi po horní hranu plexi – zbytek schovej na doplňování. Zavři a&nbsp;zastrč kolík.', dad=True))
+P1(7, step(66, c([(icon('seeds', 3), '1×', 'slunečnice')]), fig_32, 'Vytáhni kolík a&nbsp;víko zvedni dozadu, až se samo zastaví – zůstane stát otevřené. Dál ho netlač, vytrhl bys panty. Nasyp slunečnici asi po horní hranu plexi – zbytek schovej na doplňování. Zavři a&nbsp;zastrč kolík.', dad=True))
 
 P1(7, '<div class="s-final" style="display:contents">' + step(67, c([(icon('string', 2.4), '2×', 'šňůra 1 m')]),
        '<div class="finalwrap">' + fig15 + '<div class="fbird">' + bird(1.0) + '</div></div>',

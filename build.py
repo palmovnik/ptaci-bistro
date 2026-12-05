@@ -287,6 +287,8 @@ def page(body, phase=None, title=None, bagn=None, time=None, cls=''):
         first = phase not in SEEN_PHASE
         SEEN_PHASE.add(phase)
         openbag = ('<span class="openbag">%s Otevři sáček %s!</span>' % (bag(bagn, 2.4), bagn)) if (first and bagn) else ''
+        if openbag and bagn == 1:   # sáček Nářadí se otevírá hned na začátku (tužka v kroku 1)
+            openbag = '<span class="openbag">%s %s Otevři sáček 1 a&nbsp;Nářadí!</span>' % (bag('', 2.4, TOOLBAG), bag(1, 2.4))
         if first and phase in CARDS:   # ptačí přestávka: samostatná stránka před začátkem fáze
             page(cardpage(phase), cls='p-bird')
             n = len(pages) + 1
