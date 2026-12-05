@@ -374,7 +374,7 @@ T_E = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, E_W, 0, 18, m)], w, h)
 T_F = lambda w=6, h=4, m='wood': thumb([box(0, 300, 0, F_W, 0, 18, m)], w, h)
 T_G = lambda w=2.2, h=2.2, m='wood': thumb([cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
 T_H = lambda w=2.6, h=4, m='wood': thumb([cyl((0, 0, -52), (0, 0, 1), 4, 58, 'wood2'), cyl((0, 0, 0), (0, 0, 1), 10, 10, m)], w, h)
-T_P = lambda w=6, h=4: thumb([box(0, 240, 0, 3, 0, 116, 'plexi')], w, h, az=20)
+T_P = lambda w=6, h=4: thumb([box(0, 240, 0, 3, 0, 110, 'plexi')], w, h, az=20)
 
 # ================================================================== PAGE 1 — COVER
 cover_overlays = []
@@ -384,7 +384,7 @@ def _eyes_final():
 _EYS, _EYO = _eyes_final()
 # obálka a Hotovo: zadní očko by z tohoto pohledu z větší části schovala střecha (useknutý kroužek) → jen přední
 _EYS1, _EYO1 = eye(300, 1), [eye_ov(300, 1)]
-cover = render(full(painted=True, with_seeds=True, with_hinges=False) + _EYS1, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO1)
+cover = render(full(painted=True, with_seeds=True, with_hinges=True) + _EYS1, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO1)
 parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 2 + 2 + (21 + 18 + 2 + 2)   # kolík 2× (1 náhradní)
 page('''
 <div class="cover">
@@ -601,7 +601,7 @@ sand = '<div class="sandrow">%s<b>hrubá</b><span class="arr">→</span>%s<b>jem
 # ================================================================== PAGE 12 — STEPS 13,14
 
 # ================================================================== PAGE 13 — STEP 15 fill & hang
-sol = full(painted=True, with_seeds=True, with_hinges=False)
+sol = full(painted=True, with_seeds=True, with_hinges=True)
 sol = sol + _EYS
 rope = []
 eyeL, eyeR = eye_top(0, -1), eye_top(300, 1)
@@ -636,7 +636,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kroky.py'), 
 
 # ================================================================== PAGE 14 — HOTOVO (fotka, kdo přiletěl, Ptačí hodinka)
 _seven = [(sp, nm) for sp, nm, short, _ in CARDS.values()]
-mini = render(full(painted=True, with_seeds=True, with_hinges=False) + _EYS1, az=35, el=27, max_w=34, max_h=30, pad=6, overlays=_EYO1)
+mini = render(full(painted=True, with_seeds=True, with_hinges=True) + _EYS1, az=35, el=27, max_w=34, max_h=30, pad=6, overlays=_EYO1)
 _bonus = ['Vrabec domácí', 'Pěnkava obecná', 'Stehlík obecný', 'Dlask tlustozobý', 'Sýkora uhelníček']
 page('''
 <div class="done2">

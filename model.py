@@ -151,7 +151,7 @@ def screw(tip, w, L, head=4, m='metal'):
 
 
 def full(painted=False, with_seeds=False, lid_open=0.0, with_pin=True, with_hinges=True):
-    """with_hinges=False: čelní pohled na střechu E – panty leží v rovině víka F, z této strany nejsou vidět."""
+    """with_hinges=False jen pro pohled zezadu (na střechu E) – panty leží zvenku na víku F u hřebene."""
     g = 'yellow' if painted else 'wood'
     gr = 'green' if painted else 'wood'
     rd = 'red' if painted else 'wood'
