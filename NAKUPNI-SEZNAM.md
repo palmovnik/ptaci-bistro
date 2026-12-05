@@ -77,7 +77,7 @@ Rozlévej odměrkou z kuchyně. Co zbyde, rozděl rovnoměrně. Skutečná spot�
 
 ## C. Tisk na 7 sad
 
-Vše na **100 % / skutečná velikost** (ne „přizpůsobit stránce“).
+Vše na **100 % / skutečná velikost** (ne „přizpůsobit stránce“). **Tiskni soubory ze složky `tisk/`** – jsou stejné, jen bez průhledných ploch (copy centrum jinak může přes plexi a zrní vykreslit světlé obdélníky). Vytvoří je `tools/vyrenderuj_kontrolu.sh`.
 
 | Soubor | Stran | Papír | Kolikrát |
 |---|---|---|---|

@@ -39,4 +39,6 @@ out = ['%s: %s' % (m.group(1), re.sub(r'<[^>]+>', '', m.group(3)).replace('&nbsp
        for m in re.finditer(r'<div class="sn">(\d+)</div>(.*?)<p class="cap">(.*?)</p>', s, re.S)]
 open(sys.argv[1], 'w').write('\n'.join(out))
 PY
+# tiskové verze bez průhlednosti (copy centra kreslila světlé obdélníky přes plexi/zrní) → tisk/
+mkdir -p tisk && for f in Ptaci-bistro-*.pdf; do swift tools/tisk_raster.swift "$f" "tisk/$f" 450 >/dev/null; done
 echo hotovo

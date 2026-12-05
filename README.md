@@ -5,7 +5,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 ## Jak stavebnici připravit
 
 1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 2 000 Kč) a připrav si **8 neprůhledných papírových sáčků se zipem** (7 fází + šedý sáček Nářadí) (kraft doypack 3000 ml) a pevnou krabici 600 × 400 × 300 mm. Hranolek 2 m nařež na 4× 50 cm (do sady patří 2 kusy) a kulatinu ø20 napůl – přesně podle [Ptaci-bistro-rezy.pdf](Ptaci-bistro-rezy.pdf). Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) 4 příčnými řezy (A, E, F a pás 205 mm), zbytek napříč na 5 odřezků, pás podélně na 2× D, a plexi objednej čiré, rovnou nařezané na 2× 240 × 110.
-2. **Vytiskni návod a šablony:**
+2. **Vytiskni návod a šablony** – vždy ze složky **`tisk/`** (stejné soubory bez průhledných ploch, jinak tiskárna může přes plexi a zrní vykreslit světlé obdélníky):
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** / skutečná velikost (ne „přizpůsobit stránce“ ani „tisknutelná oblast“; bílý proužek na kraji stránek je v pořádku, aby seděla měřítka vrutů 1 : 1), **jednostranně** (54 listů), kroužková vazba na horní dlouhé straně (hezký je matný papír 120–160 g).
    - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** (listy **D, P, S**) na **A4** a **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** (listy **A, E, F**) na **A3** — vždy **100 %** (na každém listu je kontrolní pruh 100 mm).
    - **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku (gratulace, Ptačí hodinka 8.–10. 1. 2027), 1 list A4 úplně navrch krabice (anonymní, bez podpisu).
