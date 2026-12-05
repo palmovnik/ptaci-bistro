@@ -86,7 +86,7 @@ h2 { font-size: 18px; margin: 6px 0 2px; }
 <li>Od nového konce <b>E %d</b> (střecha).</li>
 <li><b>F %d</b> (víko).</li>
 <li><b>Pás 205</b> – a ten podélně na <b>2× D 130 × 205</b> (štíty). Úzký zbytek nech, je to podložka.</li>
-<li>Ze zbytku (asi %d mm) <b>5 odřezků po 75</b> (<b>o</b> na obrázku). Na nich nezáleží – kdyby nevyšly, nevadí.</li>
+<li>Ze zbytku (asi %d mm) <b>5 odřezků po 75</b> (<b>o</b> na obrázku). Jsou potřeba – podložky při vrtání a natírání, jeden dlouhý (300) i v kroku 52. Nevyhazuj je.</li>
 <li>Díly z jedné spárovky dej k sobě. <b>Nic na ně nepiš</b> – písmena si děti napíšou samy podle návodu.</li>
 </ol>
 <p class="note">Měř vždy od čerstvého řezu. Díly A, E, F, D musí mít přesně svůj rozměr (±1 mm), odřezky jsou jen podložky.</p></div>
@@ -95,8 +95,8 @@ h2 { font-size: 18px; margin: 6px 0 2px; }
 %s%s%s
 <p class="note">Lišty, kotoučky a štíty do špičky si děti řežou samy podle návodu – tady se neřežou.</p>
 </body></html>''' % (SVG_W, SVG_H, ''.join(svg), E_W, F_W, L - cuts[-1],
-       bar(2000, [hr] * 4, 'Hranolek 20 × 20 × 2000', '#e8d3a8', '<b>na čtvrtiny ≈ %d</b> · 4 hranolky → 14 kusů (2 zbydou)' % hr),
-       bar(1000, [ku] * 2, 'Kulatina ø20 × 1000', '#e8d3a8', '<b>napůl ≈ %d</b> · 4 kulatiny → 7 kusů (1 zbyde)' % ku),
+       bar(2000, [hr] * 4, 'Hranolek 20 × 20 × 2000', '#e8d3a8', '<b>na čtvrtiny ≈ %d</b> · 4 hranolky → 16 kusů: 2 do každé sady, 2 zbydou' % hr),
+       bar(1000, [ku] * 2, 'Kulatina ø20 × 1000', '#e8d3a8', '<b>napůl ≈ %d</b> · 4 kulatiny → 8 kusů: 1 do každé sady, 1 zbyde' % ku),
        bar(1000, [60] * 14, 'Kulatina ø8 × 1000', '#e8d3a8', '<b>14 kolíčků po 60</b> · 2 do každé sady'))
 open('rezy.html', 'w').write(html)
 print('rezy.html', 'spárovka využito %d mm, zbytek %d mm' % (used, rest))

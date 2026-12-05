@@ -164,7 +164,7 @@ def icon(name, w=5):
         'nail': '<path d="M12 5 h16 v3.5 h-16 z" fill="#C3C8CF" stroke="%s" stroke-width="2" stroke-linejoin="round"/><path d="M17.5 8.5 h5 l-0.6 22.5 l-1.9 5.5 l-1.9 -5.5 z" fill="#D5D9DF" stroke="%s" stroke-width="2" stroke-linejoin="round"/>' % (I, I),
         'nail_old': '<path d="M10 6 h20 v4 h-20 z" fill="#C3C8CF" stroke="%s" stroke-width="2"/><path d="M17 10 h6 l-1 20 l-2 6 l-2 -6 z" fill="#D5D9DF" stroke="%s" stroke-width="2" stroke-linejoin="round"/>' % (I, I),
         'string': '<path d="M5 30 C 12 5, 20 38, 26 16 S 35 10, 36 8" fill="none" stroke="#B07A3B" stroke-width="3.2" stroke-linecap="round"/><path d="M5 30 C 12 5, 20 38, 26 16 S 35 10, 36 8" fill="none" stroke="%s" stroke-width="0.8" stroke-dasharray="2 2"/>' % I,
-        'paint': '<path d="M8 14 h24 v18 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 Z" fill="#fff" stroke="%s" stroke-width="2"/><path d="M8 14 h24 v7 h-24 Z" fill="#DA291C"/><path d="M8 14 h24" stroke="%s" stroke-width="2"/><path d="M10 14 a10 8 0 0 1 20 0" fill="none" stroke="%s" stroke-width="2"/>' % (I, I, I),
+        'paint': '<path d="M8 14 h24 v18 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 Z" fill="#fff" stroke="%s" stroke-width="2"/><path d="M8 14 h8 v7 h-8 Z" fill="#758264"/><path d="M16 14 h8 v7 h-8 Z" fill="#E0B33E"/><path d="M24 14 h8 v7 h-8 Z" fill="#925948"/><path d="M8 14 h24" stroke="%s" stroke-width="2"/><path d="M10 14 a10 8 0 0 1 20 0" fill="none" stroke="%s" stroke-width="2"/>' % (I, I, I),
         'brush': '<rect x="17" y="3" width="6" height="18" rx="3" fill="#C88B4A" stroke="%s" stroke-width="2"/><rect x="15" y="20" width="10" height="6" fill="#C3C8CF" stroke="%s" stroke-width="2"/><path d="M15 26 h10 l1 10 h-12 Z" fill="#F7D117" stroke="%s" stroke-width="2" stroke-linejoin="round"/>' % (I, I, I),
         'seeds': '<path d="M8 12 Q20 4 32 12 L34 34 Q20 39 6 34 Z" fill="#E9DFC9" stroke="%s" stroke-width="2" stroke-linejoin="round"/><g fill="#3b342e"><ellipse cx="15" cy="22" rx="2" ry="3.4" transform="rotate(-20 15 22)"/><ellipse cx="22" cy="26" rx="2" ry="3.4" transform="rotate(15 22 26)"/><ellipse cx="27" cy="20" rx="2" ry="3.4" transform="rotate(30 27 20)"/><ellipse cx="18" cy="31" rx="2" ry="3.4" transform="rotate(-40 18 31)"/></g>' % I,
         'plexi': '<rect x="5" y="9" width="30" height="22" rx="1.5" fill="#CFEFFA" stroke="%s" stroke-width="2"/><path d="M10 26 L18 14 M16 27 L24 15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>' % I,
@@ -336,7 +336,7 @@ def nbsp(t):
 
 NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
-    16: 'Vrták ø2 je tenký jako sirka a&nbsp;občas se zlomí. Proto máš v&nbsp;šedém sáčku Nářadí ještě 2 náhradní. Vrtej rovně, pomalu a&nbsp;netlač.',
+    16: 'Vrták ø2 je tenký jako sirka a&nbsp;občas se zlomí. Proto máš v&nbsp;sáčku Nářadí ještě 2 náhradní. Vrtej rovně, pomalu a&nbsp;netlač.',
     13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky – voda proteče, slunečnice ne.',
     47: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
     52: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
@@ -435,7 +435,7 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint', 'bit2', 'saw'}
 tools = [('mitre', 'Pokosnice'), ('saw', 'Japonská pilka'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3&nbsp;barvy'), ('glue', 'Lepidlo'), ('bit2', 'Vrták&nbsp;ø2 (3&nbsp;ks)'),
-         ('drill', 'Vrtačka'), ('bit8', 'Vrták do dřeva&nbsp;ø8'), ('hammer', 'Kladívko'), ('bits4', 'Vrták do kovu&nbsp;ø4'), ('driver', 'Křížový šroubovák PH2 a&nbsp;malý PH1'), ('scissors', 'Nůžky')]
+         ('drill', 'Vrtačka'), ('bit8', 'Vrták do dřeva&nbsp;ø8'), ('hammer', 'Kladívko'), ('bit4', 'Vrták do kovu&nbsp;ø4'), ('driver', 'Křížový šroubovák PH2 a&nbsp;malý PH1'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 def _tools_html(inc, borrow_h):
     return ('<div class="tgrp"><h4>V balení</h4><div class="tools t8 inc">%s</div></div>'
@@ -443,7 +443,7 @@ def _tools_html(inc, borrow_h):
         ''.join(_ti(i, t) for i, t in tools if i in inc), borrow_h, ''.join(_ti(i, t) for i, t in tools if i not in inc))
 tools_html = _tools_html(TOOLS_INCLUDED, 'Půjč si od táty')
 # Sada PLUS (jedna sada pro rodinu bez dílny): metr, kladívko a vrtáky ø4, ø8 jsou v balení, půjčuje se jen vrtačka, šroubovák a nůžky
-TOOLS_PLUS = TOOLS_INCLUDED | {'tape', 'hammer', 'bit8', 'bits4'}
+TOOLS_PLUS = TOOLS_INCLUDED | {'tape', 'hammer', 'bit8', 'bit4'}
 tools_html_plus = ('<div class="tgrp"><h4>V balení – jen 3 věci si půjč</h4><div class="tools t8 tplus">%s%s</div></div>' % (
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_PLUS),
     ''.join('<div class="tool">%s<span>%s</span><em class="pj">půjč si</em></div>' % (icon(i, 4), t) for i, t in tools if i not in TOOLS_PLUS)))
@@ -726,7 +726,7 @@ shop = [
                  ('Tesařská tužka, 1 ks', '17 Kč / 3 ks', ''),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
-                 ('Krycí barva na dřevo, míchaná, 0,75 l, 3 odstíny', '≈ 3× 335 Kč', 'Tlumené odstíny namíchané v Hornbachu (Krycí barva na dřevo Plus HORNBACH MIX, vodou ředitelná, hedvábně matná): šalvějová zelená (RAL 6011), tlumená citronová (RAL 1012, v návodu „žlutá“), cihlová (RAL 8004, v návodu „červená“). Barva nesmí zmrznout. Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
+                 ('Krycí barva na dřevo, míchaná, 0,75 l, 3 odstíny', '≈ 3× 335 Kč', 'Tlumené odstíny namíchané v Hornbachu (Krycí barva na dřevo Plus HORNBACH MIX, vodou ředitelná, hedvábně matná): šalvějová zelená (RAL 6011), citronově žlutá (RAL 1012, v návodu „žlutá“), měděně hnědá (RAL 8004, v návodu „červená“). Barva nesmí zmrznout. Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
                  ('Sada štětců univerzálních, 3 ks', '90 Kč', ''),
                  ('Vrták HSS ø2, 3 ks (Alpen DIN 338 RN, balení 10 ks)', '113 Kč / 10 ks', 'Předvrtává se jím 36 dírek do dřeva; tenký vrták se občas zlomí – 1 hlavní + 2 náhradní.'),
                  ('Balení a tisk: 8 papírových sáčků se zipem, 5 malých zip sáčků na vruty, krabice, papír', '≈ 160 Kč + tisk', 'Sáčky: neprůhledný kraft doypack 3000 ml (250 × 340 + dno 130), na 7 fází a nářadí stejný. Krabice: pětivrstvá klopová 600 × 400 × 300 mm. Polep krabice na celoplošnou samolepku A4 (Ptaci-bistro-krabice.pdf), štítky sáčků a dóz taky na samolepku. Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
@@ -760,14 +760,14 @@ SHOP = '''
   </div>
 </section>''' % shop_html
 PACK = [('Volně v krabici', 'desky A, E, F, 2× D, 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, 6 odřezků desky, pokosnice a japonská pilka'),
-        ('Šedý sáček Nářadí', 'maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík), 3 vrtáky ø2, lepidlo Mamut'),
+        ('Sáček Nářadí (šedý štítek)', 'maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík), 3 vrtáky ø2, lepidlo Mamut; sada PLUS navíc metr, kladívko, vrták do dřeva ø8 a vrták do kovu ø4'),
         ('Sáček 1 · Řezání', 'šablona D (A4)'),
         ('Sáček 2 · Šablony a vrtání', 'šablony A, E, F (A3)'),
         ('Sáček 3 · Barvy a výstupky', '3 dózy barvy, sada 3 štětců, 2 kolíky ø8 × 60'),
         ('Sáček 4 · Dno', 'vruty 3,5 × 30 (11×)'),
         ('Sáček 5 · Zásobník', '2× plexi 240 × 110, šablony P a S (A4), vruty 3,5 × 30 (5×) a 3 × 16 (9×)'),
         ('Sáček 6 · Střecha', '2 panty 25 × 40, 2 očka se závitem, vruty 3,5 × 30 (5×) a 3 × 16 (9×)'),
-        ('Sáček 7 · Ptačí menu', '2 šňůry po 1 m a kartička s ptáky; sáček přilep na pytel slunečnice 3 kg')]
+        ('Sáček 7 · Ptačí menu', '2 šňůry po 1 m a kartička s ptáky; sáček přilep na pytel slunečnice 3 kg (sada PLUS bez slunečnice)')]
 SHOP = SHOP.replace('__PACK__', ''.join('<li><b>%s:</b> %s</li>' % (h, nbsp(t)) for h, t in PACK))
 
 # ================================================================== ŠTÍTKY NA DÓZY (barvy) – 7 sad
@@ -786,10 +786,10 @@ page('''
 # ================================================================== PRO TÁTU – PŘEČTI PRVNÍ (samostatný list)
 page(nbsp('''
 <div class="tata">
-  <div class="tt-h"><h2>Pro tátu – přečti první</h2><p class="lead">„Táta“ v návodu je kdokoli dospělý, kdo staví s dítětem. Dítě čte návod a dělá, ty pomáháš: držíš, řežeš pilou, vrtáš tam, kde je štítek S TÁTOU. S dítětem, které ještě nečte, viz druhá strana.</p></div>
+  <div class="tt-h"><h2>Pro tátu – přečti první</h2><p class="lead">„Táta“ v návodu je kdokoli dospělý, kdo staví s dítětem. Dítě čte návod a dělá, ty pomáháš: držíš díly a hlídáš pilu i vrtačku. Kde je štítek S TÁTOU, dělejte krok spolu. S dítětem, které ještě nečte, viz druhá strana.</p></div>
   <div class="tt-grid">
     <div class="tt"><h3>Nachystej z domova</h3><ul>
-      <li>Akuvrtačka (bez příklepu), vrták do dřeva ø8, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)</li>
+      <li>Akuvrtačka (bez příklepu), vrták do dřeva ø8 dlouhý aspoň 10&nbsp;cm, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)</li>
       <li>Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)</li>
       <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
       <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li>
@@ -824,7 +824,7 @@ page(nbsp('''
   <div class="tt-grid">
     <div class="tt"><h3>Předem sám (jestli chceš)</h3><ul>
       <li><b>Fáze 1 a 2, kroky 1–20:</b> řezání lišt a kotoučků, šablony a vrtání. Asi 4 hodiny, klidně večer.</li>
-      <li>Ťukání hřebíkem do křížků na šablonách (kroky 12–20) malé baví – to mu nech.</li>
+      <li>Jen ťukání hřebíkem do značek na šablonách (kroky 12, 14, 19 a 20) mu nech – malé to baví.</li>
       <li>Hotové díly polož na stůl podle písmen – malý je pak pozná podle obrázků.</li></ul></div>
     <div class="tt"><h3>Spolu od kroku 21</h3><ul>
       <li><b>Malý:</b> natírá štětcem, lepí kotoučky, brousí houbičkou, ťuká hřebíkem, dotahuje poslední otáčky šroubů, sype zrní a podepíše se na štít.</li>
@@ -916,12 +916,14 @@ _box = [pg for pg in pages if 'p-box' in pg]
 _dopis = [pg for pg in pages if 'p-dopis' in pg]
 _card = [pg for pg in pages if 'p-card' in pg]
 _tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
-_L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)'
+_L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8 dlouhý aspoň 10&nbsp;cm, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)'
 _L2 = 'Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)'
 _tata_plus = [re.sub(r'<li>Akuvrtačka.*?</li>', '<li>' + nbsp('Akuvrtačka (bez příklepu) – vrtáky ø2, ø4 i&nbsp;ø8 jsou v&nbsp;balení') + '</li>', pg, count=1).replace(nbsp(_L2), nbsp('Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16) a&nbsp;nůžky (metr, kladívko, pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)')) for pg in _tata]
-_SEED_UK = '<li>' + nbsp('Slunečnice v balíku není (do Anglie nesmí) – kupte 2–3 kg black sunflower seeds. Kdyby barva cestou zmrzla (má hrudky), kupte 3 malé barvy na dřevo.') + '</li>'
+_SEED_UK = '<li>' + nbsp('Slunečnice v balíku není (do Anglie nesmí) – kupte 2–3 kg black sunflower seeds, dítě je nasype v kroku 66. Kdyby barva cestou zmrzla (má hrudky), kupte 3 malé barvy na dřevo.') + '</li>'
 _tata_plus = [re.sub(r'(<li>Noviny nebo igelit.*?</li>)', lambda m: m.group(1) + _SEED_UK, pg, count=1) for pg in _tata_plus]
 if sum(_SEED_UK in pg for pg in _tata_plus) != 1: raise SystemExit('PLUS: chybí věta o slunečnici')
+_tata_plus = [pg.replace('proto ho pověs aspoň týden před Ptačí hodinkou (8.–10.&nbsp;ledna 2027).', nbsp('proto ho pověs aspoň týden předtím, než začnete ptáky pozorovat a počítat.')) for pg in _tata_plus]
+if any('hodinkou' in pg for pg in _tata_plus): raise SystemExit('PLUS: zůstala Ptačí hodinka')
 _tata_plus = [re.sub(r'<li>Měrky na vrták.*?</li>', '<li>' + nbsp('Měrky na vrták (kroky 7, 16, 60) sedí jen při tisku na 100&nbsp;%. Jinak pásku odměř metrem (8 / 27 / 58 mm).') + '</li>', pg, count=1) for pg in _tata_plus]
 _tata_plus = [re.sub(r'<li>Šablony jsou vytištěné.*?</li>', '<li>' + nbsp('Šablony (sáčky 1, 2 a 5): kontrolní pruh má přesně 100 mm') + '</li>', pg, count=1) for pg in _tata_plus]
 if sum(a != b for a, b in zip(_tata, _tata_plus)) < 1 or any('vrták do dřeva ø8' in re.sub('&nbsp;|\u00a0', ' ', pg) for pg in _tata_plus): raise SystemExit('PLUS: Pro tátu se nezměnil')
@@ -936,5 +938,8 @@ open(OUT.replace('ptaci-bistro.html', 'dopis.html'), 'w').write(_doc(_dopis))
 open(OUT.replace('ptaci-bistro.html', 'krabice.html'), 'w').write(_doc(_box))
 # sada PLUS: náhrada strany „Než začneš“ v návodu + Pro tátu s nářadím v balení; štítky sáčků zvlášť
 _off = lambda pg: _re.sub(r'<div class="prog">.*?</div>', '<div class="prog prog-off"></div>', pg, flags=_re.S)
-open(OUT.replace('ptaci-bistro.html', 'plus.html'), 'w').write(_doc([_off(PLUS_PAGE), _off(PLUS_DILY)] + _tata_plus))
+_HOD = re.search(r'<div class="hodinka">.*?</div>', _dopis[0], flags=re.S).group(0)
+_dopis_plus = [_dopis[0].replace(_HOD, '<div class="hodinka">' + nbsp('<b>Pověste ho co nejdřív</b><span>Ptáci krmítko objeví za pár dní a&nbsp;chodí na něj celou zimu. Kartička s&nbsp;ptáky vám pomůže poznat, kdo přiletěl – v&nbsp;Anglii uvidíte i&nbsp;ptáky, kteří na kartičce nejsou.</span>') + '</div>')]
+if 'Česko' in _dopis_plus[0] or 'birdlife' in _dopis_plus[0]: raise SystemExit('PLUS: dopis')
+open(OUT.replace('ptaci-bistro.html', 'plus.html'), 'w').write(_doc([_off(PLUS_PAGE), _off(PLUS_DILY)] + _tata_plus + _dopis_plus))
 print('pages', len(pages), 'parts', parts_total)

@@ -57,11 +57,11 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 
 | Barva | Natírá se | Plocha × vrstvy | Do dózy na sadu | 7 sad | Plechovky 0,75 l |
 |---|---|---|---|---|---|
-| Červená – cihlová (RAL 8004) | střecha E, víko F, 30 kotoučků | 0,45 m² | **140 ml** | 980 ml | **2** (1,5 l) |
+| Červená – měděně hnědá / cihlová (RAL 8004) | střecha E, víko F, 30 kotoučků | 0,45 m² | **140 ml** | 980 ml | **2** (1,5 l) |
 | Zelená – šalvějová (RAL 6011) | dno A, lišty B, C | 0,27 m² | **120 ml** | 840 ml | **2** (1,5 l) |
 | Žlutá – tlumená citronová (RAL 1012) | štíty D | 0,13 m² | **70 ml** | 490 ml | **1** (0,75 l) |
 
-Rozlévej odměrkou z kuchyně. Co zbyde, rozděl rovnoměrně. Skutečná spotřeba je při běžné vydatnosti asi 45 ml červené, 27 ml zelené a 16 ml žluté – v dózách je 3–5× víc, nikomu nedojde. Barvy jsou **namíchané přesně na tlumené odstíny RAL** (cihlová, šalvějová, tlumená citronová), ne křiklavé. Žlutá byla původně písková RAL 1002, ale ta je skoro stejná jako smrkové dřevo – natřené štíty by vypadaly nenatřené; 1012 je pořád tlumená, ale opravdu žlutá (v Hornbachu se míchá z báze C). Krycí barva na dřevo Plus je vodou ředitelná, hedvábně matná, do exteriéru, 8 m²/l, schne 12 h. Kdyby míchání nevyšlo, záloha je Balakryl UNI 0840 červenohnědá, 0535 tmavě zelená a žlutá (vybrat ve vzorníku co nejblíž RAL 1012).
+Rozlévej odměrkou z kuchyně. Co zbyde, rozděl rovnoměrně. Skutečná spotřeba je při běžné vydatnosti asi 45 ml červené, 27 ml zelené a 16 ml žluté – v dózách je 3–5× víc, nikomu nedojde. Barvy jsou **namíchané přesně na tlumené odstíny RAL** (měděně hnědá, šalvějová zelená, citronově žlutá), ne křiklavé. Žlutá byla původně písková RAL 1002, ale ta je skoro stejná jako smrkové dřevo – natřené štíty by vypadaly nenatřené; 1012 je pořád tlumená, ale opravdu žlutá (v Hornbachu se míchá z báze C). Krycí barva na dřevo Plus je vodou ředitelná, hedvábně matná, do exteriéru, 8 m²/l, schne 12 h. Kdyby míchání nevyšlo, záloha je Balakryl UNI 0840 červenohnědá, 0535 tmavě zelená a žlutá (vybrat ve vzorníku co nejblíž RAL 1012).
 
 **Proč právě tohle:**
 - Spárovka **Premium** má méně suků než Standard (ta je o 106 Kč levnější, ale nechci kompromis).
@@ -91,7 +91,9 @@ Vše na **100 % / skutečná velikost** (ne „přizpůsobit stránce“).
 | `Ptaci-bistro-stitky.pdf` – 2. strana (21 štítků dóz) | 1× A4 | celoplošná samolepka | 1× |
 | `Ptaci-bistro-krabice.pdf` (polep krabice) | 1× A4 | celoplošná samolepka, ořez 280 × 190 | 7× |
 | `Ptaci-bistro-karticka.pdf` (2 kartičky na A4) | 1× A4 | tvrdší papír 200–250 g | 4× (1 kartička navíc) |
-| `Ptaci-bistro-dopis.pdf` | 1× A4 | hezčí papír | 7× |
+| `Ptaci-bistro-dopis.pdf` | 1× A4 | hezčí papír | 6× (sada PLUS má dopis bez Ptačí hodinky – 5. strana `Ptaci-bistro-plus.pdf`) |
+| `Ptaci-bistro-plus.pdf` – 5. strana (dopis PLUS) | 1× A4 | hezčí papír | 1× |
+| `Ptaci-bistro-rezy.pdf` (řezy na pile, pro dospělého) | 1× A4 na šířku | běžný | 1× (nedává se do krabic) |
 
 Samolepek je potřeba 15 listů (100 v košíku).
 
@@ -130,7 +132,7 @@ Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 =
 
 ## F. Příprava a balení
 
-- **Přířez v prodejně:** spárovku nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – s úzkým pásem od D je to 6 odřezků (podložky při vrtání a natírání; 30 cm dlouhé poslouží i jako dlouhý odřezek v kroku 52). Doma přeměř (pila v obchodě mívá odchylku 1–2 mm). Díly **nepopisuj** – písmena na ně píšou děti v kroku 4.
+- **Přířez v prodejně:** spárovku nech nařezat jen příčně: **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který podélně rozřízni na **2× D 130 × 205**. Zbytek (asi 400 mm) nech rozříznout napříč na 5× asi 75 × 300 mm – s úzkým pásem od D je to 6 odřezků (podložky při vrtání a natírání; 30 cm dlouhé poslouží i jako dlouhý odřezek v kroku 52). Doma přeměř (pila v obchodě mívá odchylku 1–2 mm). Díly **nepopisuj** – písmena na ně píšou děti v kroku 1. Řezy přehledně: `Ptaci-bistro-rezy.pdf`.
 - **Hranolky:** každý 2m hranolek nařež na 4× 50 cm (16 kusů, 2 do sady, 2 zbudou).
 - **Kulatina ø20:** každou rozřízni na 2× 50 cm (8 kusů, 1 do sady, 1 zbude).
 - **Kolíky H:** z tyče ø8 nařež 14× 60 mm (2 do sady).

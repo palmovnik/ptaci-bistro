@@ -331,7 +331,7 @@ fig_sE = render(flatboard(E_W, ptsE, [(x, d) for x in (39, 261) for d in E_SCREW
                 overlays=[arrow(ptsE[2] + (18 + LIFT - 12,), ptsE[2] + (20,)), tag3((150, 146, 18.5), 'E')])
 
 # 10–12: barvy – každý díl se natře dřív, než se cokoli smontuje (panty a plexi zůstanou čisté)
-def pcan(col): return icon('paint', 2.6).replace('<path d="M8 14 h24 v7 h-24 Z" fill="#DA291C"/>', '<path d="M8 14 h24 v18 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 Z" fill="%s"/>' % col)
+def pcan(col): return icon('paint', 2.6).replace('<path d="M8 14 h8 v7 h-8 Z" fill="#758264"/><path d="M16 14 h8 v7 h-8 Z" fill="#E0B33E"/><path d="M24 14 h8 v7 h-8 Z" fill="#925948"/>', '<path d="M8 14 h24 v18 a4 4 0 0 1 -4 4 h-16 a4 4 0 0 1 -4 -4 Z" fill="%s"/>' % col)
 _GPROF = [(0, 0), (130, 0), (130, 140), (65, 205), (0, 140)]   # štít D naležato (x, y), tloušťka 18 nahoru
 def _lying_gable(x0):
     return prism([(x0 + u, v, 18) for u, v in _GPROF], (0, 0, 18), YE, face_mat={0: 'wood'})
@@ -372,7 +372,7 @@ def withtool(fig, ic, label='', side='right', pos=None):   # pos = (left %, top 
 # ---------------------------------------------------------------- nářadí ke každému kroku
 TL = {'metr': ('tape', 'metr'), 'tuzka': ('pencil', 'tužka'), 'pila': ('saw', 'pilka'), 'pokos': ('mitre', 'pokosnice'),
       'nuzky': ('scissors', 'nůžky'), 'paska': ('mask', 'páska'), 'spendlik': ('nail', 'hřebík'), 'fixa': ('marker', 'fixa'),
-      'sroub': ('driver', 'šroubovák'), 'stetec': ('brush', 'štětec'), 'houb': ('sponge', 'houbička'), 'houb2': ('sponge', '2 houbičky'),
+      'sroub': ('driver', 'šroubovák PH2'), 'sroub1': ('driver', 'malý šroubovák PH1'), 'stetec': ('brush', 'štětec'), 'houb': ('sponge', 'houbička'), 'houb2': ('sponge', '2 houbičky'),
       'vrtacka': ('drill', 'vrtačka'), 'v2': ('bit2', 'vrták ø2'), 'v4': ('bit4', 'vrták ø4'), 'v8': ('bit8', 'vrták ø8'), 'kladivo': ('hammer', 'kladívko')}
 
 
@@ -698,7 +698,7 @@ def _pin_half():   # kolík H s dřívkem napůl začerněným tužkou (začerň
     return [cyl(a0, nF, 4, PIN_LEN / 2, 'graphite'), cyl(add(a0, sc(nF, PIN_LEN / 2)), nF, 4, PIN_LEN / 2, 'wood2')] + q[1:]
 f_pinsand = ('<div class="row2">' + render(pin(m=RD, shaft=True), az=35, el=20, max_w=12, max_h=H2, pad=8, overlays=[tag3(add(Fpt(PIN_P[0], PIN_P[1]), sc(nF, 14)), 'H')]) +
              '<span class="zdrill" style="position:static">' + icon('sponge', 4.5) + '<b style="color:#1d2430">1. jemná<br>houbička</b></span>' +
-             render(_pin_half(), az=35, el=20, max_w=12, max_h=H2, pad=8) +
+             render(pin_g(m=RD, shaft=True), az=35, el=20, max_w=12, max_h=H2, pad=8) +
              '<span class="zdrill" style="position:static">' + icon('pencil', 4.5) + '<b style="color:#1d2430">2. celé<br>začerni</b></span></div>')   # navazuje na krok 63 (grafitové dřívko)
 f_pin = render(base24_side + _pinfly,
                overlays=[arrow(add(PINPT, sc(nF, PIN_FLY + 8 - PIN_LEN - 4)), add(PINPT, sc(nF, 3))), tag3(add(add(PINPT, sc(nF, PIN_FLY + 5)), (48, 0, 22)), 'H')],
@@ -825,7 +825,7 @@ f_tplS = '<div class="row2">' + d.svg() + icon('nail', 4.5) + '</div>'
 
 
 
-STEP_TOOLS = {1: ['tuzka'], 2: ['nuzky'], 3: ['tuzka'], 4: ['pila'], 5: ['metr', 'tuzka', 'pila', 'pokos'], 6: ['metr', 'tuzka', 'pila', 'pokos'], 7: ['paska', 'v8'], 8: ['spendlik', 'kladivo'], 9: ['vrtacka', 'v8'], 10: ['metr', 'tuzka', 'pila', 'pokos'], 11: ['houb2', 'tuzka'], 12: ['nuzky', 'paska', 'spendlik', 'kladivo'], 13: ['vrtacka', 'v4'], 14: ['nuzky', 'paska', 'spendlik', 'kladivo'], 15: ['vrtacka', 'v4'], 16: ['paska', 'v2'], 17: ['metr', 'tuzka'], 18: ['vrtacka', 'v2'], 19: ['nuzky', 'paska', 'spendlik', 'kladivo'], 20: ['spendlik', 'kladivo'], 21: ['paska'], 22: ['stetec'], 23: ['stetec'], 24: ['paska'], 25: ['stetec'], 27: ['stetec'], 28: ['paska'], 29: ['stetec'], 33: ['metr', 'paska'], 34: ['vrtacka', 'v2'], 35: ['sroub'], 36: ['sroub'], 38: ['nuzky', 'spendlik', 'kladivo'], 40: ['vrtacka', 'v2'], 41: ['sroub'], 42: ['vrtacka', 'v2', 'sroub'], 43: ['nuzky', 'paska'], 44: ['vrtacka', 'v4', 'paska'], 45: ['houb'], 47: ['vrtacka', 'v2'], 48: ['sroub'], 49: ['vrtacka', 'v2'], 50: ['sroub'], 52: ['metr', 'paska'], 53: ['vrtacka', 'v2'], 54: ['sroub'], 55: ['vrtacka', 'v2'], 56: ['sroub'], 57: ['vrtacka', 'v2'], 58: ['sroub'], 59: ['sroub'], 60: ['paska', 'v8'], 61: ['vrtacka', 'v8'], 62: ['houb', 'tuzka'], 64: ['sroub', 'spendlik'], 65: ['sroub', 'paska']}
+STEP_TOOLS = {1: ['tuzka'], 2: ['nuzky'], 3: ['tuzka'], 4: ['pila'], 5: ['metr', 'tuzka', 'pila', 'pokos'], 6: ['metr', 'tuzka', 'pila', 'pokos'], 7: ['paska', 'v8'], 8: ['spendlik', 'kladivo'], 9: ['vrtacka', 'v8'], 10: ['metr', 'tuzka', 'pila', 'pokos'], 11: ['houb2', 'tuzka'], 12: ['nuzky', 'paska', 'spendlik', 'kladivo'], 13: ['vrtacka', 'v4'], 14: ['nuzky', 'paska', 'spendlik', 'kladivo'], 15: ['vrtacka', 'v4'], 16: ['paska', 'v2'], 17: ['metr', 'tuzka'], 18: ['vrtacka', 'v2'], 19: ['nuzky', 'paska', 'spendlik', 'kladivo'], 20: ['spendlik', 'kladivo'], 21: ['paska'], 22: ['stetec'], 23: ['stetec'], 24: ['paska'], 25: ['stetec'], 27: ['stetec'], 28: ['paska'], 29: ['stetec'], 33: ['metr', 'paska'], 34: ['vrtacka', 'v2'], 35: ['sroub'], 36: ['sroub'], 38: ['nuzky', 'spendlik', 'kladivo'], 40: ['vrtacka', 'v2'], 41: ['sroub'], 42: ['vrtacka', 'v2', 'sroub'], 43: ['nuzky', 'paska'], 44: ['vrtacka', 'v4', 'paska'], 45: ['houb'], 47: ['vrtacka', 'v2'], 48: ['sroub1'], 49: ['vrtacka', 'v2'], 50: ['sroub1'], 52: ['metr', 'paska'], 53: ['vrtacka', 'v2'], 54: ['sroub'], 55: ['vrtacka', 'v2'], 56: ['sroub1'], 57: ['vrtacka', 'v2'], 58: ['sroub1'], 59: ['sroub1'], 60: ['paska', 'v8'], 61: ['vrtacka', 'v8'], 62: ['houb', 'tuzka'], 64: ['sroub', 'spendlik'], 65: ['sroub', 'paska']}
 
 def rep2(fig, n=2):   # jako u Lega: rámeček „2×“ = celý krok udělej dvakrát
     return '<div class="figwrap">' + fig + '<span class="rep">%d×</span></div>' % n
