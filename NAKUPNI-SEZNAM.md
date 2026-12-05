@@ -34,7 +34,7 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | **Vrut 3,5 × 30, zápustná hlava, nerez A2** | 21 | **147 ks** → 2 balení po 100 | 200 Kč |
 | **Vrut univerzální 3,0 × 16 PZ, půlkulatá hlava, nerez A2, 40 ks** (drážka PZ1 → doma malý šroubovák PH1) | 18 | **126 ks** → 4 balení po 40 | 176 Kč |
 | **Pant (kloubový závěs) 25 × 40 mm, pozinkovaný** | 2 | **14 ks** | 180 Kč |
-| **Očko se závitem zavřené 40, pomosazené** (Mekr's, balení 6 ks, EAN 8596642023283) | 2 | **3 balení = 18 ks** (4 rezerva) – koupit v prodejně (není v rezervaci; závit asi 20 mm, nejvýš 27 mm – tak hluboká je díra; NE šroub s okem 6 × 50) | ? Kč |
+| **Očko se závitem zavřené 30, pomosazené** (Mekr's, balení 10 ks, EAN 8596642023276) | 2 | **2 balení = 20 ks** (6 rezerva) – koupit v prodejně (není v rezervaci; závit nejvýš 27 mm – tak hluboká je díra; NE šroub s okem 6 × 50) | 54 Kč |
 | **Lepidlo Mamut Glue High Tack 25 ml** | 1 | **7 tub** | 476 Kč |
 | **Houba brusná hrubá – zrnitost 80/46, 100 × 75 × 25** (Hornbach 3885434) | 1 | **7 ks** | 154 Kč |
 | **Houba brusná jemná – zrnitost 120/80, 100 × 75 × 25** (Hornbach 3885433) | 1 | **7 ks** | 154 Kč |
