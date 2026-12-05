@@ -19,7 +19,7 @@ assert hr >= 2 * 240 + 2 * K and ku >= 30 * 10 + 30 * 2
 kol_used = 14 * 60 + 13 * K
 assert kol_used <= 1000
 
-S = 0.70                   # mm → px v SVG
+S = 0.64                   # mm → px v SVG
 X0, Y0 = 6, 30
 def r(x, y, w, h, fill, lab='', sub='', big=True):
     o = '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="#222" stroke-width="1.2"/>' % (X0 + x * S, Y0 + y * S, w * S, h * S, fill)

@@ -58,7 +58,7 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | Barva | Natírá se | Plocha × vrstvy | Do dózy na sadu | 7 sad | Plechovky 0,75 l |
 |---|---|---|---|---|---|
 | Červená – měděně hnědá / cihlová (RAL 8004) | střecha E, víko F, 30 kotoučků | 0,45 m² | **140 ml** | 980 ml | **2** (1,5 l) |
-| Zelená – šalvějová (RAL 6011) | dno A, lišty B, C | 0,27 m² | **120 ml** | 840 ml | **2** (1,5 l) |
+| Zelená – rezedová / šalvějová (RAL 6011) | dno A, lišty B, C | 0,27 m² | **120 ml** | 840 ml | **2** (1,5 l) |
 | Žlutá – tlumená citronová (RAL 1012) | štíty D | 0,13 m² | **70 ml** | 490 ml | **1** (0,75 l) |
 
 Rozlévej odměrkou z kuchyně. Co zbyde, rozděl rovnoměrně. Skutečná spotřeba je při běžné vydatnosti asi 45 ml červené, 27 ml zelené a 16 ml žluté – v dózách je 3–5× víc, nikomu nedojde. Barvy jsou **namíchané přesně na tlumené odstíny RAL** (měděně hnědá, šalvějová zelená, citronově žlutá), ne křiklavé. Žlutá byla původně písková RAL 1002, ale ta je skoro stejná jako smrkové dřevo – natřené štíty by vypadaly nenatřené; 1012 je pořád tlumená, ale opravdu žlutá (v Hornbachu se míchá z báze C). Krycí barva na dřevo Plus je vodou ředitelná, hedvábně matná, do exteriéru, 8 m²/l, schne 12 h. Kdyby míchání nevyšlo, záloha je Balakryl UNI 0840 červenohnědá, 0535 tmavě zelená a žlutá (vybrat ve vzorníku co nejblíž RAL 1012).
@@ -138,8 +138,8 @@ Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 =
 - **Kolíky H:** z tyče ø8 nařež 14× 60 mm (2 do sady).
 - **Barvy:** rozlij do 21 dóz podle tabulky (červená 140 ml, zelená 120 ml, žlutá 70 ml), dobře zašroubuj a nalep štítky z 2. strany `Ptaci-bistro-stitky.pdf`. **Barvy nesmí zmrznout** – krabice nenechávej přes noc v autě ani v garáži.
 - **Šňůra:** nastříhej 14× 1 m.
-- **Montážní linka:** 7 krabic vedle sebe, každý sáček plň přes všech 7 naráz. Sadu PLUS označ hned na začátku (nářadí navíc v sáčku Nářadí, strany 3 a 4 návodu z `Ptaci-bistro-plus.pdf`, jiný list Pro tátu, bez slunečnice). Sáčky s vruty zkontroluj vážením proti jednomu správně napočítanému.
-- **Krabice a polep:** polep z `Ptaci-bistro-krabice.pdf` ořízni po čárkované čáře (280 × 190 mm) a nalep na jednu horní klopu – krabice se pak dá opakovaně otvírat a děti v ní celou stavbu všechno schovávají. Krabice (vnitřek asi 586 × 386 × 272 mm) pojme 50cm dřevo, ležící sáčky i pytel slunečnice.
+- **Montážní linka:** 7 krabic vedle sebe, každý sáček plň přes všech 7 naráz. Sadu PLUS označ hned na začátku (nářadí navíc v sáčku Nářadí, strany 3 a 4 návodu z `Ptaci-bistro-plus.pdf`, jiný list Pro tátu, **dopis PLUS** z 5. strany `Ptaci-bistro-plus.pdf`, bez slunečnice). Sáčky s vruty zkontroluj vážením proti jednomu správně napočítanému.
+- **Krabice a polep:** polep z `Ptaci-bistro-krabice.pdf` ořízni po čárkované čáře (280 × 190 mm) a nalep na jednu horní klopu – krabice se pak dá opakovaně otvírat a děti v ní po celou stavbu všechno schovávají. Krabice (vnitřek asi 586 × 386 × 272 mm) pojme 50cm dřevo, ležící sáčky i pytel slunečnice.
 - **Pořadí v krabici (odspodu):** dřevo svázané provázkem, pokosnice a pilka, vedle pytel slunečnice se sáčkem 7, na ně sáčky 6 → 1, sáček Nářadí úplně nahoře, návod, list „Pro tátu – přečti první“ a úplně navrch dopis.
 
 ## G. Sada PLUS do Anglie

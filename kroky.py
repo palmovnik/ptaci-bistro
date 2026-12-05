@@ -489,7 +489,7 @@ DIA_COL = {'ø2': '#1E8A3A', 'ø4': '#C8102E', 'ø8': '#0B5CAD'}   # jako prouž
 def drillfig(svg, dia, col=None, down=False, low=None, up=False, right=False):   # vrtačka vedle obrázku; průměr v barvě vrtáku; low = odsazení zdola (cqw) – vrtačka u odřezku
     col = col or DIA_COL.get(dia[:2], '#7B3FB5')
     st = 'position:static' + (';margin-top:%.2fcqw' % (2 * (_TV_UNDER[0] - 0.5) * _TV_UNDER[1]) if low else '')   # střed vrtačky na úrovni odřezku z posledního tview
-    return '<div class="row2">' + svg + '<span class="zdrill" style="%s">' % st + (drill_down() if down else drill_up() if up else icon('drill', 5).replace('<svg ', '<svg style="transform:none" ', 1) if right else icon('drill', 5)) + '<b style="color:%s">%s</b></span></div>' % (col, dia)
+    return '<div class="row2">' + svg + '<span class="zdrill" style="%s">' % st + (drill_down() if down else drill_up() if up else icon('drill', 5).replace('style="', 'style="transform:none;', 1) if right else icon('drill', 5)) + '<b style="color:%s">%s</b></span></div>' % (col, dia)
 f_tA = '<div class="row2">' + tview(300, 220, mA, tape=True) + legx([], 'Hřebík přilož na každou značku a&nbsp;ťukni kladívkem skrz papír.') + '</div>'
 f_dA3 = drillfig(tview(300, 220, mA, 'paper', hi={'r'}, under=True, tape=True), 'ø4', MK['r'][0], down=True, low=True)
 f_tE = '<div class="row2">' + tview(300, E_W, mE, top='horní hrana', tape=True) + legx([], 'Hřebík přilož na každou značku a&nbsp;pořádně ťukni kladívkem skrz papír.') + '</div>'

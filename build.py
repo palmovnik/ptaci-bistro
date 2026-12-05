@@ -726,7 +726,7 @@ shop = [
                  ('Tesařská tužka, 1 ks', '17 Kč / 3 ks', ''),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 1 ks', '≈ 2 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy).'),
-                 ('Krycí barva na dřevo, míchaná, 0,75 l, 3 odstíny', '≈ 3× 335 Kč', 'Tlumené odstíny namíchané v Hornbachu (Krycí barva na dřevo Plus HORNBACH MIX, vodou ředitelná, hedvábně matná): šalvějová zelená (RAL 6011), citronově žlutá (RAL 1012, v návodu „žlutá“), měděně hnědá (RAL 8004, v návodu „červená“). Barva nesmí zmrznout. Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
+                 ('Krycí barva na dřevo, míchaná, 0,75 l, 3 odstíny', '≈ 3× 335 Kč', 'Tlumené odstíny namíchané v Hornbachu (Krycí barva na dřevo Plus HORNBACH MIX, vodou ředitelná, hedvábně matná): rezedová (šalvějová) zelená (RAL 6011), citronově žlutá (RAL 1012, v návodu „žlutá“), měděně hnědá (RAL 8004, v návodu „červená“). Barva nesmí zmrznout. Na jedno krmítko i s rezervou asi 140 ml červené, 120 ml zelené a 70 ml žluté – rozlij do dóz 150 ml se šroubovacím víčkem.'),
                  ('Sada štětců univerzálních, 3 ks', '90 Kč', ''),
                  ('Vrták HSS ø2, 3 ks (Alpen DIN 338 RN, balení 10 ks)', '113 Kč / 10 ks', 'Předvrtává se jím 36 dírek do dřeva; tenký vrták se občas zlomí – 1 hlavní + 2 náhradní.'),
                  ('Balení a tisk: 8 papírových sáčků se zipem, 5 malých zip sáčků na vruty, krabice, papír', '≈ 160 Kč + tisk', 'Sáčky: neprůhledný kraft doypack 3000 ml (250 × 340 + dno 130), na 7 fází a nářadí stejný. Krabice: pětivrstvá klopová 600 × 400 × 300 mm. Polep krabice na celoplošnou samolepku A4 (Ptaci-bistro-krabice.pdf), štítky sáčků a dóz taky na samolepku. Návod 54× A4 matný 120–160 g, šablony 3× A3 + 3× A4, kartička na tvrdší A4.')]),
@@ -789,7 +789,7 @@ page(nbsp('''
   <div class="tt-h"><h2>Pro tátu – přečti první</h2><p class="lead">„Táta“ v návodu je kdokoli dospělý, kdo staví s dítětem. Dítě čte návod a dělá, ty pomáháš: držíš díly a hlídáš pilu i vrtačku. Kde je štítek S TÁTOU, dělejte krok spolu. S dítětem, které ještě nečte, viz druhá strana.</p></div>
   <div class="tt-grid">
     <div class="tt"><h3>Nachystej z domova</h3><ul>
-      <li>Akuvrtačka (bez příklepu), vrták do dřeva ø8 dlouhý aspoň 10&nbsp;cm, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)</li>
+      <li>Akuvrtačka (bez příklepu), vrták do dřeva ø8 dlouhý aspoň 11&nbsp;cm, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)</li>
       <li>Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)</li>
       <li>Noviny nebo igelit pod natírání a staré oblečení na barvení</li>
       <li>Šablony jsou vytištěné v sáčcích 1, 2 a 5 – kontrolní pruh na nich má mít přesně 100 mm</li>
@@ -916,7 +916,7 @@ _box = [pg for pg in pages if 'p-box' in pg]
 _dopis = [pg for pg in pages if 'p-dopis' in pg]
 _card = [pg for pg in pages if 'p-card' in pg]
 _tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
-_L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8 dlouhý aspoň 10&nbsp;cm, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)'
+_L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8 dlouhý aspoň 11&nbsp;cm, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)'
 _L2 = 'Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)'
 _tata_plus = [re.sub(r'<li>Akuvrtačka.*?</li>', '<li>' + nbsp('Akuvrtačka (bez příklepu) – vrtáky ø2, ø4 i&nbsp;ø8 jsou v&nbsp;balení') + '</li>', pg, count=1).replace(nbsp(_L2), nbsp('Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16) a&nbsp;nůžky (metr, kladívko, pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)')) for pg in _tata]
 _SEED_UK = '<li>' + nbsp('Slunečnice v balíku není (do Anglie nesmí) – kupte 2–3 kg black sunflower seeds, dítě je nasype v kroku 66. Kdyby barva cestou zmrzla (má hrudky), kupte 3 malé barvy na dřevo.') + '</li>'
