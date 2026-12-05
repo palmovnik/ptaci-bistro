@@ -806,8 +806,8 @@ _PIN66 = [q.moved(sc(nF, _PIN66D)) for q in pin_g(m=RD, shaft=True)]
 for _q in _PIN66: _q.post = True
 SEEDS66 = [box(48, 252, 45, 175, 18, 145, 'seed')] + seeds()[1:]   # zásobník nasypaný po horní hranu plexi (148): jedna hladina těsně pod ní
 GHOLE = pin_hole(top=False, out=0.0)        # díra pro kolík v šikmé hraně štítu (kolmo k ní)
-A66 = math.pi   # víko otevřené na doraz pantů (listy na sobě): stojí šikmo dozadu nad hřebenem a drží samo. Dál nejde – víc by prošlo střechou E (kontrola kolo 4)
-fig_32 = render(bA() + R + G + plexi() + plexi_screws() + RE + SE4 + hinges_open(A66) + EYES_IN + [GHOLE] + _PIN66 + [q.rotx(AX[1], AX[2], A66) for q in RF + _RF_DRILLED] + SEEDS66,
+A66 = math.pi   # (panty: listy sevřené mezi víkem a hranou E, kreslí se jen kloub) víko otevřené na doraz pantů (listy na sobě): stojí šikmo dozadu nad hřebenem a drží samo. Dál nejde – víc by prošlo střechou E (kontrola kolo 4)
+fig_32 = render(bA() + R + G + plexi() + plexi_screws() + RE + SE4 + [q for q in hinges_open(A66) if q.grp == 'K'] + EYES_IN + [GHOLE] + _PIN66 + [q.rotx(AX[1], AX[2], A66) for q in RF + _RF_DRILLED] + SEEDS66,
                 az=35, el=30, max_w=54, max_h=37, pad=8, overlays=EYES_OV + [arrow((150, 140, 300), (150, 120, 190)), arrow(add(PINPT, sc(nF, -14)), add(PINPT, sc(nF, _PIN66D + 8 - PIN_LEN - 16)), '#5d6877')])   # šňůra je až v kroku 67 (zavěšené krmítko)
 # 32: šablona S vložená do dna mezi lišty – terčíky = rohy štítů
 d = D2(-12, -12, 324, 244, 28)
