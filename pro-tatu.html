@@ -591,7 +591,8 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .dp-od i { display: block; flex: 0 0 22cqw; border-bottom: .14cqw solid var(--ink); height: 2.2cqw; }
 .p-dopis .pf { display: none; }
 /* polep krabice: celoplošná samolepka A4, čárkovaný ořez 280 × 190 mm (na klopu krabice 600 × 400) */
-.p-box .bx { position: absolute; inset: 3.37cqw 2.86cqw; display: flex; outline: .14cqw dashed #9aa3ad; outline-offset: 0; border-radius: 1.2cqw; overflow: hidden; }
+.p-box .bx { position: absolute; inset: 2.67cqw 2.16cqw; display: flex; border-radius: 1.9cqw; overflow: hidden; }   /* spadávka 2 mm: barva přesahuje čárkovanou ořezovou čáru 280 × 190 */
+.p-box .bx::after { content: ''; position: absolute; inset: .7cqw; border: .14cqw dashed #9aa3ad; border-radius: 1.2cqw; pointer-events: none; z-index: 5; }
 .p-box .cover { flex: 1; }
 .p-box .cv-l { padding: 3.4cqw 2.6cqw 2.8cqw 3.6cqw; }
 .p-box .cover h1 { font-size: 7.6cqw; margin: 1.4cqw 0 1.4cqw; }
@@ -628,7 +629,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
       <li>Barva je do druhého dne suchá. Kotoučky natři 2. den, 3. den ráno je nalep&nbsp;– lepidlo drží za 2&nbsp;hodiny.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
       <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s&nbsp;odřezkem pod ním. Hřebíkem do plexi neťukej&nbsp;– praskne.</li>
-      <li>Vruty šroubuj šroubovákem a&nbsp;přestaň, jakmile hlava dosedne&nbsp;– jinak dřevo nebo plexi praskne.</li>
+      <li>Velké vruty 3,5 × 30&nbsp;šroubuj, až se hlava schová do dřeva (jinak v&nbsp;kroku&nbsp;65&nbsp;nedosedne kotouček). Malé 3 × 16 (plexi, panty) jen dokud hlava nedosedne&nbsp;– jinak plexi praskne nebo se vrut protočí.</li>
       <li>Páska na vrtáku hlídá hloubku&nbsp;– vrtej, dokud se nedotkne dřeva.</li>
       <li>Natírej a&nbsp;lep v&nbsp;teple (nad 10 °C), ne v&nbsp;zimní garáži&nbsp;– jinak barva ani lepidlo nezaschnou včas.</li>
       <li>Vrták ø2 je tenký: nízké otáčky, rovně, netlač (v&nbsp;sáčku Nářadí jsou 3).</li>
@@ -637,7 +638,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
       <li><b>Protočený vrut:</b> do díry dej třísku nebo sirku s&nbsp;lepidlem a&nbsp;zašroubuj znovu.</li>
       <li><b>Kolík drhne:</b> obrus dřívko jemnou houbičkou a&nbsp;přejeď tužkou.</li>
-      <li><b>Kolík se zlomí:</b> do konce zbytku kulatiny vyvrtej díru ø8 jako v&nbsp;krocích <span style="white-space:nowrap">7–9</span>, uřízni z&nbsp;něj nový kotouček (krok&nbsp;10) a&nbsp;nalep do něj náhradní kolík ze sáčku 3.</li>
+      <li><b>Kolík se zlomí:</b> do konce zbytku kulatiny vyvrtej díru ø8 jako v&nbsp;krocích <span style="white-space:nowrap">7–9</span>, uřízni z&nbsp;něj nový kotouček (krok&nbsp;10) a&nbsp;nalep do něj náhradní dřívko ze sáčku 3.</li>
       <li><b>Víko drhne:</b> povol vruty pantů o&nbsp;čtvrt otáčky, posuň víko a&nbsp;dotáhni.</li>
       <li><b>Barva:</b> chraň dózy před mrazem&nbsp;– zmrzlá barva se už nedá použít.</li></ul></div>
   </div>

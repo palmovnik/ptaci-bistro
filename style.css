@@ -587,7 +587,8 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .dp-od i { display: block; flex: 0 0 22cqw; border-bottom: .14cqw solid var(--ink); height: 2.2cqw; }
 .p-dopis .pf { display: none; }
 /* polep krabice: celoplošná samolepka A4, čárkovaný ořez 280 × 190 mm (na klopu krabice 600 × 400) */
-.p-box .bx { position: absolute; inset: 3.37cqw 2.86cqw; display: flex; outline: .14cqw dashed #9aa3ad; outline-offset: 0; border-radius: 1.2cqw; overflow: hidden; }
+.p-box .bx { position: absolute; inset: 2.67cqw 2.16cqw; display: flex; border-radius: 1.9cqw; overflow: hidden; }   /* spadávka 2 mm: barva přesahuje čárkovanou ořezovou čáru 280 × 190 */
+.p-box .bx::after { content: ''; position: absolute; inset: .7cqw; border: .14cqw dashed #9aa3ad; border-radius: 1.2cqw; pointer-events: none; z-index: 5; }
 .p-box .cover { flex: 1; }
 .p-box .cv-l { padding: 3.4cqw 2.6cqw 2.8cqw 3.6cqw; }
 .p-box .cover h1 { font-size: 7.6cqw; margin: 1.4cqw 0 1.4cqw; }

@@ -4,15 +4,15 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 
 ## Jak stavebnici připravit
 
-1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 2 000 Kč) a připrav si **7 neprůhledných papírových sáčků se zipem** (kraft doypack 3000 ml) a pevnou krabici 600 × 400 × 300 mm. Hranolek nařež na 2× 50 cm (celý metr by se do krabice nevešel). Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) 4 příčnými řezy (A, E, F a pás 205 mm), zbytek napříč na 5 odřezků, pás podélně na 2× D, a plexi objednej čiré, rovnou nařezané na 2× 240 × 110.
+1. **Nakup materiál** podle **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** (vše seženeš v hobbymarketu a v železářství za cca 2 000 Kč) a připrav si **8 neprůhledných papírových sáčků se zipem** (7 fází + šedý sáček Nářadí) (kraft doypack 3000 ml) a pevnou krabici 600 × 400 × 300 mm. Hranolek 2 m nařež na 4× 50 cm (do sady patří 2 kusy) a kulatinu ø20 napůl – přesně podle [Ptaci-bistro-rezy.pdf](Ptaci-bistro-rezy.pdf). Smrkovou spárovku 18 × 300 × 1200 mm nařež (nebo si nech nařezat v prodejně) 4 příčnými řezy (A, E, F a pás 205 mm), zbytek napříč na 5 odřezků, pás podélně na 2× D, a plexi objednej čiré, rovnou nařezané na 2× 240 × 110.
 2. **Vytiskni návod a šablony:**
    - **[Ptaci-bistro-navod.pdf](Ptaci-bistro-navod.pdf)** — A4 na šířku, měřítko **100 %** / skutečná velikost (ne „přizpůsobit stránce“ ani „tisknutelná oblast“; bílý proužek na kraji stránek je v pořádku, aby seděla měřítka vrutů 1 : 1), **jednostranně** (54 listů), kroužková vazba na horní dlouhé straně (hezký je matný papír 120–160 g).
    - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** (listy **D, P, S**) na **A4** a **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** (listy **A, E, F**) na **A3** — vždy **100 %** (na každém listu je kontrolní pruh 100 mm).
    - **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku (gratulace, Ptačí hodinka 8.–10. 1. 2027), 1 list A4 úplně navrch krabice (anonymní, bez podpisu).
    - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 2 listy A4 (2. list: s malým dítětem 4–6 let), dej je do krabice nahoru (pod dopis).
    - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — na tvrdší papír, 2 kartičky na A4, rozstřihni a dej do sáčku 7.
-3. **Rozděl do 7 sáčků:** vytiskni štítky ([Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)), vystřihni je, nalep je na pytlíky a podle seznamu na každém štítku do nich naskládej materiál, vruty, šablony i slunečnici.
-4. **Daruj (nebo rovnou stavěj):** vlož sáčky, nařezané desky, návod a navrch list Pro tátu do krabice. Všechno potřebné je uvnitř — ze základního domácího nářadí stačí metr, vrtačka s vrtáky (ø4 do kovu, ø8), kladívko, křížový šroubovák PH2 a nůžky.
+3. **Rozděl do 8 sáčků (7 fází + Nářadí):** vytiskni štítky ([Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)), vystřihni je a nalep na sáčky. Štítky mají jen číslo a název fáze – co do kterého sáčku patří, najdeš v [NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md), část E „Co patří do jedné sady“. Slunečnice do sáčku nejde, sáček 7 přilep páskou na její pytel (sada PLUS je bez slunečnice).
+4. **Daruj (nebo rovnou stavěj):** vlož sáčky, nařezané desky, návod a navrch list Pro tátu do krabice. Všechno potřebné je uvnitř — ze základního domácího nářadí stačí metr, vrtačka s vrtáky (ø4 do kovu, ø8 do dřeva aspoň 11 cm; vrtáky ø2 jsou v sáčku Nářadí), kladívko, křížové šroubováky PH2 a malý PH1 a nůžky.
 
 ## Hotové soubory k použití
 
@@ -20,12 +20,12 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **[Ptaci-bistro-pro-tatu.pdf](Ptaci-bistro-pro-tatu.pdf)** — 2stránkový přehled „Pro tátu – přečti první“ + „S malým dítětem (4–6 let)“ (nářadí z domova, plán na 4 dny, rychlé záchrany).
 - **[Ptaci-bistro-karticka.pdf](Ptaci-bistro-karticka.pdf)** — kartička s ptáky na parapet (2× A5 na A4, tvrdší papír, rozstřihni; do sáčku 7).
 - **[Ptaci-bistro-dopis.pdf](Ptaci-bistro-dopis.pdf)** — dopis k dárku pro dítě a tátu (gratulace, kolik to zabere, Ptačí hodinka 8.–10. ledna 2027; pokud to nestihnou, nevadí).
-- **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 7 sáčků a 7 sad dóz s barvami (na celoplošnou samolepku, do návodu nepatří).
+- **[Ptaci-bistro-stitky.pdf](Ptaci-bistro-stitky.pdf)** — štítky na 8 sáčků (7 fází + Nářadí) a 7 sad dóz s barvami (na celoplošnou samolepku, do návodu nepatří).
 - **[Ptaci-bistro-krabice.pdf](Ptaci-bistro-krabice.pdf)** — polep krabice (celoplošná samolepka A4, ořez 280 × 190 mm na horní klopu).
 - **[Ptaci-bistro-plus.pdf](Ptaci-bistro-plus.pdf)** — sada PLUS pro rodinu bez dílny (metr, kladívko a vrtáky ø4 a ø8 v balení): náhrada stran 3 a 4 návodu (nářadí, díly bez slunečnice) a list Pro tátu (str. 3–4) a dopis bez Ptačí hodinky (str. 5).
 - **[Ptaci-bistro-rezy.pdf](Ptaci-bistro-rezy.pdf)** — nářezový plán pro pilu (spárovka, hranolky, kulatiny; 1× A4 na šířku), generuje `rezy.py`.
 - **[Ptaci-bistro-sablony-A4.pdf](Ptaci-bistro-sablony-A4.pdf)** + **[Ptaci-bistro-sablony-A3.pdf](Ptaci-bistro-sablony-A3.pdf)** — 6 tiskových šablon v měřítku 1 : 1 (D, P, S na A4; A, E, F na A3; barevný kód vrtáků: **ø2 zelená, ø4 červená, ø8 modrá**).
-- **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do 7 sáčků.
+- **[NAKUPNI-SEZNAM.md](NAKUPNI-SEZNAM.md)** — odškrtávací nákupní seznam s cenami, rozměry přířezů a rozdělením do sáčků.
 - **[ptaci-bistro.html](ptaci-bistro.html)** — interaktivní webová verze návodu včetně nákupního seznamu.
 
 ## Základní parametry krmítka
@@ -33,7 +33,7 @@ Stavebnice dřevěného ptačího krmítka se zásobníkem, otevírací střecho
 - **Rozměry:** základna 300 × 220 mm, střecha 300 × 185 mm (E) + 300 × 170 mm (F) s přesahem mimo podestu, výška cca 250 mm.
 - **Materiál:** vše vyjde z jedné smrkové spárovky 18 × 300 × 1200 mm, hranolku 20 × 20 × 2000 mm (do sady 2× 50 cm), kulatiny ø20 × 1000 mm (50 cm stačí), akrylátového plexi 3 mm a nerezových vrutů A2.
 - **Zásobník:** objem cca 3,4 l (~1,4 kg slunečnice), snadné dosypávání otevíracím víkem na pantech zajištěným bukovým kolíkem H.
-- **Stavba:** rozdělená do 7 očíslovaných sáčků (celkem 67 kroků, 86 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce rozložených do 4 dnů).
+- **Stavba:** rozdělená do 7 očíslovaných sáčků (+ sáček Nářadí) (celkem 67 kroků, 86 dílů, jen 2 druhy vrutů, cca 10–12 hodin práce rozložených do 4 dnů).
 
 ## Jak projekt funguje
 

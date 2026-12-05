@@ -494,7 +494,7 @@ hw = [(screw_svg(30, 3.5), '21×', 'Vrut 3,5 × 30 (z toho 3 náhradní)', 'liš
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in h) for h in hw)
 mat = [(thumb([box(0, 140, 0, 20, 0, 20, 'wood2')], 5, 2), '2×', 'Hranolek 20 × 20, 50 cm', 'z jednoho uřežeš lišty B, z druhého C'),
        (thumb([cyl((0, 0, 0), (1, 0, 0), 10, 120, 'wood2')], 5, 2), '1×', 'Kulatina ø20, 50 cm', 'z ní uřežeš kotoučky G'),
-       (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Kolík ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
+       (thumb([cyl((0, 0, 0), (1, 0, 0), 4, 60, 'wood2')], 3, 1.4), '2×', 'Dřívko ø8 × 60', 'na kolík H, 1 náhradní (sáček 3)'),
        (icon('bit2', 3), '3×', 'Vrták ø2', '1 + 2 náhradní, je tenký a&nbsp;občas se zlomí (sáček Nářadí)'),
        (thumb([box(0, 300, 0, 75, 0, 18, 'wood2')], 3, 2), '6×', 'Odřezky desky', 'v krabici – podložky při vrtání a natírání'),
        (icon('string', 3), '2×', 'Šňůra 1 m', 'zavěšení – do každého očka jedna'),
@@ -804,7 +804,7 @@ page(nbsp('''
       <li>Barva je do druhého dne suchá. Kotoučky natři 2. den, 3. den ráno je nalep – lepidlo drží za 2 hodiny.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
       <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukej – praskne.</li>
-      <li>Vruty šroubuj šroubovákem a přestaň, jakmile hlava dosedne – jinak dřevo nebo plexi praskne.</li>
+      <li>Velké vruty 3,5 × 30 šroubuj, až se hlava schová do dřeva (jinak v&nbsp;kroku 65 nedosedne kotouček). Malé 3 × 16 (plexi, panty) jen dokud hlava nedosedne – jinak plexi praskne nebo se vrut protočí.</li>
       <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
       <li>Natírej a lep v teple (nad 10 °C), ne v zimní garáži – jinak barva ani lepidlo nezaschnou včas.</li>
       <li>Vrták ø2 je tenký: nízké otáčky, rovně, netlač (v&nbsp;sáčku Nářadí jsou 3).</li>
@@ -813,7 +813,7 @@ page(nbsp('''
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
       <li><b>Protočený vrut:</b> do díry dej třísku nebo sirku s lepidlem a zašroubuj znovu.</li>
       <li><b>Kolík drhne:</b> obrus dřívko jemnou houbičkou a přejeď tužkou.</li>
-      <li><b>Kolík se zlomí:</b> do konce zbytku kulatiny vyvrtej díru ø8 jako v krocích 7–9, uřízni z něj nový kotouček (krok 10) a nalep do něj náhradní kolík ze sáčku 3.</li>
+      <li><b>Kolík se zlomí:</b> do konce zbytku kulatiny vyvrtej díru ø8 jako v krocích 7–9, uřízni z něj nový kotouček (krok 10) a nalep do něj náhradní dřívko ze sáčku 3.</li>
       <li><b>Víko drhne:</b> povol vruty pantů o čtvrt otáčky, posuň víko a dotáhni.</li>
       <li><b>Barva:</b> chraň dózy před mrazem – zmrzlá barva se už nedá použít.</li></ul></div>
   </div>
