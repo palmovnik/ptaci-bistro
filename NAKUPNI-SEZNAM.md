@@ -121,12 +121,12 @@ Samolepek je potřeba 15 listů (100 v košíku).
 - **Sáček 1 · Řezání:** šablona D (A4).
 - **Sáček 2 · Šablony a vrtání:** šablony A, E, F (A3, přeložené).
 - **Sáček 3 · Barvy a výstupky:** 3 dózy s barvou (se štítky), sada 3 štětců, 2 kolíky ø8 × 60 (1 náhradní).
-- **Sáček 4 · Dno:** 1 malý zip sáček – vrut 3,5 × 30 (11×).
-- **Sáček 5 · Zásobník:** 2× plexi 240 × 110 (s ochrannou fólií), šablony P a S (A4), malý zip sáček s vruty 3,5 × 30 (5×), malý zip sáček s vruty 3 × 16 (9×).
-- **Sáček 6 · Střecha:** 2 panty 25 × 40, 2 očka se závitem, malý zip sáček s vruty 3,5 × 30 (5×), malý zip sáček s vruty 3 × 16 (9×).
+- **Sáček 4 · Dno:** 1 malý zip sáček – vrut 3,5 × 30 (11× + 2 náhradní = **13**).
+- **Sáček 5 · Zásobník:** 2× plexi 240 × 110 (s ochrannou fólií), šablony P a S (A4), malý zip sáček s vruty 3,5 × 30 (5× + 2 = **7**), malý zip sáček s vruty 3 × 16 (9× + 2 = **11**).
+- **Sáček 6 · Střecha:** 2 panty 25 × 40, 2 očka se závitem, malý zip sáček s vruty 3,5 × 30 (5× + 2 = **7**), malý zip sáček s vruty 3 × 16 (9× + 2 = **11**).
 - **Sáček 7 · Ptačí menu:** 2 šňůry po 1 m a kartička s ptáky; sáček přilep páskou na pytel slunečnice 3 kg. *Sada PLUS (Anglie): bez slunečnice, sáček 7 leží volně.*
 
-Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 = **18**, malé zip sáčky = 1 (Nářadí: hřebík a vrtáky) + 1 + 2 + 2 = **6**.
+Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21** (+ 6 náhradních = 27 na sadu, 189 ze 200), vruty 3 × 16 = 9 + 9 = **18** (+ 4 náhradní = 22 na sadu, 154 ze 160); do každého sáčku s vruty 2 navíc, ať se nemusí hledat spadlý vrut, malé zip sáčky = 1 (Nářadí: hřebík a vrtáky) + 1 + 2 + 2 = **6**.
 
 ---
 
