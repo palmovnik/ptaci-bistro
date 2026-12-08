@@ -9,7 +9,7 @@ Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** p
 | Co | Kolik koupit | Potřeba na 7 sad | Obchod | ≈ Cena |
 |---|---|---|---|---|
 | Kraft doypack se zipem 3000 ml, 250 × 340 + dno 130 (neprůhledný, s hliníkovou vrstvou) | 100 ks (kód 74699) – nejmenší balení | 56 (8 na sadu: 7 fází + Nářadí) | doypacky.cz – **objednáno 4. 12.** | 1 281 Kč i s dopravou |
-| Zip sáček 8 × 12 cm (DONAU) | 100 ks | 35 (5 na sadu, na vruty) | Alza – **objednáno 4. 12.** | 39 Kč |
+| Zip sáček 8 × 12 cm (DONAU) | 100 ks | 42 (6 na sadu: vruty, hřebík a vrtáky) | Alza – **objednáno 4. 12.** | 39 Kč |
 | Krabice klopová pětivrstvá 5VVL 600 × 400 × 300 (kód 5BOX016) | **1 balení 10 ks** – po kusech se neprodávají | 7 (3 zbudou) | top-obaly.cz – **objednáno 4. 12.** | 640 Kč |
 | Etikety S&K 1 ks na A4 210 × 297 (celoplošné samolepky, pro laser i inkoust) | 100 listů – nejmenší balení | 15 | top-obaly.cz – **objednáno 4. 12.** (s krabicemi a dopravou 1 057 Kč) | 298 Kč + doprava 120 Kč (krabice nejdou do výdejen, jen kurýr na adresu) |
 | **Dóza 150 ml se šroubovacím víčkem a vložkou** (PET, víčko PP), handymade.cz „průhledná plastová dóza na tablety, bílý uzávěr, indukční těsnění 150 ml“ | **23 ks** (2 rezerva) | 21 (3 na sadu) | handymade.cz – **objednáno 4. 12.** | 826 Kč i s dopravou |
@@ -117,7 +117,7 @@ Samolepek je potřeba 15 listů (100 v košíku).
 Štítky na sáčcích mají **jen číslo a název fáze** – obsah je překvapení. Co kam patří, je jen tady. Každá fáze je v **neprůhledném hnědém papírovém sáčku se zipem** (kraft doypack 3000 ml, všech 8 stejných). Nářadí, které se používá ve víc fázích, je v **šedém sáčku Nářadí** (štítek s kladívkem); do sáčků fází patří jen to, co se v dané fázi spotřebuje. Vruty dej uvnitř sáčků do **malých zip sáčků 8 × 12 cm**, každý druh zvlášť.
 
 - **Volně v krabici (svázané provázkem):** desky A, E, F, 2× D (nařezané), 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, odřezky desky (5× 75 × 300 + úzký pás od D), pokosnice a japonská pilka Pebaro.
-- **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík), 3 vrtáky ø2 (1 + 2 náhradní), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
+- **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík) a 3 vrtáky ø2 (1 + 2 náhradní) spolu v malém zip sáčku (ať se neztratí a špičky neprotrhnou papírový sáček), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
 - **Sáček 1 · Řezání:** šablona D (A4).
 - **Sáček 2 · Šablony a vrtání:** šablony A, E, F (A3, přeložené).
 - **Sáček 3 · Barvy a výstupky:** 3 dózy s barvou (se štítky), sada 3 štětců, 2 kolíky ø8 × 60 (1 náhradní).
@@ -126,7 +126,7 @@ Samolepek je potřeba 15 listů (100 v košíku).
 - **Sáček 6 · Střecha:** 2 panty 25 × 40, 2 očka se závitem, malý zip sáček s vruty 3,5 × 30 (5×), malý zip sáček s vruty 3 × 16 (9×).
 - **Sáček 7 · Ptačí menu:** 2 šňůry po 1 m a kartička s ptáky; sáček přilep páskou na pytel slunečnice 3 kg. *Sada PLUS (Anglie): bez slunečnice, sáček 7 leží volně.*
 
-Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 = **18**, malé zip sáčky = 1 + 2 + 2 = **5**.
+Kontrola počtů: vruty 3,5 × 30 = 11 + 5 + 5 = **21**, vruty 3 × 16 = 9 + 9 = **18**, malé zip sáčky = 1 (Nářadí: hřebík a vrtáky) + 1 + 2 + 2 = **6**.
 
 ---
 
