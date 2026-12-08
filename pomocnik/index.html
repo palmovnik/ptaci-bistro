@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B5CAD">
+<title>Pomocník · Ptačí bistro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap">
+<style>
+:root { --ink: #1d2430; --muted: #5d6877; --blue: #0B5CAD; --red: #C8102E; --yellow: #F7D117; --callout: #DCEBF8; --line: #b7d3ee; --desk: #EEF2F6; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: Rubik, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--desk); display: flex; flex-direction: column; -webkit-text-size-adjust: 100%; }
+header { background: var(--blue); color: #fff; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px; flex: none; }
+header img { width: 40px; height: 40px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; }
+header h1 { font-size: 19px; font-weight: 900; margin: 0; line-height: 1.1; }
+header small { display: block; font-size: 12.5px; font-weight: 500; opacity: .85; }
+header .sp { flex: 1; }
+.rezim { display: flex; background: rgba(255,255,255,.18); border-radius: 999px; padding: 3px; }
+.rezim button { border: 0; background: none; color: #fff; font: 700 13px Rubik, sans-serif; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
+.rezim button[aria-pressed="true"] { background: #fff; color: var(--blue); }
+main { flex: 1; overflow-y: auto; padding: 16px 12px 8px; scroll-behavior: smooth; }
+.wrap { max-width: 720px; margin: 0 auto; }
+.msg { margin: 0 0 14px; display: flex; }
+.msg.ja { justify-content: flex-end; }
+.bub { max-width: 88%; padding: 12px 14px; border-radius: 18px; font-size: 17px; line-height: 1.42; overflow-wrap: anywhere; }
+.ja .bub { background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
+.on .bub { background: #fff; border-bottom-left-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.bub p { margin: 0 0 8px; } .bub p:last-child { margin-bottom: 0; }
+.bub ul { margin: 4px 0 8px; padding-left: 22px; } .bub li { margin: 3px 0; }
+.bub b { font-weight: 800; }
+.bub .fotky { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.bub .fotky img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 2px solid rgba(255,255,255,.6); }
+figure.krok { margin: 10px 0; position: relative; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
+figure.krok img { width: 100%; display: block; }
+figure.krok figcaption { position: absolute; left: 8px; top: 8px; background: var(--yellow); font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 999px; }
+.terc { position: absolute; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid var(--red); border-radius: 50%; box-shadow: 0 0 0 3px #fff; animation: puls 1.4s ease-in-out infinite; pointer-events: none; }
+.terc::after { content: ''; position: absolute; left: 92%; top: 92%; width: 70%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
+@keyframes puls { 50% { transform: translate(-50%, -50%) scale(1.12); } }
+.uvod { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.08); font-size: 17px; line-height: 1.42; }
+.uvod h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+.uvod p { margin: 0 0 6px; }
+.cipy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.cipy button { border: 2px solid var(--line); background: var(--callout); color: var(--ink); font: 600 15px Rubik, sans-serif; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.premysli { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
+.premysli i { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); display: inline-block; animation: hop 1s infinite; }
+.premysli i:nth-child(2) { animation-delay: .15s; } .premysli i:nth-child(3) { animation-delay: .3s; }
+@keyframes hop { 30% { transform: translateY(-6px); } 60% { transform: none; } }
+.chyba .bub { background: #FDECEE; color: #7a0b1c; }
+footer { flex: none; background: #fff; border-top: 1px solid #dfe5ec; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
+.nahled { display: flex; gap: 8px; margin: 0 auto 8px; max-width: 720px; flex-wrap: wrap; }
+.nahled:empty { display: none; }
+.nahled div { position: relative; }
+.nahled img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; display: block; }
+.nahled button { position: absolute; right: -6px; top: -6px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font-size: 14px; line-height: 24px; padding: 0; cursor: pointer; }
+.radek { display: flex; gap: 8px; align-items: flex-end; max-width: 720px; margin: 0 auto; }
+.ikona { flex: none; width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--line); background: var(--callout); font-size: 23px; cursor: pointer; display: grid; place-items: center; padding: 0; }
+textarea { flex: 1; min-height: 48px; max-height: 140px; resize: none; border: 2px solid #cfd8e2; border-radius: 14px; padding: 11px 12px; font: 400 17px/1.3 Rubik, sans-serif; color: var(--ink); }
+textarea:focus { outline: none; border-color: var(--blue); }
+.poslat { flex: none; height: 48px; padding: 0 16px; border-radius: 14px; border: 0; background: var(--blue); color: #fff; font: 800 16px Rubik, sans-serif; cursor: pointer; }
+.poslat:disabled { opacity: .45; cursor: default; }
+.info { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.info button { border: 0; background: none; color: var(--blue); font: 600 12px Rubik, sans-serif; cursor: pointer; text-decoration: underline; padding: 0 0 0 6px; }
+.zaves { position: fixed; inset: 0; background: rgba(10,15,25,.92); display: none; align-items: center; justify-content: center; z-index: 9; padding: 12px; }
+.zaves.on { display: flex; }
+.zaves figure { margin: 0; position: relative; max-width: 100%; max-height: 100%; }
+.zaves img { max-width: 100%; max-height: calc(100vh - 24px); display: block; border-radius: 8px; background: #fff; }
+.stop { max-width: 520px; margin: 12vh auto 0; background: #fff; border-radius: 18px; padding: 22px; font-size: 18px; line-height: 1.45; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.stop h2 { margin: 0 0 8px; font-size: 24px; font-weight: 900; }
+.stop img { width: 110px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <img src="../ptaci/web/konadra-sm.webp" alt="">
+  <div><h1>Pomocník</h1><small>Ptačí bistro</small></div>
+  <div class="sp"></div>
+  <div class="rezim" role="group" aria-label="Komu odpovídat">
+    <button type="button" data-rezim="deti" aria-pressed="true">Dítě</button>
+    <button type="button" data-rezim="tata" aria-pressed="false">Táta</button>
+  </div>
+</header>
+<main id="main"><div class="wrap" id="chat"></div></main>
+<footer id="dole">
+  <div class="nahled" id="nahled"></div>
+  <div class="radek">
+    <button class="ikona" type="button" id="foto" title="Vyfotit" aria-label="Vyfotit">📷</button>
+    <button class="ikona" type="button" id="galerie" title="Fotka z galerie" aria-label="Fotka z galerie">🖼️</button>
+    <textarea id="text" rows="1" placeholder="Napiš otázku" enterkeyhint="send"></textarea>
+    <button class="poslat" type="button" id="poslat">Poslat</button>
+  </div>
+  <div class="info"><span id="zbyva"></span><button type="button" id="znovu">Začít znovu</button></div>
+  <input type="file" id="fFoto" accept="image/*" capture="environment" hidden>
+  <input type="file" id="fGal" accept="image/*" multiple hidden>
+</footer>
+<div class="zaves" id="zaves"><figure></figure></div>
+<script>
+// Adresa Workeru na Cloudflare (doplní se po nasazení). Prázdná = „Pomocník se připravuje“.
+const API = localStorage.getItem('pb-api') || '';   // pb-api jen pro místní test
+const KROKY = 'kroky/';
+const MAX_FOTEK = 3, HRANA = 1568;
+
+const $ = (id) => document.getElementById(id);
+const chat = $('chat'), main = $('main');
+let kod = '', rezim = localStorage.getItem('pb-rezim') || 'deti', fotky = [], historie = [], bezi = false;
+
+// kód ze QR (#k=…) si stránka zapamatuje a z adresy ho smaže
+(function () {
+  const m = /[#&]k=([A-Za-z0-9-]+)/.exec(location.hash);
+  if (m) { localStorage.setItem('pb-kod', m[1]); history.replaceState(null, '', location.pathname); }
+  kod = localStorage.getItem('pb-kod') || '';
+})();
+
+function stop(nadpis, text) {
+  $('dole').hidden = true;
+  chat.innerHTML = `<div class="stop"><img src="../ptaci/web/konadra-md.webp" alt=""><h2>${nadpis}</h2><p>${text}</p></div>`;
+}
+
+function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+function obrazek(n, x, y) {
+  n = Math.max(1, Math.min(67, parseInt(n, 10)));
+  const nn = String(n).padStart(2, '0');
+  const terc = x != null ? `<span class="terc" style="left:${Math.max(0, Math.min(100, x))}%;top:${Math.max(0, Math.min(100, y))}%"></span>` : '';
+  return `<figure class="krok"><img src="${KROKY}${nn}.webp" alt="Krok ${n} z návodu" loading="lazy">${terc}<figcaption>Krok ${n}</figcaption></figure>`;
+}
+
+function vykresli(text) {
+  const radky = esc(text).split('\n');
+  let html = '', seznam = false;
+  for (let r of radky) {
+    r = r.trim();
+    const k = /^\[\[krok:(\d{1,2})\]\]$/.exec(r);
+    const s = /^\[\[sipka:(\d{1,2}):(\d{1,3}(?:\.\d+)?):(\d{1,3}(?:\.\d+)?)\]\]$/.exec(r);
+    if (seznam && !/^[-•*] /.test(r)) { html += '</ul>'; seznam = false; }
+    if (k) { html += obrazek(k[1]); continue; }
+    if (s) { html += obrazek(s[1], +s[2], +s[3]); continue; }
+    if (!r) continue;
+    r = r.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(krok|sipka):[\d:.]+\]\]/g, '');
+    if (/^[-•*] /.test(r)) { if (!seznam) { html += '<ul>'; seznam = true; } html += `<li>${r.slice(2)}</li>`; }
+    else html += `<p>${r}</p>`;
+  }
+  if (seznam) html += '</ul>';
+  return html;
+}
+
+function bublina(kdo, html, cls = '') {
+  const d = document.createElement('div');
+  d.className = `msg ${kdo} ${cls}`;
+  d.innerHTML = `<div class="bub">${html}</div>`;
+  chat.appendChild(d);
+  requestAnimationFrame(() => { main.scrollTop = main.scrollHeight; });
+  return d;
+}
+
+function uvod() {
+  chat.innerHTML = `<div class="uvod"><h2>Ahoj, jsem Pomocník!</h2>
+  <p>Znám celý návod Ptačího bistra. <b>Vyfoť</b>, na čem zrovna stavíš, a napiš, s čím si nevíš rady. Ukážu ti obrázek z návodu a vysvětlím, jak na to.</p>
+  <p style="color:var(--muted);font-size:15px">Pila a vrtačka jen s tátou!</p>
+  <div class="cipy">${['Kterým směrem dát pant?', 'Nevím, který díl je který.', 'Něco mi nesedí.', 'Co mám dělat dál?'].map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
+  chat.querySelectorAll('.cipy button').forEach((b) => b.onclick = () => { $('text').value = b.textContent + (fotky.length ? '' : ' (Pošlu i fotku.)'); $('text').focus(); });
+}
+
+function nastavRezim(r) {
+  rezim = r; localStorage.setItem('pb-rezim', r);
+  document.querySelectorAll('.rezim button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.rezim === r));
+  $('text').placeholder = r === 'tata' ? 'Dotaz (odpovím stručně)' : 'Napiš otázku';
+}
+
+async function zmensi(soubor) {
+  const bmp = await createImageBitmap(soubor, { imageOrientation: 'from-image' });
+  const k = Math.min(1, HRANA / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.85);
+}
+
+async function pridej(files) {
+  for (const f of files) {
+    if (fotky.length >= MAX_FOTEK) break;
+    if (!f.type.startsWith('image/')) continue;
+    try { fotky.push(await zmensi(f)); } catch (e) { bublina('on', '<p>Tuhle fotku neumím otevřít. Zkus jinou.</p>', 'chyba'); }
+  }
+  nahled();
+}
+
+function nahled() {
+  $('nahled').innerHTML = fotky.map((f, i) => `<div><img src="${f}" alt="fotka ${i + 1}"><button type="button" data-i="${i}" aria-label="Odebrat fotku">×</button></div>`).join('');
+  $('nahled').querySelectorAll('button').forEach((b) => b.onclick = () => { fotky.splice(+b.dataset.i, 1); nahled(); });
+}
+
+async function api(cesta, telo) {
+  const r = await fetch(API + cesta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) });
+  let d = {};
+  try { d = await r.json(); } catch (e) {}
+  if (!r.ok) throw Object.assign(new Error(d.chyba || 'Pomocník teď neodpovídá. Zkus to za chvíli znovu.'), { status: r.status });
+  return d;
+}
+
+function zbyva(n) { $('zbyva').textContent = n != null ? `Dnes ještě ${n} otázek.` : ''; }
+
+async function poslat() {
+  const text = $('text').value.trim();
+  if (bezi || (!text && !fotky.length)) return;
+  bezi = true; $('poslat').disabled = true;
+  const zprava = { role: 'user', text, fotky: fotky.slice() };
+  bublina('ja', (zprava.fotky.length ? `<div class="fotky">${zprava.fotky.map((f) => `<img src="${f}" alt="">`).join('')}</div>` : '') + (text ? `<p>${esc(text)}</p>` : ''));
+  $('text').value = ''; fotky = []; nahled(); $('text').style.height = '';
+  const cek = bublina('on', '<span class="premysli"><i></i><i></i><i></i> Pomocník se dívá do návodu…</span>');
+  try {
+    const d = await api('/chat', { kod, rezim, zpravy: [...historie, zprava] });
+    cek.remove();
+    bublina('on', vykresli(d.text));
+    historie.push(zprava, { role: 'assistant', text: d.text });
+    historie = historie.slice(-16);
+    zbyva(d.zbyva);
+  } catch (e) {
+    cek.remove();
+    bublina('on', `<p>${esc(e.message)}</p>`, 'chyba');
+    if (e.status === 401) { localStorage.removeItem('pb-kod'); }
+  } finally { bezi = false; $('poslat').disabled = false; }
+}
+
+document.querySelectorAll('.rezim button').forEach((b) => b.onclick = () => nastavRezim(b.dataset.rezim));
+$('foto').onclick = () => $('fFoto').click();
+$('galerie').onclick = () => $('fGal').click();
+$('fFoto').onchange = (e) => { pridej(e.target.files); e.target.value = ''; };
+$('fGal').onchange = (e) => { pridej(e.target.files); e.target.value = ''; };
+$('poslat').onclick = poslat;
+$('text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); poslat(); } });
+$('text').addEventListener('input', (e) => { e.target.style.height = ''; e.target.style.height = Math.min(140, e.target.scrollHeight + 4) + 'px'; });
+document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])]; if (f.length) pridej(f); });
+$('znovu').onclick = () => { historie = []; fotky = []; nahled(); uvod(); };
+chat.addEventListener('click', (e) => {
+  const f = e.target.closest('figure.krok');
+  if (!f) return;
+  const z = $('zaves'); z.querySelector('figure').innerHTML = f.innerHTML; z.classList.add('on');
+});
+$('zaves').onclick = () => $('zaves').classList.remove('on');
+
+nastavRezim(rezim);
+if (!kod) stop('Naskenuj QR kód', 'Pomocníka otevřeš QR kódem z kartičky „Nevíš si rady?“, která je v krabici se stavebnicí.');
+else if (!API) stop('Pomocník se připravuje', 'Ještě se učí celý návod. Zkus to prosím za pár dní – kartičku si schovej.');
+else {
+  uvod();
+  api('/stav', { kod }).then((d) => zbyva(d.zbyva)).catch((e) => {
+    if (e.status === 401) { localStorage.removeItem('pb-kod'); stop('Neznámý kód', 'Tenhle QR kód neznám. Naskenuj prosím kartičku z krabice ještě jednou.'); }
+  });
+}
+</script>
+</body>
+</html>

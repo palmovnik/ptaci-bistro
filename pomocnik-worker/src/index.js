@@ -1,0 +1,190 @@
+// Pomocník Ptačí bistro – Cloudflare Worker („vrátný“ mezi stránkou a Claude API).
+// API klíč je jen v šifrovaném úložišti Workeru (secret ANTHROPIC_API_KEY), nikdy na stránce.
+// Pustí dál jen platný kód sady (KODY = JSON {sha256(kód): "Sada 1", ...}, secret),
+// hlídá denní limity (KV) a velikost požadavku; fotky nikam neukládá.
+import Anthropic from '@anthropic-ai/sdk';
+import { INSTRUKCE } from './instrukce.js';
+import { KONTEXT } from './kontext.js';
+
+const MODEL = 'claude-opus-5-5';
+const MAX_ZPRAV = 16;          // délka konverzace, kterou bereme
+const MAX_TEXT = 2000;         // znaků v jedné zprávě
+const MAX_FOTEK = 3;           // v jedné zprávě
+const MAX_FOTKA_B64 = 2_000_000;
+const FOTKY_V_HISTORII = 2;    // jen poslední 2 zprávy s fotkou posíláme i s obrázky
+const MAX_KOL = 4;             // kol s nástrojem v jednom dotazu
+
+const NASTROJE = [{
+  name: 'prohlednout_kroky',
+  description: 'Ukáže ti obrázky kroků z návodu Ptačí bistro (stejné, jaké má dítě v návodu), abys je mohl porovnat s fotkou nebo přesně popsat. Nanejvýš 3 kroky najednou.',
+  input_schema: {
+    type: 'object',
+    properties: { kroky: { type: 'array', items: { type: 'integer', minimum: 1, maximum: 67 }, minItems: 1, maxItems: 3 } },
+    required: ['kroky'],
+    additionalProperties: false,
+  },
+  strict: true,
+}];
+
+const SYSTEM = [
+  { type: 'text', text: INSTRUKCE },
+  { type: 'text', text: KONTEXT, cache_control: { type: 'ephemeral' } },
+];
+
+export default {
+  async fetch(req, env) {
+    const cors = corsHeaders(req, env);
+    if (req.method === 'OPTIONS') return new Response(null, { status: cors ? 204 : 403, headers: cors || {} });
+    if (!cors) return json({ chyba: 'Nepovolený původ.' }, 403);
+    const url = new URL(req.url);
+    try {
+      if (url.pathname === '/stav' && req.method === 'POST') return json(await stav(req, env), 200, cors);
+      if (url.pathname === '/chat' && req.method === 'POST') return json(await chat(req, env), 200, cors);
+      return json({ chyba: 'Neznámá adresa.' }, 404, cors);
+    } catch (e) {
+      if (e instanceof Chyba) return json({ chyba: e.message }, e.status, cors);
+      console.error('chyba', e?.status, e?.message);
+      return json({ chyba: 'Pomocník teď neodpovídá. Zkus to za chvíli znovu.' }, 502, cors);
+    }
+  },
+};
+
+class Chyba extends Error { constructor(msg, status) { super(msg); this.status = status; } }
+
+function corsHeaders(req, env) {
+  const origin = req.headers.get('Origin') || '';
+  const povolene = (env.POVOLENE_PUVODY || 'https://palmovnik.github.io').split(',').map((s) => s.trim());
+  if (!povolene.includes(origin)) return null;
+  return {
+    'Access-Control-Allow-Origin': origin,
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
+  };
+}
+
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { ...headers, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+}
+
+async function sha256(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+async function overKod(kod, env) {
+  if (typeof kod !== 'string' || kod.length > 40) throw new Chyba('Neplatný kód.', 401);
+  const kody = JSON.parse(env.KODY || '{}');
+  const sada = kody[await sha256(kod.trim().toUpperCase().replace(/[^A-Z0-9]/g, ''))];
+  if (!sada) throw new Chyba('Tenhle kód neznám. Naskenuj QR kód z kartičky ještě jednou.', 401);
+  return sada;
+}
+
+const dnes = () => new Date().toISOString().slice(0, 10);
+const limitSada = (env) => Number(env.LIMIT_SADA || 40);
+const limitVse = (env) => Number(env.LIMIT_VSE || 250);
+
+async function stav(req, env) {
+  const { kod } = await req.json();
+  const sada = await overKod(kod, env);
+  const n = Number((await env.POCTY.get(`n:${sada}:${dnes()}`)) || 0);
+  return { ok: true, sada, zbyva: Math.max(0, limitSada(env) - n) };
+}
+
+async function pocitej(sada, env) {
+  const d = dnes();
+  const kS = `n:${sada}:${d}`, kV = `n:vse:${d}`;
+  const [nS, nV] = await Promise.all([env.POCTY.get(kS), env.POCTY.get(kV)]).then((a) => a.map((x) => Number(x || 0)));
+  if (nS >= limitSada(env)) throw new Chyba('Pro dnešek už Pomocník odpověděl na hodně otázek. Zkus to zítra, nebo se podívej do návodu s tátou.', 429);
+  if (nV >= limitVse(env)) throw new Chyba('Pomocník má pro dnešek volno. Zkus to zítra.', 429);
+  // KV není přesné počítadlo, na hrubý denní limit stačí
+  await Promise.all([
+    env.POCTY.put(kS, String(nS + 1), { expirationTtl: 172800 }),
+    env.POCTY.put(kV, String(nV + 1), { expirationTtl: 172800 }),
+  ]);
+  return limitSada(env) - nS - 1;
+}
+
+function zpravy(vstup, rezim) {
+  if (!Array.isArray(vstup) || vstup.length === 0) throw new Chyba('Prázdná zpráva.', 400);
+  const z = vstup.slice(-MAX_ZPRAV);
+  while (z.length && z[0].role !== 'user') z.shift();
+  if (!z.length || z[z.length - 1].role !== 'user') throw new Chyba('Chybná zpráva.', 400);
+  const sFotkou = z.map((m, i) => (m.role === 'user' && Array.isArray(m.fotky) && m.fotky.length ? i : -1)).filter((i) => i >= 0);
+  const fotkyOd = sFotkou.length > FOTKY_V_HISTORII ? sFotkou[sFotkou.length - FOTKY_V_HISTORII] : 0;
+  return z.map((m, i) => {
+    const role = m.role === 'assistant' ? 'assistant' : 'user';
+    const text = String(m.text || '').slice(0, MAX_TEXT);
+    if (role === 'assistant') return { role, content: text || '…' };
+    const content = [];
+    const fotky = Array.isArray(m.fotky) ? m.fotky.slice(0, MAX_FOTEK) : [];
+    if (i >= fotkyOd) {
+      for (const f of fotky) {
+        const mm = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(f));
+        if (!mm || mm[2].length > MAX_FOTKA_B64) throw new Chyba('Fotka je moc velká nebo poškozená. Zkus ji poslat znovu.', 400);
+        content.push({ type: 'image', source: { type: 'base64', media_type: mm[1], data: mm[2] } });
+      }
+    } else if (fotky.length) {
+      content.push({ type: 'text', text: `[Tady byla ${fotky.length === 1 ? 'fotka' : 'fotky'}, už ji nevidíš.]` });
+    }
+    if (i === z.length - 1) content.unshift({ type: 'text', text: rezim === 'tata' ? 'Režim: táta (stručně)' : 'Režim: děti (naučně)' });
+    content.push({ type: 'text', text: text || (fotky.length ? 'Podívej se na fotku. Je to správně?' : '…') });
+    return { role, content };
+  });
+}
+
+async function obrazekKroku(n, env) {
+  const base = env.OBRAZKY_URL || 'https://palmovnik.github.io/ptaci-bistro/pomocnik/kroky/';
+  const r = await fetch(`${base}${String(n).padStart(2, '0')}.webp`, { cf: { cacheTtl: 86400, cacheEverything: true } });
+  if (!r.ok) return { type: 'text', text: `Obrázek kroku ${n} se nepodařilo načíst.` };
+  const b = new Uint8Array(await r.arrayBuffer());
+  let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return { type: 'image', source: { type: 'base64', media_type: 'image/webp', data: btoa(s) } };
+}
+
+async function chat(req, env) {
+  const vstup = await req.json();
+  const sada = await overKod(vstup.kod, env);
+  const messages = zpravy(vstup.zpravy, vstup.rezim);
+  const zbyva = await pocitej(sada, env);
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, ...(env.TEST_BASE_URL ? { baseURL: env.TEST_BASE_URL } : {}) });
+
+  const usage = { in: 0, out: 0, cr: 0, cw: 0 };
+  let res;
+  for (let kolo = 0; kolo < MAX_KOL; kolo++) {
+    res = await client.beta.messages.create({
+      model: MODEL,
+      max_tokens: 6000,
+      betas: ['server-side-fallback-2026-07-01'],
+      fallbacks: 'default',
+      output_config: { effort: 'medium' },
+      system: SYSTEM,
+      tools: NASTROJE,
+      tool_choice: kolo === MAX_KOL - 1 ? { type: 'none' } : { type: 'auto' },
+      messages,
+    });
+    usage.in += res.usage.input_tokens || 0;
+    usage.out += res.usage.output_tokens || 0;
+    usage.cr += res.usage.cache_read_input_tokens || 0;
+    usage.cw += res.usage.cache_creation_input_tokens || 0;
+    if (res.stop_reason !== 'tool_use') break;
+    messages.push({ role: 'assistant', content: res.content });
+    const vysledky = [];
+    for (const b of res.content) {
+      if (b.type !== 'tool_use') continue;
+      const kroky = Array.isArray(b.input?.kroky) ? b.input.kroky.filter((n) => Number.isInteger(n) && n >= 1 && n <= 67).slice(0, 3) : [];
+      if (!kroky.length) { vysledky.push({ type: 'tool_result', tool_use_id: b.id, content: 'Zadej čísla kroků 1–67.', is_error: true }); continue; }
+      const obsah = [];
+      for (const n of kroky) obsah.push({ type: 'text', text: `Krok ${n}:` }, await obrazekKroku(n, env));
+      vysledky.push({ type: 'tool_result', tool_use_id: b.id, content: obsah });
+    }
+    messages.push({ role: 'user', content: vysledky });
+  }
+  console.log(JSON.stringify({ sada, model: res.model, stop: res.stop_reason, ...usage }));
+
+  if (res.stop_reason === 'refusal') return { text: 'Na tohle ti neodpovím. Zeptej se mě na něco ke stavbě krmítka.', zbyva };
+  const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+  return { text: text || 'Promiň, nevím, co odpovědět. Zkus otázku napsat jinak nebo pošli jinou fotku.', zbyva };
+}

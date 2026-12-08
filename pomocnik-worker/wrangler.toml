@@ -1,0 +1,21 @@
+# Pomocník Ptačí bistro – Cloudflare Worker
+# Tajné hodnoty (nastavují se příkazem, nikdy nejsou v repozitáři):
+#   npx wrangler secret put ANTHROPIC_API_KEY   ← vloží táta sám
+#   npx wrangler secret put KODY                ← JSON s hashi kódů sad (tools/pomocnik_kody.py)
+name = "ptaci-bistro-pomocnik"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+POVOLENE_PUVODY = "https://palmovnik.github.io"
+OBRAZKY_URL = "https://palmovnik.github.io/ptaci-bistro/pomocnik/kroky/"
+LIMIT_SADA = "40"   # dotazů na sadu za den
+LIMIT_VSE = "250"   # dotazů celkem za den
+
+[[kv_namespaces]]
+binding = "POCTY"
+id = "DOPLNIT_PO_VYTVORENI"   # npx wrangler kv namespace create POCTY
+
+[observability]
+enabled = true

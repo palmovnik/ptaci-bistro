@@ -131,3 +131,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
 
 ## ⚠️ QR kódy – zvuky ptáků
 QR kódy v tištěném návodu vedou na `https://palmovnik.github.io/ptaci-bistro/z/<druh>` (GitHub Pages z větve `main`, kořen). **Nepřejmenovávat účet ani repozitář, nepřepínat repozitář na soukromý, nevypínat Pages a nepřesouvat ani nepřejmenovávat složku `z/` a soubory v ní** – vytištěné QR kódy by přestaly fungovat. Stránky generuje `tools/zvuky.py`, zdroje a licence nahrávek jsou v `z/zdroje.json`.
+
+## ⚠️ Pomocník (chatbot)
+QR kódy na kartičkách „Nevíš si rady?“ vedou na `https://palmovnik.github.io/ptaci-bistro/pomocnik/#k=<kód>` – složku `pomocnik/` nepřesouvat ani nepřejmenovávat. **Kódy sad jsou tajné:** leží jen v `soukrome/` (v `.gitignore`), nikdy je necommituj ani nevkládej do souborů v repozitáři. Po změně textů nebo obrázků kroků spusť `tools/pomocnik.py` a nasaď Worker (`pomocnik-worker/`, `npx wrangler deploy`). Popis je v README.md.
+

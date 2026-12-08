@@ -93,6 +93,7 @@ Vše na **100 % / skutečná velikost** (ne „přizpůsobit stránce“). **Tis
 | `Ptaci-bistro-karticka.pdf` (2 kartičky na A4) | 1× A4 | tvrdší papír 200–250 g | 4× (1 kartička navíc) |
 | `Ptaci-bistro-dopis.pdf` | 1× A4 | hezčí papír | 6× (sada PLUS má dopis bez Ptačí hodinky – 5. strana `Ptaci-bistro-plus.pdf`) |
 | `Ptaci-bistro-plus.pdf` – 5. strana (dopis PLUS) | 1× A4 | hezčí papír | 1× |
+| `soukrome/tisk/karticka-pomocnik.pdf` (kartička „Nevíš si rady?“ s QR na Pomocníka, 4 na A4) – **není na GitHubu**, kódy jsou tajné | 2× A4 | tvrdší papír 200–250 g | 1× (7 sad + 1 rezerva, rozstřihni) |
 | `Ptaci-bistro-rezy.pdf` (řezy na pile, pro dospělého) | 1× A4 na šířku | běžný | 1× (nedává se do krabic) |
 
 Samolepek je potřeba 15 listů (100 v košíku).
@@ -117,6 +118,7 @@ Samolepek je potřeba 15 listů (100 v košíku).
 Štítky na sáčcích mají **jen číslo a název fáze** – obsah je překvapení. Co kam patří, je jen tady. Každá fáze je v **neprůhledném hnědém papírovém sáčku se zipem** (kraft doypack 3000 ml, všech 8 stejných). Nářadí, které se používá ve víc fázích, je v **šedém sáčku Nářadí** (štítek s kladívkem); do sáčků fází patří jen to, co se v dané fázi spotřebuje. Vruty dej uvnitř sáčků do **malých zip sáčků 8 × 12 cm**, každý druh zvlášť.
 
 - **Volně v krabici (svázané provázkem):** desky A, E, F, 2× D (nařezané), 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, odřezky desky (5× 75 × 300 + úzký pás od D), pokosnice a japonská pilka Pebaro.
+- **Navrch k listu Pro tátu:** kartička „Nevíš si rady?“ s QR kódem na Pomocníka – **každá sada svou** (v pravém dolním rohu je Sada 1–6 / Sada PLUS; každá má vlastní kód).
 - **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), hřebík 3 × 80 (důlčík) a 3 vrtáky ø2 (1 + 2 náhradní) spolu v malém zip sáčku (ať se neztratí a špičky neprotrhnou papírový sáček), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
 - **Sáček 1 · Řezání:** šablona D (A4).
 - **Sáček 2 · Šablony a vrtání:** šablony A, E, F (A3, přeložené).

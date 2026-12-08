@@ -78,3 +78,13 @@ python3 simulace.py | tee simulace-vysledek.txt
 
 ## ⚠️ QR kódy – zvuky ptáků
 QR kódy v tištěném návodu vedou na `https://palmovnik.github.io/ptaci-bistro/z/<druh>` (GitHub Pages z větve `main`, kořen). **Nepřejmenovávat účet ani repozitář, nepřepínat repozitář na soukromý, nevypínat Pages a nepřesouvat ani nepřejmenovávat složku `z/` a soubory v ní** – vytištěné QR kódy by přestaly fungovat. Stránky generuje `tools/zvuky.py`, zdroje a licence nahrávek jsou v `z/zdroje.json`.
+
+## Pomocník (chatbot ke stavebnici)
+Kartička „Nevíš si rady? 1. Zeptej se táty. 2. Neví si rady ani táta? Zeptej se Pomocníka!“ má QR kód na `https://palmovnik.github.io/ptaci-bistro/pomocnik/#k=<kód sady>`. Dítě nebo táta tam vyfotí rozdělanou práci a zeptá se; Pomocník (Claude Opus 5.5) zná celý text návodu, sám si prohlíží obrázky kroků a odpovídá s obrázkem kroku z návodu (případně s kroužkem na důležitém místě). Režim **Dítě** vysvětluje naučně (proč se to dělá právě tak + malý úkol), režim **Táta** stručně.
+
+- `pomocnik/` – stránka chatu (GitHub Pages) a obrázky kroků `kroky/NN.webp`.
+- `pomocnik-worker/` – Cloudflare Worker („vrátný“): API klíč jen v jeho šifrovaném úložišti, pouští jen platné kódy sad (uložené jako hash), denní limit na sadu i celkem, omezení velikosti fotek, CORS jen z GitHub Pages, fotky neukládá. Útratu navíc jistí limit workspace v Anthropic Console.
+- `tools/pomocnik.py` – po změně návodu přegeneruje `kontext.js` a obrázky kroků (potřebuje Pillow a PNG z `tools/vyrenderuj_kontrolu.sh`); pak `npx wrangler deploy` v `pomocnik-worker/`.
+- `tools/pomocnik_kody.py` – kódy sad a kartičky do `soukrome/` (**v .gitignore – kódy nesmí do veřejného repozitáře**; potřebuje `segno`). Zablokování kódu: smazat ho z `soukrome/kody-secret.json` a znovu `npx wrangler secret put KODY < ../soukrome/kody-secret.json`.
+
+⚠️ Adresa `pomocnik/` je vytištěná v QR kódech – **nepřesouvat ani nepřejmenovávat**.
