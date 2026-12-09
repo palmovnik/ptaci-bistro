@@ -224,7 +224,7 @@ function uvod() {
   <p>Ptejte se na cokoliv ke stavbě. Můžete poslat i fotku.</p>
   <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`
     : `<div class="uvod"><h2>Ahoj, jsem Pomocník!</h2>
-  <p>Vím všechno o Ptačím bistru – o každém kroku, dílu i ptácích, co k němu přiletí. <b>Zeptej se mě na cokoliv</b>, vysvětlím ti to a pomůžu. Můžeš mi poslat i <b>fotku</b>, na čem zrovna stavíš.</p>
+  <p>Vím všechno o Ptačím bistru – o každém kroku, dílu i ptácích, co k němu přiletí. <b>Zeptej se mě na cokoliv</b>, vysvětlím ti to a pomůžu. Můžeš mi poslat i <b>fotku</b> toho, co zrovna děláš.</p>
   <p style="color:var(--muted);font-size:15px">Pila a vrtačka jen s tátou!</p>
   <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
   chat.querySelectorAll('.cipy button').forEach((b) => b.onclick = () => {
