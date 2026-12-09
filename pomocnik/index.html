@@ -111,7 +111,7 @@ textarea { min-width: 0; }
 textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #5d6877; }
 @media (max-width: 360px) { header img, header small { display: none; } .rezim button { padding: 0 12px; } }
 @media (max-height: 520px) { header { padding-top: 4px; padding-bottom: 4px; } header img, header small { display: none; } }
-figure.krok.cela img { width: auto; max-width: 100%; max-height: min(60vh, 420px); }
+figure.krok.cela img { width: auto; height: auto; max-width: 100%; max-height: min(60vh, 420px); }   /* height:auto – jinak Safari s width/height v img roztáhne obrázek */
 figure.krok.detail { max-width: 520px; }
 figure.krok.detail { margin-bottom: 34px; }
 .detail .vyrez { border-radius: 14px; }
