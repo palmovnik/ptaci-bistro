@@ -49,47 +49,49 @@ def bird():
     return 'data:image/webp;base64,' + base64.b64encode(b).decode()
 
 
-CSS = '''
+CSS = """
 @page { size: A4 portrait; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; font-family: Rubik, system-ui, sans-serif; color: #1d2430; }
 .list { width: 210mm; height: 297mm; display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.5mm 148.5mm; page-break-after: always; position: relative; }
-.list::before, .list::after { content: ''; position: absolute; border: 0 dashed #b8c0c9; }
-.list::before { left: 105mm; top: 0; bottom: 0; border-left-width: .3mm; }
-.list::after { top: 148.5mm; left: 0; right: 0; border-top-width: .3mm; }
-.k { padding: 11mm 10mm 8mm; display: flex; flex-direction: column; position: relative; overflow: hidden; }
-.pas { position: absolute; left: 10mm; right: 10mm; top: 5.5mm; height: 3mm; border-radius: 1.5mm; background: #0B5CAD; }   /* odsazené od řezu i od kraje papíru */
-.hl { font-weight: 900; font-size: 11mm; line-height: 1.02; margin: 2mm 0 7mm; letter-spacing: -.2mm; }
-.r { display: flex; gap: 3.5mm; align-items: flex-start; margin-bottom: 5mm; }
-.n { flex: none; width: 9.5mm; height: 9.5mm; border-radius: 50%; background: #F7D117; font-weight: 900; font-size: 5.6mm; display: grid; place-items: center; }
-.n.b { background: #0B5CAD; color: #fff; }
-.t { font-size: 5.4mm; line-height: 1.25; padding-top: 1mm; }
-.t b { font-weight: 800; }
-.qrbox { margin-top: auto; display: flex; align-items: flex-end; gap: 4mm; }
-.qr { width: 46mm; height: 46mm; padding: 3mm; border: .5mm solid #1d2430; border-radius: 3mm; background: #fff; flex: none; }
+.list::before, .list::after { content: ''; position: absolute; border: 0 dashed #c9d0d8; }
+.list::before { left: 105mm; top: 0; bottom: 0; border-left-width: .25mm; }
+.list::after { top: 148.5mm; left: 0; right: 0; border-top-width: .25mm; }
+.k { padding: 12mm 12mm 10mm; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+.ik { width: 15mm; height: 15mm; color: #0B5CAD; }
+.hl { font-weight: 900; font-size: 9.5mm; line-height: 1.05; margin: 3mm 0 2.5mm; letter-spacing: -.15mm; }
+.po { font-size: 4.3mm; line-height: 1.3; color: #5d6877; max-width: 72mm; }
+.po b { color: #1d2430; font-weight: 700; }
+.qr { width: 48mm; height: 48mm; margin: 7mm 0 6mm; padding: 3.5mm; border: .35mm solid #d5dbe2; border-radius: 4mm; flex: none; }
 .qr svg { width: 100%; height: 100%; display: block; }
-.side { flex: 1; display: flex; flex-direction: column; gap: 2mm; }
-.side img { width: 30mm; align-self: flex-end; margin-bottom: -1mm; }
-.tip { font-size: 3.6mm; line-height: 1.3; color: #5d6877; }
-.box { margin-top: 3mm; background: #DCEBF8; border: .4mm solid #b7d3ee; border-radius: 3mm; padding: 3.5mm 4mm; font-size: 4.2mm; line-height: 1.3; }
-.box b { font-weight: 800; }
-.sada { position: absolute; right: 10mm; bottom: 6mm; font-size: 2.6mm; color: #9aa3ad; font-weight: 600; }
-'''
+.kr { display: flex; flex-direction: column; gap: 2.6mm; align-items: flex-start; }
+.kr div { display: flex; align-items: center; gap: 2.6mm; font-size: 4.3mm; font-weight: 600; }
+.kr svg { width: 6mm; height: 6mm; color: #0B5CAD; flex: none; }
+.sada { position: absolute; right: 9mm; bottom: 7mm; font-size: 2.5mm; color: #a7afb8; font-weight: 600; }
+"""
+
+# Ikony ve stylu SF Symbols: tenká zaoblená linka, currentColor
+I_OTAZKA = ('<svg class="ik" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M12 3.2c-5 0-8.8 3.4-8.8 7.8 0 2.4 1.1 4.5 2.9 6l-.8 3.6 3.9-1.9c.9.3 1.8.4 2.8.4 5 0 8.8-3.4 8.8-7.9S17 3.2 12 3.2z"/>'
+            '<path d="M9.7 9.1a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.4v.6"/><circle cx="12" cy="15.9" r=".45" fill="currentColor"/></svg>')
+I_SKEN = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+          '<path d="M3.5 8V5.5a2 2 0 0 1 2-2H8M16 3.5h2.5a2 2 0 0 1 2 2V8M20.5 16v2.5a2 2 0 0 1-2 2H16M8 20.5H5.5a2 2 0 0 1-2-2V16"/>'
+          '<rect x="8" y="8" width="8" height="8" rx="1.2"/></svg>')
+I_FOTO = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+          '<path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.4-2h5.8l1.4 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>'
+          '<circle cx="12" cy="12.8" r="3.4"/></svg>')
 
 
-def karta(sada, kod, img):
-    return '''<div class="k"><div class="pas"></div>
-<div class="hl">Nevíš si rady?</div>
-<div class="r"><div class="n">1</div><div class="t"><b>Zeptej se táty.</b></div></div>
-<div class="r"><div class="n b">2</div><div class="t">Neví si rady ani táta? <b>Zeptej se Pomocníka!</b></div></div>
-<div class="box">Pomocník ti ukáže správný obrázek z&nbsp;návodu a&nbsp;vysvětlí, <b>proč</b> se to dělá právě tak.</div>
-<div class="qrbox"><div class="qr">%s</div><div class="side"><img src="%s" alt=""><div class="tip">Naskenuj mobilem, vyfoť, na čem stavíš, a&nbsp;zeptej se.</div></div></div>
-<div class="sada">%s</div></div>''' % (qr_svg(URL + kod), img, sada)
+def karta(sada, kod, img=None):
+    return ('<div class="k">%s<div class="hl">Nevíš si rady?</div>'
+            '<div class="po"><b>Pomocník</b> ví všechno o&nbsp;Ptačím&nbsp;bistru a&nbsp;jeho výrobě.</div>'
+            '<div class="qr">%s</div>'
+            '<div class="kr"><div>%sNaskenuj mobilem.</div><div>%sPtej se, nebo pošli fotku.</div></div>'
+            '<div class="sada">%s</div></div>') % (I_OTAZKA, qr_svg(URL + kod), I_SKEN, I_FOTO, sada)
 
 
 def kartička(k):
-    img = bird()
-    karty = [karta(s, k[s], img) for s in SADY]
+    karty = [karta(s, k[s]) for s in SADY]
     listy = ''.join('<div class="list">%s</div>' % ''.join(karty[i:i + 4]) for i in range(0, len(karty), 4))
     h = ('<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Pomocník – kartičky</title>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap">'
