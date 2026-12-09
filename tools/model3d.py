@@ -46,7 +46,7 @@ for s in hinges():
     o = add(AX, (s.c[0], 0, 0))
     d = sub(s.c, o)
     f, e = dot(d, uF), dot(d, nE)
-    put('F' if f > e + 1 else 'E', 'pant', [s])
+    put('F' if f > e + 1 else 'PE', 'pant', [s])   # PE: při otvírání stojí se střechou E, při rozložení jede s víkem F (pant zůstane celý)
 
 SEED_BOXES = [[48, 252, 45, 175, 18, 92], [70, 230, 178, 194, 18, 22], [70, 230, 26, 42, 18, 22]]
 
@@ -73,7 +73,7 @@ data = {
     # rozložení: posun skupin (mm)
     'explode': {'A': [0, 0, 0], 'B': [0, 0, 50], 'C': [0, 0, 50], 'D1': [-120, 0, 130], 'D2': [120, 0, 130],
                 'P1': [0, 130, 130], 'P2': [0, -130, 130], 'E': [r1(c) for c in mE], 'F': [r1(c) for c in mF],
-                'H': [r1(c) for c in add(mF, sc(nF, 90))]},
+                'H': [r1(c) for c in add(mF, sc(nF, 90))], 'PE': [r1(c) for c in mF]},
     # popisky (bod v mm, skupina, která ho nese)
     'tags': [['A', [265, 222, 9], 'A'], ['B', [150, 220, 28], 'B'], ['C', [10, 160, 30], 'C'],
              ['D', [41, 110, 120], 'D1'], ['D', [261, 110, 120], 'D2'],
