@@ -44,7 +44,7 @@ put('F', 'F', [roofF(R_)])
 put('F', 'G', studs(R_, 'F'))
 put('F', 'dirka', [pin_hole()])
 put('H', 'H', pin(m=R_, shaft=True))
-put('D2', 'dirka', [pin_hole(top=False, out=0.0)])   # ústí díry pro kolík v hraně štítu (vidět po otevření)
+put('D2', 'dirka', [cyl(add(Fpt(PIN_P[0], PIN_P[1], -18), sc(nF, 0.3)), sc(nF, -1), 4, 0.4, 'dark', n=24)])   # o 0,3 mm nad hranou štítu – jinak se plochy přetahují   # ústí díry pro kolík v hraně štítu (vidět po otevření)
 
 # panty: list na víku F a jeho vruty se otáčí s víkem, zbytek zůstává na střeše E
 for s in hinges():
@@ -99,7 +99,7 @@ for xs, sg in ((300, 1), (0, -1)):
     putx('E', 'ocko', [cyl(eye_base(xs, sg), (-sg, 0, 0), 1.6, 16, 'metal', n=10)])
 # díra ø8 pro kolík: přes víko F a do štítu D
 putx('F', 'dira8', [cyl(Fpt(PIN_P[0], PIN_P[1], -18.1), nF, 4.3, 18.2, 'drill8', n=20)])
-putx('D2', 'dira8', [cyl(add(Fpt(PIN_P[0], PIN_P[1], -18), sc(nF, -36)), nF, 4.3, 36, 'drill8', n=20)])
+putx('D2', 'dira8', [cyl(add(Fpt(PIN_P[0], PIN_P[1], -18), sc(nF, -36.2)), nF, 4.3, 35.8, 'drill8', n=20)])
 # odtoky ø4 skrz dno
 putx('A', 'odtok', [cyl((x, y, -0.2), (0, 0, 1), 2.1, 18.4, 'drill4', n=12) for x, y in DRAIN])
 

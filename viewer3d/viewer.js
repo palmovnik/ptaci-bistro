@@ -27,7 +27,7 @@ function material(mat, def) {
   });
   if (mat === 'metal') { m.metalness = 0.35; m.roughness = 0.38; m.color.offsetHSL(0, 0, 0.08); }
   if (mat === 'plexi') Object.assign(m, { transparent: true, opacity: 0.22, roughness: 0.08, depthWrite: false, side: DoubleSide });
-  if (mat === 'dark') m.roughness = 0.9;
+  if (mat === 'dark') { m.roughness = 0.9; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; }   // ústí děr vždy navrch plochy
   return m;
 }
 
