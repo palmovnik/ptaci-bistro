@@ -16,13 +16,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KONTROLA = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), 'krmitko-kontrola')
 
 
+def popisky(m):
+    """Z výkresu (SVG) nech jen popisky – míry a názvy, které jsou jen na obrázku."""
+    t = [html.unescape(re.sub(r'<[^>]+>', '', x)).strip() for x in re.findall(r'<text[^>]*>.*?</text>', m.group(0), flags=re.S)]
+    t = list(dict.fromkeys(x for x in t if x and not x.isdigit()))
+    return '\n[na obrázku: %s]\n' % ' · '.join(t) if t else ' '
+
+
 def text(path, steps=False):
     s = open(os.path.join(ROOT, path)).read()
     s = re.sub(r'<style.*?</style>|<script.*?</script>', '', s, flags=re.S)
     if steps:
         s = re.sub(r'<div class="sn">(\d+)</div>', r'\n\n### KROK \1\n', s)
     s = re.sub(r'<header', '\n\n---\n<header', s)
-    s = re.sub(r'<svg.*?</svg>', ' ', s, flags=re.S)
+    s = re.sub(r'<svg.*?</svg>', popisky, s, flags=re.S)
     s = re.sub(r'<(br|/p|/li|/div|/h\d|/tr)[^>]*>', '\n', s)
     s = re.sub(r'<[^>]+>', ' ', s)
     s = html.unescape(s).replace('\xa0', ' ')
@@ -40,11 +47,25 @@ def section(md, start, end):
     return s[i:j].strip()
 
 
+ROZMERY = """- Dno A 300 × 220 × 18, kolem něj 4 lišty 20 × 20 (vysoké 20 nad dnem) – ptáci na nich sedí.
+- Štíty D 2×: 130 široké, špička 205 nad dnem; stojí 30 mm od konců dna.
+- Dvě plexi okna 240 × 110 × 3 mezi štíty, zásobník zrní je mezi nimi.
+- Střecha ze dvou desek pod 45°: pevná zadní E 300 × 185 (přišroubovaná 4 vruty do štítů), přední víko F 300 × 170 na 2 pantech 25 × 40 (75 mm od konců), zavírá se kolíkem H.
+- Okapy přesahují dno, ať voda kape mimo, a jsou asi 65 mm nad lištami, ať se pták pod ně vejde.
+- Výstupky = červené kotoučky G na střeše v mřížce 37 × 37 mm (jako kostka stavebnice).
+- Očka na zavěšení jsou v bocích střechy E, 25 mm od horní hrany. Celek je asi 300 dlouhý, 280 hluboký (se střechou) a 260 vysoký.
+- Spárovka smrk 18 mm, vruty nerez A2 3,5 × 30 zápustné a 3 × 16 půlkulaté, každý vrut se předvrtává ø2. Barvy vrtáků: ø2 zelená, ø4 červená, ø8 modrá."""
+
+
 def kontext():
     parts = [
         '# NÁVOD PTAČÍ BISTRO (celý text, kroky jsou označené ### KROK N)\n\n' + text('ptaci-bistro-tisk.html', steps=True),
         '# LIST „PRO TÁTU – PŘEČTI PRVNÍ“\n\n' + text('pro-tatu.html'),
         '# SADA PLUS (jen jedna sada, jde do Anglie, pro pětileté dítě) – jiné strany Než začneš a Díly\n\n' + text('plus.html'),
+        '# DOPIS K DÁRKU (leží v krabici navrchu)\n\n' + text('dopis.html'),
+        '# KARTIČKA NA PARAPET „Kdo k nám chodí na oběd“ (sáček 7, dvě stejné kartičky)\n\n' + text('karticka.html').split('Ptačí bistro · krmítko postavil')[0],
+        '# ŘEZY NA PILE (jen pro tátu/výrobce – díly už jsou v krabici uřezané)\n\n' + text('rezy.html'),
+        '# HOTOVÉ KRMÍTKO – ROZMĚRY (z 3D modelu, mm)\n\n' + ROZMERY,
         '# CO JE V KTERÉM SÁČKU\n\n' + section('NAKUPNI-SEZNAM.md', '## E.', '## F.'),
         section('NAKUPNI-SEZNAM.md', '## G.', None),
     ]
