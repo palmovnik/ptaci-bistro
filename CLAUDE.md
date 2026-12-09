@@ -129,6 +129,12 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
    - Negeneruj černobílou verzi návodu — udržujeme pouze barevné PDF a HTML.
    - Do gitu necommituj dočasné PNG náhledy, `__pycache__` ani poznámkové soubory.
 
+## ⛔ VYTIŠTĚNÉ ADRESY SE NESMÍ NIKDY ZMĚNIT
+QR kódy jsou už vytištěné v návodech a na kartičkách. **Nikdo a nikdy** nesmí změnit adresy, na které vedou – ani „jen dočasně“, ani kvůli úklidu, refaktoru nebo přejmenování:
+- `https://palmovnik.github.io/ptaci-bistro/z/<druh>` (zvuky ptáků) – i názvy souborů `<druh>` ve složce `z/`,
+- `https://palmovnik.github.io/ptaci-bistro/pomocnik/#k=<kód>` (Pomocník) – i parametr `#k=`, jeho čtení v `pomocnik/index.html` a samotné **kódy sad** (`soukrome/pomocnik-kody.json` neregenerovat, kódy jen přidávat nebo blokovat).
+Tedy: nepřejmenovávat účet `palmovnik` ani repozitář `ptaci-bistro`, nepřepínat ho na soukromý, nevypínat GitHub Pages ani neměnit jejich zdroj (větev `main`, kořen), nepřesouvat `z/` ani `pomocnik/`. Nové stránky přidávat jen vedle, staré adresy musí dál fungovat.
+
 ## ⚠️ QR kódy – zvuky ptáků
 QR kódy v tištěném návodu vedou na `https://palmovnik.github.io/ptaci-bistro/z/<druh>` (GitHub Pages z větve `main`, kořen). **Nepřejmenovávat účet ani repozitář, nepřepínat repozitář na soukromý, nevypínat Pages a nepřesouvat ani nepřejmenovávat složku `z/` a soubory v ní** – vytištěné QR kódy by přestaly fungovat. Stránky generuje `tools/zvuky.py`, zdroje a licence nahrávek jsou v `z/zdroje.json`.
 
