@@ -585,6 +585,7 @@ export async function start(el, url) {
         e = ease(exG[g]);
       }
       o.outer.position.set(x[0] * e, x[1] * e, x[2] * e);
+      if (sc) o.outer.visible = !(B.s == null && !xray && ex > 0.01);   // rozložené bez Vrutů: vruty schovat (bez rentgenu by visely ve vzduchu)
     }
     if (pokusFrame(now)) moving = true;
     if (xray) vodítka(ex);
