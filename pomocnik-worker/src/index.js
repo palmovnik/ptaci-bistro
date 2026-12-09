@@ -89,7 +89,20 @@ async function stav(req, env) {
   const { kod } = await req.json();
   const sada = await overKod(kod, env);
   const n = Number((await env.POCTY.get(`n:${sada}:${dnes()}`)) || 0);
+  await zapisStat(env, sada, { otevreni: 1 });
   return { ok: true, sada, zbyva: Math.max(0, limitSada(env) - n) };
+}
+
+// Statistika pro tátu (tools/pomocnik_prehled.py): jen počty a útrata za sadu a den, žádné texty ani fotky.
+// Klíč s:<sada>:<den>, drží se ~13 měsíců. KV není transakční – při souběhu se může ztratit jednotka, na přehled stačí.
+async function zapisStat(env, sada, pridej) {
+  try {
+    const k = `s:${sada}:${dnes()}`;
+    const st = JSON.parse((await env.POCTY.get(k)) || '{}');
+    for (const [a, b] of Object.entries(pridej)) st[a] = Math.round(((st[a] || 0) + b) * 10000) / 10000;
+    st.posledni = new Date().toISOString().slice(11, 16);
+    await env.POCTY.put(k, JSON.stringify(st), { expirationTtl: 400 * 86400 });
+  } catch (e) { console.error('stat', e?.message); }
 }
 
 async function pocitej(sada, env) {
@@ -183,6 +196,10 @@ async function chat(req, env) {
     messages.push({ role: 'user', content: vysledky });
   }
   console.log(JSON.stringify({ sada, model: res.model, stop: res.stop_reason, ...usage }));
+  // odhad ceny v USD (Opus 5.5: vstup 4, výstup 20, čtení cache 0,2, zápis cache 5 za 1M tokenů)
+  const usd = (usage.in * 4 + usage.out * 20 + usage.cr * 0.2 + usage.cw * 5) / 1e6;
+  const sFotkou = (vstup.zpravy.at(-1)?.fotky || []).length ? 1 : 0;
+  await zapisStat(env, sada, { dotazy: 1, fotky: sFotkou, odmitnuto: res.stop_reason === 'refusal' ? 1 : 0, usd });
 
   if (res.stop_reason === 'refusal') return { text: 'Na tohle ti neodpovím. Zeptej se mě na něco ke stavbě krmítka.', zbyva };
   const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
