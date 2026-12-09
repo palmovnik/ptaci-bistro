@@ -44,10 +44,13 @@ EYES = eye(300, 1) + eye(0, -1)
 EYES_OV = [eye_ov(300, 1), eye_ov(0, -1)]
 
 
+LID = math.pi   # víko opřené dozadu jako v kroku 66 (A66)
+
+
 def hotove(seeds=True, lid=0.0, pin_shaft=False):
     s = full(painted=True, with_seeds=seeds, lid_open=lid) + EYES
     if pin_shaft and lid:
-        s += [q.rotx(AX[1], AX[2], lid) for q in pin(m='red', shaft=True)[:1]]
+        s += [q.rotx(AX[1], AX[2], lid) for q in pin(m='red', shaft=True)[:1]] + [pin_hole(top=False, out=0.0)]
     return s
 
 
@@ -95,7 +98,7 @@ add_view('hotovo-zespodu', 'Hotové krmítko – zespodu', 'Pohled zespodu na dn
          hotove() + [cyl((x, y, -0.05), (0, 0, -1), 3.4, 0.4, 'metal', n=16) for x, y in HB + HC + HD], az=30, el=-40, overlays=EYES_OV)
 
 # ---------- 2. popisky dílů ----------
-add_view('popisky-predni', 'Díly – popisky zepředu', 'Hotové krmítko zepředu s písmeny dílů: A dno, B dlouhá lišta, C krátká lišta, P plexi, F víko, G výstupky, H kolík.',
+add_view('popisky-predni', 'Díly – popisky zepředu', 'Hotové krmítko zepředu s písmeny dílů: A dno, B dlouhá lišta, C krátká lišta, P plexi, D štít, F víko, G výstupky, H kolík.',
          hotove(), az=20, el=28, overlays=EYES_OV + TAGS_F + [TAGS_D[1]])
 add_view('popisky-zadni', 'Díly – popisky zezadu', 'Hotové krmítko zezadu s písmeny dílů: A dno, B lišta, C lišta, P plexi, E pevná střecha, G výstupky, D štít.',
          hotove(), az=200, el=28, overlays=EYES_OV + TAGS_E + [TAGS_D[0]])
@@ -103,20 +106,20 @@ add_view('popisky-zadni', 'Díly – popisky zezadu', 'Hotové krmítko zezadu s
 # ---------- 3. otevřené víko ----------
 for az in (15, 330):
     add_view('otevreno-%03d' % az, 'Otevřené víko – plnění slunečnicí', 'Víko F odklopené na pantech dozadu, vidět zásobník mezi plexi a štíty, slunečnici a dírku pro kolík H v horní hraně štítu.',
-             hotove(lid=1.75, pin_shaft=True), az=az, el=40, overlays=EYES_OV)
+             hotove(lid=LID, pin_shaft=True), az=az, el=40, overlays=EYES_OV)
 add_view('otevreno-prazdne', 'Otevřené víko – prázdný zásobník', 'Víko F odklopené, zásobník bez slunečnice: plexi P zepředu i zezadu, štíty D po stranách, dno A.',
-         hotove(seeds=False, lid=1.75, pin_shaft=True), az=20, el=55, overlays=EYES_OV)
+         hotove(seeds=False, lid=LID, pin_shaft=True), az=20, el=55, overlays=EYES_OV)
 
 # ---------- 4. stavy stavby ----------
 G_ = 'green'
 st_dno = [base(G_)] + rims(G_) + drainsA()
-add_view('stav-dno', 'Po fázi 4 – dno s lištami', 'Dno A natřené zeleně s přišroubovanými lištami B a C a 10 odtokovými dírkami.',
+add_view('stav-dno', 'Po fázi 4 – dno s lištami', 'Dno A po fázi 4: spodek a hrany zelené, horní plocha bez barvy (je na ní zrní). Lišty B a C jsou přišroubované, u lišt je 10 odtokových dírek ø4.',
          st_dno, az=25, el=35, overlays=[T((265, 222, 9), 'A'), T((150, 220, 28), 'B'), T((10, 160, 40), 'C')])
 st_zas = st_dno + gables('yellow') + plexi() + plexi_screws()
-add_view('stav-zasobnik', 'Po fázi 5 – zásobník', 'Na dně stojí dva žluté štíty D a mezi nimi dvě plexi P přišroubované 4 + 4 vruty 3 × 16.',
+add_view('stav-zasobnik', 'Po fázi 5 – zásobník', 'Na dně stojí dva žluté štíty D, na jejich svislé hrany jsou zepředu i zezadu přišroubované dvě plexi P (4 + 4 vruty 3 × 16).',
          st_zas, az=25, el=30, overlays=TAGS_D + [T((150, 178, 120), 'P'), T((265, 222, 9), 'A')])
 st_E = st_zas + [roofE('red')] + studs('red', 'E')
-add_view('stav-strecha-e', 'Fáze 6 – pevná střecha E', 'Pevná střecha E přišroubovaná do štítů, víko F ještě chybí – vidět horní šikmé hrany štítů.',
+add_view('stav-strecha-e', 'Po kroku 54 – pevná střecha E', 'Pevná střecha E přišroubovaná do štítů, víko F ještě chybí – vidět horní šikmé hrany štítů.',
          st_E, az=25, el=35, overlays=[T(Ept(130, 120, 2), 'E')] + TAGS_D)
 add_view('bez-strechy', 'Zásobník bez střechy, se slunečnicí', 'Krmítko bez střechy: slunečnice v zásobníku mezi plexi sjíždí dolů na dno, kde ptáci zobou.',
          st_zas + seeds(), az=20, el=50)
@@ -132,7 +135,7 @@ ex += [q.moved(mE) for q in [roofE('red')] + studs('red', 'E')]
 ex += [q.moved(mF) for q in [roofF('red')] + studs('red', 'F') + [pin_hole()]]
 mH = add(mF, sc(nF, 90))
 ex += [q.moved(mH) for q in pin(m='red', shaft=True)]
-add_view('rozlozene', 'Rozložené krmítko', 'Všechny díly od sebe: dno A, lišty B a C, štíty D, plexi P, střecha E, víko F s výstupky G a kolík H.',
+add_view('rozlozene', 'Rozložené krmítko', 'Všechny dřevěné díly a plexi od sebe (bez vrutů, pantů a oček): dno A, lišty B a C, štíty D, plexi P, střecha E, víko F s výstupky G a kolík H.',
          ex, az=30, el=24, overlays=[T((150, 225, 9), 'A'), T((150, 220, 78), 'B'), T((10, 160, 78), 'C'),
                                        T((-81, 110, 230), 'D'), T((391, 110, 230), 'D'), T((150, 308, 240), 'P'), T((150, -88, 240), 'P'),
                                        T(add(Ept(150, 130, 2), mE), 'E'), T(add(Fpt(120, 120, 2), mF), 'F'), T(add(Fpt(150, 40, 12), mF), 'G'),
@@ -149,21 +152,21 @@ add_view('rentgen-plexi', 'Rentgen – vruty v plexi', 'Štíty D průhledné: v
 
 # ---------- 7. detaily (přiblížení) ----------
 hp = add(AX, X(75 + 20))
-add_view('detail-pant', 'Detail – pant', 'Pant 25 × 40 mm přes hřeben: jeden list na víku F, druhý na střeše E, každý list 2 vruty 3 × 16.',
+add_view('detail-pant', 'Detail – pant', 'Pant 25 × 40 mm na hřebeni: jeden list je přišroubovaný na víku F, druhý na horní hraně střechy E, každý 2 vruty 3 × 16. Na pantech se víko odklápí dozadu.',
          hotove(), az=330, el=50, focus=BOX(hp, (80, 60, 45), (80, 60, 45)))
 pp = Fpt(PIN_P[0], PIN_P[1], 0)
-add_view('detail-kolik', 'Detail – kolík H', 'Kolík H na víku F nad pravým štítem: hlavička jako výstupek, dřívko ø8 jde víkem do štítu a drží víko zavřené.',
+add_view('detail-kolik', 'Detail – kolík H', 'Kolík H na víku F – když stojíš před víkem, je vlevo nahoře u pantů. Jeho hlavička je jako výstupek, dřívko ø8 jde víkem do štítu a drží víko zavřené.',
          hotove(), az=20, el=35, focus=BOX(pp, (90, 70, 70), (50, 60, 60)), overlays=[T(add(pp, sc(nF, 16)), 'H')])
-add_view('detail-kolik-otevreno', 'Detail – dírka pro kolík', 'Otevřené víko: dřívko kolíku H trčí ze spodku víka, dírka ø8 je v horní šikmé hraně pravého štítu D.',
-         hotove(lid=1.75, pin_shaft=True), az=40, el=45, focus=BOX((250, 115, 215), (70, 115, 115)))
+add_view('detail-kolik-otevreno', 'Detail – dírka pro kolík', 'Otevřené víko: ze spodku víka trčí dřívko kolíku H, dírka ø8 je v horní šikmé hraně štítu D – vlevo, když stojíš před víkem.',
+         hotove(lid=LID, pin_shaft=True), az=15, el=35, focus=BOX((250, 140, 230), (80, 110, 110)))
 ep = eye_base(300, 1)
 add_view('detail-ocko', 'Detail – očko', 'Očko zašroubované do boku (čela) střechy E, 25 mm od její horní hrany; do něj se váže šňůra.',
-         hotove(), az=110, el=20, overlays=EYES_OV, focus=BOX(ep, (60, 60, 60), (40, 60, 50)))
+         hotove(), az=160, el=15, overlays=EYES_OV, focus=BOX(ep, (60, 60, 60), (40, 60, 50)))
 add_view('detail-plexi', 'Detail – vrut v plexi', 'Roh zásobníku: plexi P přišroubované vrutem 3 × 16 s půlkulatou hlavou do hrany štítu D.',
          hotove(), az=20, el=15, focus=BOX((250, 210, 85), (60, 50, 85)))
 add_view('detail-odtoky', 'Detail – odtokové dírky', 'Dno mezi lištou B a plexi: odtokové dírky ø4, kudy odteče voda (slunečnice jimi nepropadne).',
-         [base(G_)] + rims(G_) + gables('yellow') + plexi() + drainsA(), az=10, el=60, focus=BOX((120, 190, 30), (100, 40, 30)))
-add_view('detail-vystupky', 'Detail – výstupky G', 'Výstupky G – kotoučky ø20 × 10 mm přilepené v mřížce 2 × 7 na víku F (jeden z nich je hlavička kolíku H).',
+         [base(G_)] + rims(G_) + gables('yellow') + plexi() + drainsA(), az=10, el=80, focus=BOX((150, 190, 30), (110, 40, 30)))
+add_view('detail-vystupky', 'Detail – výstupky G', 'Výstupky G – kotoučky ø20 × 10 mm na víku F v mřížce 2 × 7: 13 přilepených, na 14. místě (vlevo nahoře) je hlavička kolíku H, ta se nelepí a dá se vytáhnout. Stejná mřížka je i na střeše E.',
          hotove(), az=10, el=50, focus=[Fpt(0, 0, 0), Fpt(300, 0, 0), Fpt(0, 120, 12), Fpt(300, 120, 12)], overlays=[T(Fpt(150, 40, 12), 'G'), T(Fpt(261, 40, 14), 'H')])
 add_view('detail-hreben', 'Detail – hřeben', 'Hřeben střechy: víko F a střecha E se potkávají, panty leží zvenku přes hranu – na nich se víko odklápí.',
          hotove(), az=300, el=30, focus=BOX(AX, (20, 80, 80), (200, 80, 30)))
@@ -176,10 +179,10 @@ def _rot(q, a):
 
 
 def features(i):
-    lid = 1.75 if ('otevren' in i) else 0.0
+    lid = LID if ('otevren' in i) else 0.0
     L = lambda q: _rot(q, lid) if lid else q
     F = {
-        'kolík H': [L(add(Fpt(PIN_P[0], PIN_P[1], 0), sc(nF, 10.6)))],
+        'kolík H': [L(add(Fpt(PIN_P[0], PIN_P[1], 0), sc(nF, 8 - PIN_LEN + 0.5 if lid else 10.6)))],
         'pant': [add(add(AX, X(x + 20)), sc(nF, 5.2)) for x in HINGE_X],
         'očko': [eye_top(300, 1), eye_top(0, -1)],
         'vrut v plexi': [(x, 179.4, z) for x, z in PZ] + [(x, 40.6, z) for x, z in PZ],
@@ -194,12 +197,20 @@ def features(i):
     elif i in ('rentgen-dno', 'hotovo-zespodu'): keys = ['vrut ve dně']
     elif i == 'rentgen-plexi': keys = ['vrut v plexi']
     elif i == 'stav-dno': keys = ['odtoková dírka']
-    elif i in ('stav-zasobnik', 'detail-odtoky'): keys = ['vrut v plexi', 'odtoková dírka']
+    elif i == 'stav-zasobnik': keys = ['vrut v plexi', 'odtoková dírka']
+    elif i == 'detail-odtoky': keys = ['odtoková dírka']
+    elif i == 'detail-pant': keys = ['pant', 'hřeben']
+    elif i == 'detail-vystupky': keys = ['kolík H', 'pant']
+    elif i == 'detail-ocko': keys = ['očko']
+    elif i == 'detail-kolik': keys = ['kolík H', 'pant']
     elif i == 'bez-strechy': keys = ['vrut v plexi', 'odtoková dírka', 'slunečnice']
     elif i == 'stav-strecha-e': keys = ['vrut v plexi']
     elif i == 'rozlozene': keys = []
     elif lid: keys = ['kolík H', 'pant', 'očko', 'vrut v plexi', 'dírka pro kolík ve štítu'] + (['slunečnice'] if 'prazdne' not in i else [])
-    else: keys = ['kolík H', 'pant', 'očko', 'vrut v plexi', 'odtoková dírka', 'hřeben', 'slunečnice']
+    else:
+        keys = ['kolík H', 'pant', 'očko', 'vrut v plexi', 'odtoková dírka', 'hřeben', 'slunečnice']
+        if i in ('hotovo-135', 'hotovo-225', 'popisky-zadni'): keys.remove('pant')
+        if i in ('hotovo-090', 'hotovo-270'): keys.remove('odtoková dírka')
     return {k: F[k] for k in keys}
 
 

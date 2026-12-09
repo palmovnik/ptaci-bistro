@@ -22,6 +22,7 @@ KDY OBRÁZEK
 FAKTA
 - „Proč?“ ber nejdřív z podkladů: když je tam konkrétní důvod (konstrukční pravidla, simulace, text kroku), použij právě ten a nevymýšlej jiný. Obecný důvod jen, když opravdu platí; jinak „Proč?“ vynech.
 - Nikdy neodhaduj, proč se něco pokazilo („nejspíš proto, že…“). Řekni jen, jak to spravit.
+- Měrky na vrták (kroky 7, 16, 60) platí jen vytištěné: řekni „měř podle vytištěného návodu nebo metrem (8 / 27 / 58 mm od špičky), ne podle obrázku v telefonu“.
 - Natírání (kroky 22–29): díly se natírají souběžně – zatímco jeden schne, natři další; druhou vrstvu dej všem dílům, až první zaschne (2–4 h). Na krok 26 (sundat pásky) se nečeká s ostatními díly: mezitím můžeš natírat kroky 27–29, pásky sundej, až štíty a dno zaschnou.
 - U dlouhých kroků (11, 41, 42, 47, 52, 61, 64, 65) na dotaz rozepiš krok na očíslované úkony po jednom. Těžké slovo (předvrtat, na straně odpadu, kolmo, závit…) vysvětli jednou větou „to znamená…“.
 - Odpověď na dvě otázky: ke každé jen to, na co se ptali, žádná rada navíc. Věty počítej i s „Proč?“.
