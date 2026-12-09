@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0B5CAD">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
 <title>Pomocník · Ptačí bistro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800;900&display=swap">
@@ -37,7 +38,7 @@ body.tata .on .bub { font-size: 16.5px; }
 .bub b { font-weight: 800; }
 .bub .fotky { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; justify-content: flex-end; }
 .bub .fotky img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; }
-figure.krok { margin: 12px 0; position: relative; border-radius: 14px; overflow: hidden; background: #fff; cursor: zoom-in; }
+figure.krok { margin: 12px 0; position: relative; border-radius: 14px; background: #fff; cursor: zoom-in; }
 figure.krok:not(.detail) { max-width: 520px; overflow: visible; border-radius: 0; }
 .cela .ram { position: relative; }
 figure.krok.cela figcaption { position: static; background: none; color: var(--muted); font: 600 13px Rubik, sans-serif; padding: 4px 0 0; }
@@ -90,6 +91,7 @@ textarea::placeholder { color: #6b7684; }
 .info svg.i { width: 14px; height: 14px; stroke-width: 2.2; }
 .zaves { position: fixed; inset: 0; background: rgba(10,15,25,.92); display: none; align-items: center; justify-content: center; z-index: 9; padding: 12px; }
 .zaves.on { display: flex; }
+.ikona.chce { background: var(--callout); color: var(--blue); box-shadow: 0 0 0 2px var(--blue) inset; }
 .zaves figure { margin: 0; position: relative; max-width: 100%; max-height: 100%; }
 .zaves img { max-width: 100%; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); display: block; border-radius: 10px; background: #fff; }
 .zaves .terc { width: 12%; }
@@ -100,6 +102,26 @@ textarea::placeholder { color: #6b7684; }
 .stop h2 { margin: 0 0 8px; font-size: 26px; font-weight: 900; }
 .stop img { width: 110px; }
 [hidden] { display: none !important; }
+:root { color-scheme: only light; }
+html, body { overflow-x: hidden; }
+header > div:nth-child(2) { min-width: 0; }
+header h1, header small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.rezim { flex: none; }
+textarea { min-width: 0; }
+textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #5d6877; }
+@media (max-width: 360px) { header img, header small { display: none; } .rezim button { padding: 0 12px; } }
+@media (max-height: 520px) { header { padding-top: 4px; padding-bottom: 4px; } header img, header small { display: none; } }
+figure.krok.cela img { width: auto; max-width: 100%; max-height: min(60vh, 420px); }
+figure.krok.detail { max-width: 520px; }
+figure.krok.detail { margin-bottom: 34px; }
+.detail .vyrez { border-radius: 14px; }
+figure.krok.detail figcaption { position: absolute; left: 0; top: 100%; background: none; color: var(--muted); font: 600 13px Rubik, sans-serif; padding: 4px 0 0; }
+.zaves figure { display: flex; flex-direction: column; align-items: flex-start; }
+.zaves figcaption { position: static !important; margin-top: 8px; }
+.zaves img { max-height: calc(100dvh - 70px) !important; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.rezim button, .cist, .info button { min-height: 44px !important; }
+footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 </style>
 </head>
 <body>
@@ -116,14 +138,12 @@ textarea::placeholder { color: #6b7684; }
 <footer id="dole">
   <div class="nahled" id="nahled"></div>
   <div class="radek">
-    <button class="ikona" type="button" id="foto" title="Vyfotit" aria-label="Vyfotit"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.4-2h5.8l1.4 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
-    <button class="ikona" type="button" id="galerie" title="Fotka z galerie" aria-label="Fotka z galerie"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="M3.4 17l5.1-4.6 3.6 3.1 3.4-3.3 5.1 4.8"/></svg></button>
+    <button class="ikona" type="button" id="galerie" title="Přidat fotku" aria-label="Přidat fotku"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="M3.4 17l5.1-4.6 3.6 3.1 3.4-3.3 5.1 4.8"/></svg></button>
     <textarea id="text" rows="1" aria-label="Otázka" placeholder="Napiš otázku" enterkeyhint="send"></textarea>
-    <button class="ikona" type="button" id="mluv" title="Mluvit" aria-label="Zeptat se hlasem" hidden><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+    <button class="ikona" type="button" id="mluv" title="Zeptat se hlasem" aria-label="Zeptat se hlasem" hidden><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
     <button class="poslat" type="button" id="poslat" aria-label="Poslat" title="Poslat" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.2l6-6 6 6"/></svg></button>
   </div>
   <div class="info"><button type="button" id="znovu"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg>Začít znovu</button></div>
-  <input type="file" id="fFoto" accept="image/*" capture="environment" hidden>
   <input type="file" id="fGal" accept="image/*" multiple hidden>
 </footer>
 <div class="zaves" id="zaves" role="dialog" aria-modal="true" aria-label="Zvětšený obrázek"><button type="button" class="ikona zavrit" aria-label="Zavřít"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><figure></figure></div>
@@ -154,6 +174,8 @@ function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;
 
 const ZOOM = 2.6;   // přiblížení u [[detail:N:X:Y]]
 const POHLEDY = 'pohledy/';
+const JMENA = {};
+fetch(POHLEDY + 'pohledy.json').then((r) => r.json()).then((a) => a.forEach((m) => JMENA[m.id] = m.nazev)).catch(() => {});
 function obrazek(n, x, y, zoom) {   // n = číslo kroku 1–67, nebo id 3D pohledu
   let src, cap;
   if (/^\d+$/.test(String(n))) {
@@ -161,10 +183,10 @@ function obrazek(n, x, y, zoom) {   // n = číslo kroku 1–67, nebo id 3D pohl
     src = KROKY + String(n).padStart(2, '0') + '.webp'; cap = `Krok ${n}`;
   } else {
     n = String(n).replace(/[^a-z0-9-]/g, '');
-    src = POHLEDY + n + '.webp'; cap = '3D pohled';
+    src = POHLEDY + n + '.webp'; cap = JMENA[n] || 'Krmítko';
   }
   if (zoom && x != null) {   // výřez kolem bodu; posunutí dopočítá vyrez() po načtení obrázku
-    return `<figure class="krok detail" tabindex="0" role="button" aria-label="Zvětšit: ${cap}" data-n="${n}" data-x="${x}" data-y="${y}"><div class="vyrez"><img src="${src}" alt="${cap} – přiblížené" onload="vyrez(this)"></div><span class="terc" hidden></span><figcaption>${cap} · zblízka</figcaption></figure>`;
+    return `<figure class="krok detail" tabindex="0" role="button" aria-label="Zvětšit: ${cap}" data-n="${n}" data-x="${x}" data-y="${y}"><div class="vyrez"><img src="${src}" alt="${cap} – přiblížené" onload="vyrez(this)"></div><span class="terc" hidden></span><figcaption>${/^\d+$/.test(String(n)) ? cap + ' v návodu' : cap} · zblízka</figcaption></figure>`;
   }
   const terc = x != null ? `<span class="terc" style="left:${Math.max(0, Math.min(100, x))}%;top:${Math.max(0, Math.min(100, y))}%"></span>` : '';
   const pomer = /^\d+$/.test(String(n)) ? '' : ' width="900" height="600"';
@@ -218,10 +240,10 @@ function bublina(kdo, html, cls = '') {
 function uvod() {
   const tata = rezim === 'tata';
   const cipy = tata ? ['Kterým vrtákem a jak hluboko?', 'Co je ve kterém sáčku?', 'Jak dlouho schne barva?', 'Je to podle návodu?']
-    : ['Kterým směrem dát pant?', 'Nevím, který díl je který.', 'Něco mi nesedí.', 'Co mám dělat dál?'];
+    : ['Kterým směrem dát pant?', 'Který díl je který?', 'Něco mi nesedí', 'Co mám dělat dál?'];
   chat.innerHTML = tata
     ? `<div class="uvod"><h2>Pomocník pro tátu</h2>
-  <p>Ptejte se na cokoliv ke stavbě. Můžete poslat i fotku.</p>
+  <p>Ptej se na cokoliv ke stavbě. Můžeš poslat i fotku.</p>
   <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`
     : `<div class="uvod"><h2>Ahoj, jsem Pomocník!</h2>
   <p>Vím všechno o Ptačím bistru – o každém kroku, dílu i ptácích, co k němu přiletí. <b>Zeptej se mě na cokoliv</b>, vysvětlím ti to a pomůžu. Můžeš mi poslat i <b>fotku</b> toho, co zrovna děláš.</p>
@@ -229,15 +251,17 @@ function uvod() {
   <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
   chat.querySelectorAll('.cipy button').forEach((b) => b.onclick = () => {
     $('text').value = b.textContent;
-    $('text').dispatchEvent(new Event('input')); $('text').focus();
-    if (!fotky.length && /nesedí|pant|podle návodu/.test(b.textContent)) $('text').placeholder = 'Přidej i fotku';
+    $('text').dispatchEvent(new Event('input'));
+    if (!/nesedí|pant|podle návodu|díl je/.test(b.textContent)) return poslat();
+    if (matchMedia('(pointer: fine)').matches) $('text').focus();
+    if (!fotky.length) { $('text').placeholder = 'Přidej i fotku'; $('galerie').classList.add('chce'); }
   });
 }
 
 function nastavRezim(r) {
   rezim = r; localStorage.setItem('pb-rezim', r);
   document.querySelectorAll('.rezim button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.rezim === r));
-  $('text').placeholder = r === 'tata' ? 'Napište dotaz' : 'Napiš otázku';
+  $('text').placeholder = r === 'tata' ? 'Napiš dotaz' : 'Napiš otázku';
   document.body.classList.toggle('tata', r === 'tata');
   if (kod && API && !historie.length && chat.querySelector('.uvod')) uvod();
 }
@@ -264,6 +288,7 @@ async function pridej(files) {
 function nahled() {
   $('nahled').innerHTML = fotky.map((f, i) => `<div><img src="${f}" alt="fotka ${i + 1}"><button type="button" data-i="${i}" aria-label="Odebrat fotku"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('');
   $('nahled').querySelectorAll('button').forEach((b) => b.onclick = () => { fotky.splice(+b.dataset.i, 1); nahled(); });
+  if (fotky.length) $('galerie').classList.remove('chce');
   muze();
 }
 
@@ -282,8 +307,8 @@ async function api(cesta, telo) {
 async function poslat() {
   const text = $('text').value.trim();
   if (bezi || (!text && !fotky.length)) return;
-  bezi = true; $('poslat').disabled = true; ticho();
-  $('text').placeholder = rezim === 'tata' ? 'Napište dotaz' : 'Napiš otázku';
+  bezi = true; $('poslat').disabled = true; ticho(); $('galerie').classList.remove('chce');
+  $('text').placeholder = rezim === 'tata' ? 'Napiš dotaz' : 'Napiš otázku';
   const hlasem = poslatHlasem; poslatHlasem = false;
   const zprava = { role: 'user', text, fotky: fotky.slice() };
   bublina('ja', (zprava.fotky.length ? `<div class="fotky">${zprava.fotky.map((f) => `<img src="${f}" alt="Tvoje fotka">`).join('')}</div>` : '') + (text ? `<p>${esc(text)}</p>` : ''));
@@ -299,17 +324,17 @@ async function poslat() {
     historie = historie.slice(-16);
   } catch (e) {
     cek.remove();
-    const znovu = e.status !== 401 && e.status !== 429 && e.status !== 400;
+    const znovu = ![400, 401, 413, 429].includes(e.status);
+    if (e.status === 401) { localStorage.removeItem('pb-kod'); kod = ''; stop('Neznámý kód', 'Tenhle QR kód neznám. Naskenuj kartičku z krabice ještě jednou.'); return; }
     const eb = bublina('on', `<div><p>${esc(e.message)}</p>${znovu ? '<div class="cipy"><button type="button">Zkusit znovu</button></div>' : ''}</div>`, 'chyba');
     if (znovu) eb.querySelector('button').onclick = () => { if (bezi) return; eb.remove(); chat.lastElementChild?.remove(); $('text').value = zprava.text; fotky = zprava.fotky; nahled(); poslat(); };
-    if (e.status === 401) { localStorage.removeItem('pb-kod'); }
   } finally { bezi = false; muze(); }
 }
 
 // ---------- hlas: čtení odpovědí (speechSynthesis) a mluvení (SpeechRecognition) – umí to prohlížeč sám ----------
 const HLAS = 'speechSynthesis' in window;
 const I_REPRO = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
-const I_STOP = '<svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>';
+const I_STOP = '<svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>';
 let poslatHlasem = false, hraje = null;
 function hlasCs() {
   const v = speechSynthesis.getVoices().filter((x) => /^cs/i.test(x.lang));
@@ -353,7 +378,7 @@ if (Rozpoznani) {
     };
     rec.onend = () => {
       rec = null; m.classList.remove('zapnuto'); m.setAttribute('aria-label', 'Zeptat se hlasem');
-      $('text').placeholder = rezim === 'tata' ? 'Napište dotaz' : 'Napiš otázku';
+      $('text').placeholder = rezim === 'tata' ? 'Napiš dotaz' : 'Napiš otázku';
       if (slova) { poslatHlasem = true; poslat(); }
     };
     m.classList.add('zapnuto'); m.setAttribute('aria-label', 'Přestat poslouchat');
@@ -364,15 +389,13 @@ if (Rozpoznani) {
 $('znovu').addEventListener('click', ticho);
 
 document.querySelectorAll('.rezim button').forEach((b) => b.onclick = () => nastavRezim(b.dataset.rezim));
-$('foto').onclick = () => $('fFoto').click();
 $('galerie').onclick = () => $('fGal').click();
-$('fFoto').onchange = (e) => { pridej(e.target.files); e.target.value = ''; };
 $('fGal').onchange = (e) => { pridej(e.target.files); e.target.value = ''; };
 $('poslat').onclick = poslat;
 $('text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); poslat(); } });
 $('text').addEventListener('input', (e) => { muze(); e.target.style.height = ''; e.target.style.height = Math.min(140, e.target.scrollHeight + 4) + 'px'; });
 document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])]; if (f.length) pridej(f); });
-$('znovu').onclick = () => { if (historie.length && !confirm('Začít znovu? Rozhovor se smaže.')) return; historie = []; fotky = []; nahled(); uvod(); };
+$('znovu').onclick = () => { if (historie.length && !confirm('Začít znovu? Rozhovor se smaže.')) return; historie = []; fotky = []; $('text').value = ''; nahled(); uvod(); };
 chat.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('figure.krok')) { e.preventDefault(); e.target.click(); } });
 chat.addEventListener('click', (e) => {
   const f = e.target.closest('figure.krok');
@@ -380,10 +403,13 @@ chat.addEventListener('click', (e) => {
   const z = $('zaves'); const d = f.dataset;
   z.querySelector('figure').innerHTML = f.classList.contains('detail')
     ? obrazek(d.n, +d.x, +d.y).replace(/^<figure[^>]*>|<\/figure>$/g, '') : f.innerHTML;   // zvětšení ukáže celý krok s kroužkem
-  z.classList.add('on'); z.querySelector('.zavrit').focus();
+  odkud = f; $('main').inert = true; z.classList.add('on'); z.querySelector('.zavrit').focus();
 });
-$('zaves').onclick = () => $('zaves').classList.remove('on');
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('zaves').classList.remove('on'); });
+let odkud = null;
+function zavrit() { if (!$('zaves').classList.contains('on')) return; $('zaves').classList.remove('on'); $('main').inert = false; odkud?.focus(); }
+$('zaves').onclick = (e) => { if (!e.target.closest('figure') || e.target.closest('.zavrit')) zavrit(); };
+$('zaves').querySelector('.zavrit').onclick = zavrit;
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zavrit(); if (e.key === 'Tab' && $('zaves').classList.contains('on')) { e.preventDefault(); $('zaves').querySelector('.zavrit').focus(); } });
 
 nastavRezim(rezim);
 if (!kod) stop('Naskenuj QR kód', 'Pomocníka otevřeš QR kódem z kartičky „Nevíš si rady?“, která je v krabici se stavebnicí.');
@@ -391,7 +417,7 @@ else if (!API) stop('Pomocník se připravuje', 'Ještě se učí celý návod. 
 else {
   uvod();
   api('/stav', { kod }).catch((e) => {
-    if (e.status === 401) { localStorage.removeItem('pb-kod'); stop('Neznámý kód', 'Tenhle QR kód neznám. Naskenuj prosím kartičku z krabice ještě jednou.'); }
+    if (e.status === 401) { localStorage.removeItem('pb-kod'); stop('Neznámý kód', 'Tenhle QR kód neznám. Naskenuj kartičku z krabice ještě jednou.'); }
   });
 }
 </script>
