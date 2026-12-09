@@ -122,6 +122,26 @@ figure.krok.detail figcaption { position: absolute; left: 0; top: 100%; backgrou
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .rezim button, .cist, .info button { min-height: 44px !important; }
 footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
+/* 3D krmítko nahoře v úvodu */
+.m3d { position: relative; height: clamp(290px, 50vh, 480px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; background: radial-gradient(120% 90% at 50% 30%, #fff 0%, #EEF5FB 55%, #DCE9F5 100%); touch-action: none; user-select: none; -webkit-user-select: none; }
+.m3d canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 58px); display: block; cursor: grab; opacity: 0; transition: opacity .5s; }
+.m3d canvas:active { cursor: grabbing; }
+.m3d.hotovo canvas { opacity: 1; }
+.m3d > img { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 58px); object-fit: contain; transition: opacity .5s; }
+.m3d.hotovo > img { opacity: 0; pointer-events: none; }
+.m3d.bez3d .m3d-ui, .m3d.bez3d .m3d-tip { display: none; }
+.m3d-ui { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; padding: 0 10px; display: flex; gap: 6px; align-items: center; justify-content: center; }
+.m3d-ui button { border: 0; background: rgba(255,255,255,.94); color: var(--ink); font: 600 14px Rubik, sans-serif; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer; box-shadow: 0 1px 3px rgba(29,36,48,.18); }
+.m3d-ui button[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.m3d-ui .domu { position: absolute; right: 10px; top: -48px; width: 40px; padding: 0; display: grid; place-items: center; }
+.m3d.bez3d .m3d-ui { display: none; } .m3d.bez3d > img { height: 100%; }
+.m3d-ui .domu svg.i { width: 20px; height: 20px; }
+.m3d-tip { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(29,36,48,.78); color: #fff; font: 600 13px Rubik, sans-serif; padding: 6px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
+.m3d-tip.pryc { opacity: 0; }
+.m3d-co { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: var(--ink); color: #fff; font: 800 15px Rubik, sans-serif; padding: 7px 14px; border-radius: 999px; white-space: nowrap; pointer-events: none; z-index: 2; }
+.m3d-tags { position: absolute; left: 0; top: 0; right: 0; height: calc(100% - 58px); pointer-events: none; overflow: hidden; }
+.m3d-tags span { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 14px/26px Rubik, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff; transition: opacity .25s; }
+@media (max-width: 400px) { .m3d-ui button { font-size: 13px; padding: 0 11px; min-height: 38px; } .m3d-tip { font-size: 12px; } }
 </style>
 </head>
 <body>
@@ -237,6 +257,20 @@ function bublina(kdo, html, cls = '') {
   return d;
 }
 
+// ---------- 3D krmítko (pomocnik/3d: viewer.js z viewer3d/, krmitko.json z tools/model3d.py) ----------
+let M3D = null;
+function model3d() {
+  if (!M3D) {
+    M3D = document.createElement('div');
+    M3D.className = 'm3d';
+    M3D.innerHTML = `<img src="${POHLEDY}hotovo-000.webp" alt="Hotové krmítko">
+  <div class="m3d-tip">Otáčej prstem · ťukni na díl</div><div class="m3d-co" hidden></div>
+  <div class="m3d-ui" role="group" aria-label="Krmítko ve 3D"><button type="button" data-a="vika" aria-pressed="false">Otevřít víko</button><button type="button" data-a="rozloz" aria-pressed="false">Rozložit</button><button type="button" data-a="pismena" aria-pressed="false">Písmena</button><button type="button" class="domu" data-a="domu" aria-label="Zpět na začátek" title="Zpět na začátek"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg></button></div>`;
+    import('./3d/viewer.js?v=1').then((m) => m.start(M3D, './3d/krmitko.json?v=1')).catch(() => M3D.classList.add('bez3d'));
+  }
+  return M3D;
+}
+
 function uvod() {
   const tata = rezim === 'tata';
   const cipy = tata ? ['Kterým vrtákem a jak hluboko?', 'Co je ve kterém sáčku?', 'Jak dlouho schne barva?', 'Je to podle návodu?']
@@ -249,6 +283,7 @@ function uvod() {
   <p>Vím všechno o Ptačím bistru – o každém kroku, dílu i ptácích, co k němu přiletí. <b>Zeptej se mě na cokoliv</b>, vysvětlím ti to a pomůžu. Můžeš mi poslat i <b>fotku</b> toho, co zrovna děláš.</p>
   <p style="color:var(--muted);font-size:15px">Pila a vrtačka jen s tátou!</p>
   <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
+  chat.querySelector('.uvod').prepend(model3d());
   chat.querySelectorAll('.cipy button').forEach((b) => b.onclick = () => {
     $('text').value = b.textContent;
     $('text').dispatchEvent(new Event('input'));
