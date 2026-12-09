@@ -113,7 +113,7 @@ body { font-family: Rubik, sans-serif; color: #1d2430; -webkit-print-color-adjus
 .stetec svg { flex: none; width: 13mm; height: 10.4mm; }
 .stetec b { display: block; font-weight: 800; font-size: 3.6mm; line-height: 1.25; }
 .stetec span { display: block; font-size: 3.1mm; line-height: 1.25; color: #5d6877; }
-.pokos { width: 94mm; height: 44mm; padding: 1mm; }
+.pokos { width: 94mm; height: 43mm; padding: 1mm; }
 .pila .card, .pokos .card, .stetec .card { border: 0.42mm solid #8DB4DA; }
 .pokos .card { height: 100%; background: #EAF4FD; border-radius: 2.97mm; padding: 2.2mm 3mm; display: flex; flex-direction: column; gap: 1.2mm; }
 .pokos .t { font-weight: 800; font-size: 3.6mm; line-height: 1.2; }
@@ -134,10 +134,10 @@ def st(s):
 ARCH = '''<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Doplňky do návodu – Ptačí bistro</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
 <style>@page { size: A4 portrait; margin: 0; }%s
-.arch { width: 210mm; height: 297mm; padding: 8mm 9mm; page-break-after: always; }
+.arch { width: 210mm; height: 297mm; padding: 7mm 9mm; page-break-after: always; overflow: hidden; }
 .hl { font-size: 3.2mm; line-height: 1.35; color: #5d6877; margin-bottom: 4mm; }
 .hl b { color: #1d2430; }
-.r { display: flex; gap: 3mm; margin-bottom: 2.2mm; }
+.r { display: flex; gap: 3mm; margin-bottom: 1.2mm; }
 </style></head><body><div class="arch">
 <p class="hl"><b>Doplňky do návodu</b> – tiskni na 100 %%, ideálně na samolepicí papír (jinak nalep lepidlem). Do každého návodu 6 nálepek, 2 listy stačí na 8 sad.<br>
 <b>Něco ti zbylo?</b> → str. 3 doprostřed volného místa pod „Pravidla stavitele“ · <b>27×</b> → str. 4 přes celý řádek „21× Vrut 3,5 × 30…“ (obrázek vrutu nech) · <b>22×</b> → str. 4 přes řádek „18× Vrut 3 × 16…“<br>
