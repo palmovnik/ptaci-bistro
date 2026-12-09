@@ -156,7 +156,7 @@ add_view('detail-kolik', 'Detail – kolík H', 'Kolík H na víku F nad pravým
 add_view('detail-kolik-otevreno', 'Detail – dírka pro kolík', 'Otevřené víko: dřívko kolíku H trčí ze spodku víka, dírka ø8 je v horní šikmé hraně pravého štítu D.',
          hotove(lid=1.75, pin_shaft=True), az=40, el=45, focus=BOX((250, 115, 215), (70, 115, 115)))
 ep = eye_base(300, 1)
-add_view('detail-ocko', 'Detail – očko', 'Očko zašroubované do boku střechy E, 25 mm od hřebene; do něj se váže šňůra.',
+add_view('detail-ocko', 'Detail – očko', 'Očko zašroubované do boku (čela) střechy E, 25 mm od její horní hrany; do něj se váže šňůra.',
          hotove(), az=110, el=20, overlays=EYES_OV, focus=BOX(ep, (60, 60, 60), (40, 60, 50)))
 add_view('detail-plexi', 'Detail – vrut v plexi', 'Roh zásobníku: plexi P přišroubované vrutem 3 × 16 s půlkulatou hlavou do hrany štítu D.',
          hotove(), az=20, el=15, focus=BOX((250, 210, 85), (60, 50, 85)))
