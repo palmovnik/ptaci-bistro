@@ -471,7 +471,7 @@ export async function start(el, url) {
     const male = focus_male(box);
     if (male) box = male;
     const c = box.getCenter(new Vector3()), r = Math.max(45, box.getSize(new Vector3()).length() / 2);
-    const fov = MathUtils.degToRad(camera.fov) / 2, d = Math.max(home().sub(TARGET).length() * (male || r < 120 ? 0.42 : 0.8), (r / Math.sin(fov)) * 1.6 / Math.min(1, camera.aspect));
+    const fov = MathUtils.degToRad(camera.fov) / 2, d = Math.max(home().sub(TARGET).length() * (male || r < 120 ? 0.58 : 0.8), (r / Math.sin(fov)) * 1.6 / Math.min(1, camera.aspect));
     let dir = DIR.clone();
     if (zesp) { controls.maxPolarAngle = Math.PI * 0.92; dir.y = 0; dir.normalize().multiplyScalar(0.72); dir.y = -0.7; dir.normalize(); }
     else if (dir.y < 0.25) { dir.y = 0.35; dir.normalize(); }
