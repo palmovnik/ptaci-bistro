@@ -129,7 +129,7 @@ async function pocitej(sada, env) {
   return limitSada(env) - nS - 1;
 }
 
-function zpravy(vstup, rezim) {
+function zpravy(vstup, rezim, sada) {
   if (!Array.isArray(vstup) || vstup.length === 0) throw new Chyba('Prázdná zpráva.', 400);
   const z = vstup.slice(-MAX_ZPRAV);
   while (z.length && z[0].role !== 'user') z.shift();
@@ -151,7 +151,7 @@ function zpravy(vstup, rezim) {
     } else if (fotky.length) {
       content.push({ type: 'text', text: `[Tady byla ${fotky.length === 1 ? 'fotka' : 'fotky'}, už ji nevidíš.]` });
     }
-    if (i === z.length - 1) content.unshift({ type: 'text', text: rezim === 'tata' ? 'Režim: táta (stručně)' : 'Režim: děti (naučně)' });
+    if (i === z.length - 1) content.unshift({ type: 'text', text: (rezim === 'tata' ? 'Režim: táta (stručně)' : 'Režim: děti (naučně)') + (sada === 'Sada PLUS' ? ' · Sada PLUS – rodina žije v Anglii' : '') });
     content.push({ type: 'text', text: text || (fotky.length ? 'Podívej se na fotku. Je to správně?' : '…') });
     return { role, content };
   });
@@ -175,7 +175,7 @@ async function obrazek(url, co) {
 async function chat(req, env) {
   const vstup = await req.json();
   const sada = await overKod(vstup.kod, env);
-  const messages = zpravy(vstup.zpravy, vstup.rezim);
+  const messages = zpravy(vstup.zpravy, vstup.rezim, sada);
   const zbyva = await pocitej(sada, env);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, ...(env.TEST_BASE_URL ? { baseURL: env.TEST_BASE_URL } : {}) });
 
