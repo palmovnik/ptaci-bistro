@@ -138,7 +138,7 @@ function zpravy(vstup, rezim, sada) {
   const fotkyOd = sFotkou.length > FOTKY_V_HISTORII ? sFotkou[sFotkou.length - FOTKY_V_HISTORII] : 0;
   return z.map((m, i) => {
     const role = m.role === 'assistant' ? 'assistant' : 'user';
-    const text = String(m.text || '').slice(0, MAX_TEXT);
+    const text = String(m.text || '').slice(0, role === 'assistant' ? 1200 : MAX_TEXT);   // historii posílá klient – podvrženou odpověď zkrátíme
     if (role === 'assistant') return { role, content: text || '…' };
     const content = [];
     const fotky = Array.isArray(m.fotky) ? m.fotky.slice(0, MAX_FOTEK) : [];
@@ -178,6 +178,7 @@ async function obrazek(url, co) {
 }
 
 async function chat(req, env) {
+  if (Number(req.headers.get('Content-Length') || 0) > 12_000_000) throw new Chyba('Fotky jsou moc velké. Pošli méně fotek.', 413);
   const vstup = await req.json();
   const sada = await overKod(vstup.kod, env);
   const messages = zpravy(vstup.zpravy, vstup.rezim, sada);
@@ -189,7 +190,7 @@ async function chat(req, env) {
   for (let kolo = 0; kolo < MAX_KOL; kolo++) {
     res = await client.beta.messages.create({
       model: MODEL,
-      max_tokens: 6000,
+      max_tokens: 3000,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'medium' },

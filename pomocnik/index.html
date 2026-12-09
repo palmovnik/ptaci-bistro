@@ -129,7 +129,7 @@ textarea::placeholder { color: #6b7684; }
 <div class="zaves" id="zaves" role="dialog" aria-modal="true" aria-label="Zvětšený obrázek"><button type="button" class="ikona zavrit" aria-label="Zavřít"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><figure></figure></div>
 <script>
 // Adresa Workeru na Cloudflare (doplní se po nasazení). Prázdná = „Pomocník se připravuje“.
-const API = localStorage.getItem('pb-api') || 'https://ptaci-bistro-pomocnik.ptaci-bistro-pomocnik.workers.dev';   // pb-api jen pro místní test
+const API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && localStorage.getItem('pb-api')) || 'https://ptaci-bistro-pomocnik.ptaci-bistro-pomocnik.workers.dev';   // pb-api jen pro místní test
 const KROKY = 'kroky/';
 const MAX_FOTEK = 3, HRANA = 1568;
 
