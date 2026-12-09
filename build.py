@@ -724,7 +724,7 @@ shop = [
     ('Lepení, barvy a pomůcky', [                                 ('Lepidlo Mamut Glue High Tack 25 ml (MS polymer), 1 tuba', '68 Kč', 'Na 27 výstupků a kolík stačí jedna malá tuba s rezervou. Drží i na natřeném dřevě a venku.'),
                  ('Houba brusná hrubá + jemná, 2 ks', '2× 22 Kč', 'Hrubá (zrnitost 80) na dřevo, jemná (120) na hrany plexi a kolík.'),
                  ('Pokosnice plastová 285 × 60 mm', '55 Kč', 'Na přesné řezy 90° – lišty i kotoučky.'),
-                 ('Japonská pilka Pebaro, list 150 mm (BAT nářadí)', '179 Kč', 'Dětská pilka, řeže tahem – stačí málo síly a nevzpříčí se. Nemá hřbet, takže v pokosnici dořízne až na dno.'),
+                 ('Japonská pilka oboustranná, list 150 mm (BAT nářadí)', '179 Kč', 'Dětská pilka, řeže tahem – stačí málo síly a nevzpříčí se. Hrana se dvěma řadami zubů řeže napříč vlákny (všechny řezy v návodu), hrana s jednou řadou podél vláken. Nemá hřbet, takže v pokosnici dořízne až na dno.'),
                  ('Tesařská tužka, 1 ks', '17 Kč / 3 ks', ''),
                  ('Maskovací páska 48 mm', '69 Kč', 'Na přilepení šablon a držení kotoučků při barvení.'),
                  ('Hřebík 3 × 80 mm (důlčík), 2 ks', '≈ 4 Kč', 'Na důlky skrz šablony (důlek je vidět i po 2 vrstvách barvy); druhý je náhradní.'),

@@ -14,7 +14,7 @@ Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** p
 | Etikety S&K 1 ks na A4 210 × 297 (celoplošné samolepky, pro laser i inkoust) | 100 listů – nejmenší balení | 15 | top-obaly.cz – **objednáno 4. 12.** (s krabicemi a dopravou 1 057 Kč) | 298 Kč + doprava 120 Kč (krabice nejdou do výdejen, jen kurýr na adresu) |
 | **Dóza 150 ml se šroubovacím víčkem a vložkou** (PET, víčko PP), handymade.cz „průhledná plastová dóza na tablety, bílý uzávěr, indukční těsnění 150 ml“ | **23 ks** (2 rezerva) | 21 (3 na sadu) | handymade.cz – **objednáno 4. 12.** | 826 Kč i s dopravou |
 | **Plexisklo ClearCut lité, čiré 3 mm**, deska 1020 × 1010 (kód 308034), **nařezat na 16× 240 × 110 mm** (konfigurátor řezání na stránce produktu, 5,6 m řezu) | 1 deska + řezání | 14 (2 na sadu) + 2 rezerva | [eshop.dencop.cz](https://eshop.dencop.cz/plexisklo-clearcut-lite-3x1020x1010mm-cire/) – **objednáno 4. 12.** | 786 Kč (deska 492 + řezání 203 + karton 91) + Toptrans 351 Kč |
-| **Japonská pilka Pebaro**, list 150 mm, dřevěná rukojeť (kód BPEB76) – dětská, řeže tahem, bez hřbetu (v pokosnici dořízne až na dno) | 7 ks | 7 | [batnaradi.cz](https://www.batnaradi.cz/pebaro-japonska-pilka-p33799/) – **objednáno 4. 12.** (dárkem zdarma svinovací metr 2 m) | 1 253 Kč i s dopravou |
+| **Japonská pilka oboustranná** (BAT, kód BPEB76; na pilce Hecken-Rose PROF), list 150 mm, plastová modrožlutá rukojeť, průhledné chrániče zubů; na jedné hraně zuby ve dvou řadách (střídavě zkosené – řez napříč vlákny, ten v návodu), na druhé v jedné řadě (podél vláken) – dětská, řeže tahem, bez hřbetu (v pokosnici dořízne až na dno); řeže se dvojitou řadou zubů | 7 ks | 7 | [batnaradi.cz](https://www.batnaradi.cz/pebaro-japonska-pilka-p33799/) – **objednáno 4. 12.** (dárkem zdarma svinovací metr 2 m) | 1 253 Kč i s dopravou |
 
 Mezisoučet ≈ **5 590 Kč** i s dopravou.
 
@@ -31,8 +31,8 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | **Hranolek napojovaný 20 × 20 × 2000 mm, smrk** | 2× 50 cm | **4 ks** (každý na 4× 50 cm) | 500 Kč |
 | **Tyč kulatá ø20 × 1000 mm, buk** | 50 cm | **4 ks** (každá na 2× 50 cm) | 300 Kč |
 | **Tyč kulatá ø8 × 1000 mm, buk** | 2× 60 mm | **1 ks** (14 kolíků) | 21 Kč |
-| **Vrut 3,5 × 30, zápustná hlava, nerez A2** | 21 | **147 ks** → 2 balení po 100 | 200 Kč |
-| **Vrut univerzální 3,0 × 16 PZ, půlkulatá hlava, nerez A2, 40 ks** (drážka PZ1 → doma malý šroubovák PH1) | 18 | **126 ks** → 4 balení po 40 | 176 Kč |
+| **Vrut 3,5 × 30, zápustná hlava, nerez A2** | 27 (9 náhradních) | **189 ks** → 2 balení po 100 | 200 Kč |
+| **Vrut univerzální 3,0 × 16 PZ, půlkulatá hlava, nerez A2, 40 ks** (drážka PZ1 → doma malý šroubovák PH1) | 22 (6 náhradních) | **154 ks** → 4 balení po 40 | 176 Kč |
 | **Pant (kloubový závěs) 25 × 40 mm, pozinkovaný** | 2 | **14 ks** | 180 Kč |
 | **Očko se závitem zavřené 30, pomosazené** (Mekr's, balení 10 ks, EAN 8596642023276) | 2 | **2 balení = 20 ks** (6 rezerva) – koupit v prodejně (není v rezervaci; závit nejvýš 27 mm – tak hluboká je díra; NE šroub s okem 6 × 50) | 54 Kč |
 | **Lepidlo Mamut Glue High Tack 25 ml** | 1 | **7 tub** | 476 Kč |
@@ -97,7 +97,7 @@ Vše na **100 % / skutečná velikost** (ne „přizpůsobit stránce“). **Tis
 | `Ptaci-bistro-doplnky.pdf` (nálepky do vytištěného návodu: „Něco ti zbylo?“ na str. 3, opravené počty vrutů 27× a 22× na str. 4, pilka tahem a jak řezat v pokosnici na str. 8, štětce na str. 21) | 2× A4 | samolepicí papír (nebo běžný + lepidlo) | 1× (vystřihni, nalep do každého návodu) |
 | `Ptaci-bistro-rezy.pdf` (řezy na pile, pro dospělého) | 1× A4 na šířku | běžný | 1× (nedává se do krabic) |
 
-Samolepek je potřeba 15 listů (100 v košíku).
+Samolepek je potřeba 17 listů (15 + 2 na doplňky do návodu; 100 v košíku).
 
 ---
 
@@ -118,18 +118,18 @@ Samolepek je potřeba 15 listů (100 v košíku).
 
 Štítky na sáčcích mají **jen číslo a název fáze** – obsah je překvapení. Co kam patří, je jen tady. Každá fáze je v **neprůhledném hnědém papírovém sáčku se zipem** (kraft doypack 3000 ml, všech 8 stejných). Nářadí, které se používá ve víc fázích, je v **šedém sáčku Nářadí** (štítek s kladívkem); do sáčků fází patří jen to, co se v dané fázi spotřebuje. Vruty dej uvnitř sáčků do **malých zip sáčků 8 × 12 cm**, každý druh zvlášť.
 
-- **Volně v krabici (svázané provázkem):** desky A, E, F, 2× D (nařezané), 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, odřezky desky (5× 75 × 300 + úzký pás od D), pokosnice a japonská pilka Pebaro.
+- **Volně v krabici (svázané provázkem):** desky A, E, F, 2× D (nařezané), 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, odřezky desky (5× 75 × 300 + úzký pás od D), pokosnice a japonská pilka (oboustranná, z BAT).
 - **Navrch k listu Pro tátu:** kartička „Nevíš si rady?“ s QR kódem na Pomocníka – **každá sada svou** (v pravém dolním rohu je Sada 1–6 / Sada PLUS; každá má vlastní kód).
 - **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), 2 hřebíky 3 × 80 (důlčík, 1 náhradní) a 3 vrtáky ø2 (1 + 2 náhradní) spolu v malém zip sáčku (ať se neztratí a špičky neprotrhnou papírový sáček), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
 - **Sáček 1 · Řezání:** šablona D (A4).
 - **Sáček 2 · Šablony a vrtání:** šablony A, E, F (A3, přeložené).
 - **Sáček 3 · Barvy a výstupky:** 3 dózy s barvou (se štítky), sada 3 štětců, 2 kolíky ø8 × 60 (1 náhradní).
-- **Sáček 4 · Dno:** 1 malý zip sáček – vrut 3,5 × 30 (11× + 2 náhradní = **13**).
-- **Sáček 5 · Zásobník:** 2× plexi 240 × 110 (s ochrannou fólií), šablony P a S (A4), malý zip sáček s vruty 3,5 × 30 (5× + 2 = **7**), malý zip sáček s vruty 3 × 16 (9× + 2 = **11**).
-- **Sáček 6 · Střecha:** 2 panty 25 × 40, 2 očka se závitem, malý zip sáček s vruty 3,5 × 30 (5× + 2 = **7**), malý zip sáček s vruty 3 × 16 (9× + 2 = **11**).
+- **Sáček 4 · Dno:** 1 malý zip sáček – vrut 3,5 × 30 (10× + 3 náhradní = **13**).
+- **Sáček 5 · Zásobník:** 2× plexi 240 × 110 (s ochrannou fólií), šablony P a S (A4), malý zip sáček s vruty 3,5 × 30 (4× + 3 = **7**), malý zip sáček s vruty 3 × 16 (8× + 3 = **11**).
+- **Sáček 6 · Střecha:** 2 panty 25 × 40, 2 očka se závitem, malý zip sáček s vruty 3,5 × 30 (4× + 3 = **7**), malý zip sáček s vruty 3 × 16 (8× + 3 = **11**).
 - **Sáček 7 · Ptačí menu:** 2 šňůry po 1 m a kartička s ptáky; sáček přilep páskou na pytel slunečnice 3 kg. *Sada PLUS (Anglie): bez slunečnice, sáček 7 leží volně.*
 
-Kontrola počtů: vruty 3,5 × 30 se použije 10 + 4 + 4 = **18**, v sáčcích je 13 + 7 + 7 = **27** na sadu (9 náhradních, 189 ze 200); vruty 3 × 16 se použije 8 + 8 = **16**, v sáčcích 11 + 11 = **22** na sadu (6 náhradních, 154 ze 160); do každého sáčku s vruty 3 navíc, ať se nemusí hledat spadlý vrut (návod na straně Díly uvádí starší počty 21 a 18 – vysvětluje to lísteček „Náhradní díly“ v sáčku Nářadí), malé zip sáčky = 1 (Nářadí: hřebík a vrtáky) + 1 + 2 + 2 = **6**.
+Kontrola počtů: vruty 3,5 × 30 se použije 10 + 4 + 4 = **18**, v sáčcích je 13 + 7 + 7 = **27** na sadu (9 náhradních, 189 ze 200); vruty 3 × 16 se použije 8 + 8 = **16**, v sáčcích 11 + 11 = **22** na sadu (6 náhradních, 154 ze 160); do každého sáčku s vruty 3 navíc, ať se nemusí hledat spadlý vrut (návod na straně Díly uvádí starší počty 21 a 18 – přes ně se lepí nálepky 27× a 22× z `Ptaci-bistro-doplnky.pdf`), malé zip sáčky = 1 (Nářadí: hřebík a vrtáky) + 1 + 2 + 2 = **6**.
 
 ---
 

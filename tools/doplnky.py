@@ -25,20 +25,25 @@ ICON = ('<svg viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="20" rx="
 
 I = '#1d2430'
 def _pila_hr():
-    """Pilka jako ta v krabici (Hecken-Rose PROF): rovný list, nahoře jemné zuby, dole hrubé,
+    """Pilka jako ta v krabici (oboustranná, BAT): rovný list, nahoře zuby ve dvou řadách (napříč vlákny), dole v jedné (po vláknech),
     dírka u špičky, tmavomodrá rukojeť se žlutým pruhem a mosazným šroubem."""
     x0, x1, y0, y1 = 30, 96, 6, 22          # list
-    jemne = ' '.join('%.1f,%.1f' % (x0 + i * 1.5, y0 - (1.3 if i % 2 else 0)) for i in range(int((x1 - x0) / 1.5) + 1))
-    hrube = ' '.join('%.1f,%.1f' % (x0 + i * 3.3, y1 + (2.6 if i % 2 else 0)) for i in range(int((x1 - x0) / 3.3) + 1))
+    st = 2.4   # rozteč zubů – obě hrany stejně velké zuby
+    n = int((x1 - x0) / st)
+    horni = ' '.join('%.1f,%.1f' % (x0 + i * st, y0 - (1.8 if i % 2 else 0)) for i in range(n + 1))
+    dolni = ' '.join('%.1f,%.1f' % (x0 + i * st, y1 + (1.8 if i % 2 else 0)) for i in range(n + 1))
+    # nahoře zuby „ve dvou řadách“ (střídavě zkosené – řez napříč vlákny): druhá řada hrotů posunutá o půl zubu
+    druha = ' '.join('M%.1f %.1f l%.1f %.1f l%.1f %.1f' % (x0 + (i + .5) * st - st / 2, y0 + .9, st / 2, -1.5, st / 2, 1.5) for i in range(1, n - 1, 2))
     return ('<svg viewBox="0 0 100 36">'
         '<path d="M88 33 H46" stroke="#0B5CAD" stroke-width="2.4" stroke-linecap="round"/><path d="M40 33 l7 -3.6 v7.2 z" fill="#0B5CAD"/>'
         '<polygon points="%s %.1f,%.1f %.1f,%.1f %s" fill="#D5D9DF" stroke="%s" stroke-width="1" stroke-linejoin="round"/>'
+        '<path d="%s" fill="none" stroke="%s" stroke-width=".6" stroke-linejoin="round"/>'
         '<rect x="84" y="11.4" width="7" height="3.6" rx="1.8" fill="#EAF4FD" stroke="%s" stroke-width=".8"/>'
         '<path d="M31 4 C20 3 8 6 4 9 C0 12 0 19 4 21 C8 24 20 26 31 24 Z" fill="#26306E" stroke="%s" stroke-width="1.1"/>'
         '<path d="M8 12.5 C16 10.5 24 11 30 12 L30 15 C24 14.5 16 14.6 8 16 Z" fill="#F2B51B"/>'
         '<circle cx="24.5" cy="14" r="2.3" fill="#C9A24A" stroke="%s" stroke-width=".7"/>'
         '<circle cx="7" cy="15" r="3.6" fill="#26306E" stroke="#1b2350" stroke-width=".7"/></svg>') % (
-        jemne, x1 + 1.5, y0 + 1, x1 + 1.5, y1 - 1, ' '.join(reversed(hrube.split())), I, I, I, I)
+        horni, x0 + n * st + 1.5, y0 + 1, x0 + n * st + 1.5, y1 - 1, ' '.join(reversed(dolni.split())), I, druha, I, I, I, I)
 SAW = _pila_hr()
 
 def _stetec(x, w, h, barva):   # štětec jako ikona v návodu, různě široký, špička v barvě
@@ -59,33 +64,35 @@ def _pokos_svg():
     def wall(y0, y1, slots, sw=3.0):
         xs = [L0] + sum(([q - sw / 2, q + sw / 2] for q in sorted(slots)), []) + [L1]
         return [_box(a, b, y0, y1, 5, H, 'dark') for a, b in zip(xs[::2], xs[1::2])]
-    sol = [_box(0, 285, -5, 85, 0, 5, 'dark')] + wall(70, 80, [XS, 165, 118])
-    sol += [_box(-30, 330, 50, 70, 5, 25, 'wood2')] + wall(0, 10, [XS, 95, 200])
-    b0, b1 = XS - .6, XS + .6   # pilka po kouscích, ať ji stěny správně zakryjí
-    sol += [_box(b0, b1, -30, 0, 25, 80, 'metal'), _box(b0, b1, 0, 10, H, 80, 'metal'), _box(b0, b1, 10, 70, 25, 80, 'metal'),
-            _box(b0, b1, 70, 80, H, 80, 'metal'), _box(b0, b1, 80, 100, 25, 80, 'metal'),
-            _box(XS - 5, XS + 5, -100, -30, 40, 64, 'navy'), _box(XS - 5.3, XS + 5.3, -92, -38, 49, 55, 'yel')]
-    ov = [{'t': 'path', 'pts': [(XS, 50, 25), (XS, 70, 25)], 'col': RED, 'w': 0.35},
-          {'t': 'arrow', 'pts': [(XS, -60, 95), (XS, -130, 95)]},
-          {'t': 'arrow', 'pts': [(-15, 0, 15), (-15, 45, 15)]}, {'t': 'arrow', 'pts': [(315, 0, 15), (315, 45, 15)]},
+    sol = [_box(0, 285, -5, 85, 0, 5, 'dark')] + wall(70, 80, [XS, 165, 130])
+    cuts = [-30, L0, XS, L1, 330]   # hranolek po kouscích podle drážek, ať ho zadní stěna nepřekreslí
+    sol += [_box(a, b, 33, 51, 5, 45, 'wood') for a, b in ((60, XS - 8), (XS + 8, 230))]   # odřezky za hranolkem – zaklíní ho k přední stěně
+    sol += [_box(a, b, 11, 31, 5, 25, 'wood2') for a, b in zip(cuts, cuts[1:])] + wall(0, 10, [XS, 95, 200])
+    b0, b1 = XS - .6, XS + .6   # pilka jako ta z krabice: celý list sedí v rovných drážkách (začátek řezu)
+    sol += [_box(b0, b1, -30, 100, H - 4, H + 34, 'metal'),
+            _box(XS - 6, XS + 6, -105, -30, H + 2, H + 30, 'navy')]
+    ov = [{'t': 'path', 'pts': [(XS, 11, 25), (XS, 31, 25)], 'col': RED, 'w': 0.35},
+          {'t': 'arrow', 'pts': [(XS, -30, H + 48), (XS, -100, H + 48)]},
+          {'t': 'path', 'pts': [(XS - 6.1, -96, H + 16), (XS - 6.1, -40, H + 16)], 'col': '#F2B51B', 'w': 0.5},
+          {'t': 'arrow', 'pts': [(-15, 62, 15), (-15, 33, 15)]}, {'t': 'arrow', 'pts': [(315, 62, 15), (315, 33, 15)]},
           {'t': 'tag', 'pts': [(XS + 14, 5, H + 6)], 'text': '✓', 'col': GREEN},
           {'t': 'tag', 'pts': [(95, 5, H + 6)], 'text': '✕', 'col': RED}, {'t': 'tag', 'pts': [(200, 5, H + 6)], 'text': '✕', 'col': RED}]
-    return _re.sub(r' style="width:[^"]*"', '', _render(sol, az=205, el=34, overlays=ov, max_w=60, max_h=40, pad=6), count=1)
+    return _re.sub(r' style="width:[^"]*"', '', _render(sol, az=222, el=58, overlays=ov, max_w=60, max_h=40, pad=6), count=1)
 POKOS_SVG = _pokos_svg()
 
 # (třída, šířka × výška výřezu v mm, obsah)
-ZACATEK = ('zac', '<div class="card">%s<div><b>Něco ti zbylo? Nelekej se – je to náhradní díl.</b>'
-           '<span>Vruty navíc, druhý hřebík a%svrtáky ø2. Spadlý díl ale vždycky posbírej.</span></div></div>' % (ICON, NB))
+ZACATEK = ('zac', '<div class="card">%s<div><b>Něco ti zbylo? Nelekej se – to jsou náhradní díly.</b>'
+           '<span>Spadlý díl ale vždycky posbírej.</span></div></div>' % ICON)
 VRUT30 = ('vrut', '<b>27×</b> Vrut 3,5%s×%s30 (z%stoho 9%snáhradních)<small>lišty, štíty a%sstřecha · nerez</small>' % (NB, NB, NB, NB, NB))
 VRUT16 = ('vrut', '<b>22×</b> Vrut 3%s×%s16 (z%stoho 6%snáhradních)<small>plexi a%spanty · nerez</small>' % (NB, NB, NB, NB, NB))
 
 PILA = ('pila', '<div class="card">%s<div><b>Japonská pilka řeže, když ji táhneš k%ssobě.</b>'
-        '<span>Naše pily řežou tlakem od sebe, tahle tahem. Stačí zlehka, netlač. Zuby má z%sobou stran – zkus, která řeže líp.</span></div></div>' % (SAW, NB, NB))
-STETEC = ('stetec', '<div class="card">%s<div><b>Každý štětec je jiný.</b>'
-          '<span>Který na kterou barvu? To je na tobě.</span></div></div>' % STETCE)
-POKOS = ('pokos', '<div class="card"><b class="t">Jak řezat v%spokosnici</b><div class="in">%s<ol>'
-         '<li>Pila do <b class="ok">rovné</b> drážky.</li><li>Díl přitlač dozadu.</li><li>Táhni k%ssobě.</li></ol></div>'
-         '<span>Táta drží pokosnici. Kulatinu (krok 10) taky.</span></div>' % (NB, POKOS_SVG, NB))
+        '<span>Obyčejná pila řeže tlakem. Netlač a%sřež dvojitou řadou zubů.</span></div></div>' % (SAW, NB, NB))
+STETEC = ('stetec', '<div class="card">%s<div><b>Každá barva má svůj štětec.</b>'
+          '<span>Který na kterou? To je na tobě.</span></div></div>' % STETCE)
+POKOS = ('pokos', '<div class="card"><b class="t">Jak řezat v%spokosnici</b><div class="in">%s<div class="pr"><ol>'
+         '<li>Dřevo k%spřední stěně.</li><li>Zaklíni ho odřezkem, nebo táta svěrkou.</li><li>Pilku do <b class="ok">rovné</b> drážky, táhni k%ssobě.</li></ol>'
+         '<span>Táta drží pokosnici. Stejně v%skrocích 6 a%s10.</span></div></div></div>' % (NB, POKOS_SVG, NB, NB, NB, NB))
 
 CSS = '''
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -96,7 +103,7 @@ body { font-family: Rubik, sans-serif; color: #1d2430; -webkit-print-color-adjus
 .zac svg { flex: none; width: 10mm; height: 10mm; }
 .zac b { display: block; font-weight: 800; font-size: 3.6mm; line-height: 1.25; }
 .zac span { display: block; font-size: 3.1mm; line-height: 1.25; color: #5d6877; }
-.pila { width: 130mm; height: 16mm; padding: 1mm 1mm; }
+.pila { width: 130mm; height: 13mm; padding: 1mm 1mm; }
 .zac .card, .pila .card { height: 100%; display: flex; align-items: center; gap: 2.6mm; background: #EAF4FD; border-radius: 2.97mm; padding: 0 3mm; }
 .pila svg { flex: none; width: 25mm; height: 9mm; }
 .pila b { display: block; font-weight: 800; font-size: 3.6mm; line-height: 1.25; }
@@ -106,15 +113,17 @@ body { font-family: Rubik, sans-serif; color: #1d2430; -webkit-print-color-adjus
 .stetec svg { flex: none; width: 13mm; height: 10.4mm; }
 .stetec b { display: block; font-weight: 800; font-size: 3.6mm; line-height: 1.25; }
 .stetec span { display: block; font-size: 3.1mm; line-height: 1.25; color: #5d6877; }
-.pokos { width: 94mm; height: 42mm; padding: 1mm; }
+.pokos { width: 94mm; height: 45mm; padding: 1mm; }
+.pila .card, .pokos .card, .stetec .card { border: 0.42mm solid #8DB4DA; }
 .pokos .card { height: 100%; background: #EAF4FD; border-radius: 2.97mm; padding: 2.2mm 3mm; display: flex; flex-direction: column; gap: 1.2mm; }
 .pokos .t { font-weight: 800; font-size: 3.6mm; line-height: 1.2; }
 .pokos .in { display: flex; align-items: center; gap: 1.5mm; margin: -1mm 0; }
-.pokos svg { flex: none; width: 60mm; height: auto; font-family: Rubik, sans-serif; }
+.pokos .pr { display: flex; flex-direction: column; gap: 1.6mm; }
+.pokos svg { flex: none; width: 46mm; height: auto; font-family: Rubik, sans-serif; }
 .pokos .ok { color: #1E8A3A; }
 .pokos ol { padding-left: 3.6mm; font-size: 2.9mm; line-height: 1.25; font-weight: 600; display: flex; flex-direction: column; gap: 1mm; }
 .pokos span { font-size: 2.9mm; color: #5d6877; }
-.vrut { width: 56mm; height: 14.5mm; padding: 1.6mm 1.2mm 0 1.25mm; font-size: 3.42mm; line-height: 1.25; }
+.vrut { width: 60mm; height: 15mm; padding: 2mm 1.5mm 0 3.5mm; font-size: 3.42mm; line-height: 1.25; }
 .vrut b { font-weight: 800; }
 .vrut small { display: block; color: #5d6877; font-size: 2.97mm; line-height: 1.3; margin-top: .3mm; }
 '''
@@ -131,8 +140,8 @@ ARCH = '''<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Dopl
 .r { display: flex; gap: 3mm; margin-bottom: 2.2mm; }
 </style></head><body><div class="arch">
 <p class="hl"><b>Doplňky do návodu</b> – tiskni na 100 %%, ideálně na samolepicí papír (jinak nalep lepidlem). Do každého návodu 6 nálepek, 2 listy stačí na 8 sad.<br>
-<b>Něco ti zbylo?</b> → str. 3 pod „Pravidla stavitele“ · <b>27×</b> → str. 4 přes „21×“ · <b>22×</b> → str. 4 přes „18×“<br>
-<b>Pilka</b> → str. 8, krok 4 mezi obrázek a text · <b>Pokosnice</b> → str. 8, krok 5 nad hranolek · <b>Štětec</b> → str. 21, krok 22 nad dno</p>
+<b>Něco ti zbylo?</b> → str. 3 doprostřed volného místa pod „Pravidla stavitele“ · <b>27×</b> → str. 4 přes celý řádek „21× Vrut 3,5 × 30…“ (obrázek vrutu nech) · <b>22×</b> → str. 4 přes řádek „18× Vrut 3 × 16…“<br>
+<b>Pilka</b> → str. 8, krok 4 mezi kótu 130 a „S TÁTOU“ · <b>Pokosnice</b> → str. 8, krok 5 do volného místa nad hranolkem, vlevo od kreslené pilky · <b>Štětec</b> → str. 21, krok 22 nad dno · Platí i pro návod PLUS</p>
 %s
 </div><div class="arch">%s</div></body></html>'''
 

@@ -58,7 +58,7 @@ html, body { margin: 0; font-family: Rubik, system-ui, sans-serif; color: #1d243
 .list::before { left: 105mm; top: 0; bottom: 0; border-left-width: .3mm; }
 .list::after { top: 148.5mm; left: 0; right: 0; border-top-width: .3mm; }
 .k { padding: 11mm 10mm 8mm; display: flex; flex-direction: column; position: relative; overflow: hidden; }
-.pas { position: absolute; left: 0; right: 0; top: 0; height: 4mm; background: #0B5CAD; }
+.pas { position: absolute; left: 10mm; right: 10mm; top: 5.5mm; height: 3mm; border-radius: 1.5mm; background: #0B5CAD; }   /* odsazené od řezu i od kraje papíru */
 .hl { font-weight: 900; font-size: 11mm; line-height: 1.02; margin: 2mm 0 7mm; letter-spacing: -.2mm; }
 .r { display: flex; gap: 3.5mm; align-items: flex-start; margin-bottom: 5mm; }
 .n { flex: none; width: 9.5mm; height: 9.5mm; border-radius: 50%; background: #F7D117; font-weight: 900; font-size: 5.6mm; display: grid; place-items: center; }
@@ -73,7 +73,7 @@ html, body { margin: 0; font-family: Rubik, system-ui, sans-serif; color: #1d243
 .tip { font-size: 3.6mm; line-height: 1.3; color: #5d6877; }
 .box { margin-top: 3mm; background: #DCEBF8; border: .4mm solid #b7d3ee; border-radius: 3mm; padding: 3.5mm 4mm; font-size: 4.2mm; line-height: 1.3; }
 .box b { font-weight: 800; }
-.sada { position: absolute; right: 6mm; bottom: 3.5mm; font-size: 2.6mm; color: #9aa3ad; font-weight: 600; }
+.sada { position: absolute; right: 10mm; bottom: 6mm; font-size: 2.6mm; color: #9aa3ad; font-weight: 600; }
 '''
 
 
@@ -82,7 +82,7 @@ def karta(sada, kod, img):
 <div class="hl">Nevíš si rady?</div>
 <div class="r"><div class="n">1</div><div class="t"><b>Zeptej se táty.</b></div></div>
 <div class="r"><div class="n b">2</div><div class="t">Neví si rady ani táta? <b>Zeptej se Pomocníka!</b></div></div>
-<div class="box">Pomocník ti ukáže správný obrázek z&nbsp;návodu a vysvětlí, <b>proč</b> se to dělá právě tak.</div>
+<div class="box">Pomocník ti ukáže správný obrázek z&nbsp;návodu a&nbsp;vysvětlí, <b>proč</b> se to dělá právě tak.</div>
 <div class="qrbox"><div class="qr">%s</div><div class="side"><img src="%s" alt=""><div class="tip">Naskenuj mobilem, vyfoť, na čem stavíš, a&nbsp;zeptej se.</div></div></div>
 <div class="sada">%s</div></div>''' % (qr_svg(URL + kod), img, sada)
 
