@@ -385,7 +385,7 @@ _EYS, _EYO = _eyes_final()
 # obálka a Hotovo: zadní očko by z tohoto pohledu z větší části schovala střecha (useknutý kroužek) → jen přední
 _EYS1, _EYO1 = eye(300, 1), [eye_ov(300, 1)]
 cover = render(full(painted=True, with_seeds=True, with_hinges=True) + _EYS1, az=35, el=27, max_w=50, max_h=52, pad=8, overlays=_EYO1)
-parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 2 + 2 + (21 + 18 + 2 + 2)   # kolík 2× (1 náhradní)
+parts_total = 1 + 4 + 2 + 1 + 1 + 30 + 2 + 2 + (27 + 22 + 2 + 2)   # kolík 2× (1 náhradní)
 page('''
 <div class="cover">
   <div class="cv-l">
@@ -487,8 +487,8 @@ wood = [('A', T_A(11, 9), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
-hw = [(screw_svg(30, 3.5), '21×', 'Vrut 3,5 × 30 (z toho 3 náhradní)', 'lišty, štíty a střecha · nerez'),
-      (screw_svg(16, 3, 1.0, 'pan'), '18×', 'Vrut 3 × 16 (z toho 2 náhradní)', 'plexi a panty · nerez'),
+hw = [(screw_svg(30, 3.5), '27×', 'Vrut 3,5 × 30 (z toho 9 náhradních)', 'lišty, štíty a střecha · nerez'),
+      (screw_svg(16, 3, 1.0, 'pan'), '22×', 'Vrut 3 × 16 (z toho 6 náhradních)', 'plexi a panty · nerez'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in h) for h in hw)
@@ -813,7 +813,7 @@ page(nbsp('''
     <div class="tt"><h3>Rychlé záchrany</h3><ul>
       <li><b>Protočený vrut:</b> do díry dej třísku nebo sirku s lepidlem a zašroubuj znovu.</li>
       <li><b>Kolík drhne:</b> obrus dřívko jemnou houbičkou a přejeď tužkou.</li>
-      <li><b>Kolík se zlomí:</b> do konce zbytku kulatiny vyvrtej díru ø8 jako v krocích 7–9, uřízni z něj nový kotouček (krok 10) a nalep do něj náhradní dřívko ze sáčku 3.</li>
+      <li><b>Kolík se zlomí:</b> do konce zbytku kulatiny vyvrtej díru ø8 jako v krocích 7–9, uřízni z něj nový kotouček (krok 10) a nalep do něj náhradní dřívko ze&nbsp;sáčku&nbsp;3.</li>
       <li><b>Víko drhne:</b> povol vruty pantů o čtvrt otáčky, posuň víko a dotáhni.</li>
       <li><b>Barva:</b> chraň dózy před mrazem – zmrzlá barva se už nedá použít.</li></ul></div>
   </div>
@@ -829,7 +829,7 @@ page(nbsp('''
       <li>Jen ťukání hřebíkem do značek na šablonách (kroky 12, 14, 19 a 20) mu nech – malé to baví.</li>
       <li>Hotové díly polož na stůl podle písmen – malý je pak pozná podle obrázků.</li></ul></div>
     <div class="tt"><h3>Spolu od kroku 21</h3><ul>
-      <li><b>Malý:</b> natírá štětcem, lepí kotoučky, brousí houbičkou, ťuká hřebíkem, dotahuje poslední otáčky šroubů, sype zrní a podepíše se na štít.</li>
+      <li><b>Malý:</b> natírá štětcem, lepí kotoučky, brousí houbičkou, ťuká hřebíkem, dotahuje poslední otáčky vrutů, sype zrní a podepíše se na štít.</li>
       <li><b>Ty:</b> vrtáš, držíš díly a šroubuješ – štítek S&nbsp;TÁTOU platí dvojnásob.</li>
       <li>Malý ještě nečte – návod čteš ty. Ukaž mu obrázek kroku a řekni, co teď spolu uděláte. Obrázky jsou kreslené tak, aby se daly pochopit i bez čtení.</li></ul></div>
     <div class="tt"><h3>Krátce a s radostí</h3><ul>
@@ -920,8 +920,8 @@ _card = [pg for pg in pages if 'p-card' in pg]
 _tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
 _L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8 dlouhý aspoň 11&nbsp;cm, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)'
 _L2 = 'Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)'
-_tata_plus = [re.sub(r'<li>Akuvrtačka.*?</li>', '<li>' + nbsp('Akuvrtačka (bez příklepu) – vrtáky ø2, ø4 i&nbsp;ø8 jsou v&nbsp;balení') + '</li>', pg, count=1).replace(nbsp(_L2), nbsp('Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16) a&nbsp;nůžky (metr, kladívko, pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)')) for pg in _tata]
-_SEED_UK = '<li>' + nbsp('Slunečnice v balíku není (do Anglie nesmí) – kupte 2–3 kg black sunflower seeds, dítě je nasype v kroku 66. Kdyby barva cestou zmrzla (má hrudky), kupte 3 malé barvy na dřevo.') + '</li>'
+_tata_plus = [re.sub(r'<li>Akuvrtačka.*?</li>', '<li>' + nbsp('Akuvrtačka (bez příklepu) – vrtáky ø2, ø4 i&nbsp;ø8 jsou v&nbsp;balení') + '</li>', pg, count=1).replace(nbsp(_L2), nbsp('Křížový šroubovák PH2, malý PH1 (na vruty 3 × 16) a&nbsp;nůžky. Metr, kladívko, pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici.')) for pg in _tata]
+_SEED_UK = '<li>' + nbsp('Slunečnice v krabici není (do Anglie se nesmí posílat). Kup 2–3 kg „black sunflower seeds“, dítě je nasype v kroku 66. Kdyby barva cestou zmrzla (má hrudky), kup 3 malé barvy na dřevo.') + '</li>'
 _tata_plus = [re.sub(r'(<li>Noviny nebo igelit.*?</li>)', lambda m: m.group(1) + _SEED_UK, pg, count=1) for pg in _tata_plus]
 if sum(_SEED_UK in pg for pg in _tata_plus) != 1: raise SystemExit('PLUS: chybí věta o slunečnici')
 _tata_plus = [pg.replace('proto ho pověs aspoň týden před Ptačí hodinkou (8.–10.&nbsp;ledna 2027).', nbsp('proto ho pověs aspoň týden předtím, než začnete ptáky pozorovat a počítat.')) for pg in _tata_plus]

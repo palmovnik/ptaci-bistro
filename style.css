@@ -229,7 +229,7 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
   .p-cover .cover > div:first-child { padding-top: 16mm; }
   .intro { gap: 1.1cqw; }
   /* samostatné listy (Pro tátu, kartička) se nevážou: souměrné okraje */
-  .p-tata .in { padding-top: 9mm; padding-bottom: 9mm; }
+  .p-tata .in { padding-top: 9mm; padding-bottom: 15mm; }
 }
 
 .check { list-style: none; padding: 0; margin: 1.2cqw 0 0; display: flex; gap: 2.2cqw; justify-content: center; }
@@ -606,3 +606,4 @@ h3 { font-size: 1.2cqw; font-weight: 700; letter-spacing: .12em; text-transform:
 .label.lab1 { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.2cqw; }
 .label.lab1 b { font-size: 2.6cqw; min-height: 0; margin: 0; }
 .label.lab1 span { display: block; font-size: 2cqw; font-weight: 700; color: var(--ink, #1d2530); }
+.p-tata:not(.p-tata2) .tt li { font-size: 1.17cqw; margin-bottom: .25cqw; } .p-tata:not(.p-tata2) .tt { padding: 1cqw 1.6cqw; }   /* 1. strana Pro tátu: ať zbude dole ≥ 12 mm */
