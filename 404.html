@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Ptačí bistro</title>
+<script>
+// Ručně opsané adresy s lomítkem navíc (…/z/konadra/) přesměruje na správnou. Vytištěné adresy se nemění.
+(function () {
+  var p = location.pathname, m = /^(\/ptaci-bistro\/z\/[a-z]+)\/+$/.exec(p);
+  if (m) location.replace(m[1] + location.search + location.hash);
+})();
+</script>
+<style>body{font-family:system-ui,-apple-system,sans-serif;color:#1d2430;text-align:center;padding:16vh 20px;font-size:18px;line-height:1.45}h1{font-size:26px;margin:0 0 8px}</style>
+</head><body><h1>Tady nic není</h1><p>Zkus znovu naskenovat QR kód z návodu Ptačí bistro.</p></body></html>

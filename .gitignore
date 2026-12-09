@@ -4,3 +4,6 @@ __pycache__/
 ROZHODNUTI-kontrola.txt
 design/out/
 soukrome/
+.wrangler/
+node_modules/
+.dev.vars

@@ -268,7 +268,11 @@ function nahled() {
 }
 
 async function api(cesta, telo) {
-  const r = await fetch(API + cesta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo) });
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 90000);
+  let r;
+  try { r = await fetch(API + cesta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(telo), signal: ctrl.signal }); }
+  catch (e) { throw new Error('Pomocník teď neodpovídá. Zkontroluj internet a zkus to znovu.'); }
+  finally { clearTimeout(t); }
   let d = {};
   try { d = await r.json(); } catch (e) {}
   if (!r.ok) throw Object.assign(new Error(d.chyba || 'Pomocník teď neodpovídá. Zkus to za chvíli znovu.'), { status: r.status });
