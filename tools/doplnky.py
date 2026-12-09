@@ -87,9 +87,9 @@ VRUT30 = ('vrut', '<b>27×</b> Vrut 3,5%s×%s30 (z%stoho 9%snáhradních)<small>
 VRUT16 = ('vrut', '<b>22×</b> Vrut 3%s×%s16 (z%stoho 6%snáhradních)<small>plexi a%spanty · nerez</small>' % (NB, NB, NB, NB, NB))
 
 PILA = ('pila', '<div class="card">%s<div><b>Japonská pilka řeže, když ji táhneš k%ssobě.</b>'
-        '<span>Obyčejná pila řeže tlakem. Netlač a%sřež dvojitou řadou zubů.</span></div></div>' % (SAW, NB, NB))
+        '<span>Klasická pila řeže tlakem. Netlač a%sřež dvojitou řadou zubů.</span></div></div>' % (SAW, NB, NB))
 STETEC = ('stetec', '<div class="card">%s<div><b>Každá barva má svůj štětec.</b>'
-          '<span>Který na kterou? To je na tobě.</span></div></div>' % STETCE)
+          '<span>Který na kterou? To je na tobě.<br>Štětec stačí umýt vodou.</span></div></div>' % STETCE)
 POKOS = ('pokos', '<div class="card"><b class="t">Jak řezat v%spokosnici</b><div class="in">%s<div class="pr"><ol>'
          '<li>Dřevo k%spřední stěně.</li><li>Zaklíni ho odřezkem, nebo táta svěrkou.</li><li>Pilku do <b class="ok">rovné</b> drážky, táhni k%ssobě.</li></ol>'
          '<span>Táta drží pokosnici. Stejně v%skrocích 6 a%s10.</span></div></div></div>' % (NB, POKOS_SVG, NB, NB, NB, NB))
@@ -108,12 +108,12 @@ body { font-family: Rubik, sans-serif; color: #1d2430; -webkit-print-color-adjus
 .pila svg { flex: none; width: 25mm; height: 9mm; }
 .pila b { display: block; font-weight: 800; font-size: 3.6mm; line-height: 1.25; }
 .pila span { display: block; font-size: 3.1mm; line-height: 1.25; color: #5d6877; }
-.stetec { width: 92mm; height: 14mm; padding: 1mm; }
+.stetec { width: 92mm; height: 16mm; padding: 1mm; }
 .stetec .card { height: 100%; display: flex; align-items: center; gap: 2.6mm; background: #EAF4FD; border-radius: 2.97mm; padding: 0 3mm; }
 .stetec svg { flex: none; width: 13mm; height: 10.4mm; }
 .stetec b { display: block; font-weight: 800; font-size: 3.6mm; line-height: 1.25; }
 .stetec span { display: block; font-size: 3.1mm; line-height: 1.25; color: #5d6877; }
-.pokos { width: 94mm; height: 45mm; padding: 1mm; }
+.pokos { width: 94mm; height: 44mm; padding: 1mm; }
 .pila .card, .pokos .card, .stetec .card { border: 0.42mm solid #8DB4DA; }
 .pokos .card { height: 100%; background: #EAF4FD; border-radius: 2.97mm; padding: 2.2mm 3mm; display: flex; flex-direction: column; gap: 1.2mm; }
 .pokos .t { font-weight: 800; font-size: 3.6mm; line-height: 1.2; }
