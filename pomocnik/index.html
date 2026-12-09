@@ -10,69 +10,75 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap">
 <style>
-:root { --ink: #1d2430; --muted: #5d6877; --blue: #0B5CAD; --red: #C8102E; --yellow: #F7D117; --callout: #DCEBF8; --line: #b7d3ee; --desk: #EEF2F6; }
+:root { --ink: #1d2430; --muted: #5d6877; --blue: #0B5CAD; --red: #C8102E; --yellow: #F7D117; --callout: #EAF4FD; --soft: #F2F5F8; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
-body { font-family: Rubik, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: var(--desk); display: flex; flex-direction: column; -webkit-text-size-adjust: 100%; }
-header { background: var(--blue); color: #fff; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px; flex: none; }
-header img { width: 40px; height: 40px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; }
-header h1 { font-size: 19px; font-weight: 900; margin: 0; line-height: 1.1; }
-header small { display: block; font-size: 12.5px; font-weight: 500; opacity: .85; }
+body { font-family: Rubik, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: #fff; display: flex; flex-direction: column; -webkit-text-size-adjust: 100%; }
+svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+header { padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px; flex: none; border-bottom: 1px solid #E6EBF0; }
+header img { width: 38px; height: 38px; object-fit: contain; }
+header h1 { font-size: 20px; font-weight: 900; margin: 0; line-height: 1.05; }
+header small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 header .sp { flex: 1; }
-.rezim { display: flex; background: rgba(255,255,255,.18); border-radius: 999px; padding: 3px; }
-.rezim button { border: 0; background: none; color: #fff; font: 700 13px Rubik, sans-serif; padding: 7px 11px; border-radius: 999px; cursor: pointer; }
-.rezim button[aria-pressed="true"] { background: #fff; color: var(--blue); }
-main { flex: 1; overflow-y: auto; padding: 16px 12px 8px; scroll-behavior: smooth; }
-.wrap { max-width: 720px; margin: 0 auto; }
-.msg { margin: 0 0 14px; display: flex; }
+.rezim { display: flex; background: var(--soft); border-radius: 999px; padding: 3px; }
+.rezim button { border: 0; background: none; color: var(--muted); font: 600 13.5px Rubik, sans-serif; padding: 7px 13px; border-radius: 999px; cursor: pointer; }
+.rezim button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 800; box-shadow: 0 1px 2px rgba(29,36,48,.14); }
+main { flex: 1; overflow-y: auto; padding: 18px 16px 8px; scroll-behavior: smooth; }
+.wrap { max-width: 680px; margin: 0 auto; }
+.msg { margin: 0 0 18px; display: flex; }
 .msg.ja { justify-content: flex-end; }
-.bub { max-width: 88%; padding: 12px 14px; border-radius: 18px; font-size: 17px; line-height: 1.42; overflow-wrap: anywhere; }
-.ja .bub { background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
-.on .bub { background: #fff; border-bottom-left-radius: 6px; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.bub { font-size: 17.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.on .bub { width: 100%; }
+.ja .bub { max-width: 85%; background: var(--callout); padding: 10px 14px; border-radius: 18px 18px 6px 18px; }
 .bub p { margin: 0 0 8px; } .bub p:last-child { margin-bottom: 0; }
 .bub ul { margin: 4px 0 8px; padding-left: 22px; } .bub li { margin: 3px 0; }
+.bub li::marker { color: var(--blue); }
 .bub b { font-weight: 800; }
-.bub .fotky { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-.bub .fotky img { width: 96px; height: 96px; object-fit: cover; border-radius: 10px; border: 2px solid rgba(255,255,255,.6); }
-figure.krok { margin: 10px 0; position: relative; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.bub .fotky { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; justify-content: flex-end; }
+.bub .fotky img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; }
+figure.krok { margin: 12px 0; position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px #E6EBF0; cursor: zoom-in; }
 figure.krok img { width: 100%; display: block; }
-figure.krok figcaption { position: absolute; left: 8px; top: 8px; background: var(--yellow); font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 999px; }
+figure.krok figcaption { position: absolute; left: 10px; top: 10px; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
 .detail { aspect-ratio: 3 / 2; }
 .detail .vyrez { position: absolute; inset: 0; overflow: hidden; }
 .detail .vyrez img { position: absolute; max-width: none; }
 .terc { position: absolute; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid var(--red); border-radius: 50%; box-shadow: 0 0 0 3px #fff; animation: puls 1.4s ease-in-out infinite; pointer-events: none; }
 .terc::after { content: ''; position: absolute; left: 92%; top: 92%; width: 70%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
 @keyframes puls { 50% { transform: translate(-50%, -50%) scale(1.12); } }
-.uvod { background: #fff; border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.08); font-size: 17px; line-height: 1.42; }
-.uvod h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
+.uvod { margin: 6px 0 22px; font-size: 17.5px; line-height: 1.45; }
+.uvod h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
 .uvod p { margin: 0 0 6px; }
-.cipy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-.cipy button { border: 2px solid var(--line); background: var(--callout); color: var(--ink); font: 600 15px Rubik, sans-serif; padding: 8px 12px; border-radius: 999px; cursor: pointer; }
-.premysli { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
-.premysli i { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); display: inline-block; animation: hop 1s infinite; }
+.cipy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.cipy button { border: 0; background: var(--callout); color: var(--blue); font: 600 15px Rubik, sans-serif; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+.premysli { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
+.premysli i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); display: inline-block; animation: hop 1s infinite; }
 .premysli i:nth-child(2) { animation-delay: .15s; } .premysli i:nth-child(3) { animation-delay: .3s; }
 @keyframes hop { 30% { transform: translateY(-6px); } 60% { transform: none; } }
-.chyba .bub { background: #FDECEE; color: #7a0b1c; }
-footer { flex: none; background: #fff; border-top: 1px solid #dfe5ec; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); }
-.nahled { display: flex; gap: 8px; margin: 0 auto 8px; max-width: 720px; flex-wrap: wrap; }
+.chyba .bub { color: #9b1027; }
+footer { flex: none; background: #fff; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+.nahled { display: flex; gap: 8px; margin: 0 auto 8px; max-width: 680px; flex-wrap: wrap; }
 .nahled:empty { display: none; }
 .nahled div { position: relative; }
-.nahled img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; display: block; }
-.nahled button { position: absolute; right: -6px; top: -6px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font-size: 14px; line-height: 24px; padding: 0; cursor: pointer; }
-.radek { display: flex; gap: 8px; align-items: flex-end; max-width: 720px; margin: 0 auto; }
-.ikona { flex: none; width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--line); background: var(--callout); font-size: 23px; cursor: pointer; display: grid; place-items: center; padding: 0; }
-textarea { flex: 1; min-height: 48px; max-height: 140px; resize: none; border: 2px solid #cfd8e2; border-radius: 14px; padding: 11px 12px; font: 400 17px/1.3 Rubik, sans-serif; color: var(--ink); }
-textarea:focus { outline: none; border-color: var(--blue); }
-.poslat { flex: none; height: 48px; padding: 0 16px; border-radius: 14px; border: 0; background: var(--blue); color: #fff; font: 800 16px Rubik, sans-serif; cursor: pointer; }
-.poslat:disabled { opacity: .45; cursor: default; }
-.info { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
-.info button { border: 0; background: none; color: var(--blue); font: 600 12px Rubik, sans-serif; cursor: pointer; text-decoration: underline; padding: 0; }
+.nahled img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; display: block; }
+.nahled button { position: absolute; right: -6px; top: -6px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: var(--ink); color: #fff; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.nahled button svg.i { width: 12px; height: 12px; stroke-width: 3; }
+.radek { display: flex; gap: 4px; align-items: flex-end; max-width: 680px; margin: 0 auto; background: var(--soft); border-radius: 26px; padding: 4px; }
+.ikona { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--blue); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.ikona:active { background: #e3e9ef; }
+textarea { flex: 1; min-height: 44px; max-height: 140px; resize: none; border: 0; background: none; padding: 11px 6px; font: 400 17px/1.3 Rubik, sans-serif; color: var(--ink); }
+textarea:focus { outline: none; }
+.poslat { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.poslat svg.i { stroke-width: 2.6; }
+.poslat:disabled { opacity: .35; cursor: default; }
+.info { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.info button { border: 0; background: none; color: var(--muted); font: 600 12.5px Rubik, sans-serif; cursor: pointer; padding: 2px 4px; display: inline-flex; align-items: center; gap: 4px; }
+.info svg.i { width: 14px; height: 14px; stroke-width: 2.2; }
 .zaves { position: fixed; inset: 0; background: rgba(10,15,25,.92); display: none; align-items: center; justify-content: center; z-index: 9; padding: 12px; }
 .zaves.on { display: flex; }
 .zaves figure { margin: 0; position: relative; max-width: 100%; max-height: 100%; }
-.zaves img { max-width: 100%; max-height: calc(100vh - 24px); display: block; border-radius: 8px; background: #fff; }
-.stop { max-width: 520px; margin: 12vh auto 0; background: #fff; border-radius: 18px; padding: 22px; font-size: 18px; line-height: 1.45; text-align: center; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-.stop h2 { margin: 0 0 8px; font-size: 24px; font-weight: 900; }
+.zaves img { max-width: 100%; max-height: calc(100vh - 24px); display: block; border-radius: 10px; background: #fff; }
+.stop { max-width: 480px; margin: 14vh auto 0; font-size: 18px; line-height: 1.45; text-align: center; }
+.stop h2 { margin: 0 0 8px; font-size: 26px; font-weight: 900; }
 .stop img { width: 110px; }
 [hidden] { display: none !important; }
 </style>
@@ -91,12 +97,12 @@ textarea:focus { outline: none; border-color: var(--blue); }
 <footer id="dole">
   <div class="nahled" id="nahled"></div>
   <div class="radek">
-    <button class="ikona" type="button" id="foto" title="Vyfotit" aria-label="Vyfotit">📷</button>
-    <button class="ikona" type="button" id="galerie" title="Fotka z galerie" aria-label="Fotka z galerie">🖼️</button>
+    <button class="ikona" type="button" id="foto" title="Vyfotit" aria-label="Vyfotit"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.4-2h5.8l1.4 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+    <button class="ikona" type="button" id="galerie" title="Fotka z galerie" aria-label="Fotka z galerie"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="M3.4 17l5.1-4.6 3.6 3.1 3.4-3.3 5.1 4.8"/></svg></button>
     <textarea id="text" rows="1" placeholder="Napiš otázku" enterkeyhint="send"></textarea>
-    <button class="poslat" type="button" id="poslat">Poslat</button>
+    <button class="poslat" type="button" id="poslat" aria-label="Poslat"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.2l6-6 6 6"/></svg></button>
   </div>
-  <div class="info"><button type="button" id="znovu">Začít znovu</button></div>
+  <div class="info"><button type="button" id="znovu"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg>Začít znovu</button></div>
   <input type="file" id="fFoto" accept="image/*" capture="environment" hidden>
   <input type="file" id="fGal" accept="image/*" multiple hidden>
 </footer>
@@ -208,7 +214,7 @@ async function pridej(files) {
 }
 
 function nahled() {
-  $('nahled').innerHTML = fotky.map((f, i) => `<div><img src="${f}" alt="fotka ${i + 1}"><button type="button" data-i="${i}" aria-label="Odebrat fotku">×</button></div>`).join('');
+  $('nahled').innerHTML = fotky.map((f, i) => `<div><img src="${f}" alt="fotka ${i + 1}"><button type="button" data-i="${i}" aria-label="Odebrat fotku"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('');
   $('nahled').querySelectorAll('button').forEach((b) => b.onclick = () => { fotky.splice(+b.dataset.i, 1); nahled(); });
 }
 
