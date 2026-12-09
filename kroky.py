@@ -1000,7 +1000,7 @@ P2(3, step(29, c([(T_G(1.8, 1.8), '30×', 'kotouček'), (pcan('#925948'), '1×',
 P2(3, step(31, c([(T_E(4, 2.6, RD), '1×', 'E'), (T_G(2, 2, RD), '1×', 'G'), (icon('glue', 2.2), '1×', 'lepidlo')]), rep2(fig_sE, 10),
            'Stejně na střechu E, na důlky z&nbsp;kroku 14 – 4 vyvrtané dírky nech prázdné, půjdou do nich vruty.'),
       step(32, c([(thumb([cyl((0, 0, 0), (0, 0, 1), 10, 10, RD, face_mat={1: 'wood'}), cyl((0, 0, 10.05), (0, 0, 1), 4, 0.3, 'dark', n=16)], 2, 2), '1×', 'kotouček s dírou'), (T_PEG(), '1×', 'dřívko ø8 × 60'), (icon('glue', 2.2), '1×', 'lepidlo')]), f_pinH,
-           'Zbylých 6 kotoučků schovej (4 použiješ později, 2 jsou náhradní). Do kotoučku s&nbsp;dírou kápni lepidlo a&nbsp;zastrč dřívko. Máš kolík H. Druhé dřívko schovej – je náhradní. Vše nech aspoň 2 hodiny zaschnout.'))
+           'Zbylých 6 kotoučků schovej (4 použiješ později, 2 jsou náhradní). Do kotoučku s&nbsp;dírou kápni lepidlo a&nbsp;zastrč dřívko. Máš kolík H. Vše nech aspoň 2 hodiny zaschnout.'))
 
 P2(4, step(33, c([(T_A(4, 2.6, GR), '1×', 'A'), (T_B(4, 2, GR), '2×', 'B'), (T_C(3, 2, GR), '2×', 'C')]), fig_12,
            'Na kraje dna polož 4 lišty nenatřenou stranou dolů, přes dírky a&nbsp;zarovnané s&nbsp;hranou – 3&nbsp;cm od rohů. Přilep je páskou.'),

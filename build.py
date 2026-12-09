@@ -339,10 +339,8 @@ def nbsp(t):
 NOTICE = {   # „Všimni si“: proč je to tak vymyšlené (jen tam, kde to dává smysl)
     1: 'Tesařská tužka je plochá – z desky se nekutálí.',
     16: 'Vrták ø2 je tenký jako sirka a&nbsp;občas se zlomí. Proto máš v&nbsp;sáčku Nářadí ještě 2 náhradní. Vrtej rovně, pomalu a&nbsp;netlač.',
-    8: 'Hřebíky máš v&nbsp;sáčku Nářadí dva – druhý je náhradní, kdyby se první ztratil.',
     13: 'Deset dírek ve dvou vnitřních řadách slouží jako odtoky – voda proteče, slunečnice ne.',
     47: 'Plexi je průhledné – z okna uvidíš, kolik zrní ještě zbývá.',
-    35: 'V každém sáčku s&nbsp;vruty jsou 3 vruty navíc – náhradní. Když ti vrut spadne nebo se zničí, vezmi jiný. Zbylé vruty schovej.',
     52: 'Střecha přečnívá přes dno – déšť kape vedle a zrní zůstane suché.',
     63: 'Kolík drží víko zavřené – neotevře ho veverka, straka ani vítr.',
 }
@@ -438,7 +436,7 @@ page(nbsp(_intro) % (birdsp('konadra', 4.6, rel=False), icon('clock', 3.2), mont
 # ================================================================== PAGE 2 — NEŽ ZAČNETE
 # Nářadí, které dostane v balení. Přidej sem klíče z tools.
 TOOLS_INCLUDED = {'nail', 'pencil', 'mitre', 'brush', 'mask', 'sponge', 'glue', 'paint', 'bit2', 'saw'}
-tools = [('mitre', 'Pokosnice'), ('saw', 'Japonská pilka'), ('nail', 'Hřebík (2&nbsp;ks)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3&nbsp;barvy'), ('glue', 'Lepidlo'), ('bit2', 'Vrták&nbsp;ø2 (3&nbsp;ks)'),
+tools = [('mitre', 'Pokosnice'), ('saw', 'Japonská pilka'), ('nail', 'Hřebík (důlčík)'), ('mask', 'Maskovací páska'), ('tape', 'Metr'), ('pencil', 'Tesařská tužka'), ('brush', 'Štětce'), ('sponge', 'Brusné houbičky'), ('paint', '3&nbsp;barvy'), ('glue', 'Lepidlo'), ('bit2', 'Vrták&nbsp;ø2 (3&nbsp;ks)'),
          ('drill', 'Vrtačka'), ('bit8', 'Vrták do dřeva&nbsp;ø8'), ('hammer', 'Kladívko'), ('bit4', 'Vrták do kovu&nbsp;ø4'), ('driver', 'Křížový šroubovák PH2 a&nbsp;malý PH1'), ('scissors', 'Nůžky')]
 _ti = lambda i, t: '<div class="tool">%s<span>%s</span></div>' % (icon(i, 4), t)
 def _tools_html(inc, borrow_h):
@@ -489,8 +487,8 @@ wood = [('A', T_A(11, 9), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
-hw = [(screw_svg(30, 3.5), '27×', 'Vrut 3,5 × 30 (z toho 9 náhradních)', 'lišty, štíty a střecha · nerez'),
-      (screw_svg(16, 3, 1.0, 'pan'), '22×', 'Vrut 3 × 16 (z toho 6 náhradních)', 'plexi a panty · nerez'),
+hw = [(screw_svg(30, 3.5), '21×', 'Vrut 3,5 × 30 (z toho 3 náhradní)', 'lišty, štíty a střecha · nerez'),
+      (screw_svg(16, 3, 1.0, 'pan'), '18×', 'Vrut 3 × 16 (z toho 2 náhradní)', 'plexi a panty · nerez'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in h) for h in hw)

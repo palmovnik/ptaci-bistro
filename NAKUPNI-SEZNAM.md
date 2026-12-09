@@ -94,6 +94,7 @@ Vše na **100 % / skutečná velikost** (ne „přizpůsobit stránce“). **Tis
 | `Ptaci-bistro-dopis.pdf` | 1× A4 | hezčí papír | 6× (sada PLUS má dopis bez Ptačí hodinky – 5. strana `Ptaci-bistro-plus.pdf`) |
 | `Ptaci-bistro-plus.pdf` – 5. strana (dopis PLUS) | 1× A4 | hezčí papír | 1× |
 | `soukrome/tisk/karticka-pomocnik.pdf` (kartička „Nevíš si rady?“ s QR na Pomocníka, 4 na A4) – **není na GitHubu**, kódy jsou tajné | 2× A4 | tvrdší papír 200–250 g | 1× (7 sad + 1 rezerva, rozstřihni) |
+| `Ptaci-bistro-listek.pdf` (lísteček „Náhradní díly“, 8 na A4) – návod na straně Díly uvádí starší počty vrutů | 1× A4 | běžný nebo tvrdší | 1× (rozstřihni, 1 do sáčku Nářadí v každé sadě) |
 | `Ptaci-bistro-rezy.pdf` (řezy na pile, pro dospělého) | 1× A4 na šířku | běžný | 1× (nedává se do krabic) |
 
 Samolepek je potřeba 15 listů (100 v košíku).
@@ -119,7 +120,7 @@ Samolepek je potřeba 15 listů (100 v košíku).
 
 - **Volně v krabici (svázané provázkem):** desky A, E, F, 2× D (nařezané), 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, odřezky desky (5× 75 × 300 + úzký pás od D), pokosnice a japonská pilka Pebaro.
 - **Navrch k listu Pro tátu:** kartička „Nevíš si rady?“ s QR kódem na Pomocníka – **každá sada svou** (v pravém dolním rohu je Sada 1–6 / Sada PLUS; každá má vlastní kód).
-- **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), 2 hřebíky 3 × 80 (důlčík, 1 náhradní) a 3 vrtáky ø2 (1 + 2 náhradní) spolu v malém zip sáčku (ať se neztratí a špičky neprotrhnou papírový sáček), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
+- **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), 2 hřebíky 3 × 80 (důlčík, 1 náhradní) a 3 vrtáky ø2 (1 + 2 náhradní) spolu v malém zip sáčku (ať se neztratí a špičky neprotrhnou papírový sáček), lepidlo Mamut a lísteček „Náhradní díly“. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
 - **Sáček 1 · Řezání:** šablona D (A4).
 - **Sáček 2 · Šablony a vrtání:** šablony A, E, F (A3, přeložené).
 - **Sáček 3 · Barvy a výstupky:** 3 dózy s barvou (se štítky), sada 3 štětců, 2 kolíky ø8 × 60 (1 náhradní).
@@ -128,7 +129,7 @@ Samolepek je potřeba 15 listů (100 v košíku).
 - **Sáček 6 · Střecha:** 2 panty 25 × 40, 2 očka se závitem, malý zip sáček s vruty 3,5 × 30 (5× + 2 = **7**), malý zip sáček s vruty 3 × 16 (9× + 2 = **11**).
 - **Sáček 7 · Ptačí menu:** 2 šňůry po 1 m a kartička s ptáky; sáček přilep páskou na pytel slunečnice 3 kg. *Sada PLUS (Anglie): bez slunečnice, sáček 7 leží volně.*
 
-Kontrola počtů: vruty 3,5 × 30 se použije 10 + 4 + 4 = **18**, v sáčcích je 13 + 7 + 7 = **27** na sadu (9 náhradních, 189 ze 200); vruty 3 × 16 se použije 8 + 8 = **16**, v sáčcích 11 + 11 = **22** na sadu (6 náhradních, 154 ze 160); do každého sáčku s vruty 3 navíc, ať se nemusí hledat spadlý vrut (návod to říká v kroku 35 a na straně Díly), malé zip sáčky = 1 (Nářadí: hřebík a vrtáky) + 1 + 2 + 2 = **6**.
+Kontrola počtů: vruty 3,5 × 30 se použije 10 + 4 + 4 = **18**, v sáčcích je 13 + 7 + 7 = **27** na sadu (9 náhradních, 189 ze 200); vruty 3 × 16 se použije 8 + 8 = **16**, v sáčcích 11 + 11 = **22** na sadu (6 náhradních, 154 ze 160); do každého sáčku s vruty 3 navíc, ať se nemusí hledat spadlý vrut (návod na straně Díly uvádí starší počty 21 a 18 – vysvětluje to lísteček „Náhradní díly“ v sáčku Nářadí), malé zip sáčky = 1 (Nářadí: hřebík a vrtáky) + 1 + 2 + 2 = **6**.
 
 ---
 
