@@ -19,7 +19,7 @@ const NASTROJE = [{
   description: 'Ukáže ti obrázky kroků z návodu Ptačí bistro (stejné, jaké má dítě v návodu), abys je mohl porovnat s fotkou nebo přesně popsat. Nanejvýš 3 kroky najednou.',
   input_schema: {
     type: 'object',
-    properties: { kroky: { type: 'array', items: { type: 'integer', minimum: 1, maximum: 67 }, minItems: 1, maxItems: 3 } },
+    properties: { kroky: { type: 'array', items: { type: 'integer' }, description: 'Čísla kroků 1–67, nanejvýš 3.' } },   // meze hlídá kód níž (API nebere maxItems)
     required: ['kroky'],
     additionalProperties: false,
   },
