@@ -147,7 +147,7 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d-co { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: var(--ink); color: #fff; font: 800 15px Rubik, sans-serif; padding: 7px 14px; border-radius: 999px; white-space: nowrap; pointer-events: none; z-index: 2; }
 .m3d-tags { position: absolute; left: 0; top: 0; right: 0; height: calc(100% - 58px); pointer-events: none; overflow: hidden; }
 .m3d-tags span { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 14px/26px Rubik, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff; transition: opacity .25s; }
-/* pokusy (zatím jen na lokále): stavba, sáčky, na strom, měření, ukázání z Pomocníka */
+/* pokusy (zatím jen na lokále): stavba po etapách, měření, ukázání z Pomocníka */
 .m3d-pok { position: absolute; left: 10px; top: 10px; z-index: 3; display: flex; gap: 5px; flex-wrap: wrap; max-width: calc(100% - 70px); }
 .m3d-pok button { border: 0; background: rgba(255,255,255,.94); color: var(--ink); font: 600 12.5px Rubik, sans-serif; min-height: 32px; padding: 0 10px; border-radius: 999px; cursor: pointer; box-shadow: 0 1px 3px rgba(29,36,48,.18); }
 .m3d-pok button[aria-pressed="true"] { background: #7A55C2; color: #fff; }
@@ -155,13 +155,10 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d-panel { position: absolute; left: 8px; right: 8px; bottom: 64px; z-index: 3; background: rgba(255,255,255,.95); border-radius: 14px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(29,36,48,.18); font: 14px/1.35 Rubik, sans-serif; color: var(--ink); }
 .m3d-st { display: flex; gap: 8px; align-items: center; }
 .m3d-st input { flex: 1; accent-color: #7A55C2; }
-.m3d-st button, .m3d-bags button { border: 0; width: 36px; height: 36px; border-radius: 50%; background: #EEF2F6; font: 800 18px Rubik, sans-serif; color: var(--ink); cursor: pointer; }
+.m3d-st button { border: 0; width: 36px; height: 36px; border-radius: 50%; background: #EEF2F6; font: 800 18px Rubik, sans-serif; color: var(--ink); cursor: pointer; }
 .m3d-st-t { margin-top: 6px; }
 .m3d-st-t b { color: #fff; padding: 1px 8px; border-radius: 999px; font-weight: 700; }
 .m3d-st-t span { color: #5b6573; font-size: 13px; }
-.m3d-bags { display: flex; gap: 6px; justify-content: space-between; }
-.m3d-bags button { background: var(--c); color: #fff; font-size: 16px; opacity: .8; }
-.m3d-bags button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); }
 .m3d-mm { position: absolute; left: 0; top: 0; z-index: 2; background: #d62828; color: #fff; font: 800 14px Rubik, sans-serif; padding: 3px 9px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
 .m3d.full .m3d-panel { bottom: calc(64px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
 .m3d:has(.m3d-panel:not([hidden])) .domu { display: none; }
@@ -302,7 +299,7 @@ function model3d() {
   <div class="m3d-tip">Otáčej prstem · ťukni na díl</div><div class="m3d-co" hidden></div>
   <div class="m3d-ui" role="group" aria-label="Krmítko ve 3D"><button type="button" data-a="vika" aria-pressed="false">Otevřít víko</button><button type="button" data-a="rozloz" aria-pressed="false">Rozložit</button><button type="button" data-a="pismena" aria-pressed="false">Písmena</button><button type="button" data-a="vruty" aria-pressed="false">Vruty</button><button type="button" class="domu" data-a="domu" aria-label="Zpět na začátek" title="Zpět na začátek"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg></button></div>`;
     if (!LOKAL) M3D.querySelector('[data-a=vruty]').remove();   // vruty a díry zatím jen na lokále
-    else M3D.dataset.exp = '1';   // pokusy (stavba, sáčky, na strom, měření) taky jen na lokále
+    else M3D.dataset.exp = '1';   // pokusy (stavba, měření) taky jen na lokále
     const nb = M3D.querySelector('.naplno');
     const IKO_NA = nb.innerHTML, IKO_Z = '<svg class="i" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     const naplno = (on) => {
@@ -317,7 +314,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=fe83f90a').then((m) => m.start(M3D, './3d/krmitko.json?v=14f395d0')).catch(() => M3D.classList.add('bez3d'));
+    import('./3d/viewer.js?v=a7d8d560').then((m) => m.start(M3D, './3d/krmitko.json?v=cc100d15')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }

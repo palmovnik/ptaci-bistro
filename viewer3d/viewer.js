@@ -5,7 +5,7 @@ import {
   BufferGeometry, Float32BufferAttribute, SphereGeometry, BoxGeometry, TorusGeometry, PlaneGeometry,
   MeshStandardMaterial, LineBasicMaterial, ShadowMaterial, HemisphereLight, DirectionalLight,
   Matrix4, Vector3, LineDashedMaterial, Vector2, Quaternion, Euler, Color, Raycaster, PCFSoftShadowMap, DoubleSide, MathUtils,
-  Box3, CylinderGeometry, TextureLoader, SRGBColorSpace, MeshBasicMaterial, CatmullRomCurve3, TubeGeometry,
+  Box3, MeshBasicMaterial,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
@@ -66,7 +66,7 @@ function triangulate(s, buckets, key) {
   }
 }
 
-export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa obrázku} (samostatné HTML)
+export async function start(el, url) {
   const canvas = document.createElement('canvas');
   let renderer;
   try { renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { el.classList.add('bez3d'); return; }
@@ -238,7 +238,7 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
     if (a === 'pismena') tagBox.hidden = !tagBox.hidden;
     if (a === 'vruty') setXray(!xray);
     if (a === 'domu') { resetPokusy(); st.lidT = 0; st.exT = 0; flyTo(home(), TARGET); }
-    if ((a === 'vika' || a === 'rozloz') && (B.s != null || B.bag || B.strom)) { const l = st.lidT, x = st.exT; resetPokusy(true); st.lidT = l; st.exT = x; }
+    if ((a === 'vika' || a === 'rozloz') && B.s != null) { const l = st.lidT, x = st.exT; resetPokusy(); st.lidT = l; st.exT = x; }
     controls.autoRotate = false; if (!touched) { touched = true; tip && tip.classList.add('pryc'); }
     sync(); kick();
   });
@@ -296,9 +296,9 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
   });
   function worldVisible(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
 
-  // ================= POKUSY: stavba po etapách, sáčky, pověšení s ptáky, měření, ukázání z Pomocníka =================
+  // ================= POKUSY: stavba po etapách, měření, ukázání z Pomocníka =================
   const NE = 99;
-  const B = { s: null, bag: 0, strom: false, meric: false, ghost: null };   // stav pokusů
+  const B = { s: null, meric: false, ghost: null };   // stav pokusů: etapa stavby, měření, potlačené díly
   const exG = {};
   let hl = null;   // zvýraznění {mats, t0, dur, steady}
   const WOOD = new Color(data.mats.wood.c);
@@ -319,7 +319,7 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
       else o.visible = base;
     }
   }
-  // průhlednost: rentgen, čekající díly (stavba), potlačené díly (sáčky, ukázání)
+  // průhlednost: rentgen, čekající díly (stavba), potlačené díly (ukázání z Pomocníka)
   function restyle() {
     B.ghostG = B.ghost ? new Set([...B.ghost].map((o) => o.userData.g)) : null;
     for (const o of allObjs) {
@@ -359,42 +359,38 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
   const pok = document.createElement('div'); pok.className = 'm3d-pok';
   const panel = document.createElement('div'); panel.className = 'm3d-panel'; panel.hidden = true;
   if (exp) {
-    pok.innerHTML = '<button type="button" data-p="stavba">Stavba</button><button type="button" data-p="sacky">Sáčky</button><button type="button" data-p="strom">Na strom</button><button type="button" data-p="meric">Měřit</button>';
+    pok.innerHTML = '<button type="button" data-p="stavba">Stavba</button><button type="button" data-p="meric">Měřit</button>';
     el.append(pok, panel);
     el.classList.add('pokusy');
     pok.addEventListener('click', (ev) => {
       const p = ev.target.closest('button')?.dataset.p; if (!p) return;
       controls.autoRotate = false; tip && tip.classList.add('pryc');
       if (p === 'meric') { setMeric(!B.meric); return; }
-      const was = p === 'stavba' ? B.s != null : p === 'sacky' ? !!B.bag || panel.dataset.m === 'sacky' : B.strom;
-      resetPokusy(true);
+      const was = B.s != null;
+      resetPokusy();
       if (was) { flyTo(home(), TARGET); return; }
-      if ((p === 'stavba' || p === 'sacky') && !el.classList.contains('full')) el.querySelector('.naplno')?.click();   // panel by malé okno zakryl
+      if (!el.classList.contains('full')) el.querySelector('.naplno')?.click();   // panel by malé okno zakryl
       if (p === 'stavba') setStage(0);
-      if (p === 'sacky') showBagPanel();
-      if (p === 'strom') setStrom(true);
     });
   }
   function syncPok() {
     pok.querySelectorAll('button').forEach((b) => {
       const p = b.dataset.p;
-      b.setAttribute('aria-pressed', p === 'stavba' ? B.s != null : p === 'sacky' ? panel.dataset.m === 'sacky' : p === 'strom' ? B.strom : B.meric);
+      b.setAttribute('aria-pressed', p === 'stavba' ? B.s != null : B.meric);
     });
   }
-  function resetPokusy(keepCam) {
-    const had = B.s != null || B.bag || B.ghost;
-    B.s = null; B.bag = 0; B.ghost = null; panel.hidden = true; panel.dataset.m = '';
+  function resetPokusy() {
+    const had = B.s != null || B.ghost;
+    B.s = null; B.ghost = null; panel.hidden = true;
     for (const k in exG) delete exG[k];
-    if (B.strom) setStrom(false, true);
     setMeric(false);
     pulse([]);
     controls.maxPolarAngle = Math.PI * 0.62;
     if (had) { if (xray) setXray(false); applyVis(); restyle(); }
     syncPok();
-    if (!keepCam) return;
   }
 
-  // ---- 1 + 9: stavba po etapách (díly se skládají v pořadí návodu) ----
+  // ---- stavba po etapách: díly čekají rozložené a skládají se v pořadí návodu ----
   function setStage(s) {
     s = Math.max(0, Math.min(data.etapy.length - 1, s));
     const prev = B.s; B.s = s; st.lidT = 0; st.exT = 0; st.ex = 0;
@@ -403,43 +399,20 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
     const nove = allObjs.filter((o) => o.visible && o.userData.st && (o.userData.st[1] === s || o.userData.st[0] === s) && o.material && o.material.emissive).map((o) => o.material);
     pulse(nove, false, 2400);
     const E = data.etapy[s], col = data.barvy_faze[E.faze];
-    panel.dataset.m = 'stavba'; panel.hidden = false;
+    panel.hidden = false;
     panel.innerHTML = `<div class="m3d-st"><button type="button" data-s="-1" aria-label="Předchozí">‹</button><input type="range" min="0" max="${data.etapy.length - 1}" step="1" value="${s}" aria-label="Etapa stavby"><button type="button" data-s="1" aria-label="Další">›</button></div>
       <div class="m3d-st-t"><b style="background:${col}">${E.faze} · ${E.nazev}</b> <span>kroky ${E.kroky}</span><br>${E.text}</div>`;
     panel.querySelector('input').oninput = (e) => setStage(+e.target.value);
     panel.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => setStage(B.s + +b.dataset.s); });
     const rozl = Object.keys(G).some((g) => grpTarget(g) === 1 && G[g].outer.children.some((c) => worldVisibleCheck(c)));
     const tt = rozl ? TARGET_EX : TARGET, d = home().sub(TARGET).length() * (rozl ? 1.8 : 1.3);
-    if (prev == null || (prev !== null && rozlPrev !== rozl)) flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt);
+    if (prev == null || rozlPrev !== rozl) flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt);
     rozlPrev = rozl;
     syncPok(); sync(); kick();
   }
   let rozlPrev = null;
   function worldVisibleCheck(o) { let v = false; o.traverse((c) => { if ((c.isMesh || c.isLineSegments) && c.visible) v = true; }); return v; }
 
-  // ---- 3: co je ve kterém sáčku ----
-  function showBagPanel() {
-    panel.dataset.m = 'sacky'; panel.hidden = false;
-    panel.innerHTML = '<div class="m3d-bags">' + Object.keys(data.sacky).map((n) => `<button type="button" data-b="${n}" style="--c:${data.barvy_faze[n]}">${n}</button>`).join('') + '</div><div class="m3d-st-t">Ťukni na číslo sáčku.</div>';
-    panel.querySelectorAll('[data-b]').forEach((b) => { b.onclick = () => setBag(+b.dataset.b); });
-    syncPok();
-  }
-  function setBag(n) {
-    const sk = data.sacky[n]; if (!sk) return;
-    if (B.strom && n !== 7) setStrom(false, true);
-    B.bag = n;
-    panel.querySelectorAll('[data-b]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.b === n));
-    panel.querySelector('.m3d-st-t').innerHTML = `<b style="background:${data.barvy_faze[n]}">Sáček ${n} · ${data.etapy[data.faze_etapa[n]].nazev}</b><br>${sk.text}`;
-    if (n === 7) { B.ghost = null; if (xray) setXray(false); applyVis(); restyle(); setStrom(true, false, true); pulse(strom ? strom.mats : [], false, 3000); return; }
-    const objs = cilObjs(sk);
-    if (sk.sets && !xray) setXray(true); else if (!sk.sets && xray) setXray(false);
-    st.lidT = 0; st.exT = 1;
-    B.ghost = new Set(objs); applyVis(); restyle();
-    pulse(objs.map((o) => o.material).filter((m) => m.emissive), true);
-    const tt = TARGET_EX, d = home().sub(TARGET).length() * 1.8;
-    flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt);
-    sync(); kick();
-  }
   function cilObjs(c) {
     const ps = new Set(c.parts || []), ss = new Set(c.sets || []);
     return allObjs.filter((o) => {
@@ -449,11 +422,11 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
     }).concat(ps.has('seed') ? S.children : []);
   }
 
-  // ---- 2: ukázání z Pomocníka: [[3d:cíl:stav…]] ----
+  // ---- ukázání z Pomocníka: [[3d:cíl:stav…]] ----
   let focus = null;
   function ukaz(cil, stavy = []) {
     const c = data.cile[cil]; if (!c) return false;
-    resetPokusy(true);
+    resetPokusy();
     const objs = cilObjs(c);
     const needX = (c.sets && c.sets.length) || (c.parts || []).some((p) => /^(dira|odtok)/.test(p)) || stavy.includes('rentgen');
     if (!!needX !== xray) setXray(!!needX);
@@ -485,139 +458,14 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
     flyTo(dir.multiplyScalar(d).add(c), c);
   }
 
-  // ---- 4: pověšené krmítko se šňůrami a ptáky ----
-  let strom = null;
-  const M0 = root.matrix.clone();
-  const hang = { k: 0, kt: 0, t: 0 };
-  const knot = new Vector3(...data.hang.knot);
-  function buildStrom() {
-    const H = data.hang;
-    const mats = [];
-    const bark = new MeshStandardMaterial({ color: 0x7a5534, roughness: 0.95 }); mats.push(bark);
-    const branch = new Group(); branch.matrixAutoUpdate = false; scene.add(branch);
-    const br = new Mesh(new CylinderGeometry(15, 19, 1100, 16), bark);
-    br.rotation.z = Math.PI / 2; br.position.set(knot.x - 60, knot.y, knot.z + 15); br.castShadow = true; branch.add(br);
-    const tw = new Mesh(new CylinderGeometry(5, 9, 320, 10), bark);
-    tw.position.set(knot.x + 240, knot.y + 60, knot.z + 95); tw.rotation.set(0.5, 0, -0.9); tw.castShadow = true; branch.add(tw);
-    const leafM = new MeshStandardMaterial({ color: 0x5d8a3c, roughness: 0.8, side: DoubleSide });
-    for (let i = 0; i < 9; i++) {
-      const lf = new Mesh(new SphereGeometry(1, 8, 6), leafM);
-      lf.scale.set(26, 5, 12); lf.position.set(knot.x - 480 + i * 115 + rnd() * 40, knot.y + (rnd() - 0.5) * 60, knot.z + 30 + rnd() * 25);
-      lf.rotation.set(rnd(), rnd() * 3, rnd()); lf.castShadow = true; branch.add(lf);
-    }
-    // šňůry z oček k uzlu na větvi
-    const twine = new MeshStandardMaterial({ color: 0xe8dcc0, roughness: 0.9 }); mats.push(twine);
-    const strings = new Group(); root.add(strings);
-    for (const e of H.eyes) {
-      const a = new Vector3(...e), mid = a.clone().lerp(knot, 0.5);
-      const t = new Mesh(new TubeGeometry(new CatmullRomCurve3([a, mid, knot.clone()]), 8, 1.1, 6), twine);
-      t.castShadow = true; t.userData.part = 'snura'; strings.add(t); pickable.push(t);
-    }
-    parts.snura = [twine];
-    // ptáci (kresby; plocha se natáčí ke kameře, zobák míří ke krmítku)
-    const tl = new TextureLoader();
-    const birds = [];
-    const geo = new PlaneGeometry(1, 1); geo.translate(0, 0.5, 0);
-    const druhy = [...new Set(data.ptaci.map((p) => p[0]))];
-    const tex = {};
-    for (const d of druhy) {
-      tex[d] = tl.load((opts.ptaci && opts.ptaci[d]) || new URL('ptaci/' + d + '.webp', new URL(url, location.href)).href, (t) => { t.userData.ok = true; kick(); });
-      tex[d].colorSpace = SRGBColorSpace;
-    }
-    const BIRD_N = 3;
-    for (let i = 0; i < BIRD_N; i++) {
-      const m = new MeshBasicMaterial({ transparent: true, alphaTest: 0.4, side: DoubleSide });
-      const b = new Mesh(geo, m); b.rotation.order = 'YXZ'; b.visible = false; scene.add(b);
-      birds.push({ mesh: b, phase: 'away', t: -i * 2.2 - 0.6, spot: -1, sp: null, peck: 0, hop: 0, next: 0 });
-    }
-    return { branch, strings, birds, tex, mats };
-  }
-  function setStrom(on, quiet, fromBag) {
-    if (on && !strom) strom = buildStrom();
-    if (!strom) return;
-    B.strom = on; hang.kt = on ? 1 : 0;
-    if (on) { st.lidT = 0; st.exT = 0; if (B.s != null && !fromBag) { B.s = null; applyVis(); restyle(); } }
-    strom.branch.visible = on; strom.strings.visible = on;
-    if (!on) strom.birds.forEach((b) => { b.mesh.visible = false; b.phase = 'away'; b.t = -0.5; });
-    if (!quiet) {
-      const lift = data.hang.lift, tt = new Vector3(0, lift * hang.kt + (on ? 260 : 105), 0);
-      const d = home().sub(TARGET).length() * (on ? 1.55 : 1);
-      flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt);
-    }
-    syncPok(); sync(); kick();
-  }
-  const mT = new Matrix4(), mR = new Matrix4(), mK = new Matrix4(), mKi = new Matrix4();
-  const bp = new Vector3(), cp = new Vector3(), cc = new Vector3();
-  function stromFrame(now, dt) {
-    if (!strom) return false;
-    const d = hang.kt - hang.k;
-    if (Math.abs(d) > 1e-3) hang.k += Math.sign(d) * Math.min(Math.abs(d), dt * 0.9); else hang.k = hang.kt;
-    if (hang.k === 0 && !B.strom) { root.matrix.copy(M0); root.matrixWorldNeedsUpdate = true; return Math.abs(d) > 1e-3; }
-    hang.t += dt;
-    const k = ease(hang.k), lift = data.hang.lift * k;
-    const th = 0.03 * Math.sin(hang.t * 1.25) * k + 0.012 * Math.sin(hang.t * 0.53) * k;
-    mT.makeTranslation(0, lift, 0);
-    mK.makeTranslation(knot.x, knot.y, knot.z); mKi.makeTranslation(-knot.x, -knot.y, -knot.z); mR.makeRotationX(th);
-    root.matrix.copy(mT).multiply(M0).multiply(mK).multiply(mR).multiply(mKi); root.matrixWorldNeedsUpdate = true;
-    strom.branch.matrix.copy(mT).multiply(M0); strom.branch.matrixWorldNeedsUpdate = true;
-    // ptáci
-    root.updateMatrixWorld(true);
-    root.localToWorld(cc.set(150, 110, 40));
-    const used = new Set(strom.birds.map((b) => b.spot));
-    for (const b of strom.birds) {
-      b.t += dt;
-      const m = b.mesh;
-      if (b.phase === 'away') {
-        m.visible = false;
-        if (b.t < 0 || hang.k < 0.98 || !B.strom) continue;
-        const free = data.ptaci.map((_, i) => i).filter((i) => !used.has(i));
-        if (!free.length) continue;
-        b.spot = free[Math.floor(rnd() * free.length)]; used.add(b.spot);
-        b.sp = data.ptaci[b.spot]; b.phase = 'in'; b.t = 0; b.eat = 4 + rnd() * 4; b.next = 0.5 + rnd() * 0.5;
-        b.from = new Vector3((rnd() - 0.5) * 900, 380 + rnd() * 200, (rnd() < 0.5 ? -1 : 1) * (250 + rnd() * 250));
-        const tx = strom.tex[b.sp[0]];
-        m.material.map = tx; m.material.needsUpdate = true;
-        const img = tx.image, asp = img && img.width ? img.width / img.height : 1.2;
-        b.w = b.sp[1]; b.h = b.w / asp;
-      }
-      if (b.phase === 'in' && b.t > 1.1) { b.phase = 'eat'; b.t = 0; }
-      if (b.phase === 'eat' && b.t > b.eat) { b.phase = 'out'; b.t = 0; b.from = new Vector3((rnd() - 0.5) * 900, 420 + rnd() * 200, (rnd() < 0.5 ? -1 : 1) * (300 + rnd() * 250)); }
-      if (b.phase === 'out' && b.t > 0.9) { b.phase = 'away'; b.t = -(1 + rnd() * 2.5); b.spot = -1; m.visible = false; continue; }
-      if (!strom.tex[b.sp[0]].userData.ok) { m.visible = false; continue; }
-      root.localToWorld(bp.set(...b.sp[2]));
-      let roll = 0, hop = 0;
-      if (b.phase === 'in' || b.phase === 'out') {
-        const u = b.phase === 'in' ? ease(clamp01(b.t / 1.1)) : 1 - ease(clamp01(b.t / 0.9));
-        const off = b.from.clone().multiplyScalar(1 - u);
-        bp.add(off); bp.y += Math.sin(u * Math.PI) * 60;
-        hop = 0; roll = (1 - u) * -0.25;
-      } else {
-        b.next -= dt;
-        if (b.next <= 0) { b.peck = 0.32; b.next = 0.5 + rnd() * 1.1; if (rnd() < 0.15) b.hop = 0.3; }
-        if (b.peck > 0) { b.peck -= dt; roll = Math.sin(clamp01(1 - b.peck / 0.32) * Math.PI) * 0.55; }
-        if (b.hop > 0) { b.hop -= dt; hop = Math.sin(clamp01(1 - b.hop / 0.3) * Math.PI) * 14; }
-      }
-      m.visible = true;
-      m.position.copy(bp); m.position.y += hop;
-      // zobák (vlevo na kresbě) ke krmítku: podle polohy na obrazovce
-      cp.copy(bp).project(camera); const c2 = cc.clone().project(camera);
-      const mir = cp.x < c2.x;   // pták vlevo od středu → otočit, ať kouká doprava
-      m.rotation.y = Math.atan2(camera.position.x - bp.x, camera.position.z - bp.z);
-      m.rotation.x = 0;
-      m.rotation.z = mir ? -roll : roll;
-      m.scale.set(mir ? -b.w : b.w, b.h, 1);
-    }
-    return true;
-  }
-
-  // ---- 6: měření hrany ťuknutím ----
+  // ---- měření hrany ťuknutím ----
   const mGeo = new BufferGeometry(); mGeo.setAttribute('position', new Float32BufferAttribute(new Float32Array(6), 3));
   const mLine = new LineSegments(mGeo, new LineBasicMaterial({ color: 0xd62828, depthTest: false, transparent: true }));
   mLine.renderOrder = 9; mLine.visible = false; mLine.frustumCulled = false; scene.add(mLine);
   const mDots = [0, 1].map(() => { const d = new Mesh(new SphereGeometry(2.4, 10, 8), new MeshBasicMaterial({ color: 0xd62828, depthTest: false })); d.renderOrder = 9; d.visible = false; scene.add(d); return d; });
   const mLab = document.createElement('span'); mLab.className = 'm3d-mm'; mLab.hidden = true; el.appendChild(mLab);
   let mSeg = null;   // {obj, a, b} v lokálních souřadnicích čar
-  const KULATE = new Set(['G', 'H', 'ocko', 'seed', 'vrut', 'vrut3', 'vrut35', 'dira2', 'dira4', 'dira8', 'odtok', 'dirka', 'snura']);
+  const KULATE = new Set(['G', 'H', 'ocko', 'seed', 'vrut', 'vrut3', 'vrut35', 'dira2', 'dira4', 'dira8', 'odtok', 'dirka']);
   function setMeric(on) {
     B.meric = on;
     if (!on) { mSeg = null; mLine.visible = false; mDots.forEach((d) => { d.visible = false; }); mLab.hidden = true; }
@@ -662,13 +510,9 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
     mLab.style.transform = `translate(${(m.x * 0.5 + 0.5) * canvas.clientWidth}px, ${(-m.y * 0.5 + 0.5) * canvas.clientHeight}px) translate(-50%, -130%)`;
   }
 
-  function pokusFrame(now, dt) {
-    let mv = false;
-    if (hlFrame(now)) mv = true;
-    if (stromFrame(now, dt)) mv = true;
+  function pokusFrame(now) {
     focusFrame();
-    if (mSeg) mv = mv || false;
-    return mv;
+    return hlFrame(now);
   }
 
   // velikost
@@ -722,12 +566,12 @@ export async function start(el, url, opts = {}) {   // opts.ptaci: {druh: adresa
       }
       o.outer.position.set(x[0] * e, x[1] * e, x[2] * e);
     }
-    if (pokusFrame(now, dt)) moving = true;
+    if (pokusFrame(now)) moving = true;
     if (xray) vodítka(ex);
     G.H.outer.position.add(v3.set(...data.pin.dir).multiplyScalar(lift));
     G.H.outer.visible = pinA > 0.01;
     pinMats.forEach((m) => { const f = m.userData.f ?? 1; m.opacity = (m.isLineBasicMaterial ? 0.5 : 1) * pinA * f; const tr = pinA * f < 0.999; if (tr !== m.transparent) { m.transparent = tr; m.needsUpdate = true; } m.depthWrite = pinA * f > 0.5; });
-    S.visible = B.s != null ? B.s >= 10 : st.ex < 0.03 && !xray && !B.bag && !B.ghost;
+    S.visible = B.s != null ? B.s >= 10 : st.ex < 0.03 && !xray && !B.ghost;
     if (controls.update()) moving = true;
     renderer.render(scene, camera);
     if (!tagBox.hidden) placeTags(frameN % 6 === 0);

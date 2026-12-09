@@ -124,7 +124,7 @@ SEED_BOXES = [[48, 252, 45, 175, 18, 92], [70, 230, 178, 194, 18, 22], [70, 230,
 NE = 99
 ETAPY = [
     (1, 'Řezání', '1–11', 'Nařezané díly: dno A, lišty B a C, štíty D, střecha E, víko F'),
-    (2, 'Šablony a vrtání', '12–21', 'Podle šablon důlky a díry ø4 (červené) – zapnuté vruty a díry'),
+    (2, 'Šablony a vrtání', '12–21', 'Podle šablon důlky a díry ø4 – uvidíš je, když zapneš Vruty'),
     (3, 'Barvy a výstupky', '22–32', 'Natřené díly a nalepené kotoučky G'),
     (4, 'Dno', '33–36', 'Lišty B a C přišroubované zespodu ke dnu A'),
     (5, 'Zásobník', '37–42', 'Štíty D na dně – šablona S, vruty zespodu'),
@@ -162,6 +162,24 @@ for g, d, s in solids:
                        **({'s': sorted(s.smooth)} if s.smooth else {}),
                        **({'fm': {str(k): v for k, v in s.face_mat.items()}} if s.face_mat else {})})
 
+# rozměry dílů pro měření – spočítané z těles modelu (žádné rozměry natvrdo)
+def ext(sol, osa): return max(dot(v, osa) for v in sol.verts) - min(dot(v, osa) for v in sol.verts)
+def mm(*v): return ' × '.join(('%g' % round(x, 1)).replace('.', ',') for x in v) + ' mm'
+_A, _B, _C, _D, _P = base(G_), rims(G_)[0], rims(G_)[2], gable(GABLE_X[0], Y_), plexi()[0]
+_X, _Y, _Z = (1, 0, 0), (0, 1, 0), (0, 0, 1)
+_G = studs(R_, 'E')[0]
+_H = [q for q in pin(m=R_, shaft=True) if ext(q, nF) > 20][0]   # dřík kolíku
+ROZMERY = {
+    'A': mm(ext(_A, _X), ext(_A, _Y), ext(_A, _Z)), 'B': mm(ext(_B, _X), ext(_B, _Y), ext(_B, _Z)),
+    'C': mm(ext(_C, _Y), ext(_C, _X), ext(_C, _Z)), 'D': mm(ext(_D, _Y), ext(_D, _Z), ext(_D, _X)),
+    'P': mm(ext(_P, _X), ext(_P, _Z), ext(_P, _Y)),
+    'E': mm(ext(roofE(R_), _X), E_W, ext(_A, _Z)), 'F': mm(ext(roofF(R_), _X), F_W, ext(_A, _Z)),
+    'G': 'ø' + mm(ext(_G, _X), ext(_G, nE)), 'H': 'kolík ø' + mm(ext(_H, _X), ext(_H, nF)) + ' a kotouček G',
+    # kování a vrtáky podle nákupního seznamu
+    'pant': '40 × 25 mm', 'vrut35': '3,5 × 30 mm', 'vrut3': '3 × 16 mm', 'vrut': '3 × 16 mm',
+    'odtok': 'ø4 mm', 'dira8': 'ø8 mm', 'dira2': 'ø2 mm', 'dira4': 'ø4 mm', 'dirka': 'ø8 mm',
+}
+
 GX = {'D1': -120, 'D2': 120}
 mE = add(sc(nE, 120), (0, 0, 220)); mF = add(sc(nF, 210), (0, 0, 130))
 data = {
@@ -173,17 +191,6 @@ data = {
     'krok_etapa': KROK_ETAPA,
     'grp_st': GRP_ST,
     'barvy_faze': {1: '#E07B00', 2: '#0B5CAD', 3: '#B83280', 4: '#2E8B57', 5: '#0E8C8C', 6: '#C8402E', 7: '#7A55C2'},
-    # co je ve kterém sáčku (NAKUPNI-SEZNAM.md) → co se z toho ve 3D rozsvítí
-    'sacky': {
-        1: {'text': 'Šablona D – podle ní uřízneš štíty D.', 'parts': ['D']},
-        2: {'text': 'Šablony A, E, F – důlky a díry ve dně, střeše a víku.', 'parts': ['A', 'E', 'F', 'dira4']},
-        3: {'text': '3 barvy, štětce a kolík ø8 – z kulatiny jsou kotoučky G a kolík H.', 'parts': ['G', 'H']},
-        4: {'text': '10 vrutů 3,5 × 30 – zespodu dnem do lišt B a C.', 'sets': ['vruty-dno-B', 'vruty-dno-C']},
-        5: {'text': 'Plexi P, 4 vruty 3,5 × 30 (dno → štíty D) a 8 vrutů 3 × 16 (plexi).', 'parts': ['P'], 'sets': ['vruty-dno-D', 'vruty-plexi']},
-        6: {'text': '2 panty, 2 očka, 4 vruty 3,5 × 30 (střecha → štíty) a 8 vrutů 3 × 16 (panty).', 'parts': ['pant', 'ocko'], 'sets': ['vruty-strecha', 'vruty-pant']},
-        7: {'text': '2 šňůry a kartička s ptáky; slunečnice je v pytli vedle.', 'parts': ['seed', 'snura']},
-    },
-    'faze_etapa': {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 6, 7: 9},
     # cíle, na které může ukázat Pomocník ([[3d:<cíl>:<stav>…]])
     'cile': {
         'A': {'t': 'Dno A', 'parts': ['A']}, 'B': {'t': 'Lišty B', 'parts': ['B']}, 'C': {'t': 'Lišty C', 'parts': ['C']},
@@ -200,15 +207,7 @@ data = {
         'vruty-strecha': {'t': 'Vruty ve střeše E', 'sets': ['vruty-strecha']},
         'vruty-pant': {'t': 'Vruty v pantech', 'sets': ['vruty-pant']},
     },
-    'rozmery': {'A': '300 × 220 × 18 mm', 'B': '240 × 20 × 20 mm', 'C': '160 × 20 × 20 mm', 'D': '130 × 205 × 18 mm',
-                'P': '240 × 110 × 3 mm', 'E': '300 × 185 × 18 mm', 'F': '300 × 170 × 18 mm', 'G': 'ø20 × 10 mm',
-                'H': 'kolík ø8 × 60 mm + kotouček ø20', 'pant': '40 × 25 mm', 'vrut35': '3,5 × 30 mm', 'vrut3': '3 × 16 mm',
-                'vrut': '3 × 16 mm', 'odtok': 'ø4 mm', 'dira8': 'ø8 mm', 'dira2': 'ø2 mm', 'dira4': 'ø4 mm', 'dirka': 'ø8 mm'},
-    # pověšení: šňůry z oček do uzlu na větvi
-    'hang': {'eyes': [[r1(c) for c in eye_top(xs, sg)] for xs, sg in ((300, 1), (0, -1))], 'knot': [150, 110, 520], 'lift': 230},
-    # ptáci: kresba, šířka obrázku v mm (zobák–ocas), kde sedí (nohy)
-    'ptaci': [['konadra', 105, [85, 214, 38], 1], ['modrinka', 88, [215, 214, 38], -1], ['brhlik', 105, [150, 6, 38], 1],
-              ['vrabec', 110, [292, 125, 38], -1], ['zvonek', 110, [8, 90, 38], 1]],
+    'rozmery': ROZMERY,
     'seeds': SEED_BOXES,
     'lid': {'y': AX[1], 'z': AX[2], 'open': math.pi},
     'pin': {'dir': [r1(c) for c in nF], 'lift': 75},
@@ -226,7 +225,7 @@ data = {
     'names': {'A': 'A · dno', 'B': 'B · dlouhá lišta', 'C': 'C · krátká lišta', 'D': 'D · štít', 'P': 'P · plexi',
               'E': 'E · pevná střecha', 'F': 'F · víko (otvírá se)', 'G': 'G · výstupek – kotouček', 'H': 'H · kolík (drží víko zavřené)',
               'pant': 'Pant', 'ocko': 'Očko na šňůru', 'vrut': 'Vrut 3 × 16 v plexi', 'vrut3': 'Vrut 3 × 16', 'vrut35': 'Vrut 3,5 × 30', 'dira8': 'Díra ø8 pro kolík H (modrá)', 'dira2': 'Předvrtaná díra ø2 (zelená)', 'dira4': 'Průchozí díra ø4 (červená)', 'odtok': 'Odtoková dírka ø4 (červená)',
-              'dirka': 'Dírka pro kolík H', 'seed': 'Slunečnice', 'snura': 'Šňůra (sáček 7)', 'vetev': 'Větev', 'ptak': 'Pták'},
+              'dirka': 'Dírka pro kolík H', 'seed': 'Slunečnice'},
 }
 path = os.path.join(ROOT, 'pomocnik', '3d', 'krmitko.json')
 with open(path, 'w') as f:
