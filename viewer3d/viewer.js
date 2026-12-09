@@ -443,15 +443,35 @@ export async function start(el, url) {
     return true;
   }
   el.m3d = { ukaz, cile: data.cile };
+  let focusObjs = [];
+  function focus_male(celek) {
+    // kusy blízko u sebe (kroužek očka + jeho závit) spojit do jedné skupiny
+    const kusy = [];
+    for (const o of focusObjs) {
+      if (!o.isMesh || o.isInstancedMesh) continue;
+      const bx = new Box3().setFromObject(o); if (bx.isEmpty() || bx.getSize(new Vector3()).length() > 120) continue;   // jen malé kusy
+      const k = kusy.find((x) => x.distanceToPoint(bx.getCenter(new Vector3())) < 40);
+      if (k) k.union(bx); else kusy.push(bx);
+    }
+    if (kusy.length < 2 || kusy.length > 3) return null;
+    const max = Math.max(...kusy.map((b) => b.getSize(new Vector3()).length()));
+    if (max > 150 || celek.getSize(new Vector3()).length() < max * 2.5) return null;
+    const cam = camera.position;
+    return kusy.reduce((a, b) => (b.getCenter(new Vector3()).distanceTo(cam) < a.getCenter(new Vector3()).distanceTo(cam) ? b : a));
+  }
   function focusFrame() {
     if (!focus || Math.abs(st.ex - st.exT) > 1e-3 || Math.abs(st.lid - st.lidT) > 1e-3) return;
     root.updateMatrixWorld(true);
-    const box = new Box3();
+    focusObjs = focus.objs;
+    let box = new Box3();
     focus.objs.forEach((o) => box.expandByObject(o));
     const zesp = focus.zespodu; focus = null;
     if (box.isEmpty()) return;
-    const c = box.getCenter(new Vector3()), r = Math.max(60, box.getSize(new Vector3()).length() / 2);
-    const fov = MathUtils.degToRad(camera.fov) / 2, d = Math.max(home().sub(TARGET).length() * 0.8, (r / Math.sin(fov)) * 1.6 / Math.min(1, camera.aspect));
+    // malé samostatné díly daleko od sebe (2 očka na koncích střechy, 2 panty): přiblížit na ten blíž ke kameře
+    const male = focus_male(box);
+    if (male) box = male;
+    const c = box.getCenter(new Vector3()), r = Math.max(45, box.getSize(new Vector3()).length() / 2);
+    const fov = MathUtils.degToRad(camera.fov) / 2, d = Math.max(home().sub(TARGET).length() * (male || r < 120 ? 0.42 : 0.8), (r / Math.sin(fov)) * 1.6 / Math.min(1, camera.aspect));
     let dir = DIR.clone();
     if (zesp) { controls.maxPolarAngle = Math.PI * 0.92; dir.y = 0; dir.normalize().multiplyScalar(0.72); dir.y = -0.7; dir.normalize(); }
     else if (dir.y < 0.25) { dir.y = 0.35; dir.normalize(); }
