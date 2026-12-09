@@ -179,7 +179,7 @@ export async function start(el, url) {
   });
 
   // ovládání
-  const TARGET = new Vector3(0, 105, 0), TARGET_EX = new Vector3(0, 190, 0), DIR = new Vector3(-0.42, 0.36, 0.83).normalize();
+  const TARGET = new Vector3(0, 105, 0), TARGET_EX = new Vector3(0, 190, 0), TARGET_LID = new Vector3(0, 150, 0), DIR = new Vector3(-0.42, 0.36, 0.83).normalize();
   // vzdálenost kamery tak, aby krmítko vyplnilo rámeček na šířku i na výšku
   const home = () => DIR.clone().multiplyScalar(800 / Math.min(1, camera.aspect || 1)).add(TARGET);
   const controls = new OrbitControls(camera, canvas);
@@ -209,7 +209,11 @@ export async function start(el, url) {
   }
   if (ui) ui.addEventListener('click', (ev) => {
     const a = ev.target.closest('button')?.dataset.a; if (!a) return;
-    if (a === 'vika') { st.lidT = st.lidT ? 0 : 1; if (st.lidT) st.exT = 0; }
+    if (a === 'vika') {   // otevřené víko je vyšší: kamera trochu couvne
+      st.lidT = st.lidT ? 0 : 1; if (st.lidT) st.exT = 0;
+      const tt = st.lidT ? TARGET_LID : TARGET, d = home().sub(TARGET).length() * (st.lidT ? 1.2 : 1);
+      flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt);
+    }
     if (a === 'rozloz') {   // rozložené díly zaberou víc místa: kamera couvne a zvedne se
       st.exT = st.exT ? 0 : 1; if (st.exT) st.lidT = 0;
       const tt = st.exT ? TARGET_EX : TARGET, d = home().sub(TARGET).length() * (st.exT ? 1.75 : 1);
