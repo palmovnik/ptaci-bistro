@@ -24,9 +24,22 @@ ICON = ('<svg viewBox="0 0 40 40"><rect x="6" y="14" width="28" height="20" rx="
         '<path d="M17 24 L19.3 26.3 L23.5 21.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 I = '#1d2430'
-SAW = ('<svg viewBox="0 0 40 40"><g transform="rotate(-22 20 20)"><polygon points="4,13 28,13 28,22 26.5,25.5 25,22 23.5,25.5 22,22 20.5,25.5 19,22 17.5,25.5 16,22 14.5,25.5 13,22 11.5,25.5 10,22 8.5,25.5 7,22 5.5,25.5 4,22 4,22" fill="#D5D9DF" stroke="%s" stroke-width="1.4" stroke-linejoin="round"/>'
-       '<rect x="27" y="11" width="10" height="13" rx="3" fill="#DA291C" stroke="%s" stroke-width="2"/><rect x="30.5" y="15" width="3.5" height="5" rx="1.5" fill="#fff" stroke="%s" stroke-width="1.2"/></g>'
-       '<path d="M30 35 H8 M13 31 L8 35 L13 39" fill="none" stroke="#0B5CAD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>') % (I, I, I)
+def _pila_hr():
+    """Pilka jako ta v krabici (Hecken-Rose PROF): rovný list, nahoře jemné zuby, dole hrubé,
+    dírka u špičky, tmavomodrá rukojeť se žlutým pruhem a mosazným šroubem."""
+    x0, x1, y0, y1 = 30, 96, 6, 22          # list
+    jemne = ' '.join('%.1f,%.1f' % (x0 + i * 1.5, y0 - (1.3 if i % 2 else 0)) for i in range(int((x1 - x0) / 1.5) + 1))
+    hrube = ' '.join('%.1f,%.1f' % (x0 + i * 3.3, y1 + (2.6 if i % 2 else 0)) for i in range(int((x1 - x0) / 3.3) + 1))
+    return ('<svg viewBox="0 0 100 36">'
+        '<path d="M88 33 H46" stroke="#0B5CAD" stroke-width="2.4" stroke-linecap="round"/><path d="M40 33 l7 -3.6 v7.2 z" fill="#0B5CAD"/>'
+        '<polygon points="%s %.1f,%.1f %.1f,%.1f %s" fill="#D5D9DF" stroke="%s" stroke-width="1" stroke-linejoin="round"/>'
+        '<rect x="84" y="11.4" width="7" height="3.6" rx="1.8" fill="#EAF4FD" stroke="%s" stroke-width=".8"/>'
+        '<path d="M31 4 C20 3 8 6 4 9 C0 12 0 19 4 21 C8 24 20 26 31 24 Z" fill="#26306E" stroke="%s" stroke-width="1.1"/>'
+        '<path d="M8 12.5 C16 10.5 24 11 30 12 L30 15 C24 14.5 16 14.6 8 16 Z" fill="#F2B51B"/>'
+        '<circle cx="24.5" cy="14" r="2.3" fill="#C9A24A" stroke="%s" stroke-width=".7"/>'
+        '<circle cx="7" cy="15" r="3.6" fill="#26306E" stroke="#1b2350" stroke-width=".7"/></svg>') % (
+        jemne, x1 + 1.5, y0 + 1, x1 + 1.5, y1 - 1, ' '.join(reversed(hrube.split())), I, I, I, I)
+SAW = _pila_hr()
 
 def _stetec(x, w, h, barva):   # štětec jako ikona v návodu, různě široký, špička v barvě
     return ('<g transform="translate(%s 0)"><rect x="%s" y="3" width="5" height="%s" rx="2.5" fill="#C88B4A" stroke="%s" stroke-width="1.6"/>'
@@ -35,20 +48,30 @@ def _stetec(x, w, h, barva):   # štětec jako ikona v návodu, různě široký
         x, (w - 5) / 2, 18, I, 0, 20, w, I, 0, 25, w, h, w + 2, barva, I)
 STETCE = ('<svg viewBox="-2 0 50 40">' + _stetec(0, 8, 8, '#758264') + _stetec(14, 11, 10, '#E0B33E') + _stetec(31, 14, 12, '#925948') + '</svg>')
 
-# Pokosnice shora: zadní stěna nahoře, díl přitlačený k ní, čára proti drážce.
-POKOS_SVG = ('<svg viewBox="0 0 92 56">'
-    '<rect x="4" y="8" width="84" height="40" rx="1.5" fill="#F4D7A6" stroke="%(I)s" stroke-width="1.2"/>'
-    '<rect x="4" y="8" width="84" height="6" fill="#3b8a3e" stroke="%(I)s" stroke-width="1.2"/>'
-    '<rect x="4" y="42" width="84" height="6" fill="#3b8a3e" stroke="%(I)s" stroke-width="1.2"/>'
-    '<rect x="44.2" y="7.4" width="2.6" height="7.2" fill="#fff" stroke="%(I)s" stroke-width=".8"/><rect x="44.2" y="41.4" width="2.6" height="7.2" fill="#fff" stroke="%(I)s" stroke-width=".8"/>'
-    '<rect x="1" y="14.6" width="90" height="12" fill="#E2BF85" stroke="%(I)s" stroke-width="1.2"/>'
-    '<path d="M45.5 15.5 V26" stroke="#C8102E" stroke-width="1.6"/>'
-    '<path d="M45.5 2 V54" stroke="#C8102E" stroke-width=".9" stroke-dasharray="2.2 1.6"/>'
-    '<path d="M22 40 V30 M18.5 33.5 L22 29 L25.5 33.5 M68 40 V30 M64.5 33.5 L68 29 L71.5 33.5" fill="none" stroke="#0B5CAD" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-    '<text x="48" y="5.2" text-anchor="start" font-size="4.6" font-weight="700" fill="#C8102E">drážka</text>'
-    '<text x="4" y="5.2" text-anchor="start" font-size="4.2" font-weight="600" fill="#5d6877">zadní stěna</text>'
-    '<text x="33.5" y="38.6" text-anchor="middle" font-size="4.6" font-weight="700" fill="#0B5CAD">přitlač</text>'
-    '</svg>') % {'I': I}
+# Pokosnice jako v návodu (render3d), podle skutečné: černá U-lišta, rovné drážky naproti sobě, šikmé 45°.
+import sys, re as _re
+sys.path.insert(0, ROOT)
+from render3d import box as _box, render as _render, MATS as _MATS
+_MATS['navy'] = ('#26306E', 1.0); _MATS['yel'] = ('#F2B51B', 1.0)
+def _pokos_svg():
+    RED, BLUE, GREEN = '#C8102E', '#0B5CAD', '#1E8A3A'
+    L0, L1, H, XS = 25, 260, 55, 142
+    def wall(y0, y1, slots, sw=3.0):
+        xs = [L0] + sum(([q - sw / 2, q + sw / 2] for q in sorted(slots)), []) + [L1]
+        return [_box(a, b, y0, y1, 5, H, 'dark') for a, b in zip(xs[::2], xs[1::2])]
+    sol = [_box(0, 285, -5, 85, 0, 5, 'dark')] + wall(70, 80, [XS, 165, 118])
+    sol += [_box(-30, 330, 50, 70, 5, 25, 'wood2')] + wall(0, 10, [XS, 95, 200])
+    b0, b1 = XS - .6, XS + .6   # pilka po kouscích, ať ji stěny správně zakryjí
+    sol += [_box(b0, b1, -30, 0, 25, 80, 'metal'), _box(b0, b1, 0, 10, H, 80, 'metal'), _box(b0, b1, 10, 70, 25, 80, 'metal'),
+            _box(b0, b1, 70, 80, H, 80, 'metal'), _box(b0, b1, 80, 100, 25, 80, 'metal'),
+            _box(XS - 5, XS + 5, -100, -30, 40, 64, 'navy'), _box(XS - 5.3, XS + 5.3, -92, -38, 49, 55, 'yel')]
+    ov = [{'t': 'path', 'pts': [(XS, 50, 25), (XS, 70, 25)], 'col': RED, 'w': 0.35},
+          {'t': 'arrow', 'pts': [(XS, -60, 95), (XS, -130, 95)]},
+          {'t': 'arrow', 'pts': [(-15, 0, 15), (-15, 45, 15)]}, {'t': 'arrow', 'pts': [(315, 0, 15), (315, 45, 15)]},
+          {'t': 'tag', 'pts': [(XS + 14, 5, H + 6)], 'text': '✓', 'col': GREEN},
+          {'t': 'tag', 'pts': [(95, 5, H + 6)], 'text': '✕', 'col': RED}, {'t': 'tag', 'pts': [(200, 5, H + 6)], 'text': '✕', 'col': RED}]
+    return _re.sub(r' style="width:[^"]*"', '', _render(sol, az=205, el=34, overlays=ov, max_w=60, max_h=40, pad=6), count=1)
+POKOS_SVG = _pokos_svg()
 
 # (třída, šířka × výška výřezu v mm, obsah)
 ZACATEK = ('zac', '<div class="card">%s<div><b>Něco ti zbylo? Nelekej se – je to náhradní díl.</b>'
@@ -56,13 +79,13 @@ ZACATEK = ('zac', '<div class="card">%s<div><b>Něco ti zbylo? Nelekej se – je
 VRUT30 = ('vrut', '<b>27×</b> Vrut 3,5%s×%s30 (z%stoho 9%snáhradních)<small>lišty, štíty a%sstřecha · nerez</small>' % (NB, NB, NB, NB, NB))
 VRUT16 = ('vrut', '<b>22×</b> Vrut 3%s×%s16 (z%stoho 6%snáhradních)<small>plexi a%spanty · nerez</small>' % (NB, NB, NB, NB, NB))
 
-PILA = ('pila', '<div class="card">%s<div><b>Pilka řeže, když ji táhneš k%ssobě. Netlač!</b>'
-        '<span>Zuby má z%sobou stran. Řež tou s%smenšími – nejde to? Zkus druhou.</span></div></div>' % (SAW, NB, NB, NB))
+PILA = ('pila', '<div class="card">%s<div><b>Japonská pilka řeže, když ji táhneš k%ssobě.</b>'
+        '<span>Naše pily řežou tlakem od sebe, tahle tahem. Stačí zlehka, netlač. Zuby má z%sobou stran – zkus, která řeže líp.</span></div></div>' % (SAW, NB, NB))
 STETEC = ('stetec', '<div class="card">%s<div><b>Každý štětec je jiný.</b>'
           '<span>Který na kterou barvu? To je na tobě.</span></div></div>' % STETCE)
 POKOS = ('pokos', '<div class="card"><b class="t">Jak řezat v%spokosnici</b><div class="in">%s<ol>'
-         '<li>Díl přitlač k%szadní stěně.</li><li>Čáru dej proti drážce.</li><li>Pilu do drážky a%stáhni.</li></ol></div>'
-         '<span>Táta drží pokosnici. Kulatinu (krok 10) taky.</span></div>' % (NB, POKOS_SVG, NB, NB))
+         '<li>Pila do <b class="ok">rovné</b> drážky.</li><li>Díl přitlač dozadu.</li><li>Táhni k%ssobě.</li></ol></div>'
+         '<span>Táta drží pokosnici. Kulatinu (krok 10) taky.</span></div>' % (NB, POKOS_SVG, NB))
 
 CSS = '''
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,7 +98,7 @@ body { font-family: Rubik, sans-serif; color: #1d2430; -webkit-print-color-adjus
 .zac span { display: block; font-size: 3.1mm; line-height: 1.25; color: #5d6877; }
 .pila { width: 130mm; height: 16mm; padding: 1mm 1mm; }
 .zac .card, .pila .card { height: 100%; display: flex; align-items: center; gap: 2.6mm; background: #EAF4FD; border-radius: 2.97mm; padding: 0 3mm; }
-.pila svg { flex: none; width: 10mm; height: 10mm; }
+.pila svg { flex: none; width: 25mm; height: 9mm; }
 .pila b { display: block; font-weight: 800; font-size: 3.6mm; line-height: 1.25; }
 .pila span { display: block; font-size: 3.1mm; line-height: 1.25; color: #5d6877; }
 .stetec { width: 92mm; height: 14mm; padding: 1mm; }
@@ -86,9 +109,10 @@ body { font-family: Rubik, sans-serif; color: #1d2430; -webkit-print-color-adjus
 .pokos { width: 94mm; height: 42mm; padding: 1mm; }
 .pokos .card { height: 100%; background: #EAF4FD; border-radius: 2.97mm; padding: 2.2mm 3mm; display: flex; flex-direction: column; gap: 1.2mm; }
 .pokos .t { font-weight: 800; font-size: 3.6mm; line-height: 1.2; }
-.pokos .in { display: flex; align-items: center; gap: 2.5mm; }
-.pokos svg { flex: none; width: 42mm; height: 25.6mm; font-family: Rubik, sans-serif; }
-.pokos ol { padding-left: 4mm; font-size: 3.1mm; line-height: 1.25; font-weight: 600; display: flex; flex-direction: column; gap: 1mm; }
+.pokos .in { display: flex; align-items: center; gap: 1.5mm; margin: -1mm 0; }
+.pokos svg { flex: none; width: 60mm; height: auto; font-family: Rubik, sans-serif; }
+.pokos .ok { color: #1E8A3A; }
+.pokos ol { padding-left: 3.6mm; font-size: 2.9mm; line-height: 1.25; font-weight: 600; display: flex; flex-direction: column; gap: 1mm; }
 .pokos span { font-size: 2.9mm; color: #5d6877; }
 .vrut { width: 56mm; height: 14.5mm; padding: 1.6mm 1.2mm 0 1.25mm; font-size: 3.42mm; line-height: 1.25; }
 .vrut b { font-weight: 800; }
