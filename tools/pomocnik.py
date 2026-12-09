@@ -47,13 +47,23 @@ def section(md, start, end):
     return s[i:j].strip()
 
 
+def bez_opakovani(t):
+    """Štítky jsou na listu 7× za sebou – nech každý odstavec jen jednou."""
+    return '\n\n'.join(dict.fromkeys(x.strip() for x in t.split('\n\n') if x.strip()))
+
+
+def zvuky():
+    d = json.load(open(os.path.join(ROOT, 'z', 'zdroje.json')))
+    return '\n'.join('- %s: %s, autor %s, licence %s' % (k, v.get('title', ''), v.get('artist', ''), v.get('license', '')) for k, v in d.items())
+
+
 ROZMERY = """- Dno A 300 × 220 × 18, kolem něj 4 lišty 20 × 20 (vysoké 20 nad dnem) – ptáci na nich sedí.
 - Štíty D 2×: 130 široké, špička 205 nad dnem; stojí 30 mm od konců dna.
 - Dvě plexi okna 240 × 110 × 3 mezi štíty, zásobník zrní je mezi nimi.
 - Střecha ze dvou desek pod 45°: pevná zadní E 300 × 185 (přišroubovaná 4 vruty do štítů), přední víko F 300 × 170 na 2 pantech 25 × 40 (75 mm od konců), zavírá se kolíkem H.
 - Okapy přesahují dno, ať voda kape mimo, a jsou asi 65 mm nad lištami, ať se pták pod ně vejde.
 - Výstupky = červené kotoučky G na střeše v mřížce 37 × 37 mm (jako kostka stavebnice).
-- Očka na zavěšení jsou v bocích střechy E, 25 mm od horní hrany. Celek je asi 300 dlouhý, 280 hluboký (se střechou) a 260 vysoký.
+- Očka na zavěšení jsou v bocích střechy E, 25 mm od horní hrany. Celek je asi 300 dlouhý, 280 hluboký (se střechou) a asi 250 vysoký (bez kotoučků).
 - Spárovka smrk 18 mm, vruty nerez A2 3,5 × 30 zápustné a 3 × 16 půlkulaté, každý vrut se předvrtává ø2. Barvy vrtáků: ø2 zelená, ø4 červená, ø8 modrá."""
 
 
@@ -66,8 +76,14 @@ def kontext():
         '# KARTIČKA NA PARAPET „Kdo k nám chodí na oběd“ (sáček 7, dvě stejné kartičky)\n\n' + text('karticka.html').split('Ptačí bistro · krmítko postavil')[0],
         '# ŘEZY NA PILE (jen pro tátu/výrobce – díly už jsou v krabici uřezané)\n\n' + text('rezy.html'),
         '# HOTOVÉ KRMÍTKO – ROZMĚRY (z 3D modelu, mm)\n\n' + ROZMERY,
-        '# CO JE V KTERÉM SÁČKU\n\n' + section('NAKUPNI-SEZNAM.md', '## E.', '## F.'),
-        section('NAKUPNI-SEZNAM.md', '## G.', None),
+        '# ŠABLONY 1 : 1 (texty a popisky na šablonách)\n\n' + text('sablony-A4.html') + '\n\n' + text('sablony-A3.html'),
+        '# ŠTÍTKY NA SÁČKY A DÓZY S BARVOU\n\n' + bez_opakovani(text('stitky.html')),
+        '# POLEP KRABICE\n\n' + text('krabice.html'),
+        '# ZÁKLADNÍ PARAMETRY (README)\n\n' + section('README.md', '## Základní parametry', '## Jak projekt funguje'),
+        '# KONSTRUKČNÍ PRAVIDLA A PROČ JE TO TAK (z dokumentace projektu)\n\n' + section('CLAUDE.md', '## Konstrukční pravidla', '## ⚠️ QR'),
+        '# VÝSLEDKY 3D SIMULACE (ověřené míry, kolize, vruty, okraje – podle kroků)\n\n' + open(os.path.join(ROOT, 'simulace-vysledek.txt')).read().strip(),
+        '# ZVUKY PTÁKŮ (QR kódy v návodu vedou na palmovnik.github.io/ptaci-bistro/z/<druh>)\n\n' + zvuky(),
+        '# NÁKUPNÍ SEZNAM A BALENÍ (pro dárce: obchody, ceny, barvy, náhradní díly, obsah sáčků, sada PLUS) – ceny a obchody dětem neříkej\n\n' + open(os.path.join(ROOT, 'NAKUPNI-SEZNAM.md')).read().strip(),
     ]
     out = '\n\n'.join(parts)
     dst = os.path.join(ROOT, 'pomocnik-worker', 'src', 'kontext.js')
