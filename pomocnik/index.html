@@ -217,20 +217,20 @@ function bublina(kdo, html, cls = '') {
 
 function uvod() {
   const tata = rezim === 'tata';
-  const cipy = tata ? ['Jaký vrták a do jaké hloubky?', 'Co je ve kterém sáčku?', 'Kolik schne barva?', 'Kontrola podle fotky']
+  const cipy = tata ? ['Kterým vrtákem a jak hluboko?', 'Co je ve kterém sáčku?', 'Jak dlouho schne barva?', 'Je to podle návodu?']
     : ['Kterým směrem dát pant?', 'Nevím, který díl je který.', 'Něco mi nesedí.', 'Co mám dělat dál?'];
   chat.innerHTML = tata
     ? `<div class="uvod"><h2>Pomocník pro tátu</h2>
-  <p>Stručné odpovědi ke krokům, dílům, nářadí a materiálu. Pošlete fotku a zkontroluji, jestli to sedí s návodem.</p>
+  <p>Ptejte se na cokoliv ke stavbě. Můžete poslat i fotku.</p>
   <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`
     : `<div class="uvod"><h2>Ahoj, jsem Pomocník!</h2>
   <p>Vím všechno o Ptačím bistru – o každém kroku, dílu i ptácích, co k němu přiletí. <b>Zeptej se mě na cokoliv</b>, vysvětlím ti to a pomůžu. Můžeš mi poslat i <b>fotku</b>, na čem zrovna stavíš.</p>
   <p style="color:var(--muted);font-size:15px">Pila a vrtačka jen s tátou!</p>
   <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
   chat.querySelectorAll('.cipy button').forEach((b) => b.onclick = () => {
-    $('text').value = b.textContent === 'Kontrola podle fotky' ? 'Sedí to podle návodu?' : b.textContent;
+    $('text').value = b.textContent;
     $('text').dispatchEvent(new Event('input')); $('text').focus();
-    if (!fotky.length && /nesedí|pant|Kontrola/.test(b.textContent)) $('text').placeholder = 'Přidej i fotku';
+    if (!fotky.length && /nesedí|pant|podle návodu/.test(b.textContent)) $('text').placeholder = 'Přidej i fotku';
   });
 }
 
