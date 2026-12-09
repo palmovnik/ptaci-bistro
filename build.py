@@ -444,9 +444,9 @@ def _tools_html(inc, borrow_h):
             '<div class="tgrp borrow"><h4>%s</h4><div class="tools t8">%s</div></div>') % (
         ''.join(_ti(i, t) for i, t in tools if i in inc), borrow_h, ''.join(_ti(i, t) for i, t in tools if i not in inc))
 tools_html = _tools_html(TOOLS_INCLUDED, 'Půjč si od táty')
-# Sada PLUS (jedna sada pro rodinu bez dílny): metr, kladívko a vrtáky ø4, ø8 jsou v balení, půjčuje se jen vrtačka, šroubovák a nůžky
-TOOLS_PLUS = TOOLS_INCLUDED | {'tape', 'hammer', 'bit8', 'bit4'}
-tools_html_plus = ('<div class="tgrp"><h4>V balení – jen 3 věci si půjč</h4><div class="tools t8 tplus">%s%s</div></div>' % (
+# Sada PLUS (jedna sada pro rodinu bez dílny): metr a vrtáky ø4, ø8 jsou v balení, půjčuje se vrtačka, kladívko, šroubovák a nůžky
+TOOLS_PLUS = TOOLS_INCLUDED | {'tape', 'bit8', 'bit4'}
+tools_html_plus = ('<div class="tgrp"><h4>V balení – jen 4 věci si půjč</h4><div class="tools t8 tplus">%s%s</div></div>' % (
     ''.join(_ti(i, t) for i, t in tools if i in TOOLS_PLUS),
     ''.join('<div class="tool">%s<span>%s</span><em class="pj">půjč si</em></div>' % (icon(i, 4), t) for i, t in tools if i not in TOOLS_PLUS)))
 TOOLS_H = 'Nářadí'
@@ -762,7 +762,7 @@ SHOP = '''
   </div>
 </section>''' % shop_html
 PACK = [('Volně v krabici', 'desky A, E, F, 2× D, 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, 6 odřezků desky, pokosnice a japonská pilka'),
-        ('Sáček Nářadí (šedý štítek)', 'maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), 2 hřebíky 3 × 80 (důlčík, 1 náhradní), 3 vrtáky ø2 (2 náhradní), lepidlo Mamut; sada PLUS navíc metr, kladívko, vrták do dřeva ø8 a vrták do kovu ø4'),
+        ('Sáček Nářadí (šedý štítek)', 'maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), 2 hřebíky 3 × 80 (důlčík, 1 náhradní), 3 vrtáky ø2 (2 náhradní), lepidlo Mamut; sada PLUS navíc metr, vrták do dřeva ø8 a vrták do kovu ø4'),
         ('Sáček 1 · Řezání', 'šablona D (A4)'),
         ('Sáček 2 · Šablony a vrtání', 'šablony A, E, F (A3)'),
         ('Sáček 3 · Barvy a výstupky', '3 dózy barvy, sada 3 štětců, 2 kolíky ø8 × 60'),
@@ -920,7 +920,7 @@ _card = [pg for pg in pages if 'p-card' in pg]
 _tata = [pg for pg in pages if 'p-tata' in pg]   # štítky pro dárce nejsou v tištěném návodu – tisknou se zvlášť
 _L1 = 'Akuvrtačka (bez příklepu), vrták do dřeva ø8 dlouhý aspoň 11&nbsp;cm, vrták do kovu ø4 (vrtáky ø2 jsou v&nbsp;sáčku Nářadí)'
 _L2 = 'Křížový šroubovák PH2 a&nbsp;malý PH1 (na vruty 3 × 16), metr, kladívko, nůžky (pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici)'
-_tata_plus = [re.sub(r'<li>Akuvrtačka.*?</li>', '<li>' + nbsp('Akuvrtačka (bez příklepu) – vrtáky ø2, ø4 i&nbsp;ø8 jsou v&nbsp;balení') + '</li>', pg, count=1).replace(nbsp(_L2), nbsp('Křížový šroubovák PH2, malý PH1 (na vruty 3 × 16) a&nbsp;nůžky. Metr, kladívko, pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici.')) for pg in _tata]
+_tata_plus = [re.sub(r'<li>Akuvrtačka.*?</li>', '<li>' + nbsp('Akuvrtačka (bez příklepu) – vrtáky ø2, ø4 i&nbsp;ø8 jsou v&nbsp;balení') + '</li>', pg, count=1).replace(nbsp(_L2), nbsp('Křížový šroubovák PH2, malý PH1 (na vruty 3 × 16), kladívko a&nbsp;nůžky. Metr, pokosnice a&nbsp;japonská pilka jsou v&nbsp;krabici.')) for pg in _tata]
 _SEED_UK = '<li>' + nbsp('Slunečnice v krabici není (do Anglie se nesmí posílat). Kup 2–3 kg „black sunflower seeds“, dítě je nasype v kroku 66. Kdyby barva cestou zmrzla (má hrudky), kup 3 malé barvy na dřevo.') + '</li>'
 _tata_plus = [re.sub(r'(<li>Noviny nebo igelit.*?</li>)', lambda m: m.group(1) + _SEED_UK, pg, count=1) for pg in _tata_plus]
 if sum(_SEED_UK in pg for pg in _tata_plus) != 1: raise SystemExit('PLUS: chybí věta o slunečnici')

@@ -1,6 +1,6 @@
 # Nákupní seznam a balení – Ptačí bistro (7 sad)
 
-Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr, kladívko a vrtáky ø4 a ø8, půjčuje si jen vrtačku, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 148 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz), dózy (handymade.cz), Hornbach, plexi (Dencop, 1 137 Kč) a krabice se samolepkami (top-obaly.cz, 1 057 Kč) a zip sáčky (Alza) – **vše objednáno**; v Hornbachu dokoupit očka, hřebíky z domova. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
+Kompletní seznam na **7 sad** včetně balení. Jedna z nich je **sada PLUS** pro rodinu bez dílny – navíc má metr a vrtáky ø4 a ø8, půjčuje si vrtačku, kladívko, šroubovák a nůžky. Množství jsou zkontrolovaná proti krokům návodu, stránce „Díly“, nářadí v krabici a spotřebě barvy (simulace 0 chyb). Celkem asi **15 148 Kč včetně dopravy, bez tisku** (≈ 2 200 Kč na sadu). Objednané: doypacky.cz, pilky (batnaradi.cz), dózy (handymade.cz), Hornbach, plexi (Dencop, 1 137 Kč) a krabice se samolepkami (top-obaly.cz, 1 057 Kč) a zip sáčky (Alza) – **vše objednáno**; v Hornbachu dokoupit očka, hřebíky z domova. Sada PLUS jede do Anglie – **bez slunečnice** (viz konec).
 
 ---
 
@@ -49,7 +49,7 @@ Mezisoučet ≈ **5 590 Kč** i s dopravou.
 | **Šňůra na prádlo PPV 3 mm, 20 m** (Hornbach 10308420 – PES 3 mm Hornbach nemá) | 2× 1 m | **1 balení** (14 m potřeba) | 85 Kč |
 | **Provázek na svázání dřeva** – druhé balení šňůry PPV (jutový provázek v Čestlicích není) | 1,5 m | **+1 balení šňůry** (v košíku jsou 2) | 85 Kč |
 | **Balicí páska průhledná 50 mm × 66 m** (Hornbach 10705942) – sáček 7 na pytel, zalepit krabice | kousek | **1 role** | 45 Kč |
-| **Jen sada PLUS:** svinovací metr – **dárek 2 m z batnaradi.cz** (Assistent 5166913 se nekupoval), kladivo zámečnické 100 g (12713946, 55 Kč – nejlehčí, pro pětiletého; jen ťuká hřebíkem důlky, násada musí být ≤ 28 cm, ať se vejde do sáčku), CV vrták do dřeva Alpen ø8 × 117 mm (4049440, 45 Kč – pracovní délka 75 mm, vrtá se 58 mm), vrták do kovu Alpen HSS Cobalt ø4 (4049606, 88 Kč) | — | po 1 ks | 250 Kč |
+| **Jen sada PLUS:** svinovací metr – **dárek 2 m z batnaradi.cz** (Assistent 5166913 se nekupoval), CV vrták do dřeva Alpen ø8 × 117 mm (4049440, 45 Kč – pracovní délka 75 mm, vrtá se 58 mm), vrták do kovu Alpen HSS Cobalt ø4 (4049606, 88 Kč) | — | po 1 ks | 250 Kč |
 
 **Hornbach objednáno 4. 12.** – rezervace RA9051370101, Čestlice, vyzvednutí od 5. 12. 7:00, 24 položek (zkontrolováno proti návodu): **9 518 Kč**. Na místě dokoupit očka; hřebíky z domova. Míchané barvy jsou připravené do 2 hodin, ale **nejdou vrátit**.
 
@@ -107,7 +107,7 @@ Samolepek je potřeba 17 listů (15 + 2 na doplňky do návodu; 100 v košíku).
 - Akuvrtačka / vrtačka (bez příklepu)
 - Vrták do dřeva **ø8 mm**, délka aspoň 110 mm *(v sadě PLUS je v balení; ø2 je v balení vždy)*
 - Vrták do kovu **ø4 mm** – na průchozí díry ve dřevě i na plexi *(v sadě PLUS je v balení)*
-- Kladívko *(v sadě PLUS je v balení)*
+- Kladívko
 - Šroubovák **PH2** a malý **PH1** (na vruty 3 × 16)
 - Nůžky
 - Noviny nebo igelit pod natírání a staré oblečení
@@ -120,7 +120,7 @@ Samolepek je potřeba 17 listů (15 + 2 na doplňky do návodu; 100 v košíku).
 
 - **Volně v krabici (svázané provázkem):** desky A, E, F, 2× D (nařezané), 2 hranolky 20 × 20 × 50 cm, kulatina ø20 × 50 cm, odřezky desky (5× 75 × 300 + úzký pás od D), pokosnice a japonská pilka (oboustranná, z BAT).
 - **Navrch k listu Pro tátu:** kartička „Nevíš si rady?“ s QR kódem na Pomocníka – **každá sada svou** (v pravém dolním rohu je Sada 1–6 / Sada PLUS; každá má vlastní kód).
-- **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), 2 hřebíky 3 × 80 (důlčík, 1 náhradní) a 3 vrtáky ø2 (1 + 2 náhradní) spolu v malém zip sáčku (ať se neztratí a špičky neprotrhnou papírový sáček), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, kladívko (do 28 cm, ať se vejde), vrták do dřeva ø8, vrták do kovu ø4.*
+- **Sáček Nářadí:** maskovací páska, tesařská tužka, 2 brusné houbičky (hrubá + jemná), 2 hřebíky 3 × 80 (důlčík, 1 náhradní) a 3 vrtáky ø2 (1 + 2 náhradní) spolu v malém zip sáčku (ať se neztratí a špičky neprotrhnou papírový sáček), lepidlo Mamut. *Sada PLUS navíc: svinovací metr, vrták do dřeva ø8, vrták do kovu ø4 (kladívko si půjčí).*
 - **Sáček 1 · Řezání:** šablona D (A4).
 - **Sáček 2 · Šablony a vrtání:** šablony A, E, F (A3, přeložené).
 - **Sáček 3 · Barvy a výstupky:** 3 dózy s barvou (se štítky), sada 3 štětců, 2 kolíky ø8 × 60 (1 náhradní).
@@ -148,7 +148,7 @@ Kontrola počtů: vruty 3,5 × 30 se použije 10 + 4 + 4 = **18**, v sáčcích 
 
 ## G. Sada PLUS do Anglie
 
-- **Bez slunečnice** – semena se do Velké Británie posílat nesmějí. List Pro tátu to říká („kupte 2–3 kg black sunflower seeds“), štítek sáčku 7 obsah neuvádí. Kdo chce, objedná slunečnici z britského e-shopu přímo na jejich adresu.
+- **Bez slunečnice** – semena se do Velké Británie posílat nesmějí. List Pro tátu to říká („Kup 2–3 kg black sunflower seeds“), štítek sáčku 7 obsah neuvádí. Kdo chce, objedná slunečnici z britského e-shopu přímo na jejich adresu.
 - Poslat **kurýrem do ~11. 12.**, ať to dojde do 23. 12. Na celní prohlášce zaškrtnout **Gift**, rozepsat obsah anglicky (wooden parts, tools, water-based wood paint, 3 small jars ≈ 330 ml, screws, plastic sheets) a hodnotu. Nad ~£39 může příjemce platit VAT.
 - Barva v dózách je vodou ředitelná (nehořlavá) – u kurýra ji uveď jako „water-based paint, non-hazardous“.
 
