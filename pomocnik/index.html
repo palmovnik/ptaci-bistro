@@ -159,7 +159,7 @@ function bublina(kdo, html, cls = '') {
 
 function uvod() {
   chat.innerHTML = `<div class="uvod"><h2>Ahoj, jsem Pomocník!</h2>
-  <p>Znám celý návod Ptačího bistra. <b>Vyfoť</b>, na čem zrovna stavíš, a napiš, s čím si nevíš rady. Ukážu ti obrázek z návodu a vysvětlím, jak na to.</p>
+  <p>Vím všechno o Ptačím bistru – o každém kroku, dílu i ptácích, co k němu přiletí. <b>Zeptej se mě na cokoliv</b>, vysvětlím ti to a pomůžu. Můžeš mi poslat i <b>fotku</b>, na čem zrovna stavíš.</p>
   <p style="color:var(--muted);font-size:15px">Pila a vrtačka jen s tátou!</p>
   <div class="cipy">${['Kterým směrem dát pant?', 'Nevím, který díl je který.', 'Něco mi nesedí.', 'Co mám dělat dál?'].map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
   chat.querySelectorAll('.cipy button').forEach((b) => b.onclick = () => { $('text').value = b.textContent + (fotky.length ? '' : ' (Pošlu i fotku.)'); $('text').focus(); });
