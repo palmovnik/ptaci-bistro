@@ -88,4 +88,14 @@ data = {
 path = os.path.join(ROOT, 'pomocnik', '3d', 'krmitko.json')
 with open(path, 'w') as f:
     json.dump(data, f, separators=(',', ':'), ensure_ascii=False)
+# verze v adrese podle obsahu – prohlížeč pak nevezme starou kopii z mezipaměti
+import hashlib, re
+def verze(soubor):
+    return hashlib.sha1(open(os.path.join(ROOT, 'pomocnik', '3d', soubor), 'rb').read()).hexdigest()[:8]
+idx = os.path.join(ROOT, 'pomocnik', 'index.html')
+h = open(idx).read()
+h2 = re.sub(r"krmitko\.json\?v=[\w]+", 'krmitko.json?v=' + verze('krmitko.json'), h)
+h2 = re.sub(r"viewer\.js\?v=[\w]+", 'viewer.js?v=' + verze('viewer.js'), h2)
+if h2 != h:
+    open(idx, 'w').write(h2)
 print('%s: %d těles, %.0f kB' % (os.path.relpath(path, ROOT), len(out_solids), os.path.getsize(path) / 1024))
