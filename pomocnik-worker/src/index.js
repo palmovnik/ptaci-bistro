@@ -3,7 +3,7 @@
 // Pustí dál jen platný kód sady (KODY = JSON {sha256(kód): "Sada 1", ...}, secret),
 // hlídá denní limity (KV) a velikost požadavku; fotky nikam neukládá.
 import Anthropic from '@anthropic-ai/sdk';
-import { INSTRUKCE, INSTRUKCE_3D } from './instrukce.js';
+import { INSTRUKCE } from './instrukce.js';
 import { KONTEXT, POHLEDY } from './kontext.js';
 
 const MODEL = 'claude-opus-5-5';
@@ -194,7 +194,7 @@ async function chat(req, env) {
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'medium' },
-      system: vstup.exp3d === true ? [...SYSTEM, { type: 'text', text: INSTRUKCE_3D }] : SYSTEM,
+      system: SYSTEM,
       tools: NASTROJE,
       tool_choice: kolo === MAX_KOL - 1 ? { type: 'none' } : { type: 'auto' },
       messages,
