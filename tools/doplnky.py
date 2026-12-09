@@ -89,7 +89,7 @@ VRUT16 = ('vrut', '<b>22×</b> Vrut 3%s×%s16 (z%stoho 6%snáhradních)<small>pl
 PILA = ('pila', '<div class="card">%s<div><b>Japonská pilka řeže, když ji táhneš k%ssobě.</b>'
         '<span>Klasická pila řeže tlakem. Netlač a%sřež dvojitou řadou zubů.</span></div></div>' % (SAW, NB, NB))
 STETEC = ('stetec', '<div class="card">%s<div><b>Každá barva má svůj štětec.</b>'
-          '<span>Který na kterou? To je na tobě.<br>Štětec stačí umýt vodou.</span></div></div>' % STETCE)
+          '<span>Který na kterou? To je na tobě.<br>Štětec hned umyj vodou a mýdlem.</span></div></div>' % STETCE)
 POKOS = ('pokos', '<div class="card"><b class="t">Jak řezat v%spokosnici</b><div class="in">%s<div class="pr"><ol>'
          '<li>Dřevo k%spřední stěně.</li><li>Zaklíni ho odřezkem, nebo táta svěrkou.</li><li>Pilku do <b class="ok">rovné</b> drážky, táhni k%ssobě.</li></ol>'
          '<span>Táta drží pokosnici. Stejně v%skrocích 6 a%s10.</span></div></div></div>' % (NB, POKOS_SVG, NB, NB, NB, NB))
