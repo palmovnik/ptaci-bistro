@@ -94,7 +94,7 @@ Vše na **100 % / skutečná velikost** (ne „přizpůsobit stránce“). **Tis
 | `Ptaci-bistro-dopis.pdf` | 1× A4 | hezčí papír | 6× (sada PLUS má dopis bez Ptačí hodinky – 5. strana `Ptaci-bistro-plus.pdf`) |
 | `Ptaci-bistro-plus.pdf` – 5. strana (dopis PLUS) | 1× A4 | hezčí papír | 1× |
 | `soukrome/tisk/karticka-pomocnik.pdf` (kartička „Nevíš si rady?“ s QR na Pomocníka, 4 na A4) – **není na GitHubu**, kódy jsou tajné | 2× A4 | tvrdší papír 200–250 g | 1× (7 sad + 1 rezerva, rozstřihni) |
-| `Ptaci-bistro-doplnky.pdf` (nálepky do vytištěného návodu: „Něco ti zbylo?“ na str. 3, opravené počty vrutů 27× a 22× na str. 4, pilka tahem a jak řezat v pokosnici na str. 8) | 2× A4 | samolepicí papír (nebo běžný + lepidlo) | 1× (vystřihni, nalep do každého návodu) |
+| `Ptaci-bistro-doplnky.pdf` (nálepky do vytištěného návodu: „Něco ti zbylo?“ na str. 3, opravené počty vrutů 27× a 22× na str. 4, pilka tahem a jak řezat v pokosnici na str. 8, štětce na str. 21) | 2× A4 | samolepicí papír (nebo běžný + lepidlo) | 1× (vystřihni, nalep do každého návodu) |
 | `Ptaci-bistro-rezy.pdf` (řezy na pile, pro dospělého) | 1× A4 na šířku | běžný | 1× (nedává se do krabic) |
 
 Samolepek je potřeba 15 listů (100 v košíku).
