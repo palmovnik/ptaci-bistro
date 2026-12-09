@@ -4,7 +4,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Object3D, Mesh, LineSegments, InstancedMesh,
   BufferGeometry, Float32BufferAttribute, SphereGeometry, BoxGeometry, TorusGeometry, PlaneGeometry,
   MeshStandardMaterial, LineBasicMaterial, ShadowMaterial, HemisphereLight, DirectionalLight,
-  Matrix4, Vector3, Vector2, Quaternion, Euler, Color, Raycaster, PCFSoftShadowMap, DoubleSide, MathUtils,
+  Matrix4, Vector3, LineDashedMaterial, Vector2, Quaternion, Euler, Color, Raycaster, PCFSoftShadowMap, DoubleSide, MathUtils,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
@@ -95,7 +95,9 @@ export async function start(el, url) {
   const G = {};   // skupina → {outer, content}
   const grp = (g) => {
     if (G[g]) return G[g];
-    const outer = new Group(); root.add(outer);
+    const outer = new Group();
+    if (data.screws[g]) grp(data.screws[g].in).content.add(outer);   // vrut jede s dílem, ze kterého se šroubuje
+    else root.add(outer);
     let content = outer;
     if (g === 'F') {   // víko se otáčí kolem osy pantů
       const pivot = new Group(); pivot.position.set(0, data.lid.y, data.lid.z); outer.add(pivot);
@@ -107,11 +109,11 @@ export async function start(el, url) {
 
   const buckets = {};
   const bucket = (k, mat) => buckets[k] || (buckets[k] = { p: [], n: [], mat });
-  for (const s of data.solids) triangulate(s, bucket, s.g + '|' + s.d + '|' + (s.x ? 1 : 0));
+  for (const s of data.solids) triangulate(s, bucket, s.g + '|' + s.d + '|' + (s.x || 0));
 
-  const pickable = [], parts = {}, pinMats = [], xrayObjs = [], shell = [];
+  const pickable = [], parts = {}, pinMats = [], xrayObjs = [], shell = [], plainObjs = [];
   for (const [k, b] of Object.entries(buckets)) {
-    const [g, d, xs, mat] = k.split('|'); const isX = xs === '1';
+    const [g, d, xs, mat] = k.split('|'); const isX = xs === '1', hideX = xs === '2';
     const geo = new BufferGeometry();
     geo.setAttribute('position', new Float32BufferAttribute(b.p, 3));
     let obj;
@@ -132,6 +134,7 @@ export async function start(el, url) {
       else if (!isX && mat !== 'plexi' && mat !== 'metal' && mat !== 'dark') shell.push(m);
     }
     if (isX) { obj.visible = false; obj.renderOrder = 2; xrayObjs.push(obj); }
+    if (hideX) plainObjs.push(obj);
     grp(g).content.add(obj);
   }
 
@@ -219,7 +222,7 @@ export async function start(el, url) {
     }
     if (a === 'rozloz') {   // rozložené díly zaberou víc místa: kamera couvne a zvedne se
       st.exT = st.exT ? 0 : 1; if (st.exT) st.lidT = 0;
-      const tt = st.exT ? TARGET_EX : TARGET, d = home().sub(TARGET).length() * (st.exT ? 1.55 : 1);
+      const tt = st.exT ? TARGET_EX : TARGET, d = home().sub(TARGET).length() * (st.exT ? 1.8 : 1);
       const dir = camera.position.clone().sub(controls.target).normalize();
       flyTo(dir.multiplyScalar(d).add(tt), tt);
     }
@@ -231,10 +234,30 @@ export async function start(el, url) {
   });
   sync();
   let fly = null, xray = false;
+  // čárkované čáry: od špičky vysunutého vrutu do díry, kam patří
+  const vk = Object.entries(data.screws).map(([g, sc]) => {
+    const a = new Object3D(); a.position.set(...sc.a); grp(g).content.add(a);
+    const b = new Object3D(); b.position.set(...sc.b); grp(sc.to).content.add(b);
+    return [a, b];
+  });
+  const vGeo = new BufferGeometry(); vGeo.setAttribute('position', new Float32BufferAttribute(new Float32Array(vk.length * 6), 3));
+  const vod = new LineSegments(vGeo, new LineDashedMaterial({ color: 0x0B5CAD, dashSize: 4, gapSize: 3, transparent: true, opacity: 0.9, depthTest: false }));
+  vod.visible = false; vod.renderOrder = 5; vod.frustumCulled = false; scene.add(vod);
+  const pa = new Vector3(), pb = new Vector3();
+  function vodítka(ex) {
+    vod.visible = ex > 0.05;
+    if (!vod.visible) return;
+    root.updateMatrixWorld(true);
+    const P = vGeo.attributes.position;
+    vk.forEach(([a, b], i) => { a.getWorldPosition(pa); b.getWorldPosition(pb); P.setXYZ(2 * i, pa.x, pa.y, pa.z); P.setXYZ(2 * i + 1, pb.x, pb.y, pb.z); });
+    P.needsUpdate = true; vod.computeLineDistances(); vod.material.opacity = 0.9 * ex;
+  }
   // rentgen: dřevo zprůhlední, ukážou se vruty a díry
   function setXray(on) {
     xray = on;
     xrayObjs.forEach((o) => { o.visible = on; });
+    if (!on) vod.visible = false;
+    plainObjs.forEach((o) => { o.visible = !on; });
     shell.forEach((m) => {
       if (m.isLineBasicMaterial) { m.opacity = on ? 0.22 : 0.5; return; }
       m.transparent = on; m.opacity = on ? 0.3 : 1; m.depthWrite = !on; m.needsUpdate = true;
@@ -304,9 +327,11 @@ export async function start(el, url) {
     const ang = ease(clamp01((L - 0.36) / 0.64)) * data.lid.open;
     G.F.pivot.rotation.x = ang;
     for (const [g, o] of Object.entries(G)) {
-      const x = data.explode[g] || [0, 0, 0];
+      const sc = data.screws[g];
+      const x = sc ? sc.w.map((c) => c * sc.pull) : data.explode[g] || [0, 0, 0];   // vrut se při rozložení vysune ze své díry
       o.outer.position.set(x[0] * ex, x[1] * ex, x[2] * ex);
     }
+    if (xray) vodítka(ex);
     G.H.outer.position.add(v3.set(...data.pin.dir).multiplyScalar(lift));
     G.H.outer.visible = pinA > 0.01;
     pinMats.forEach((m) => { m.opacity = m.isLineBasicMaterial ? 0.5 * pinA : pinA; m.transparent = pinA < 0.999; m.depthWrite = pinA > 0.5; });
