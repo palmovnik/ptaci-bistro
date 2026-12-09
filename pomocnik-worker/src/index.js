@@ -92,8 +92,8 @@ async function overKod(kod, env) {
 }
 
 const dnes = () => new Date().toISOString().slice(0, 10);
-const limitSada = (env) => Number(env.LIMIT_SADA || 40);
-const limitVse = (env) => Number(env.LIMIT_VSE || 250);
+const limitSada = (env) => Number(env.LIMIT_SADA || 200);
+const limitVse = (env) => Number(env.LIMIT_VSE || 2000);
 
 async function stav(req, env) {
   const { kod } = await req.json();

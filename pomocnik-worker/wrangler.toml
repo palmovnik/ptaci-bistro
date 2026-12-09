@@ -10,8 +10,8 @@ compatibility_flags = ["nodejs_compat"]
 [vars]
 POVOLENE_PUVODY = "https://palmovnik.github.io"
 OBRAZKY_URL = "https://palmovnik.github.io/ptaci-bistro/pomocnik/kroky/"
-LIMIT_SADA = "40"   # dotazů na sadu za den
-LIMIT_VSE = "250"   # dotazů celkem za den
+LIMIT_SADA = "200"  # dotazů na sadu za den
+LIMIT_VSE = "2000"  # dotazů celkem za den
 
 [[kv_namespaces]]
 binding = "POCTY"
