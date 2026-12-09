@@ -63,7 +63,7 @@ textarea:focus { outline: none; border-color: var(--blue); }
 .poslat { flex: none; height: 48px; padding: 0 16px; border-radius: 14px; border: 0; background: var(--blue); color: #fff; font: 800 16px Rubik, sans-serif; cursor: pointer; }
 .poslat:disabled { opacity: .45; cursor: default; }
 .info { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
-.info button { border: 0; background: none; color: var(--blue); font: 600 12px Rubik, sans-serif; cursor: pointer; text-decoration: underline; padding: 0 0 0 6px; }
+.info button { border: 0; background: none; color: var(--blue); font: 600 12px Rubik, sans-serif; cursor: pointer; text-decoration: underline; padding: 0; }
 .zaves { position: fixed; inset: 0; background: rgba(10,15,25,.92); display: none; align-items: center; justify-content: center; z-index: 9; padding: 12px; }
 .zaves.on { display: flex; }
 .zaves figure { margin: 0; position: relative; max-width: 100%; max-height: 100%; }
@@ -93,7 +93,7 @@ textarea:focus { outline: none; border-color: var(--blue); }
     <textarea id="text" rows="1" placeholder="Napiš otázku" enterkeyhint="send"></textarea>
     <button class="poslat" type="button" id="poslat">Poslat</button>
   </div>
-  <div class="info"><span id="zbyva"></span><button type="button" id="znovu">Začít znovu</button></div>
+  <div class="info"><button type="button" id="znovu">Začít znovu</button></div>
   <input type="file" id="fFoto" accept="image/*" capture="environment" hidden>
   <input type="file" id="fGal" accept="image/*" multiple hidden>
 </footer>
@@ -202,8 +202,6 @@ async function api(cesta, telo) {
   return d;
 }
 
-function zbyva(n) { $('zbyva').textContent = n != null ? `Dnes ještě ${n} otázek.` : ''; }
-
 async function poslat() {
   const text = $('text').value.trim();
   if (bezi || (!text && !fotky.length)) return;
@@ -218,7 +216,6 @@ async function poslat() {
     bublina('on', vykresli(d.text));
     historie.push(zprava, { role: 'assistant', text: d.text });
     historie = historie.slice(-16);
-    zbyva(d.zbyva);
   } catch (e) {
     cek.remove();
     bublina('on', `<p>${esc(e.message)}</p>`, 'chyba');
@@ -248,7 +245,7 @@ if (!kod) stop('Naskenuj QR kód', 'Pomocníka otevřeš QR kódem z kartičky �
 else if (!API) stop('Pomocník se připravuje', 'Ještě se učí celý návod. Zkus to prosím za pár dní – kartičku si schovej.');
 else {
   uvod();
-  api('/stav', { kod }).then((d) => zbyva(d.zbyva)).catch((e) => {
+  api('/stav', { kod }).catch((e) => {
     if (e.status === 401) { localStorage.removeItem('pb-kod'); stop('Neznámý kód', 'Tenhle QR kód neznám. Naskenuj prosím kartičku z krabice ještě jednou.'); }
   });
 }
