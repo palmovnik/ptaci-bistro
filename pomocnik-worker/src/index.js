@@ -16,7 +16,7 @@ const MAX_KOL = 4;             // kol s nástrojem v jednom dotazu
 
 const NASTROJE = [{
   name: 'prohlednout_kroky',
-  description: 'Ukáže ti kresby kroků z návodu Ptačí bistro – přesně ty obrázky, které dítě uvidí, když dáš [[krok:N]] (jen kresba bez čísla a textu) – a k nim text kroku z návodu. Použij je na porovnání s fotkou a na souřadnice kroužků. Nanejvýš 3 kroky najednou.',
+  description: 'Ukáže ti kresby kroků z návodu Ptačí bistro – přesně ty obrázky, které dítě uvidí, když dáš [[krok:N]] (jen kresba bez čísla a textu) – a k nim text kroku z návodu. Použij je na porovnání s fotkou. Nanejvýš 3 kroky najednou.',
   input_schema: {
     type: 'object',
     properties: { kroky: { type: 'array', items: { type: 'integer' }, description: 'Čísla kroků 1–67, nanejvýš 3.' } },   // meze hlídá kód níž (API nebere maxItems)

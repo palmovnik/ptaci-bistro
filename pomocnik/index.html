@@ -258,7 +258,7 @@ function vykresli(text) {
     if (t3) { html += `<button type="button" class="ukaz3d" data-cil="${t3[1]}" data-stav="${t3[2].slice(1)}"><svg class="i" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/></svg>Ukázat ve 3D</button>`; continue; }
     if (seznam && !/^[-•*] /.test(r)) { html += '</ul>'; seznam = false; }
     if (k) { html += obrazek(k[1]); continue; }
-    if (s) { html += obrazek(s[2], +s[3], +s[4], s[1] === 'detail'); continue; }
+    if (s) { html += obrazek(s[2]); continue; }   // kroužky do kreseb kroků už nedáváme (odhad míjel) – jen celý krok
     if (p) { html += p[3] != null ? obrazek(p[2], +p[3], +p[4], p[1] === 'pohled-detail') : obrazek(p[2]); continue; }
     if (!r) continue;
     r = r.replace(/\[\[3d:[a-zA-Z0-9:-]+\]\]/g, '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(krok|sipka|detail):[\d:.]+\]\]/g, '').replace(/\[\[pohled(-detail)?:[a-z0-9:.-]+\]\]/g, '');
