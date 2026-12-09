@@ -184,7 +184,7 @@ shutil.copy(dst, os.path.join(ROOT, 'tisk', 'Ptaci-bistro-doplnky.pdf'))
 pdf('/tmp/doplnky-nahled.html', '/tmp/doplnky-nahled.pdf')
 print('Ptaci-bistro-doplnky.pdf + /tmp/doplnky-nahled.pdf')
 
-# ---------- Doplňky 2 (po kontrole 9. 12.): nové nálepky, 8 sad na 3 listech A4 ----------
+# ---------- Doplňky 2 (po kontrole 9. 12.): nové nálepky, 8 sad na 2 listech A4 ----------
 KOLIK_SVG = ('<svg viewBox="0 0 40 40"><rect x="4" y="27" width="32" height="7" rx="1.5" fill="#925948" stroke="#1d2430" stroke-width="1.8"/>'
              '<rect x="17" y="9" width="6" height="22" rx="1" fill="#E0BC86" stroke="#1d2430" stroke-width="1.8"/>'
              '<path d="M20 22 V5" stroke="#0B5CAD" stroke-width="2.6" stroke-linecap="round"/><path d="M14 9 L20 2 L26 9 Z" fill="#0B5CAD"/></svg>')
@@ -222,13 +222,12 @@ ARCH2 = '''<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Dop
 </style></head><body>
 <div class="arch"><p class="hl"><b>Doplňky 2</b> – tiskni na 100 %%. <b>Pokosnice</b> → str. 8 přes starou nálepku pokosnice · <b>Natírání</b> → str. 21 vpravo nahoře nad lištami (krok 23).</p>%s</div>
 <div class="arch"><p class="hl"><b>Kolík</b> → str. 50, krok 66 vpravo od obrázku · <b>Pásky</b> → str. 23, krok 26 pod obrázek nad text.</p>%s</div>
-<div class="arch"><p class="hl"><b>Bezpečnost a natírání</b> → list Pro tátu, str. 1, do volného místa dole v rámečku „Rychlé záchrany“ (i v sadě PLUS).</p>%s</div>
 </body></html>'''
 p1 = ''.join('<div class="r">%s</div>' % (st(POKOS) * 2) for _ in range(4)) + ''.join('<div class="r">%s</div>' % (st(NATIRANI) * 2) for _ in range(4))
 p2 = ''.join('<div class="r">%s</div>' % (st(KOLIK) * 2) for _ in range(4)) + ''.join('<div class="r">%s</div>' % (st(PASKY) * 2) for _ in range(4))
 p3 = ''.join('<div class="r">%s</div>' % st(TATA) for _ in range(8))
 out2 = os.path.join(ROOT, 'doplnky-2.html')
-open(out2, 'w').write(ARCH2 % (CSS2, p1, p2, p3))
+open(out2, 'w').write(ARCH2 % (CSS2, p1, p2))
 dst2 = os.path.join(ROOT, 'Ptaci-bistro-doplnky-2.pdf')
 pdf(out2, dst2)
 shutil.copy(dst2, os.path.join(ROOT, 'tisk', 'Ptaci-bistro-doplnky-2.pdf'))
