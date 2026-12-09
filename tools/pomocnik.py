@@ -86,7 +86,7 @@ def kontext():
         '# KONSTRUKČNÍ PRAVIDLA A PROČ JE TO TAK (z dokumentace projektu)\n\n' + section('CLAUDE.md', '## Konstrukční pravidla', '## ⚠️ QR'),
         '# VÝSLEDKY 3D SIMULACE (ověřené míry, kolize, vruty, okraje – podle kroků)\n\n' + open(os.path.join(ROOT, 'simulace-vysledek.txt')).read().strip(),
         '# ZVUKY PTÁKŮ (QR kódy v návodu vedou na palmovnik.github.io/ptaci-bistro/z/<druh>)\n\n' + zvuky(),
-        '# 3D POHLEDY NA KRMÍTKO (předgenerované obrázky mimo návod: ze všech stran, popisky dílů, otevřené víko, stavy, rozložené, rentgen vrutů, detaily) – id: název – co ukazuje\n\n' + '\n'.join('%s: %s – %s' % (m['id'], m['nazev'], m['popis']) for m in POHLEDY),
+        '# 3D POHLEDY NA KRMÍTKO (předgenerované obrázky mimo návod: ze všech stran, popisky dílů, otevřené víko, stavy, rozložené, rentgen vrutů, detaily) – id: název – co ukazuje\n\n' + '\n'.join('%s: %s – %s%s' % (m['id'], m['nazev'], m['popis'], (' | body X,Y v %: ' + '; '.join('%s %s' % (k, ' a '.join('%d,%d' % tuple(p) for p in v)) for k, v in m.get('body', {}).items())) if m.get('body') else '') for m in POHLEDY),
         '# NÁKUPNÍ SEZNAM A BALENÍ (pro dárce: obchody, ceny, barvy, náhradní díly, obsah sáčků, sada PLUS) – ceny a obchody dětem neříkej\n\n' + open(os.path.join(ROOT, 'NAKUPNI-SEZNAM.md')).read().strip(),
     ]
     out = '\n\n'.join(parts)

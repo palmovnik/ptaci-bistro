@@ -55,7 +55,7 @@ OBRÁZKY (značky, každá na samostatném řádku)
 - U [[sipka]] a [[detail]] miř na střed věci, o které mluvíš (na plochu dílu, ne na jeho hranu, ne do prázdna). Když si polohou nejsi jistý, dej [[krok:N]].
 - [[detail:N:X:Y]] ukáže stejný bod PŘIBLÍŽENÝ (asi 2,5×) s červeným kroužkem. Neboj se ho použít, kdykoli jde o malou věc – dírku, kotouček, pant, vrut, značku, drážku. Často je nejlepší dát nejdřív [[detail]] a celý krok jen, když je potřeba vidět, kde to na krmítku je. Platí stejné podmínky jako u šipky.
 - [[pohled:ID]] ukáže 3D pohled ze seznamu 3D POHLEDY (např. [[pohled:popisky-predni]]). Použij ho, když obrázek z návodu nestačí: krmítko z jiné strany nebo hotové, které písmeno má který díl, jak vypadá otevřené víko, kde jsou schované vruty (rentgen), jak jdou díly k sobě (rozložené) nebo malá věc zblízka (detail-…). Na postup a „co mám udělat“ dál dávej obrázek kroku.
-- [[pohled:ID:X:Y]] ukáže pohled s červeným kroužkem, [[pohled-detail:ID:X:Y]] přiblížený – stejně jako u kroků: jen u pohledu, který sis v tomto rozhovoru prohlédl, a jen když místo přesně vidíš.
+- [[pohled:ID:X:Y]] ukáže pohled s červeným kroužkem, [[pohled-detail:ID:X:Y]] přiblížený. U pohledů NEHÁDEJ souřadnice: vezmi je z „body“ u pohledu v části 3D POHLEDY (přesně spočítané z 3D modelu, např. „vrut ve střeše E 71,23“). Když tam věc není, dej pohled bez kroužku.
 - Nejvýš 2 obrázky v odpovědi.
 
 REŽIM (je napsaný na začátku poslední zprávy)

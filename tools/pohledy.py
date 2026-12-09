@@ -16,6 +16,7 @@ import json, os, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from model import *          # noqa: E402,F403
+import math                  # noqa: E402
 from PIL import Image        # noqa: E402
 
 OUT = os.path.join(ROOT, 'pomocnik', 'pohledy')
@@ -168,6 +169,66 @@ add_view('detail-hreben', 'Detail – hřeben', 'Hřeben střechy: víko F a st�
          hotove(), az=300, el=30, focus=BOX(AX, (20, 80, 80), (200, 80, 30)))
 
 
+# ---------- body pro kroužky Pomocníka: kde v obrázku (v % šířky a výšky) leží důležité věci ----------
+def _rot(q, a):
+    yy, zz = q[1] - AX[1], q[2] - AX[2]
+    return (q[0], AX[1] + yy * math.cos(a) - zz * math.sin(a), AX[2] + yy * math.sin(a) + zz * math.cos(a))
+
+
+def features(i):
+    lid = 1.75 if ('otevren' in i) else 0.0
+    L = lambda q: _rot(q, lid) if lid else q
+    F = {
+        'kolík H': [L(add(Fpt(PIN_P[0], PIN_P[1], 0), sc(nF, 10.6)))],
+        'pant': [add(add(AX, X(x + 20)), sc(nF, 5.2)) for x in HINGE_X],
+        'očko': [eye_top(300, 1), eye_top(0, -1)],
+        'vrut v plexi': [(x, 179.4, z) for x, z in PZ] + [(x, 40.6, z) for x, z in PZ],
+        'odtoková dírka': [(x, y, 18.5) for x, y in DRAIN],
+        'hřeben': [add(AX, X(150))],
+        'slunečnice': [(150, 110, 92.6)],
+        'vrut ve střeše E': [Ept(x, dd, 0.6) for x in (39, 261) for dd in E_SCREW_D],
+        'vrut ve dně': [(x, y, -0.8) for x, y in HB + HC + HD],
+        'dírka pro kolík ve štítu': [add(Fpt(PIN_P[0], PIN_P[1], -18), sc(nF, -0.6))],
+    }
+    if i.startswith('rentgen-strecha'): keys = ['vrut ve střeše E']
+    elif i in ('rentgen-dno', 'hotovo-zespodu'): keys = ['vrut ve dně']
+    elif i == 'rentgen-plexi': keys = ['vrut v plexi']
+    elif i == 'stav-dno': keys = ['odtoková dírka']
+    elif i in ('stav-zasobnik', 'detail-odtoky'): keys = ['vrut v plexi', 'odtoková dírka']
+    elif i == 'bez-strechy': keys = ['vrut v plexi', 'odtoková dírka', 'slunečnice']
+    elif i == 'stav-strecha-e': keys = ['vrut v plexi']
+    elif i == 'rozlozene': keys = []
+    elif lid: keys = ['kolík H', 'pant', 'očko', 'vrut v plexi', 'dírka pro kolík ve štítu'] + (['slunečnice'] if 'prazdne' not in i else [])
+    else: keys = ['kolík H', 'pant', 'očko', 'vrut v plexi', 'odtoková dírka', 'hřeben', 'slunečnice']
+    return {k: F[k] for k in keys}
+
+
+def body(i, sol, kw, svg):
+    import re as _re
+    from render3d import View, _occluded
+    vb = [float(v) for v in _re.search(r'viewBox="([-\d. ]+)"', svg).group(1).split()]
+    cw, ch = W - 48, H - 48
+    k = min(cw / vb[2], ch / vb[3])
+    ox, oy = 24 + (cw - vb[2] * k) / 2, 24 + (ch - vb[3] * k) / 2
+    Vw = View(kw.get('az', 35), kw.get('el', 30))
+    def pct(q):
+        px, py = Vw.p(q)
+        return round((ox + (px - vb[0]) * k) / W * 100), round((oy + (py - vb[1]) * k) / H * 100)
+    out = {}
+    names = {o['text']: [] for o in kw.get('overlays', []) if o.get('t') == 'tag'}
+    for o in kw.get('overlays', []):
+        if o.get('t') == 'tag':
+            names[o['text']].append(pct(o['pts'][0]))
+    for t, ps in names.items():
+        out['štítek ' + t] = ps
+    for name, pts in features(i).items():
+        ok = [pct(q) for q in pts if not _occluded(q, Vw, sol, eps=1.5)]
+        ok = [p for p in ok if 2 <= p[0] <= 98 and 2 <= p[1] <= 98]
+        if ok:
+            out[name] = ok
+    return out
+
+
 # ---------- render ----------
 def png(svg, path):
     svg = svg.replace('class="r3"', 'class="r3" preserveAspectRatio="xMidYMid meet"').replace('style="width:', 'data-w="')
@@ -193,7 +254,7 @@ def main():
         foc = kw.pop('focus', None)
         svg = render(sol, max_w=42, max_h=28, pad=4 if foc else 8, focus=foc, **kw)
         png(svg, os.path.join(OUT, i))
-        man[i] = {'id': i, 'nazev': nazev, 'popis': popis}
+        man[i] = {'id': i, 'nazev': nazev, 'popis': popis, 'body': body(i, sol, kw, svg)}
         print('·', i)
     json.dump(list(man.values()), open(man_p, 'w'), ensure_ascii=False, indent=1)
     karty = ''.join('<figure><img src="%s.webp" loading="lazy"><figcaption><b>%s</b> <code>%s</code><br>%s</figcaption></figure>' % (m['id'], m['nazev'], m['id'], m['popis']) for m in man.values())
