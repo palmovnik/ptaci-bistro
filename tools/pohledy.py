@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Knihovna předgenerovaných 3D pohledů na Ptačí bistro pro Pomocníka.
+
+Vyrenderuje hotové krmítko ze všech stran, s popisky dílů, otevřené víko, stavy stavby,
+rozložený pohled, „rentgen“ schovaných vrutů a přiblížené detaily.
+
+Výstup (zatím jen NÁVRH ke kontrole, necommitovat):
+  pohledy-navrh/<id>.webp     obrázek 900 × 600
+  pohledy-navrh/pohledy.json  seznam {id, nazev, popis}
+  pohledy-navrh/index.html    galerie ke kontrole
+
+Spuštění: python3 tools/pohledy.py [id …]   (bez argumentu vše)
+"""
+import json, os, subprocess, sys, tempfile
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from model import *          # noqa: E402,F403
+from PIL import Image        # noqa: E402
+
+OUT = os.path.join(ROOT, 'pohledy-navrh')
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+W, H = 900, 600
+INKC = '#1d2430'
+
+HB = [(x, y) for x in (70, 150, 230) for y in (10, 210)]      # vruty dna → dlouhé lišty B
+HC = [(x, y) for x in (10, 290) for y in (70, 150)]           # vruty dna → krátké lišty C
+HD = [(x, y) for x in (39, 261) for y in (80, 140)]           # vruty dna → štíty D
+PZ = [(x, z) for x in (39, 261) for z in (53, 133)]           # vruty plexi → štíty
+
+
+def BOX(c, a, b=None):   # přiblížení: všech 8 rohů kvádru kolem bodu c (± a)
+    b = b or a
+    return [add(c, (sx * (a[0] if sx < 0 else b[0]), sy * (a[1] if sy < 0 else b[1]), sz * (a[2] if sz < 0 else b[2]))) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+
+
+def T(p, t, col=INKC): return {'t': 'tag', 'pts': [p], 'text': t, 'col': col}
+def TX(p, t, dx=0, dy=0, size=1.5): return {'t': 'text', 'pts': [p], 'text': t, 'dx': dx, 'dy': dy, 'size': size}
+def RING(p, r=2.2): return {'t': 'ring', 'pts': [p], 'r': r, 'col': '#C8102E'}
+
+
+EYES = eye(300, 1) + eye(0, -1)
+EYES_OV = [eye_ov(300, 1), eye_ov(0, -1)]
+
+
+def hotove(seeds=True, lid=0.0, pin_shaft=False):
+    s = full(painted=True, with_seeds=seeds, lid_open=lid) + EYES
+    if pin_shaft and lid:
+        s += [q.rotx(AX[1], AX[2], lid) for q in pin(m='red', shaft=True)[:1]]
+    return s
+
+
+def e_vruty():   # 4 vruty 3,5 × 30 ze střechy E do horní hrany štítů (pod výstupky)
+    return [q for x in (39, 261) for dd in E_SCREW_D for q in screw(Ept(x, dd, -30), nE, 30, 4)]
+
+
+def dno_vruty():  # vruty 3,5 × 30 zespodu dnem do lišt a štítů
+    return [q for x, y in HB + HC + HD for q in screw((x, y, 30), (0, 0, -1), 30, 4)]
+
+
+def plexi_vruty():  # vruty 3 × 16 přes plexi do svislých hran štítů
+    out = []
+    for y, sg in ((178, 1), (42, -1)):
+        out += [q for x, z in PZ for q in screw((x, y - sg * 16, z), (0, sg, 0), 16, 3)]
+    return out
+
+
+# popisky dílů (štítky jako v návodu)
+TAGS_F = [T((265, 222, 9), 'A'), T((150, 220, 28), 'B'), T((10, 160, 40), 'C'), T((150, 178, 60), 'P'),
+          T(Fpt(130, 85, 2), 'F'), T(Fpt(224, 77, 12), 'G'), T(Fpt(261, 40, 14), 'H')]
+TAGS_E = [T((35, -2, 9), 'A'), T((150, 0, 28), 'B'), T((290, 60, 40), 'C'), T((150, 42, 60), 'P'),
+          T(Ept(130, 120, 2), 'E'), T(Ept(224, 95, 12), 'G')]
+TAGS_D = [T((39, 110, 120), 'D'), T((261, 110, 120), 'D')]
+
+V = []   # (id, název, popis, solids, kwargs)
+
+
+def add_view(i, nazev, popis, sol, **kw):
+    if len(sys.argv) > 1 and i not in sys.argv[1:]:
+        return
+    V.append((i, nazev, popis, sol, kw))
+
+
+# ---------- 1. hotové krmítko dokola ----------
+STRANY = {0: 'zepředu, víko F s panty a kolíkem H', 45: 'zepředu a z boku', 90: 'z boku na štít D', 135: 'zezadu a z boku',
+          180: 'zezadu, pevná střecha E', 225: 'zezadu a z druhého boku', 270: 'z druhého boku na štít D', 315: 'zepředu a z druhého boku'}
+for az, txt in STRANY.items():
+    add_view('hotovo-%03d' % az, 'Hotové krmítko – %s' % txt,
+             'Hotové natřené krmítko se slunečnicí a očky, pohled %s, mírně shora.' % txt,
+             hotove(), az=az, el=24, overlays=EYES_OV)
+add_view('hotovo-shora', 'Hotové krmítko – shora', 'Pohled shora na střechu: víko F, střecha E, výstupky G, kolík H a panty u hřebene.',
+         hotove(), az=0, el=70, overlays=EYES_OV)
+add_view('hotovo-zespodu', 'Hotové krmítko – zespodu', 'Pohled zespodu na dno A: hlavy vrutů, kterými drží lišty B, C a štíty D.',
+         hotove() + [cyl((x, y, -0.05), (0, 0, -1), 3.4, 0.4, 'metal', n=16) for x, y in HB + HC + HD], az=30, el=-40, overlays=EYES_OV)
+
+# ---------- 2. popisky dílů ----------
+add_view('popisky-predni', 'Díly – popisky zepředu', 'Hotové krmítko zepředu s písmeny dílů: A dno, B dlouhá lišta, C krátká lišta, P plexi, F víko, G výstupky, H kolík.',
+         hotove(), az=20, el=28, overlays=EYES_OV + TAGS_F + [TAGS_D[1]])
+add_view('popisky-zadni', 'Díly – popisky zezadu', 'Hotové krmítko zezadu s písmeny dílů: A dno, B lišta, C lišta, P plexi, E pevná střecha, G výstupky, D štít.',
+         hotove(), az=200, el=28, overlays=EYES_OV + TAGS_E + [TAGS_D[0]])
+
+# ---------- 3. otevřené víko ----------
+for az in (15, 330):
+    add_view('otevreno-%03d' % az, 'Otevřené víko – plnění slunečnicí', 'Víko F odklopené na pantech dozadu, vidět zásobník mezi plexi a štíty, slunečnici a dírku pro kolík H v horní hraně štítu.',
+             hotove(lid=1.75, pin_shaft=True), az=az, el=40, overlays=EYES_OV)
+add_view('otevreno-prazdne', 'Otevřené víko – prázdný zásobník', 'Víko F odklopené, zásobník bez slunečnice: plexi P zepředu i zezadu, štíty D po stranách, dno A.',
+         hotove(seeds=False, lid=1.75, pin_shaft=True), az=20, el=55, overlays=EYES_OV)
+
+# ---------- 4. stavy stavby ----------
+G_ = 'green'
+st_dno = [base(G_)] + rims(G_) + drainsA()
+add_view('stav-dno', 'Po fázi 4 – dno s lištami', 'Dno A natřené zeleně s přišroubovanými lištami B a C a 10 odtokovými dírkami.',
+         st_dno, az=25, el=35, overlays=[T((265, 222, 9), 'A'), T((150, 220, 28), 'B'), T((10, 160, 40), 'C')])
+st_zas = st_dno + gables('yellow') + plexi() + plexi_screws()
+add_view('stav-zasobnik', 'Po fázi 5 – zásobník', 'Na dně stojí dva žluté štíty D a mezi nimi dvě plexi P přišroubované 4 + 4 vruty 3 × 16.',
+         st_zas, az=25, el=30, overlays=TAGS_D + [T((150, 178, 120), 'P'), T((265, 222, 9), 'A')])
+st_E = st_zas + [roofE('red')] + studs('red', 'E')
+add_view('stav-strecha-e', 'Fáze 6 – pevná střecha E', 'Pevná střecha E přišroubovaná do štítů, víko F ještě chybí – vidět horní šikmé hrany štítů.',
+         st_E, az=25, el=35, overlays=[T(Ept(130, 120, 2), 'E')] + TAGS_D)
+add_view('bez-strechy', 'Zásobník bez střechy, se slunečnicí', 'Krmítko bez střechy: slunečnice v zásobníku mezi plexi sjíždí dolů na dno, kde ptáci zobou.',
+         st_zas + seeds(), az=20, el=50)
+
+# ---------- 5. rozložený pohled ----------
+ex = [base(G_)] + drainsA()
+ex += [q.moved((0, 0, 50)) for q in rims(G_)]
+GX = {30: -120, 252: 120}
+ex += [gable(x, 'yellow').moved((GX[x], 0, 130)) for x in GABLE_X]
+ex += [plexi()[0].moved((0, 130, 130)), plexi()[1].moved((0, -130, 130))]
+mE = add(sc(nE, 120), (0, 0, 220)); mF = add(sc(nF, 210), (0, 0, 130))
+ex += [q.moved(mE) for q in [roofE('red')] + studs('red', 'E')]
+ex += [q.moved(mF) for q in [roofF('red')] + studs('red', 'F') + [pin_hole()]]
+mH = add(mF, sc(nF, 90))
+ex += [q.moved(mH) for q in pin(m='red', shaft=True)]
+add_view('rozlozene', 'Rozložené krmítko', 'Všechny díly od sebe: dno A, lišty B a C, štíty D, plexi P, střecha E, víko F s výstupky G a kolík H.',
+         ex, az=30, el=24, overlays=[T((150, 225, 9), 'A'), T((150, 220, 78), 'B'), T((10, 160, 78), 'C'),
+                                       T((-81, 110, 230), 'D'), T((391, 110, 230), 'D'), T((150, 308, 240), 'P'), T((150, -88, 240), 'P'),
+                                       T(add(Ept(150, 130, 2), mE), 'E'), T(add(Fpt(120, 120, 2), mF), 'F'), T(add(Fpt(150, 40, 12), mF), 'G'),
+                                       T(add(Fpt(261, 40, 24), mH), 'H')])
+
+# ---------- 6. rentgen – schované vruty ----------
+add_view('rentgen-strecha-e', 'Rentgen – vruty ve střeše E', 'Střecha E a štíty D průhledné: 4 vruty 3,5 × 30 vedou kolmo střechou do horní šikmé hrany štítů D. Na hotovém krmítku jsou hlavy schované pod krajními výstupky G.',
+         [base(G_)] + rims(G_) + [gable(x, 'plexi') for x in GABLE_X] + plexi() + [roofE('plexi')] + e_vruty(),
+         az=200, el=30, overlays=[T(Ept(150, 120, 2), 'E'), T((39, 110, 60), 'D'), T((261, 110, 60), 'D')])
+add_view('rentgen-dno', 'Rentgen – vruty ve dně', 'Dno A průhledné, pohled zespodu: 14 vrutů 3,5 × 30 – 6 do dlouhých lišt B, 4 do krátkých lišt C a 4 do štítů D.',
+         [base('plexi')] + rims(G_) + gables('yellow') + plexi() + dno_vruty(), az=30, el=-35)
+add_view('rentgen-plexi', 'Rentgen – vruty v plexi', 'Štíty D průhledné: vruty 3 × 16 vedou přes plexi P do svislých hran štítů, 2 v každém rohu.',
+         [base(G_)] + rims(G_) + [gable(x, 'plexi') for x in GABLE_X] + plexi() + plexi_vruty(), az=30, el=25)
+
+# ---------- 7. detaily (přiblížení) ----------
+hp = add(AX, X(75 + 20))
+add_view('detail-pant', 'Detail – pant', 'Pant 25 × 40 mm přes hřeben: jeden list na víku F, druhý na střeše E, každý list 2 vruty 3 × 16.',
+         hotove(), az=330, el=50, focus=BOX(hp, (80, 60, 45), (80, 60, 45)))
+pp = Fpt(PIN_P[0], PIN_P[1], 0)
+add_view('detail-kolik', 'Detail – kolík H', 'Kolík H na víku F nad pravým štítem: hlavička jako výstupek, dřívko ø8 jde víkem do štítu a drží víko zavřené.',
+         hotove(), az=20, el=35, focus=BOX(pp, (90, 70, 70), (50, 60, 60)), overlays=[T(add(pp, sc(nF, 16)), 'H')])
+add_view('detail-kolik-otevreno', 'Detail – dírka pro kolík', 'Otevřené víko: dřívko kolíku H trčí ze spodku víka, dírka ø8 je v horní šikmé hraně pravého štítu D.',
+         hotove(lid=1.75, pin_shaft=True), az=40, el=45, focus=BOX((250, 115, 215), (70, 115, 115)))
+ep = eye_base(300, 1)
+add_view('detail-ocko', 'Detail – očko', 'Očko zašroubované do boku střechy E, 25 mm od hřebene; do něj se váže šňůra.',
+         hotove(), az=110, el=20, overlays=EYES_OV, focus=BOX(ep, (60, 60, 60), (40, 60, 50)))
+add_view('detail-plexi', 'Detail – vrut v plexi', 'Roh zásobníku: plexi P přišroubované vrutem 3 × 16 s půlkulatou hlavou do hrany štítu D.',
+         hotove(), az=20, el=15, focus=BOX((250, 210, 85), (60, 50, 85)))
+add_view('detail-odtoky', 'Detail – odtokové dírky', 'Dno mezi lištou B a plexi: odtokové dírky ø4, kudy odteče voda (slunečnice jimi nepropadne).',
+         [base(G_)] + rims(G_) + gables('yellow') + plexi() + drainsA(), az=10, el=60, focus=BOX((120, 190, 30), (100, 40, 30)))
+add_view('detail-vystupky', 'Detail – výstupky G', 'Výstupky G – kotoučky ø20 × 10 mm přilepené v mřížce 2 × 7 na víku F (jeden z nich je hlavička kolíku H).',
+         hotove(), az=10, el=50, focus=[Fpt(0, 0, 0), Fpt(300, 0, 0), Fpt(0, 120, 12), Fpt(300, 120, 12)], overlays=[T(Fpt(150, 40, 12), 'G'), T(Fpt(261, 40, 14), 'H')])
+add_view('detail-hreben', 'Detail – hřeben', 'Hřeben střechy: víko F a střecha E se potkávají, panty leží zvenku přes hranu – na nich se víko odklápí.',
+         hotove(), az=300, el=30, focus=BOX(AX, (20, 80, 80), (200, 80, 30)))
+
+
+# ---------- render ----------
+def png(svg, path):
+    svg = svg.replace('class="r3"', 'class="r3" preserveAspectRatio="xMidYMid meet"').replace('style="width:', 'data-w="')
+    html = ('<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;700;800&display=swap">'
+            '<style>html,body{margin:0;background:#fff}div{width:%dpx;height:%dpx;padding:24px;box-sizing:border-box;container-type:size}'
+            'svg{width:100%%;height:100%%;display:block}</style></head><body><div>%s</div></body></html>') % (W, H, svg)
+    with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False) as f:
+        f.write(html)
+    p = path + '.png'
+    subprocess.run([CHROME, '--headless', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=3000', '--force-device-scale-factor=1',
+                    '--screenshot=' + p, '--window-size=%d,%d' % (W, H), 'file://' + f.name], check=True, capture_output=True)
+    os.unlink(f.name)
+    Image.open(p).convert('RGB').save(path + '.webp', 'WEBP', quality=82, method=6)
+    os.unlink(p)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    man_p = os.path.join(OUT, 'pohledy.json')
+    man = {m['id']: m for m in json.load(open(man_p))} if os.path.exists(man_p) and len(sys.argv) > 1 else {}
+    for i, nazev, popis, sol, kw in V:
+        kw = dict(kw)
+        foc = kw.pop('focus', None)
+        svg = render(sol, max_w=42, max_h=28, pad=4 if foc else 8, focus=foc, **kw)
+        png(svg, os.path.join(OUT, i))
+        man[i] = {'id': i, 'nazev': nazev, 'popis': popis}
+        print('·', i)
+    json.dump(list(man.values()), open(man_p, 'w'), ensure_ascii=False, indent=1)
+    karty = ''.join('<figure><img src="%s.webp" loading="lazy"><figcaption><b>%s</b> <code>%s</code><br>%s</figcaption></figure>' % (m['id'], m['nazev'], m['id'], m['popis']) for m in man.values())
+    open(os.path.join(OUT, 'index.html'), 'w').write(
+        '<!doctype html><meta charset="utf-8"><title>Pohledy pro Pomocníka – návrh</title><style>body{font-family:system-ui;margin:24px;color:#1d2430}'
+        'main{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:20px}figure{margin:0}img{width:100%%;border:1px solid #e3e7ec;border-radius:8px}'
+        'figcaption{font-size:13px;line-height:1.4;margin-top:6px}code{color:#8a94a0}</style><h1>Pohledy pro Pomocníka – návrh ke kontrole (%d)</h1><main>%s</main>' % (len(man), karty))
+    print('%d pohledů → %s' % (len(man), OUT))
+
+
+if __name__ == '__main__':
+    main()
