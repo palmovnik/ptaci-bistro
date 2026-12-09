@@ -2,32 +2,33 @@
 <html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0B5CAD">
 <title>Pomocník · Ptačí bistro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800;900&display=swap">
 <style>
 :root { --ink: #1d2430; --muted: #5d6877; --blue: #0B5CAD; --red: #C8102E; --yellow: #F7D117; --callout: #EAF4FD; --soft: #F2F5F8; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; height: 100%; height: 100dvh; }
 body { font-family: Rubik, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: #fff; display: flex; flex-direction: column; -webkit-text-size-adjust: 100%; }
 svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
-header { padding: calc(10px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px; flex: none; border-bottom: 1px solid #E6EBF0; }
+header { padding: calc(10px + env(safe-area-inset-top)) max(16px, calc((100% - 680px) / 2), env(safe-area-inset-right)) 10px max(16px, calc((100% - 680px) / 2), env(safe-area-inset-left)); display: flex; align-items: center; gap: 10px; flex: none; border-bottom: 1px solid #E6EBF0; }
 header img { width: 38px; height: 38px; object-fit: contain; }
 header h1 { font-size: 20px; font-weight: 900; margin: 0; line-height: 1.05; }
 header small { display: block; font-size: 12.5px; font-weight: 500; color: var(--muted); }
 header .sp { flex: 1; }
 .rezim { display: flex; background: var(--soft); border-radius: 999px; padding: 3px; }
-.rezim button { border: 0; background: none; color: var(--muted); font: 600 13.5px Rubik, sans-serif; padding: 7px 13px; border-radius: 999px; cursor: pointer; }
+.rezim button { border: 0; background: none; color: var(--muted); font: 600 15px Rubik, sans-serif; min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer; }
 .rezim button[aria-pressed="true"] { background: #fff; color: var(--ink); font-weight: 800; box-shadow: 0 1px 2px rgba(29,36,48,.14); }
 main { flex: 1; overflow-y: auto; padding: 18px 16px 8px; scroll-behavior: smooth; }
 .wrap { max-width: 680px; margin: 0 auto; }
 .msg { margin: 0 0 18px; display: flex; }
 .msg.ja { justify-content: flex-end; }
-.bub { font-size: 17.5px; line-height: 1.45; overflow-wrap: anywhere; }
+.bub { font-size: 17.5px; line-height: 1.45; overflow-wrap: break-word; hyphens: auto; }
+body.tata .on .bub { font-size: 16.5px; }
 .on .bub { width: 100%; }
 .ja .bub { max-width: 85%; background: var(--callout); padding: 10px 14px; border-radius: 18px 18px 6px 18px; }
 .bub p { margin: 0 0 8px; } .bub p:last-child { margin-bottom: 0; }
@@ -36,7 +37,11 @@ main { flex: 1; overflow-y: auto; padding: 18px 16px 8px; scroll-behavior: smoot
 .bub b { font-weight: 800; }
 .bub .fotky { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; justify-content: flex-end; }
 .bub .fotky img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; }
-figure.krok { margin: 12px 0; position: relative; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px #E6EBF0; cursor: zoom-in; }
+figure.krok { margin: 12px 0; position: relative; border-radius: 14px; overflow: hidden; background: #fff; cursor: zoom-in; }
+figure.krok:not(.detail) { max-width: 520px; overflow: visible; border-radius: 0; }
+.cela .ram { position: relative; }
+figure.krok.cela figcaption { position: static; background: none; color: var(--muted); font: 600 13px Rubik, sans-serif; padding: 4px 0 0; }
+.detail { box-shadow: inset 0 0 0 1px #E6EBF0; }
 figure.krok img { width: 100%; display: block; }
 figure.krok figcaption { position: absolute; left: 10px; top: 10px; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
 .detail { aspect-ratio: 3 / 2; }
@@ -44,29 +49,34 @@ figure.krok figcaption { position: absolute; left: 10px; top: 10px; background: 
 .detail .vyrez img { position: absolute; max-width: none; }
 .terc { position: absolute; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid var(--red); border-radius: 50%; box-shadow: 0 0 0 3px #fff; animation: puls 1.4s ease-in-out infinite; pointer-events: none; }
 .terc::after { content: ''; position: absolute; left: 92%; top: 92%; width: 70%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
+@media (prefers-reduced-motion: reduce) { .terc, .premysli i, .ikona.zapnuto { animation: none; } }
 @keyframes puls { 50% { transform: translate(-50%, -50%) scale(1.12); } }
 .uvod { margin: 6px 0 22px; font-size: 17.5px; line-height: 1.45; }
 .uvod h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
 .uvod p { margin: 0 0 6px; }
 .cipy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-.cipy button { border: 0; background: var(--callout); color: var(--blue); font: 600 15px Rubik, sans-serif; padding: 9px 14px; border-radius: 999px; cursor: pointer; }
+.cipy button { border: 0; background: var(--callout); color: var(--blue); font: 600 15px Rubik, sans-serif; min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
 .premysli { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
 .premysli i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); display: inline-block; animation: hop 1s infinite; }
 .premysli i:nth-child(2) { animation-delay: .15s; } .premysli i:nth-child(3) { animation-delay: .3s; }
 @keyframes hop { 30% { transform: translateY(-6px); } 60% { transform: none; } }
-.chyba .bub { color: #9b1027; }
-footer { flex: none; background: #fff; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); }
+.chyba .bub { color: #9b1027; display: flex; gap: 8px; align-items: flex-start; }
+.chyba .bub::before { content: '!'; flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: #9b1027; color: #fff; font: 800 14px/22px Rubik, sans-serif; text-align: center; }
+.chyba .bub .cipy { margin-top: 8px; }
+footer { flex: none; background: #fff; padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
 .nahled { display: flex; gap: 8px; margin: 0 auto 8px; max-width: 680px; flex-wrap: wrap; }
 .nahled:empty { display: none; }
 .nahled div { position: relative; }
 .nahled img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; display: block; }
-.nahled button { position: absolute; right: -6px; top: -6px; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; background: var(--ink); color: #fff; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.nahled button::before { content: ''; position: absolute; inset: -8px; }
+.nahled button { position: absolute; right: -6px; top: -6px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--ink); color: #fff; padding: 0; cursor: pointer; display: grid; place-items: center; }
 .nahled button svg.i { width: 12px; height: 12px; stroke-width: 3; }
 .radek { display: flex; gap: 4px; align-items: flex-end; max-width: 680px; margin: 0 auto; background: var(--soft); border-radius: 26px; padding: 4px; }
 .ikona { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--blue); cursor: pointer; display: grid; place-items: center; padding: 0; }
 .ikona:active { background: #e3e9ef; }
 textarea { flex: 1; min-height: 44px; max-height: 140px; resize: none; border: 0; background: none; padding: 11px 6px; font: 400 17px/1.3 Rubik, sans-serif; color: var(--ink); }
 textarea:focus { outline: none; }
+textarea::placeholder { color: #6b7684; }
 .poslat { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .poslat svg.i { stroke-width: 2.6; }
 .poslat:disabled { opacity: .35; cursor: default; }
@@ -75,13 +85,17 @@ textarea:focus { outline: none; }
 .cist { margin-top: 6px; border: 0; background: none; color: var(--blue); font: 600 14px Rubik, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px 8px 0; min-height: 40px; }
 .cist svg.i { width: 20px; height: 20px; }
 .cist.hraje { color: var(--red); }
-.info { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-.info button { border: 0; background: none; color: var(--muted); font: 600 12.5px Rubik, sans-serif; cursor: pointer; padding: 2px 4px; display: inline-flex; align-items: center; gap: 4px; }
+.info { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.info button { border: 0; background: none; color: var(--muted); font: 600 12.5px Rubik, sans-serif; cursor: pointer; min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 4px; }
 .info svg.i { width: 14px; height: 14px; stroke-width: 2.2; }
 .zaves { position: fixed; inset: 0; background: rgba(10,15,25,.92); display: none; align-items: center; justify-content: center; z-index: 9; padding: 12px; }
 .zaves.on { display: flex; }
 .zaves figure { margin: 0; position: relative; max-width: 100%; max-height: 100%; }
-.zaves img { max-width: 100%; max-height: calc(100vh - 24px); display: block; border-radius: 10px; background: #fff; }
+.zaves img { max-width: 100%; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); display: block; border-radius: 10px; background: #fff; }
+.zaves .terc { width: 12%; }
+.zaves figcaption { position: absolute; left: 10px; top: 10px; background: var(--ink); color: #fff; font: 800 13px Rubik, sans-serif; padding: 3px 10px; border-radius: 999px; }
+.zaves .zavrit { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 8px; color: #fff; background: rgba(255,255,255,.16); z-index: 1; }
+.zaves .zavrit:active { background: rgba(255,255,255,.3); }
 .stop { max-width: 480px; margin: 14vh auto 0; font-size: 18px; line-height: 1.45; text-align: center; }
 .stop h2 { margin: 0 0 8px; font-size: 26px; font-weight: 900; }
 .stop img { width: 110px; }
@@ -98,21 +112,21 @@ textarea:focus { outline: none; }
     <button type="button" data-rezim="tata" aria-pressed="false">Táta</button>
   </div>
 </header>
-<main id="main"><div class="wrap" id="chat"></div></main>
+<main id="main"><div class="wrap" id="chat" role="log" aria-live="polite"></div></main>
 <footer id="dole">
   <div class="nahled" id="nahled"></div>
   <div class="radek">
     <button class="ikona" type="button" id="foto" title="Vyfotit" aria-label="Vyfotit"><svg class="i" viewBox="0 0 24 24"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.4-2h5.8l1.4 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
     <button class="ikona" type="button" id="galerie" title="Fotka z galerie" aria-label="Fotka z galerie"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.6" cy="9.4" r="1.6"/><path d="M3.4 17l5.1-4.6 3.6 3.1 3.4-3.3 5.1 4.8"/></svg></button>
-    <textarea id="text" rows="1" placeholder="Napiš otázku" enterkeyhint="send"></textarea>
+    <textarea id="text" rows="1" aria-label="Otázka" placeholder="Napiš otázku" enterkeyhint="send"></textarea>
     <button class="ikona" type="button" id="mluv" title="Mluvit" aria-label="Zeptat se hlasem" hidden><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
-    <button class="poslat" type="button" id="poslat" aria-label="Poslat"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.2l6-6 6 6"/></svg></button>
+    <button class="poslat" type="button" id="poslat" aria-label="Poslat" title="Poslat" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.2l6-6 6 6"/></svg></button>
   </div>
   <div class="info"><button type="button" id="znovu"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg>Začít znovu</button></div>
   <input type="file" id="fFoto" accept="image/*" capture="environment" hidden>
   <input type="file" id="fGal" accept="image/*" multiple hidden>
 </footer>
-<div class="zaves" id="zaves"><figure></figure></div>
+<div class="zaves" id="zaves" role="dialog" aria-modal="true" aria-label="Zvětšený obrázek"><button type="button" class="ikona zavrit" aria-label="Zavřít"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><figure></figure></div>
 <script>
 // Adresa Workeru na Cloudflare (doplní se po nasazení). Prázdná = „Pomocník se připravuje“.
 const API = localStorage.getItem('pb-api') || 'https://ptaci-bistro-pomocnik.ptaci-bistro-pomocnik.workers.dev';   // pb-api jen pro místní test
@@ -131,6 +145,7 @@ let kod = '', rezim = localStorage.getItem('pb-rezim') || 'deti', fotky = [], hi
 })();
 
 function stop(nadpis, text) {
+  document.querySelector('.rezim').hidden = true;
   $('dole').hidden = true;
   chat.innerHTML = `<div class="stop"><img src="../ptaci/web/konadra-md.webp" alt=""><h2>${nadpis}</h2><p>${text}</p></div>`;
 }
@@ -149,10 +164,11 @@ function obrazek(n, x, y, zoom) {   // n = číslo kroku 1–67, nebo id 3D pohl
     src = POHLEDY + n + '.webp'; cap = '3D pohled';
   }
   if (zoom && x != null) {   // výřez kolem bodu; posunutí dopočítá vyrez() po načtení obrázku
-    return `<figure class="krok detail" data-n="${n}" data-x="${x}" data-y="${y}"><div class="vyrez"><img src="${src}" alt="${cap} – přiblížené" onload="vyrez(this)"></div><span class="terc" hidden></span><figcaption>${cap} · zblízka</figcaption></figure>`;
+    return `<figure class="krok detail" tabindex="0" role="button" aria-label="Zvětšit: ${cap}" data-n="${n}" data-x="${x}" data-y="${y}"><div class="vyrez"><img src="${src}" alt="${cap} – přiblížené" onload="vyrez(this)"></div><span class="terc" hidden></span><figcaption>${cap} · zblízka</figcaption></figure>`;
   }
   const terc = x != null ? `<span class="terc" style="left:${Math.max(0, Math.min(100, x))}%;top:${Math.max(0, Math.min(100, y))}%"></span>` : '';
-  return `<figure class="krok"><img src="${src}" alt="${cap}" loading="lazy">${terc}<figcaption>${cap}</figcaption></figure>`;
+  const pomer = /^\d+$/.test(String(n)) ? '' : ' width="900" height="600"';
+  return `<figure class="krok cela" tabindex="0" role="button" aria-label="Zvětšit: ${cap}"><div class="ram"><img src="${src}" alt="${cap}"${pomer}>${terc}</div><figcaption>${cap}${pomer ? '' : ' v návodu'}</figcaption></figure>`;
 }
 
 function vyrez(img) {   // jednotky: šířka rámečku = 1, výška = 2/3
@@ -192,23 +208,40 @@ function bublina(kdo, html, cls = '') {
   d.className = `msg ${kdo} ${cls}`;
   d.innerHTML = `<div class="bub">${html}</div>`;
   chat.appendChild(d);
-  requestAnimationFrame(() => { main.scrollTop = main.scrollHeight; });
+  requestAnimationFrame(() => {
+    if (kdo === 'on' && !d.querySelector('.premysli')) d.scrollIntoView({ block: 'start', behavior: 'smooth' });   // odpověď číst od začátku
+    else main.scrollTop = main.scrollHeight;
+  });
   return d;
 }
 
 function uvod() {
-  chat.innerHTML = `<div class="uvod"><h2>Ahoj, jsem Pomocník!</h2>
+  const tata = rezim === 'tata';
+  const cipy = tata ? ['Jaký vrták a do jaké hloubky?', 'Co je ve kterém sáčku?', 'Kolik schne barva?', 'Kontrola podle fotky']
+    : ['Kterým směrem dát pant?', 'Nevím, který díl je který.', 'Něco mi nesedí.', 'Co mám dělat dál?'];
+  chat.innerHTML = tata
+    ? `<div class="uvod"><h2>Pomocník pro tátu</h2>
+  <p>Stručné odpovědi ke krokům, dílům, nářadí a materiálu. Pošlete fotku a zkontroluji, jestli to sedí s návodem.</p>
+  <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`
+    : `<div class="uvod"><h2>Ahoj, jsem Pomocník!</h2>
   <p>Vím všechno o Ptačím bistru – o každém kroku, dílu i ptácích, co k němu přiletí. <b>Zeptej se mě na cokoliv</b>, vysvětlím ti to a pomůžu. Můžeš mi poslat i <b>fotku</b>, na čem zrovna stavíš.</p>
   <p style="color:var(--muted);font-size:15px">Pila a vrtačka jen s tátou!</p>
-  <div class="cipy">${['Kterým směrem dát pant?', 'Nevím, který díl je který.', 'Něco mi nesedí.', 'Co mám dělat dál?'].map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
-  chat.querySelectorAll('.cipy button').forEach((b) => b.onclick = () => { $('text').value = b.textContent + (fotky.length ? '' : ' (Pošlu i fotku.)'); $('text').focus(); });
+  <div class="cipy">${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
+  chat.querySelectorAll('.cipy button').forEach((b) => b.onclick = () => {
+    $('text').value = b.textContent === 'Kontrola podle fotky' ? 'Sedí to podle návodu?' : b.textContent;
+    $('text').dispatchEvent(new Event('input')); $('text').focus();
+    if (!fotky.length && /nesedí|pant|Kontrola/.test(b.textContent)) $('text').placeholder = 'Přidej i fotku';
+  });
 }
 
 function nastavRezim(r) {
   rezim = r; localStorage.setItem('pb-rezim', r);
   document.querySelectorAll('.rezim button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.rezim === r));
-  $('text').placeholder = r === 'tata' ? 'Dotaz (odpovím stručně)' : 'Napiš otázku';
+  $('text').placeholder = r === 'tata' ? 'Napište dotaz' : 'Napiš otázku';
+  document.body.classList.toggle('tata', r === 'tata');
+  if (kod && API && !historie.length && chat.querySelector('.uvod')) uvod();
 }
+function muze() { $('poslat').disabled = bezi || (!$('text').value.trim() && !fotky.length); }
 
 async function zmensi(soubor) {
   const bmp = await createImageBitmap(soubor, { imageOrientation: 'from-image' });
@@ -231,6 +264,7 @@ async function pridej(files) {
 function nahled() {
   $('nahled').innerHTML = fotky.map((f, i) => `<div><img src="${f}" alt="fotka ${i + 1}"><button type="button" data-i="${i}" aria-label="Odebrat fotku"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>`).join('');
   $('nahled').querySelectorAll('button').forEach((b) => b.onclick = () => { fotky.splice(+b.dataset.i, 1); nahled(); });
+  muze();
 }
 
 async function api(cesta, telo) {
@@ -245,9 +279,10 @@ async function poslat() {
   const text = $('text').value.trim();
   if (bezi || (!text && !fotky.length)) return;
   bezi = true; $('poslat').disabled = true; ticho();
+  $('text').placeholder = rezim === 'tata' ? 'Napište dotaz' : 'Napiš otázku';
   const hlasem = poslatHlasem; poslatHlasem = false;
   const zprava = { role: 'user', text, fotky: fotky.slice() };
-  bublina('ja', (zprava.fotky.length ? `<div class="fotky">${zprava.fotky.map((f) => `<img src="${f}" alt="">`).join('')}</div>` : '') + (text ? `<p>${esc(text)}</p>` : ''));
+  bublina('ja', (zprava.fotky.length ? `<div class="fotky">${zprava.fotky.map((f) => `<img src="${f}" alt="Tvoje fotka">`).join('')}</div>` : '') + (text ? `<p>${esc(text)}</p>` : ''));
   $('text').value = ''; fotky = []; nahled(); $('text').style.height = '';
   const cek = bublina('on', '<span class="premysli"><i></i><i></i><i></i> Pomocník se dívá do návodu…</span>');
   try {
@@ -260,9 +295,11 @@ async function poslat() {
     historie = historie.slice(-16);
   } catch (e) {
     cek.remove();
-    bublina('on', `<p>${esc(e.message)}</p>`, 'chyba');
+    const znovu = e.status !== 401 && e.status !== 429 && e.status !== 400;
+    const eb = bublina('on', `<div><p>${esc(e.message)}</p>${znovu ? '<div class="cipy"><button type="button">Zkusit znovu</button></div>' : ''}</div>`, 'chyba');
+    if (znovu) eb.querySelector('button').onclick = () => { if (bezi) return; eb.remove(); chat.lastElementChild?.remove(); $('text').value = zprava.text; fotky = zprava.fotky; nahled(); poslat(); };
     if (e.status === 401) { localStorage.removeItem('pb-kod'); }
-  } finally { bezi = false; $('poslat').disabled = false; }
+  } finally { bezi = false; muze(); }
 }
 
 // ---------- hlas: čtení odpovědí (speechSynthesis) a mluvení (SpeechRecognition) – umí to prohlížeč sám ----------
@@ -305,14 +342,14 @@ if (Rozpoznani) {
     let slova = '';
     rec.onresult = (e) => {
       slova = [...e.results].map((r) => r[0].transcript).join(' ').trim();
-      $('text').value = (puvodni ? puvodni + ' ' : '') + slova;
+      $('text').value = (puvodni ? puvodni + ' ' : '') + slova; muze();
     };
     rec.onerror = (e) => {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') bublina('on', '<p>Mikrofon není povolený. Povol ho v nastavení prohlížeče, nebo otázku napiš.</p>', 'chyba');
     };
     rec.onend = () => {
       rec = null; m.classList.remove('zapnuto'); m.setAttribute('aria-label', 'Zeptat se hlasem');
-      $('text').placeholder = rezim === 'tata' ? 'Dotaz (odpovím stručně)' : 'Napiš otázku';
+      $('text').placeholder = rezim === 'tata' ? 'Napište dotaz' : 'Napiš otázku';
       if (slova) { poslatHlasem = true; poslat(); }
     };
     m.classList.add('zapnuto'); m.setAttribute('aria-label', 'Přestat poslouchat');
@@ -329,18 +366,20 @@ $('fFoto').onchange = (e) => { pridej(e.target.files); e.target.value = ''; };
 $('fGal').onchange = (e) => { pridej(e.target.files); e.target.value = ''; };
 $('poslat').onclick = poslat;
 $('text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); poslat(); } });
-$('text').addEventListener('input', (e) => { e.target.style.height = ''; e.target.style.height = Math.min(140, e.target.scrollHeight + 4) + 'px'; });
+$('text').addEventListener('input', (e) => { muze(); e.target.style.height = ''; e.target.style.height = Math.min(140, e.target.scrollHeight + 4) + 'px'; });
 document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])]; if (f.length) pridej(f); });
-$('znovu').onclick = () => { historie = []; fotky = []; nahled(); uvod(); };
+$('znovu').onclick = () => { if (historie.length && !confirm('Začít znovu? Rozhovor se smaže.')) return; historie = []; fotky = []; nahled(); uvod(); };
+chat.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('figure.krok')) { e.preventDefault(); e.target.click(); } });
 chat.addEventListener('click', (e) => {
   const f = e.target.closest('figure.krok');
   if (!f) return;
   const z = $('zaves'); const d = f.dataset;
   z.querySelector('figure').innerHTML = f.classList.contains('detail')
     ? obrazek(d.n, +d.x, +d.y).replace(/^<figure[^>]*>|<\/figure>$/g, '') : f.innerHTML;   // zvětšení ukáže celý krok s kroužkem
-  z.classList.add('on');
+  z.classList.add('on'); z.querySelector('.zavrit').focus();
 });
 $('zaves').onclick = () => $('zaves').classList.remove('on');
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('zaves').classList.remove('on'); });
 
 nastavRezim(rezim);
 if (!kod) stop('Naskenuj QR kód', 'Pomocníka otevřeš QR kódem z kartičky „Nevíš si rady?“, která je v krabici se stavebnicí.');

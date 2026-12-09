@@ -16,7 +16,7 @@ const MAX_KOL = 4;             // kol s nástrojem v jednom dotazu
 
 const NASTROJE = [{
   name: 'prohlednout_kroky',
-  description: 'Ukáže ti obrázky kroků z návodu Ptačí bistro (stejné, jaké má dítě v návodu), abys je mohl porovnat s fotkou nebo přesně popsat. Nanejvýš 3 kroky najednou.',
+  description: 'Ukáže ti kresby kroků z návodu Ptačí bistro – přesně ty obrázky, které dítě uvidí, když dáš [[krok:N]] (jen kresba bez čísla a textu) – a k nim text kroku z návodu. Použij je na porovnání s fotkou a na souřadnice kroužků. Nanejvýš 3 kroky najednou.',
   input_schema: {
     type: 'object',
     properties: { kroky: { type: 'array', items: { type: 'integer' }, description: 'Čísla kroků 1–67, nanejvýš 3.' } },   // meze hlídá kód níž (API nebere maxItems)
@@ -159,6 +159,11 @@ function zpravy(vstup, rezim, sada) {
 
 const WEB = 'https://palmovnik.github.io/ptaci-bistro/pomocnik/';
 
+function textKroku(n) {
+  const m = new RegExp(`### KROK ${n}\\n([\\s\\S]*?)(?=\\n### KROK |\\n# )`).exec(KONTEXT);
+  return m ? m[1].trim().replace(/\n{2,}/g, '\n') : '';
+}
+
 async function obrazekKroku(n, env) {
   return obrazek(`${env.OBRAZKY_URL || WEB + 'kroky/'}${String(n).padStart(2, '0')}.webp`, `kroku ${n}`);
 }
@@ -213,7 +218,7 @@ async function chat(req, env) {
       const kroky = Array.isArray(b.input?.kroky) ? b.input.kroky.filter((n) => Number.isInteger(n) && n >= 1 && n <= 67).slice(0, 3) : [];
       if (!kroky.length) { vysledky.push({ type: 'tool_result', tool_use_id: b.id, content: 'Zadej čísla kroků 1–67.', is_error: true }); continue; }
       const obsah = [];
-      for (const n of kroky) obsah.push({ type: 'text', text: `Krok ${n}:` }, await obrazekKroku(n, env));
+      for (const n of kroky) obsah.push({ type: 'text', text: `Krok ${n} – text v návodu:\n${textKroku(n)}\nKresba:` }, await obrazekKroku(n, env));
       vysledky.push({ type: 'tool_result', tool_use_id: b.id, content: obsah });
     }
     messages.push({ role: 'user', content: vysledky });

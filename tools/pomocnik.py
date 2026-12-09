@@ -3,7 +3,7 @@
 
 1. pomocnik-worker/src/kontext.js – celý text návodu, listu Pro tátu, sady PLUS
    a obsahu sáčků (z vygenerovaných HTML a NAKUPNI-SEZNAM.md). Pomocník z něj odpovídá.
-2. pomocnik/kroky/NN.webp – obrázek každého kroku (z PNG kontroly), které Pomocník
+2. pomocnik/kroky/NN.webp – kresba každého kroku (tools/kresby.py, bez čísla a textu), kterou Pomocník
    ukazuje dětem a sám si je prohlíží, když porovnává fotku.
 
 Spouštěj po změně návodu (po build.py a tools/vyrenderuj_kontrolu.sh):
@@ -99,18 +99,7 @@ def kontext():
     return n
 
 
-def obrazky(n):
-    from PIL import Image
-    dst = os.path.join(ROOT, 'pomocnik', 'kroky')
-    os.makedirs(dst, exist_ok=True)
-    for k in range(1, n + 1):
-        src = os.path.join(KONTROLA, 'kroky', 'krok%02d.png' % k)
-        im = Image.open(src).convert('RGB')
-        w = 900
-        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        im.save(os.path.join(dst, '%02d.webp' % k), 'WEBP', quality=80, method=6)
-    print('obrázky: %d kroků → pomocnik/kroky/' % n)
-
-
 if __name__ == '__main__':
-    obrazky(kontext())
+    kontext()
+    import kresby   # obrázky kroků = jen kresby vytažené z návodu (tools/kresby.py)
+    kresby.main()
