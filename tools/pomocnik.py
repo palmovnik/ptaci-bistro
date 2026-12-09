@@ -67,6 +67,9 @@ ROZMERY = """- Dno A 300 × 220 × 18, kolem něj 4 lišty 20 × 20 (vysoké 20 
 - Spárovka smrk 18 mm, vruty nerez A2 3,5 × 30 zápustné a 3 × 16 půlkulaté, každý vrut se předvrtává ø2. Barvy vrtáků: ø2 zelená, ø4 červená, ø8 modrá."""
 
 
+POHLEDY = json.load(open(os.path.join(ROOT, 'pomocnik', 'pohledy', 'pohledy.json')))
+
+
 def kontext():
     parts = [
         '# NÁVOD PTAČÍ BISTRO (celý text, kroky jsou označené ### KROK N)\n\n' + text('ptaci-bistro-tisk.html', steps=True),
@@ -83,13 +86,14 @@ def kontext():
         '# KONSTRUKČNÍ PRAVIDLA A PROČ JE TO TAK (z dokumentace projektu)\n\n' + section('CLAUDE.md', '## Konstrukční pravidla', '## ⚠️ QR'),
         '# VÝSLEDKY 3D SIMULACE (ověřené míry, kolize, vruty, okraje – podle kroků)\n\n' + open(os.path.join(ROOT, 'simulace-vysledek.txt')).read().strip(),
         '# ZVUKY PTÁKŮ (QR kódy v návodu vedou na palmovnik.github.io/ptaci-bistro/z/<druh>)\n\n' + zvuky(),
+        '# 3D POHLEDY NA KRMÍTKO (předgenerované obrázky mimo návod: ze všech stran, popisky dílů, otevřené víko, stavy, rozložené, rentgen vrutů, detaily) – id: název – co ukazuje\n\n' + '\n'.join('%s: %s – %s' % (m['id'], m['nazev'], m['popis']) for m in POHLEDY),
         '# NÁKUPNÍ SEZNAM A BALENÍ (pro dárce: obchody, ceny, barvy, náhradní díly, obsah sáčků, sada PLUS) – ceny a obchody dětem neříkej\n\n' + open(os.path.join(ROOT, 'NAKUPNI-SEZNAM.md')).read().strip(),
     ]
     out = '\n\n'.join(parts)
     dst = os.path.join(ROOT, 'pomocnik-worker', 'src', 'kontext.js')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, 'w') as f:
-        f.write('// Vygenerováno tools/pomocnik.py – neupravovat ručně.\nexport const KONTEXT = %s;\n' % json.dumps(out, ensure_ascii=False))
+        f.write('// Vygenerováno tools/pomocnik.py – neupravovat ručně.\nexport const KONTEXT = %s;\nexport const POHLEDY = %s;\n' % (json.dumps(out, ensure_ascii=False), json.dumps([m['id'] for m in POHLEDY])))
     n = len(re.findall(r'### KROK \d+', out))
     print('kontext.js: %d znaků, %d kroků' % (len(out), n))
     return n

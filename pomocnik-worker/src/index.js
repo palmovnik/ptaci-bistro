@@ -4,7 +4,7 @@
 // hlídá denní limity (KV) a velikost požadavku; fotky nikam neukládá.
 import Anthropic from '@anthropic-ai/sdk';
 import { INSTRUKCE } from './instrukce.js';
-import { KONTEXT } from './kontext.js';
+import { KONTEXT, POHLEDY } from './kontext.js';
 
 const MODEL = 'claude-opus-5-5';
 const MAX_ZPRAV = 16;          // délka konverzace, kterou bereme
@@ -21,6 +21,16 @@ const NASTROJE = [{
     type: 'object',
     properties: { kroky: { type: 'array', items: { type: 'integer' }, description: 'Čísla kroků 1–67, nanejvýš 3.' } },   // meze hlídá kód níž (API nebere maxItems)
     required: ['kroky'],
+    additionalProperties: false,
+  },
+  strict: true,
+}, {
+  name: 'prohlednout_pohledy',
+  description: 'Ukáže ti předgenerované 3D pohledy na krmítko (seznam je v podkladech v části 3D POHLEDY): ze všech stran, s popisky dílů, otevřené víko, stavy stavby, rozložené, rentgen vrutů a detaily. Nanejvýš 3 najednou.',
+  input_schema: {
+    type: 'object',
+    properties: { pohledy: { type: 'array', items: { type: 'string', enum: POHLEDY }, description: 'Id pohledů, nanejvýš 3.' } },
+    required: ['pohledy'],
     additionalProperties: false,
   },
   strict: true,
@@ -147,10 +157,15 @@ function zpravy(vstup, rezim) {
   });
 }
 
+const WEB = 'https://palmovnik.github.io/ptaci-bistro/pomocnik/';
+
 async function obrazekKroku(n, env) {
-  const base = env.OBRAZKY_URL || 'https://palmovnik.github.io/ptaci-bistro/pomocnik/kroky/';
-  const r = await fetch(`${base}${String(n).padStart(2, '0')}.webp`, { cf: { cacheTtl: 86400, cacheEverything: true } });
-  if (!r.ok) return { type: 'text', text: `Obrázek kroku ${n} se nepodařilo načíst.` };
+  return obrazek(`${env.OBRAZKY_URL || WEB + 'kroky/'}${String(n).padStart(2, '0')}.webp`, `kroku ${n}`);
+}
+
+async function obrazek(url, co) {
+  const r = await fetch(url, { cf: { cacheTtl: 86400, cacheEverything: true } });
+  if (!r.ok) return { type: 'text', text: `Obrázek ${co} se nepodařilo načíst.` };
   const b = new Uint8Array(await r.arrayBuffer());
   let s = '';
   for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
@@ -187,6 +202,14 @@ async function chat(req, env) {
     const vysledky = [];
     for (const b of res.content) {
       if (b.type !== 'tool_use') continue;
+      if (b.name === 'prohlednout_pohledy') {
+        const ids = Array.isArray(b.input?.pohledy) ? b.input.pohledy.filter((x) => POHLEDY.includes(x)).slice(0, 3) : [];
+        if (!ids.length) { vysledky.push({ type: 'tool_result', tool_use_id: b.id, content: 'Zadej id pohledů ze seznamu.', is_error: true }); continue; }
+        const obsah = [];
+        for (const id of ids) obsah.push({ type: 'text', text: `Pohled ${id}:` }, await obrazek(`${WEB}pohledy/${id}.webp`, `pohledu ${id}`));
+        vysledky.push({ type: 'tool_result', tool_use_id: b.id, content: obsah });
+        continue;
+      }
       const kroky = Array.isArray(b.input?.kroky) ? b.input.kroky.filter((n) => Number.isInteger(n) && n >= 1 && n <= 67).slice(0, 3) : [];
       if (!kroky.length) { vysledky.push({ type: 'tool_result', tool_use_id: b.id, content: 'Zadej čísla kroků 1–67.', is_error: true }); continue; }
       const obsah = [];

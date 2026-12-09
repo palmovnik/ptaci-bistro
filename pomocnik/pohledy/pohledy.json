@@ -1,0 +1,157 @@
+[
+ {
+  "id": "hotovo-000",
+  "nazev": "Hotové krmítko – zepředu, víko F s panty a kolíkem H",
+  "popis": "Hotové natřené krmítko se slunečnicí a očky, pohled zepředu, víko F s panty a kolíkem H, mírně shora."
+ },
+ {
+  "id": "hotovo-045",
+  "nazev": "Hotové krmítko – zepředu a z boku",
+  "popis": "Hotové natřené krmítko se slunečnicí a očky, pohled zepředu a z boku, mírně shora."
+ },
+ {
+  "id": "hotovo-090",
+  "nazev": "Hotové krmítko – z boku na štít D",
+  "popis": "Hotové natřené krmítko se slunečnicí a očky, pohled z boku na štít D, mírně shora."
+ },
+ {
+  "id": "hotovo-135",
+  "nazev": "Hotové krmítko – zezadu a z boku",
+  "popis": "Hotové natřené krmítko se slunečnicí a očky, pohled zezadu a z boku, mírně shora."
+ },
+ {
+  "id": "hotovo-180",
+  "nazev": "Hotové krmítko – zezadu, pevná střecha E",
+  "popis": "Hotové natřené krmítko se slunečnicí a očky, pohled zezadu, pevná střecha E, mírně shora."
+ },
+ {
+  "id": "hotovo-225",
+  "nazev": "Hotové krmítko – zezadu a z druhého boku",
+  "popis": "Hotové natřené krmítko se slunečnicí a očky, pohled zezadu a z druhého boku, mírně shora."
+ },
+ {
+  "id": "hotovo-270",
+  "nazev": "Hotové krmítko – z druhého boku na štít D",
+  "popis": "Hotové natřené krmítko se slunečnicí a očky, pohled z druhého boku na štít D, mírně shora."
+ },
+ {
+  "id": "hotovo-315",
+  "nazev": "Hotové krmítko – zepředu a z druhého boku",
+  "popis": "Hotové natřené krmítko se slunečnicí a očky, pohled zepředu a z druhého boku, mírně shora."
+ },
+ {
+  "id": "hotovo-shora",
+  "nazev": "Hotové krmítko – shora",
+  "popis": "Pohled shora na střechu: víko F, střecha E, výstupky G, kolík H a panty u hřebene."
+ },
+ {
+  "id": "hotovo-zespodu",
+  "nazev": "Hotové krmítko – zespodu",
+  "popis": "Pohled zespodu na dno A: hlavy vrutů, kterými drží lišty B, C a štíty D."
+ },
+ {
+  "id": "popisky-predni",
+  "nazev": "Díly – popisky zepředu",
+  "popis": "Hotové krmítko zepředu s písmeny dílů: A dno, B dlouhá lišta, C krátká lišta, P plexi, F víko, G výstupky, H kolík."
+ },
+ {
+  "id": "popisky-zadni",
+  "nazev": "Díly – popisky zezadu",
+  "popis": "Hotové krmítko zezadu s písmeny dílů: A dno, B lišta, C lišta, P plexi, E pevná střecha, G výstupky, D štít."
+ },
+ {
+  "id": "otevreno-015",
+  "nazev": "Otevřené víko – plnění slunečnicí",
+  "popis": "Víko F odklopené na pantech dozadu, vidět zásobník mezi plexi a štíty, slunečnici a dírku pro kolík H v horní hraně štítu."
+ },
+ {
+  "id": "otevreno-330",
+  "nazev": "Otevřené víko – plnění slunečnicí",
+  "popis": "Víko F odklopené na pantech dozadu, vidět zásobník mezi plexi a štíty, slunečnici a dírku pro kolík H v horní hraně štítu."
+ },
+ {
+  "id": "otevreno-prazdne",
+  "nazev": "Otevřené víko – prázdný zásobník",
+  "popis": "Víko F odklopené, zásobník bez slunečnice: plexi P zepředu i zezadu, štíty D po stranách, dno A."
+ },
+ {
+  "id": "stav-dno",
+  "nazev": "Po fázi 4 – dno s lištami",
+  "popis": "Dno A natřené zeleně s přišroubovanými lištami B a C a 10 odtokovými dírkami."
+ },
+ {
+  "id": "stav-zasobnik",
+  "nazev": "Po fázi 5 – zásobník",
+  "popis": "Na dně stojí dva žluté štíty D a mezi nimi dvě plexi P přišroubované 4 + 4 vruty 3 × 16."
+ },
+ {
+  "id": "stav-strecha-e",
+  "nazev": "Fáze 6 – pevná střecha E",
+  "popis": "Pevná střecha E přišroubovaná do štítů, víko F ještě chybí – vidět horní šikmé hrany štítů."
+ },
+ {
+  "id": "bez-strechy",
+  "nazev": "Zásobník bez střechy, se slunečnicí",
+  "popis": "Krmítko bez střechy: slunečnice v zásobníku mezi plexi sjíždí dolů na dno, kde ptáci zobou."
+ },
+ {
+  "id": "rozlozene",
+  "nazev": "Rozložené krmítko",
+  "popis": "Všechny díly od sebe: dno A, lišty B a C, štíty D, plexi P, střecha E, víko F s výstupky G a kolík H."
+ },
+ {
+  "id": "rentgen-strecha-e",
+  "nazev": "Rentgen – vruty ve střeše E",
+  "popis": "Střecha E a štíty D průhledné: 4 vruty 3,5 × 30 vedou kolmo střechou do horní šikmé hrany štítů D. Na hotovém krmítku jsou hlavy schované pod krajními výstupky G."
+ },
+ {
+  "id": "rentgen-dno",
+  "nazev": "Rentgen – vruty ve dně",
+  "popis": "Dno A průhledné, pohled zespodu: 14 vrutů 3,5 × 30 – 6 do dlouhých lišt B, 4 do krátkých lišt C a 4 do štítů D."
+ },
+ {
+  "id": "rentgen-plexi",
+  "nazev": "Rentgen – vruty v plexi",
+  "popis": "Štíty D průhledné: vruty 3 × 16 vedou přes plexi P do svislých hran štítů, 2 v každém rohu."
+ },
+ {
+  "id": "detail-pant",
+  "nazev": "Detail – pant",
+  "popis": "Pant 25 × 40 mm přes hřeben: jeden list na víku F, druhý na střeše E, každý list 2 vruty 3 × 16."
+ },
+ {
+  "id": "detail-kolik",
+  "nazev": "Detail – kolík H",
+  "popis": "Kolík H na víku F nad pravým štítem: hlavička jako výstupek, dřívko ø8 jde víkem do štítu a drží víko zavřené."
+ },
+ {
+  "id": "detail-kolik-otevreno",
+  "nazev": "Detail – dírka pro kolík",
+  "popis": "Otevřené víko: dřívko kolíku H trčí ze spodku víka, dírka ø8 je v horní šikmé hraně pravého štítu D."
+ },
+ {
+  "id": "detail-ocko",
+  "nazev": "Detail – očko",
+  "popis": "Očko zašroubované do boku (čela) střechy E, 25 mm od její horní hrany; do něj se váže šňůra."
+ },
+ {
+  "id": "detail-plexi",
+  "nazev": "Detail – vrut v plexi",
+  "popis": "Roh zásobníku: plexi P přišroubované vrutem 3 × 16 s půlkulatou hlavou do hrany štítu D."
+ },
+ {
+  "id": "detail-odtoky",
+  "nazev": "Detail – odtokové dírky",
+  "popis": "Dno mezi lištou B a plexi: odtokové dírky ø4, kudy odteče voda (slunečnice jimi nepropadne)."
+ },
+ {
+  "id": "detail-vystupky",
+  "nazev": "Detail – výstupky G",
+  "popis": "Výstupky G – kotoučky ø20 × 10 mm přilepené v mřížce 2 × 7 na víku F (jeden z nich je hlavička kolíku H)."
+ },
+ {
+  "id": "detail-hreben",
+  "nazev": "Detail – hřeben",
+  "popis": "Hřeben střechy: víko F a střecha E se potkávají, panty leží zvenku přes hranu – na nich se víko odklápí."
+ }
+]

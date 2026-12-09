@@ -4,10 +4,10 @@
 Vyrenderuje hotové krmítko ze všech stran, s popisky dílů, otevřené víko, stavy stavby,
 rozložený pohled, „rentgen“ schovaných vrutů a přiblížené detaily.
 
-Výstup (zatím jen NÁVRH ke kontrole, necommitovat):
-  pohledy-navrh/<id>.webp     obrázek 900 × 600
-  pohledy-navrh/pohledy.json  seznam {id, nazev, popis}
-  pohledy-navrh/index.html    galerie ke kontrole
+Výstup (Pomocník je používá – po změně spusť tools/pomocnik.py a nasaď Worker):
+  pomocnik/pohledy/<id>.webp     obrázek 900 × 600
+  pomocnik/pohledy/pohledy.json  seznam {id, nazev, popis} → kontext Pomocníka
+  pomocnik/pohledy/index.html    galerie ke kontrole
 
 Spuštění: python3 tools/pohledy.py [id …]   (bez argumentu vše)
 """
@@ -18,7 +18,7 @@ sys.path.insert(0, ROOT)
 from model import *          # noqa: E402,F403
 from PIL import Image        # noqa: E402
 
-OUT = os.path.join(ROOT, 'pohledy-navrh')
+OUT = os.path.join(ROOT, 'pomocnik', 'pohledy')
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 W, H = 900, 600
 INKC = '#1d2430'
