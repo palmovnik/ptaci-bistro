@@ -107,11 +107,11 @@ export async function start(el, url) {
 
   const buckets = {};
   const bucket = (k, mat) => buckets[k] || (buckets[k] = { p: [], n: [], mat });
-  for (const s of data.solids) triangulate(s, bucket, s.g + '|' + s.d);
+  for (const s of data.solids) triangulate(s, bucket, s.g + '|' + s.d + '|' + (s.x ? 1 : 0));
 
-  const pickable = [], parts = {}, pinMats = [];
+  const pickable = [], parts = {}, pinMats = [], xrayObjs = [], shell = [];
   for (const [k, b] of Object.entries(buckets)) {
-    const [g, d, mat] = k.split('|');
+    const [g, d, xs, mat] = k.split('|'); const isX = xs === '1';
     const geo = new BufferGeometry();
     geo.setAttribute('position', new Float32BufferAttribute(b.p, 3));
     let obj;
@@ -119,6 +119,7 @@ export async function start(el, url) {
       const lm = new LineBasicMaterial({ color: INK, transparent: true, opacity: d === 'P' ? 0.35 : 0.5 });
       obj = new LineSegments(geo, lm);
       if (g === 'H') pinMats.push(lm);
+      else if (!isX) shell.push(lm);
     } else {
       geo.setAttribute('normal', new Float32BufferAttribute(b.n, 3));
       const m = material(mat, data.mats[mat]);
@@ -128,7 +129,9 @@ export async function start(el, url) {
       if (mat !== 'plexi' || true) pickable.push(obj);
       (parts[d] || (parts[d] = [])).push(m);
       if (g === 'H') { m.transparent = true; pinMats.push(m); }
+      else if (!isX && mat !== 'plexi' && mat !== 'metal' && mat !== 'dark') shell.push(m);
     }
+    if (isX) { obj.visible = false; obj.renderOrder = 2; xrayObjs.push(obj); }
     grp(g).content.add(obj);
   }
 
@@ -179,9 +182,9 @@ export async function start(el, url) {
   });
 
   // ovládání
-  const TARGET = new Vector3(0, 105, 0), TARGET_EX = new Vector3(0, 190, 0), TARGET_LID = new Vector3(0, 150, 0), DIR = new Vector3(-0.42, 0.36, 0.83).normalize();
+  const FIT = 880, TARGET = new Vector3(0, 105, 0), TARGET_EX = new Vector3(0, 190, 0), TARGET_LID = new Vector3(0, 150, 0), DIR = new Vector3(-0.42, 0.36, 0.83).normalize();
   // vzdálenost kamery tak, aby krmítko vyplnilo rámeček na šířku i na výšku
-  const home = () => DIR.clone().multiplyScalar(800 / Math.min(1, camera.aspect || 1)).add(TARGET);
+  const home = () => DIR.clone().multiplyScalar(FIT / Math.min(1, camera.aspect || 1)).add(TARGET);
   const controls = new OrbitControls(camera, canvas);
   controls.target.copy(TARGET);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -216,17 +219,28 @@ export async function start(el, url) {
     }
     if (a === 'rozloz') {   // rozložené díly zaberou víc místa: kamera couvne a zvedne se
       st.exT = st.exT ? 0 : 1; if (st.exT) st.lidT = 0;
-      const tt = st.exT ? TARGET_EX : TARGET, d = home().sub(TARGET).length() * (st.exT ? 1.75 : 1);
+      const tt = st.exT ? TARGET_EX : TARGET, d = home().sub(TARGET).length() * (st.exT ? 1.55 : 1);
       const dir = camera.position.clone().sub(controls.target).normalize();
       flyTo(dir.multiplyScalar(d).add(tt), tt);
     }
     if (a === 'pismena') tagBox.hidden = !tagBox.hidden;
+    if (a === 'vruty') setXray(!xray);
     if (a === 'domu') { st.lidT = 0; st.exT = 0; flyTo(home(), TARGET); }
     controls.autoRotate = false; if (!touched) { touched = true; tip && tip.classList.add('pryc'); }
     sync(); kick();
   });
   sync();
-  let fly = null;
+  let fly = null, xray = false;
+  // rentgen: dřevo zprůhlední, ukážou se vruty a díry
+  function setXray(on) {
+    xray = on;
+    xrayObjs.forEach((o) => { o.visible = on; });
+    shell.forEach((m) => {
+      if (m.isLineBasicMaterial) { m.opacity = on ? 0.22 : 0.5; return; }
+      m.transparent = on; m.opacity = on ? 0.3 : 1; m.depthWrite = !on; m.needsUpdate = true;
+    });
+    const b = btn('vruty'); if (b) b.setAttribute('aria-pressed', on);
+  }
   function flyTo(to, tt) { fly = { from: camera.position.clone(), tf: controls.target.clone(), to, tt, t0: performance.now() }; }
 
   // ťuknutí na díl → název
@@ -255,9 +269,15 @@ export async function start(el, url) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
+    const fit0 = FIT / Math.min(1, camera.aspect || 1);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    if (!touched && !fly) { const d = home().sub(TARGET).length(); camera.position.sub(controls.target).setLength(d).add(controls.target); }
+    // nový poměr stran (třeba celá obrazovka): kamera se oddálí/přiblíží tak, aby krmítko vypadalo stejně
+    const k = (FIT / Math.min(1, camera.aspect)) / fit0;
+    if (Math.abs(k - 1) > 0.01) {
+      camera.position.sub(controls.target).multiplyScalar(k).add(controls.target);
+      if (fly) fly.to.sub(fly.tt).multiplyScalar(k).add(fly.tt);
+    }
     kick();
   }
   new ResizeObserver(resize).observe(el);
@@ -290,7 +310,7 @@ export async function start(el, url) {
     G.H.outer.position.add(v3.set(...data.pin.dir).multiplyScalar(lift));
     G.H.outer.visible = pinA > 0.01;
     pinMats.forEach((m) => { m.opacity = m.isLineBasicMaterial ? 0.5 * pinA : pinA; m.transparent = pinA < 0.999; m.depthWrite = pinA > 0.5; });
-    S.visible = st.ex < 0.03;
+    S.visible = st.ex < 0.03 && !xray;
     if (controls.update()) moving = true;
     renderer.render(scene, camera);
     if (!tagBox.hidden) placeTags(frameN % 6 === 0);

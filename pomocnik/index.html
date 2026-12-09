@@ -272,7 +272,8 @@ function model3d() {
     M3D.innerHTML = `<img src="${POHLEDY}hotovo-000.webp" alt="Hotové krmítko">
   <button type="button" class="naplno" aria-label="Na celou obrazovku" title="Na celou obrazovku"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <div class="m3d-tip">Otáčej prstem · ťukni na díl</div><div class="m3d-co" hidden></div>
-  <div class="m3d-ui" role="group" aria-label="Krmítko ve 3D"><button type="button" data-a="vika" aria-pressed="false">Otevřít víko</button><button type="button" data-a="rozloz" aria-pressed="false">Rozložit</button><button type="button" data-a="pismena" aria-pressed="false">Písmena</button><button type="button" class="domu" data-a="domu" aria-label="Zpět na začátek" title="Zpět na začátek"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg></button></div>`;
+  <div class="m3d-ui" role="group" aria-label="Krmítko ve 3D"><button type="button" data-a="vika" aria-pressed="false">Otevřít víko</button><button type="button" data-a="rozloz" aria-pressed="false">Rozložit</button><button type="button" data-a="pismena" aria-pressed="false">Písmena</button><button type="button" data-a="vruty" aria-pressed="false">Vruty</button><button type="button" class="domu" data-a="domu" aria-label="Zpět na začátek" title="Zpět na začátek"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg></button></div>`;
+    if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) M3D.querySelector('[data-a=vruty]').remove();   // vruty a díry zatím jen na lokále
     const nb = M3D.querySelector('.naplno');
     const IKO_NA = nb.innerHTML, IKO_Z = '<svg class="i" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
     const naplno = (on) => {
@@ -287,7 +288,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=5c816258').then((m) => m.start(M3D, './3d/krmitko.json?v=bcd43985')).catch(() => M3D.classList.add('bez3d'));
+    import('./3d/viewer.js?v=0295bd39').then((m) => m.start(M3D, './3d/krmitko.json?v=e998402f')).catch(() => M3D.classList.add('bez3d'));
   }
   return M3D;
 }

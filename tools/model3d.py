@@ -48,6 +48,33 @@ for s in hinges():
     f, e = dot(d, uF), dot(d, nE)
     put('F' if f > e + 1 else 'PE', 'pant', [s])   # PE: při otvírání stojí se střechou E, při rozložení jede s víkem F (pant zůstane celý)
 
+# ---- rentgen: vruty a díry (zobrazí se jen po zapnutí „Vruty“) ----
+xray = []
+def putx(g, d, ss):
+    for s in ss:
+        solids.append((g, d, s)); xray.append(s)
+
+HB = [(x, y) for x in (70, 150, 230) for y in (10, 210)]      # dno → dlouhé lišty B
+HC = [(x, y) for x in (10, 290) for y in (70, 150)]           # dno → krátké lišty C
+HD = [(x, y) for x in (39, 261) for y in (80, 140)]           # dno → štíty D
+putx('A', 'vrut35', [q for x, y in HB + HC + HD for q in screw((x, y, 30), (0, 0, -1), 30, 4)])
+for g, y, sg in (('P1', 178, 1), ('P2', 42, -1)):
+    putx(g, 'vrut3', [q for x in (39, 261) for z in (53, 133) for q in screw((x, y - sg * 16, z), (0, sg, 0), 16, 3)])
+putx('E', 'vrut35', [q for x in (39, 261) for dd in E_SCREW_D for q in screw(Ept(x, dd, -30), nE, 30, 4)])
+# panty: vruty 3 × 16 kolmo do víka F a do střechy E (pod hlavičkami z hinges())
+for x in HINGE_X:
+    for xo in (8, 32):
+        putx('F', 'vrut3', screw(add(add(add(AX, (x + xo, 0, 0)), sc(uF, 6)), sc(nF, -16 + HINGE_T)), nF, 16, 2.6))
+        putx('PE', 'vrut3', screw(add(add(add(AX, (x + xo, 0, 0)), sc(nE, 6)), sc(nF, -16 + HINGE_T)), nF, 16, 2.6))
+# očka: závit do čela střechy E
+for xs, sg in ((300, 1), (0, -1)):
+    putx('E', 'ocko', [cyl(eye_base(xs, sg), (-sg, 0, 0), 1.6, 16, 'metal', n=10)])
+# díra ø8 pro kolík: přes víko F a do štítu D
+putx('F', 'dira8', [cyl(Fpt(PIN_P[0], PIN_P[1], -18), nF, 4.3, 18.2, 'dark', n=20)])
+putx('D2', 'dira8', [cyl(add(Fpt(PIN_P[0], PIN_P[1], -18), sc(nF, -36)), nF, 4.3, 36, 'dark', n=20)])
+# odtoky ø4 skrz dno
+putx('A', 'odtok', [cyl((x, y, -0.2), (0, 0, 1), 2.1, 18.4, 'dark', n=12) for x, y in DRAIN])
+
 SEED_BOXES = [[48, 252, 45, 175, 18, 92], [70, 230, 178, 194, 18, 22], [70, 230, 26, 42, 18, 22]]
 
 
@@ -57,7 +84,7 @@ def r1(v): return round(v, 1)
 out_solids = []
 for g, d, s in solids:
     m = s.mat
-    out_solids.append({'g': g, 'd': d, 'm': m, 'v': [r1(c) for p in s.verts for c in p], 'f': s.faces,
+    out_solids.append({**({'x': 1} if s in xray else {}), 'g': g, 'd': d, 'm': m, 'v': [r1(c) for p in s.verts for c in p], 'f': s.faces,
                        **({'s': sorted(s.smooth)} if s.smooth else {}),
                        **({'fm': {str(k): v for k, v in s.face_mat.items()}} if s.face_mat else {})})
 
@@ -82,7 +109,7 @@ data = {
              ['G', [r1(c) for c in Fpt(224, 77, 12)], 'F'], ['H', [r1(c) for c in Fpt(261, 40, 14)], 'H']],
     'names': {'A': 'A · dno', 'B': 'B · dlouhá lišta', 'C': 'C · krátká lišta', 'D': 'D · štít', 'P': 'P · plexi',
               'E': 'E · pevná střecha', 'F': 'F · víko (otvírá se)', 'G': 'G · výstupek – kotouček', 'H': 'H · kolík (drží víko zavřené)',
-              'pant': 'Pant', 'ocko': 'Očko na šňůru', 'vrut': 'Vrut 3 × 16 v plexi', 'odtok': 'Odtoková dírka ø4',
+              'pant': 'Pant', 'ocko': 'Očko na šňůru', 'vrut': 'Vrut 3 × 16 v plexi', 'vrut3': 'Vrut 3 × 16', 'vrut35': 'Vrut 3,5 × 30', 'dira8': 'Díra ø8 pro kolík H', 'odtok': 'Odtoková dírka ø4',
               'dirka': 'Dírka pro kolík H', 'seed': 'Slunečnice'},
 }
 path = os.path.join(ROOT, 'pomocnik', '3d', 'krmitko.json')
