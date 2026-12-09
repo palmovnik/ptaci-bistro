@@ -50,6 +50,7 @@ export default {
     try {
       if (url.pathname === '/stav' && req.method === 'POST') return json(await stav(req, env), 200, cors);
       if (url.pathname === '/chat' && req.method === 'POST') return json(await chat(req, env), 200, cors);
+      if (url.pathname === '/hlas' && req.method === 'POST') return await hlas(req, env, cors);
       return json({ chyba: 'Neznámá adresa.' }, 404, cors);
     } catch (e) {
       if (e instanceof Chyba) return json({ chyba: e.message }, e.status, cors);
@@ -94,6 +95,33 @@ async function overKod(kod, env) {
 const dnes = () => new Date().toISOString().slice(0, 10);
 const limitSada = (env) => Number(env.LIMIT_SADA || 200);
 const limitVse = (env) => Number(env.LIMIT_VSE || 1000);
+
+// Přečtení odpovědi přirozeným hlasem (Azure Speech, neurální hlas). Bez klíče vrátí 501 a stránka čte hlasem z telefonu.
+// Text se nikam neukládá; tarif F0 je zdarma a po vyčerpání měsíčních znaků jen odmítne (nic nedoplácí).
+const MAX_HLAS = 3000;
+const xml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+async function hlas(req, env, cors) {
+  const { kod, text } = await req.json();
+  const sada = await overKod(kod, env);
+  if (!env.AZURE_SPEECH_KEY) throw new Chyba('Hlas není nastavený.', 501);
+  if (typeof text !== 'string' || !text.trim()) throw new Chyba('Není co číst.', 400);
+  const t = text.slice(0, MAX_HLAS);
+  const hlasJmeno = env.AZURE_HLAS || 'cs-CZ-VlastaNeural';
+  const ssml = `<speak version="1.0" xml:lang="cs-CZ"><voice name="${hlasJmeno}"><prosody rate="-4%">${xml(t)}</prosody></voice></speak>`;
+  const r = await fetch(`https://${env.AZURE_REGION || 'westeurope'}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+    method: 'POST',
+    headers: {
+      'Ocp-Apim-Subscription-Key': env.AZURE_SPEECH_KEY,
+      'Content-Type': 'application/ssml+xml',
+      'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+      'User-Agent': 'ptaci-bistro-pomocnik',
+    },
+    body: ssml,
+  });
+  if (!r.ok) { console.error('azure', r.status, (await r.text()).slice(0, 200)); throw new Chyba('Hlas teď nejde.', 502); }
+  await zapisStat(env, sada, { hlas_znaky: t.length });
+  return new Response(r.body, { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
+}
 
 async function stav(req, env) {
   const { kod } = await req.json();
