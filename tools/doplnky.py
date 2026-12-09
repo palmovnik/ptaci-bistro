@@ -66,7 +66,6 @@ def _pokos_svg():
         return [_box(a, b, y0, y1, 5, H, 'dark') for a, b in zip(xs[::2], xs[1::2])]
     sol = [_box(0, 285, -5, 85, 0, 5, 'dark')] + wall(70, 80, [XS, 165, 130])
     cuts = [-30, L0, XS, L1, 330]   # hranolek po kouscích podle drážek, ať ho zadní stěna nepřekreslí
-    sol += [_box(a, b, 33, 51, 5, 45, 'wood') for a, b in ((60, XS - 8), (XS + 8, 230))]   # odřezky za hranolkem – zaklíní ho k přední stěně
     sol += [_box(a, b, 11, 31, 5, 25, 'wood2') for a, b in zip(cuts, cuts[1:])] + wall(0, 10, [XS, 95, 200])
     b0, b1 = XS - .6, XS + .6   # pilka jako ta z krabice: celý list sedí v rovných drážkách (začátek řezu)
     sol += [_box(b0, b1, -30, 100, H - 4, H + 34, 'metal'),
@@ -74,7 +73,6 @@ def _pokos_svg():
     ov = [{'t': 'path', 'pts': [(XS, 11, 25), (XS, 31, 25)], 'col': RED, 'w': 0.35},
           {'t': 'arrow', 'pts': [(XS, -30, H + 48), (XS, -100, H + 48)]},
           {'t': 'path', 'pts': [(XS - 6.1, -96, H + 16), (XS - 6.1, -40, H + 16)], 'col': '#F2B51B', 'w': 0.5},
-          {'t': 'arrow', 'pts': [(-15, 62, 15), (-15, 33, 15)]}, {'t': 'arrow', 'pts': [(315, 62, 15), (315, 33, 15)]},
           {'t': 'tag', 'pts': [(XS + 14, 5, H + 6)], 'text': '✓', 'col': GREEN},
           {'t': 'tag', 'pts': [(95, 5, H + 6)], 'text': '✕', 'col': RED}, {'t': 'tag', 'pts': [(200, 5, H + 6)], 'text': '✕', 'col': RED}]
     return _re.sub(r' style="width:[^"]*"', '', _render(sol, az=222, el=58, overlays=ov, max_w=60, max_h=40, pad=6), count=1)
@@ -91,8 +89,8 @@ PILA = ('pila', '<div class="card">%s<div><b>Japonská pilka řeže, když ji t�
 STETEC = ('stetec', '<div class="card">%s<div><b>Každá barva má svůj štětec.</b>'
           '<span>Který na kterou? To je na tobě.<br>Štětec hned umyj vodou a mýdlem.</span></div></div>' % STETCE)
 POKOS = ('pokos', '<div class="card"><b class="t">Jak řezat v%spokosnici</b><div class="in">%s<div class="pr"><ol>'
-         '<li>Dřevo k%spřední stěně.</li><li>Zaklíni ho odřezkem, nebo táta svěrkou.</li><li>Pilku do <b class="ok">rovné</b> drážky, táhni k%ssobě.</li></ol>'
-         '<span>Táta drží pokosnici. Stejně v%skrocích 6 a%s10.</span></div></div></div>' % (NB, POKOS_SVG, NB, NB, NB, NB))
+         '<li>Dřevo k%spřední stěně.</li><li>Přitlač ho prsty k%sní – daleko od drážky.</li><li>Pilku do <b class="ok">rovné</b> drážky, táhni k%ssobě.</li></ol>'
+         '<span>Táta drží pokosnici. Stejně v%skrocích 6 a%s10.</span></div></div></div>' % (NB, POKOS_SVG, NB, NB, NB, NB, NB))
 
 CSS = '''
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -119,7 +117,7 @@ body { font-family: Rubik, sans-serif; color: #1d2430; -webkit-print-color-adjus
 .pokos .t { font-weight: 800; font-size: 3.6mm; line-height: 1.2; }
 .pokos .in { display: flex; align-items: center; gap: 1.5mm; margin: -1mm 0; }
 .pokos .pr { display: flex; flex-direction: column; gap: 1.6mm; }
-.pokos svg { flex: none; width: 46mm; height: auto; font-family: Rubik, sans-serif; }
+.pokos svg { flex: none; width: 40mm; height: auto; font-family: Rubik, sans-serif; }
 .pokos .ok { color: #1E8A3A; }
 .pokos ol { padding-left: 3.6mm; font-size: 2.9mm; line-height: 1.25; font-weight: 600; display: flex; flex-direction: column; gap: 1mm; }
 .pokos span { font-size: 2.9mm; color: #5d6877; }
@@ -185,3 +183,53 @@ pdf(out, dst)
 shutil.copy(dst, os.path.join(ROOT, 'tisk', 'Ptaci-bistro-doplnky.pdf'))
 pdf('/tmp/doplnky-nahled.html', '/tmp/doplnky-nahled.pdf')
 print('Ptaci-bistro-doplnky.pdf + /tmp/doplnky-nahled.pdf')
+
+# ---------- Doplňky 2 (po kontrole 9. 12.): nové nálepky, 8 sad na 3 listech A4 ----------
+KOLIK_SVG = ('<svg viewBox="0 0 40 40"><rect x="4" y="27" width="32" height="7" rx="1.5" fill="#925948" stroke="#1d2430" stroke-width="1.8"/>'
+             '<rect x="17" y="9" width="6" height="22" rx="1" fill="#E0BC86" stroke="#1d2430" stroke-width="1.8"/>'
+             '<path d="M20 22 V5" stroke="#0B5CAD" stroke-width="2.6" stroke-linecap="round"/><path d="M14 9 L20 2 L26 9 Z" fill="#0B5CAD"/></svg>')
+KOLIK = ('kolik', '<div class="card">%s<div><b>Kolík táhni nahoru – ven z%svíka.</b>'
+         '<span>Šedá šipka u%sštítu míří ven, ne dolů. Po nasypání kolík zase zastrč.</span></div></div>' % (KOLIK_SVG, NB, NB))
+NATIRANI = ('natir', '<div class="card">%s<div><b>Zatímco barva schne, natírej další díl.</b>'
+            '<span>Druhou vrstvu dej všem dílům, až první zaschne.</span></div></div>' % STETCE)
+PASKY = ('pasky', '<div class="card"><div><b>Pásky sundej, až štíty a%sdno zaschnou – mezitím natírej kroky 27–29.</b>'
+         '<span>Pak tužkou znovu napiš písmena dílů.</span></div></div>' % NB)
+TATA = ('tata', '<div class="card"><div><b>Bezpečnost:</b> vlasy svázat, rukávy vyhrnout, vrtačka na nízké otáčky. Krok%s4: ruce aspoň 10%scm od čáry. '
+        'Hřebík drž dole u%spapíru, kladívko co nejlehčí. Piliny nefoukat, vrták je po vrtání horký. Lepidlo: kapku na papírek, kotouček jen namočit.<br>'
+        '<b>Natírání:</b> zatímco jeden díl schne, natírej další. Druhou vrstvu dej všem najednou.</div></div>' % (NB, NB, NB))
+CSS2 = CSS + '''
+.kolik { width: 94mm; height: 24mm; padding: 1mm; }
+.natir { width: 94mm; height: 17mm; padding: 1mm; }
+.pasky { width: 94mm; height: 17mm; padding: 1mm; }
+.tata { width: 126mm; height: 22mm; padding: 1mm; }
+.kolik .card, .natir .card, .pasky .card, .tata .card { height: 100%; display: flex; align-items: center; gap: 2.6mm; background: #EAF4FD; border-radius: 2.97mm; padding: 0 3mm; border: 0.42mm solid #8DB4DA; }
+.kolik svg { flex: none; width: 14mm; height: 14mm; }
+.natir svg { flex: none; width: 13mm; height: 10.4mm; }
+.kolik b, .natir b, .pasky b { display: block; font-weight: 800; font-size: 3.4mm; line-height: 1.22; }
+.kolik span, .natir span, .pasky span { display: block; font-size: 3mm; line-height: 1.25; color: #5d6877; margin-top: .4mm; }
+.tata .card { background: #fff; }
+.tata .card { padding: 0 2.5mm; }
+.tata .card div { font-size: 2.7mm; line-height: 1.28; }
+.tata b { font-weight: 800; }
+'''
+ARCH2 = '''<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Doplňky 2 – Ptačí bistro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>@page { size: A4 portrait; margin: 0; }%s
+.arch { width: 210mm; height: 297mm; padding: 9mm 9mm; page-break-after: always; overflow: hidden; }
+.hl { font-size: 3.1mm; line-height: 1.35; color: #5d6877; margin-bottom: 3mm; }
+.hl b { color: #1d2430; }
+.r { display: flex; gap: 3mm; margin-bottom: 1.5mm; }
+</style></head><body>
+<div class="arch"><p class="hl"><b>Doplňky 2</b> – tiskni na 100 %%. <b>Pokosnice</b> → str. 8 přes starou nálepku pokosnice · <b>Natírání</b> → str. 21 vpravo nahoře nad lištami (krok 23).</p>%s</div>
+<div class="arch"><p class="hl"><b>Kolík</b> → str. 50, krok 66 vpravo od obrázku · <b>Pásky</b> → str. 23, krok 26 pod obrázek nad text.</p>%s</div>
+<div class="arch"><p class="hl"><b>Bezpečnost a natírání</b> → list Pro tátu, str. 1, do volného místa dole v rámečku „Rychlé záchrany“ (i v sadě PLUS).</p>%s</div>
+</body></html>'''
+p1 = ''.join('<div class="r">%s</div>' % (st(POKOS) * 2) for _ in range(4)) + ''.join('<div class="r">%s</div>' % (st(NATIRANI) * 2) for _ in range(4))
+p2 = ''.join('<div class="r">%s</div>' % (st(KOLIK) * 2) for _ in range(4)) + ''.join('<div class="r">%s</div>' % (st(PASKY) * 2) for _ in range(4))
+p3 = ''.join('<div class="r">%s</div>' % st(TATA) for _ in range(8))
+out2 = os.path.join(ROOT, 'doplnky-2.html')
+open(out2, 'w').write(ARCH2 % (CSS2, p1, p2, p3))
+dst2 = os.path.join(ROOT, 'Ptaci-bistro-doplnky-2.pdf')
+pdf(out2, dst2)
+shutil.copy(dst2, os.path.join(ROOT, 'tisk', 'Ptaci-bistro-doplnky-2.pdf'))
+print('Ptaci-bistro-doplnky-2.pdf')
