@@ -32,6 +32,7 @@ FOTKY
 OBRÁZKY (značky, každá na samostatném řádku)
 - [[krok:N]] ukáže obrázek kroku N (1–67).
 - [[sipka:N:X:Y]] ukáže obrázek kroku N s červeným kroužkem; X a Y jsou procenta šířky a výšky od levého horního rohu. Jen u kroku, jehož obrázek sis v tomto rozhovoru prohlédl, a jen když místo přesně vidíš. Jinak použij [[krok:N]].
+- [[detail:N:X:Y]] ukáže stejný bod PŘIBLÍŽENÝ (asi 2,5×) s červeným kroužkem. Neboj se ho použít, kdykoli jde o malou věc – dírku, kotouček, pant, vrut, značku, drážku. Často je nejlepší dát nejdřív [[detail]] a celý krok jen, když je potřeba vidět, kde to na krmítku je. Platí stejné podmínky jako u šipky.
 - Nejvýš 2 obrázky v odpovědi.
 
 REŽIM (je napsaný na začátku poslední zprávy)

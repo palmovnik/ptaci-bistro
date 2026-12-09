@@ -37,6 +37,9 @@ main { flex: 1; overflow-y: auto; padding: 16px 12px 8px; scroll-behavior: smoot
 figure.krok { margin: 10px 0; position: relative; border: 2px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; cursor: zoom-in; }
 figure.krok img { width: 100%; display: block; }
 figure.krok figcaption { position: absolute; left: 8px; top: 8px; background: var(--yellow); font-weight: 800; font-size: 13px; padding: 3px 9px; border-radius: 999px; }
+.detail { aspect-ratio: 3 / 2; }
+.detail .vyrez { position: absolute; inset: 0; overflow: hidden; }
+.detail .vyrez img { position: absolute; max-width: none; }
 .terc { position: absolute; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid var(--red); border-radius: 50%; box-shadow: 0 0 0 3px #fff; animation: puls 1.4s ease-in-out infinite; pointer-events: none; }
 .terc::after { content: ''; position: absolute; left: 92%; top: 92%; width: 70%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
 @keyframes puls { 50% { transform: translate(-50%, -50%) scale(1.12); } }
@@ -122,11 +125,26 @@ function stop(nadpis, text) {
 
 function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
-function obrazek(n, x, y) {
+const ZOOM = 2.6;   // přiblížení u [[detail:N:X:Y]]
+function obrazek(n, x, y, zoom) {
   n = Math.max(1, Math.min(67, parseInt(n, 10)));
   const nn = String(n).padStart(2, '0');
+  if (zoom && x != null) {   // výřez kolem bodu; posunutí dopočítá vyrez() po načtení obrázku
+    return `<figure class="krok detail" data-n="${n}" data-x="${x}" data-y="${y}"><div class="vyrez"><img src="${KROKY}${nn}.webp" alt="Krok ${n} z návodu – přiblížené" onload="vyrez(this)"></div><span class="terc" hidden></span><figcaption>Krok ${n} · zblízka</figcaption></figure>`;
+  }
   const terc = x != null ? `<span class="terc" style="left:${Math.max(0, Math.min(100, x))}%;top:${Math.max(0, Math.min(100, y))}%"></span>` : '';
   return `<figure class="krok"><img src="${KROKY}${nn}.webp" alt="Krok ${n} z návodu" loading="lazy">${terc}<figcaption>Krok ${n}</figcaption></figure>`;
+}
+
+function vyrez(img) {   // jednotky: šířka rámečku = 1, výška = 2/3
+  const f = img.closest('figure'), x = +f.dataset.x / 100, y = +f.dataset.y / 100;
+  const fh = 2 / 3, w = ZOOM, h = ZOOM * img.naturalHeight / img.naturalWidth;
+  const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+  const left = cl(0.5 - x * w, 1 - w, 0), top = h < fh ? (fh - h) / 2 : cl(fh / 2 - y * h, fh - h, 0);
+  Object.assign(img.style, { width: w * 100 + '%', left: left * 100 + '%', top: top / fh * 100 + '%' });
+  const t = f.querySelector('.terc');
+  Object.assign(t.style, { left: (left + x * w) * 100 + '%', top: (top + y * h) / fh * 100 + '%', width: '22%' });
+  t.hidden = false;
 }
 
 function vykresli(text) {
@@ -135,12 +153,12 @@ function vykresli(text) {
   for (let r of radky) {
     r = r.trim();
     const k = /^\[\[krok:(\d{1,2})\]\]$/.exec(r);
-    const s = /^\[\[sipka:(\d{1,2}):(\d{1,3}(?:\.\d+)?):(\d{1,3}(?:\.\d+)?)\]\]$/.exec(r);
+    const s = /^\[\[(sipka|detail):(\d{1,2}):(\d{1,3}(?:\.\d+)?):(\d{1,3}(?:\.\d+)?)\]\]$/.exec(r);
     if (seznam && !/^[-•*] /.test(r)) { html += '</ul>'; seznam = false; }
     if (k) { html += obrazek(k[1]); continue; }
-    if (s) { html += obrazek(s[1], +s[2], +s[3]); continue; }
+    if (s) { html += obrazek(s[2], +s[3], +s[4], s[1] === 'detail'); continue; }
     if (!r) continue;
-    r = r.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(krok|sipka):[\d:.]+\]\]/g, '');
+    r = r.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(krok|sipka|detail):[\d:.]+\]\]/g, '');
     if (/^[-•*] /.test(r)) { if (!seznam) { html += '<ul>'; seznam = true; } html += `<li>${r.slice(2)}</li>`; }
     else html += `<p>${r}</p>`;
   }
@@ -236,7 +254,10 @@ $('znovu').onclick = () => { historie = []; fotky = []; nahled(); uvod(); };
 chat.addEventListener('click', (e) => {
   const f = e.target.closest('figure.krok');
   if (!f) return;
-  const z = $('zaves'); z.querySelector('figure').innerHTML = f.innerHTML; z.classList.add('on');
+  const z = $('zaves'); const d = f.dataset;
+  z.querySelector('figure').innerHTML = f.classList.contains('detail')
+    ? obrazek(d.n, +d.x, +d.y).replace(/^<figure[^>]*>|<\/figure>$/g, '') : f.innerHTML;   // zvětšení ukáže celý krok s kroužkem
+  z.classList.add('on');
 });
 $('zaves').onclick = () => $('zaves').classList.remove('on');
 
