@@ -100,7 +100,7 @@ textarea:focus { outline: none; border-color: var(--blue); }
 <div class="zaves" id="zaves"><figure></figure></div>
 <script>
 // Adresa Workeru na Cloudflare (doplní se po nasazení). Prázdná = „Pomocník se připravuje“.
-const API = localStorage.getItem('pb-api') || '';   // pb-api jen pro místní test
+const API = localStorage.getItem('pb-api') || 'https://ptaci-bistro-pomocnik.ptaci-bistro-pomocnik.workers.dev';   // pb-api jen pro místní test
 const KROKY = 'kroky/';
 const MAX_FOTEK = 3, HRANA = 1568;
 

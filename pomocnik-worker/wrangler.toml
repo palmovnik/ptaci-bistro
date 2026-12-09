@@ -15,7 +15,7 @@ LIMIT_VSE = "250"   # dotazů celkem za den
 
 [[kv_namespaces]]
 binding = "POCTY"
-id = "DOPLNIT_PO_VYTVORENI"   # npx wrangler kv namespace create POCTY
+id = "5fe23dbf5d094baa8d9513e71b1dc754"
 
 [observability]
 enabled = true
