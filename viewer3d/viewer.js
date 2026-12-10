@@ -587,9 +587,10 @@ export async function start(el, url) {
     ['brhlik', [70, 118, 250], 1.35, [[-700, 600, 750], [-420, 400, 560], [-150, 220, 380], [10, 140, 300]], 2.9],
   ];
   const LET = 2.8, ODLET = 2.0;
+  const JMENA = { konadra: 'Sýkora koňadra', modrinka: 'Sýkora modřinka', hyl: 'Hýl obecný', brhlik: 'Brhlík lesní' };
   function hejno(defs, parent) {
     const ptaci = defs.map(([d, p, h, cesta, t0]) => {
-      const b = ptak(d); parent.add(b.g); b.g.visible = false;
+      const b = ptak(d); parent.add(b.g); b.g.visible = false; b.g.userData.druh = d;
       const cil = new Vector3(...p); cil.z += 25 * 1.18;
       return { ...b, cil, body: cesta.map((c) => new Vector3(...c)), h, t0, f: Math.random() * 6, faze: 'pryc', ts: 0, draha: null };
     });
@@ -654,7 +655,7 @@ export async function start(el, url) {
   const tags = data.tags.map(([t, p, g]) => {
     const o = new Object3D(); o.position.set(...p); grp(g).content.add(o);
     const s = document.createElement('span'); s.textContent = t; tagBox.appendChild(s);
-    return { o, s, g, vis: 1 };
+    return { o, s, g, t, vis: 1 };
   });
 
   // ovládání
@@ -687,9 +688,12 @@ export async function start(el, url) {
     if (b2) { const n = st.exT ? 'Složit' : 'Rozložit'; b2.setAttribute('aria-label', n); b2.title = n; b2.querySelector('span').textContent = n; b2.setAttribute('aria-pressed', !!st.exT); }
     if (b3) b3.setAttribute('aria-pressed', !tagBox.hidden);
   }
+  function zavriVic() { ui.classList.remove('vic'); btn('vic')?.setAttribute('aria-expanded', false); }
   el.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
     if (a === 'vic') { const on = ui.classList.toggle('vic'), b = btn('vic'); b.setAttribute('aria-expanded', on); return; }
+    zavriVic();   // po výběru (i čehokoli jiného) se nabídka Víc zavře – zapnutou volbu ukazuje modré Víc
+    if (a === 'domu' && B.s != null) { fitStage(true); return; }   // ve stavbě: jen srovnat kameru na etapu
     el.classList.toggle('posunuto', a !== 'domu' && a !== 'stavba');   // „zpět na začátek“ jen když je kam se vracet
     if (a === 'meric') { controls.autoRotate = false; tip && tip.classList.add('pryc'); setMeric(!B.meric); return; }
     if (a === 'stavba') { prepniStavbu(); return; }
@@ -706,7 +710,7 @@ export async function start(el, url) {
     }
     if (a === 'pismena') tagBox.hidden = !tagBox.hidden;
     if (a === 'vruty') setXray(!xray);
-    if (a === 'domu') { resetPokusy(); if (xray) setXray(false); tagBox.hidden = true; st.lidT = 0; st.exT = 0; flyTo(home(), TARGET); ui.classList.remove('vic'); btn('vic')?.setAttribute('aria-expanded', false); if (btn('vic')) btn('vic').querySelector('span').textContent = 'Víc'; }
+    if (a === 'domu') { resetPokusy(); if (xray) setXray(false); tagBox.hidden = true; st.lidT = 0; st.exT = 0; flyTo(home(), TARGET); }
     controls.autoRotate = false; if (!touched) { touched = true; tip && tip.classList.add('pryc'); }
     sync(); kick();
   });
@@ -745,13 +749,20 @@ export async function start(el, url) {
   // ťuknutí na díl → název
   const ray = new Raycaster(), pt = new Vector2();
   let down = null, hiT = null, capT = null, lit = null;
-  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, t: performance.now() }; zavriVic(); });
   canvas.addEventListener('pointerup', (e) => {
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6 || performance.now() - down.t > 500) return;
     const r = canvas.getBoundingClientRect();
     pt.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pt, camera);
     const hit = ray.intersectObjects(pickable.filter((o) => o.visible && worldVisible(o)), false)[0];
+    if (cap && !B.meric) {   // ptáček blíž než díl → jeho jméno
+      const ph = ray.intersectObjects([DOMOV, STROM].filter((g) => g.visible), true).find((h) => worldVisible(h.object));
+      if (ph && (!hit || ph.distance < hit.distance)) {
+        let o = ph.object; while (o && !o.userData.druh) o = o.parent;
+        if (o) { cap.textContent = JMENA[o.userData.druh] || o.userData.druh; cap.hidden = false; clearTimeout(capT); capT = setTimeout(() => { cap.hidden = true; }, 3200); kick(); return; }
+      }
+    }
     if (!hit || !cap) return;
     const d = hit.object.userData.part;
     if (B.meric) { zmer(hit); return; }
@@ -871,7 +882,7 @@ export async function start(el, url) {
   function setStage(s) {
     s = Math.max(0, Math.min(data.etapy.length - 1, s));
     const prev = B.s; B.s = s; st.lidT = 0; st.exT = 0; st.ex = 0; st.lid = 0;
-    if (prev == null) { if (xray) setXray(false); for (const g in G) exG[g] = grpTarget(g); }
+    if (prev == null) { if (xray) setXray(false); tagBox.hidden = true; if (cap) cap.hidden = true; sync(); for (const g in G) exG[g] = grpTarget(g); }
     applyVis(); restyle();
     // zvýraznit, co v této etapě přibylo nebo se změnilo
     const zmena = (o) => { const x = o.userData.st || []; return x[0] === s || x[1] === s || x[3] === s; };
@@ -1165,7 +1176,7 @@ export async function start(el, url) {
         t.vis = hit && hit.distance < dist - 10 ? 0.28 : 1;
       }
       w3.project(camera);
-      const ts = data.tag_st[t.g], hide = (t.g === 'H' && !G.H.outer.visible) || (B.s != null && ts && B.s < (ts[0] < 99 ? ts[0] : ts[1]));
+      const ts = data.tag_st[t.g], hide = (t.g === 'H' && !G.H.outer.visible) || (B.s != null && ts && B.s < (ts[0] < 99 ? ts[0] : ts[1])) || (B.s != null && t.t === 'G' && B.s < 16);   // kotoučky G jsou na F až od etapy 16
       t.s.style.transform = `translate(${(w3.x * 0.5 + 0.5) * w}px, ${(-w3.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
       t.s.style.opacity = hide ? 0 : t.vis;
     }
