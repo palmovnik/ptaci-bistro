@@ -579,39 +579,75 @@ export async function start(el, url) {
     ['hyl', [430, 122, VZ(430) + 17], 1.9, [[1000, -200, 800], [760, -60, 700], [540, 60, 650]], 2.6],
     ['brhlik', [70, 118, 250], 1.35, [[-700, 600, 750], [-420, 400, 560], [-150, 220, 380], [10, 140, 300]], 3.6],
   ];
-  const LET = 2.8;
-  const ptaci = SEDI.map(([d, p, h, cesta, t0]) => {
-    const b = ptak(d); STROM.add(b.g);
-    const cil = new Vector3(...p); cil.z += 25 * 1.18;
-    const draha = new CatmullRomCurve3([...cesta.map((c) => new Vector3(...c)), cil], false, 'centripetal');
-    return { ...b, draha, h, t0, f: Math.random() * 6 };
-  });
-  let stromT = 0;
-  function stromFrame(now) {
-    const t = (now - stromT) / 1000;
-    for (const b of ptaci) {
-      const k = clamp01((t - b.t0) / LET), e = 1 - Math.pow(1 - k, 2.2);
-      const pos = b.draha.getPointAt(e), tg = b.draha.getTangentAt(Math.min(e, 0.999));
-      b.g.position.copy(pos);
-      b.g.visible = t > b.t0 - 0.05;
-      const letí = k < 1;
-      if (letí) {
-        b.g.rotation.set(0, -Math.asin(Math.max(-1, Math.min(1, tg.z))) * 0.5 * (1 - k * k), Math.atan2(tg.y, tg.x));
-        const m = Math.sin(t * 26 + b.f) * 0.95;
-        b.kr[0].rotation.x = -m; b.kr[1].rotation.x = m; b.nohy.visible = k > 0.85;
-        b.telo.rotation.y = -0.15; b.hl.rotation.set(0, 0, 0);
-      } else {
-        const s = t - b.t0 - LET;
-        b.g.rotation.y = 0; b.g.rotation.z += (b.h - b.g.rotation.z) * 0.15;
-        b.kr[0].rotation.x = b.kr[1].rotation.x = 0; b.nohy.visible = true; b.telo.rotation.y = 0;
-        const zob = Math.pow(Math.max(0, Math.sin(s * 2.1 + b.f)), 6);   // zobání a rozhlížení
-        b.hl.rotation.set(0, zob * 0.7, Math.sin(s * 0.9 + b.f) * 0.35 * (1 - zob));
-        b.telo.position.z = Math.abs(Math.sin(s * 3 + b.f)) * 0.04;
-        if (Math.sin(s * 0.7 + b.f) > 0.985) { const m = Math.sin(s * 40) * 0.6; b.kr[0].rotation.x = -m; b.kr[1].rotation.x = m; }   // občas zamává
+  // na úvodním 3D (bez větve): sedí na krmítku, při otevření/rozložení odletí a pak se vrátí
+  const DOMA = [
+    ['konadra', [92, 212, 38], 0.5, [[700, 900, 520], [380, 560, 300], [170, 340, 110], [108, 262, 76]], 0.3],
+    ['modrinka', [290, 130, 38], 1.25, [[900, 250, 700], [620, 200, 380], [430, 150, 120], [345, 135, 80]], 1.2],
+    ['hyl', [205, 10, 38], -1.45, [[300, -900, 600], [260, -450, 300], [220, -140, 90], [208, -42, 70]], 2.0],
+    ['brhlik', [70, 118, 250], 1.35, [[-700, 600, 750], [-420, 400, 560], [-150, 220, 380], [10, 140, 300]], 2.9],
+  ];
+  const LET = 2.8, ODLET = 2.0;
+  function hejno(defs, parent) {
+    const ptaci = defs.map(([d, p, h, cesta, t0]) => {
+      const b = ptak(d); parent.add(b.g); b.g.visible = false;
+      const cil = new Vector3(...p); cil.z += 25 * 1.18;
+      return { ...b, cil, body: cesta.map((c) => new Vector3(...c)), h, t0, f: Math.random() * 6, faze: 'pryc', ts: 0, draha: null };
+    });
+    let chce = false;
+    const prilet = (b, kdy) => { b.faze = 'prilet'; b.ts = kdy; b.draha = new CatmullRomCurve3([...b.body, b.cil], false, 'centripetal'); };
+    function nastav(want, now) {
+      if (want === chce) return; chce = want;
+      for (const b of ptaci) {
+        if (want && b.faze === 'pryc') prilet(b, now + b.t0 * 1000);
+        else if (!want && b.faze === 'prilet' && now < b.ts) b.faze = 'pryc';
+        else if (!want && (b.faze === 'sedi' || b.faze === 'prilet')) {
+          const cur = b.g.position.clone();
+          b.draha = new CatmullRomCurve3(b.faze === 'sedi' ? [cur, ...b.body.slice().reverse()] : [cur, b.body[0]], false, 'centripetal');
+          b.faze = 'odlet'; b.ts = now + Math.random() * 250;
+        }
       }
     }
-    return true;
+    function reset() { chce = false; for (const b of ptaci) { b.faze = 'pryc'; b.g.visible = false; } }
+    function snimek(now) {
+      let aktivni = false;
+      for (const b of ptaci) {
+        if (b.faze === 'pryc') { b.g.visible = false; continue; }
+        aktivni = true;
+        const t = (now - b.ts) / 1000;
+        if (b.faze !== 'sedi') {
+          if (t < 0) { b.g.visible = false; continue; }
+          b.g.visible = true;
+          const pri = b.faze === 'prilet', k = clamp01(t / (pri ? LET : ODLET)), e = pri ? 1 - Math.pow(1 - k, 2.2) : k * k;
+          const pos = b.draha.getPointAt(e), tg = b.draha.getTangentAt(Math.min(Math.max(e, 0.001), 0.999));
+          b.g.position.copy(pos);
+          b.g.rotation.set(0, -Math.asin(Math.max(-1, Math.min(1, tg.z))) * 0.5 * (pri ? 1 - k * k : 1), Math.atan2(tg.y, tg.x));
+          const m = Math.sin(now / 1000 * 26 + b.f) * 0.95;
+          b.kr[0].rotation.x = -m; b.kr[1].rotation.x = m; b.nohy.visible = pri ? k > 0.85 : k < 0.12;
+          b.telo.rotation.y = -0.15; b.telo.position.z = 0; b.hl.rotation.set(0, 0, 0);
+          if (k >= 1) {
+            if (pri) { b.faze = 'sedi'; b.ts = now; }
+            else if (chce) prilet(b, now + 400 + b.t0 * 500);
+            else { b.faze = 'pryc'; b.g.visible = false; }
+          }
+        } else {
+          b.g.visible = true;
+          b.g.rotation.y = 0; b.g.rotation.z += (b.h - b.g.rotation.z) * 0.15;
+          b.kr[0].rotation.x = b.kr[1].rotation.x = 0; b.nohy.visible = true; b.telo.rotation.y = 0;
+          const zob = Math.pow(Math.max(0, Math.sin(t * 2.1 + b.f)), 6);   // zobání a rozhlížení
+          b.hl.rotation.set(0, zob * 0.7, Math.sin(t * 0.9 + b.f) * 0.35 * (1 - zob));
+          b.telo.position.z = Math.abs(Math.sin(t * 3 + b.f)) * 0.04;
+          if (Math.sin(t * 0.7 + b.f) > 0.985) { const m = Math.sin(t * 40) * 0.6; b.kr[0].rotation.x = -m; b.kr[1].rotation.x = m; }   // občas zamává
+        }
+      }
+      return aktivni;
+    }
+    return { nastav, reset, snimek };
   }
+  const strom = hejno(SEDI, STROM);
+  const DOMOV = new Group(); root.add(DOMOV);
+  const doma = hejno(DOMA, DOMOV);
+  let domaSmi = false;   // ptáci na úvodním 3D: po prvním zavření víka (nebo po 3 s)
+  setTimeout(() => { domaSmi = true; kick(); }, 3000);
 
   // popisky dílů
   const tagBox = document.createElement('div'); tagBox.className = 'm3d-tags'; tagBox.hidden = true; el.appendChild(tagBox);
@@ -843,7 +879,8 @@ export async function start(el, url) {
     const inp = panel.querySelector('input'); if (+inp.value !== s) inp.value = s;
     panel.querySelector('.m3d-st-t').innerHTML = `<b style="background:${col}">${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky}</span><br>${E.text}`;
     const naStrome = s === data.etapy.length - 1;
-    if (naStrome && !STROM.visible) stromT = performance.now();
+    if (naStrome && !STROM.visible) { strom.reset(); strom.nastav(true, performance.now()); }
+    if (!naStrome) strom.reset();
     STROM.visible = naStrome; ground.position.y = naStrome ? -320 : 0;
     if (prev == null) setTimeout(() => fitStage(true), 150);   // po přepnutí na celou obrazovku
     else fitStage(false);
@@ -935,10 +972,10 @@ export async function start(el, url) {
     return true;
   }
   // ukázka při první návštěvě: víko se otevře a zavře, nápověda i otáčení zůstanou
-  function ukazka() {
+  function ukazka() {   // víko jen „mrkne“ (pootevře se asi o 3 cm) – pak přiletí ptáci
     if (B.s != null || touched) return false;
-    const krok = (on) => { st.lidT = on; const tt = on ? TARGET_LID : TARGET, d = home().sub(TARGET).length() * (on ? 1.2 : 1); flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt); sync(); kick(); };
-    krok(1); setTimeout(() => { if (!touched && B.s == null) krok(0); }, 2600);
+    st.lidT = 0.45; kick();
+    setTimeout(() => { if (st.lidT === 0.45) { st.lidT = 0; kick(); } }, 1300);
     return true;
   }
   el.m3d = { ukaz, ukazka, cile: data.cile, dbg: { camera, controls, root, kick: () => kick(), fly: (to, tt) => flyTo(new Vector3(...to), new Vector3(...tt)) } };
@@ -1090,7 +1127,9 @@ export async function start(el, url) {
       if (sc) o.outer.visible = !(B.s == null && !xray && ex > 0.01);   // rozložené bez Vrutů: vruty schovat (bez rentgenu by visely ve vzduchu)
     }
     if (pokusFrame(now)) moving = true;
-    if (STROM.visible && stromFrame(now)) moving = true;
+    if (STROM.visible && strom.snimek(now)) moving = true;
+    if (B.s != null) doma.reset(); else doma.nastav(domaSmi && !st.lidT && !st.exT, now);
+    if (doma.snimek(now)) moving = true;
     if (xray) vodítka(ex);
     G.H.outer.position.add(v3.set(...data.pin.dir).multiplyScalar(lift));
     G.H.outer.visible = pinA > 0.01;
