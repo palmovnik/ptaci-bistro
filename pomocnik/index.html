@@ -338,7 +338,7 @@ function uvod() {
   chat.innerHTML = `<div class="uvod">
   <div class="pozdrav"><img src="../ptaci/web/konadra-sm.webp" alt=""><h2>Pomocník</h2></div>
   <p><b>Ptej se na cokoliv</b> ke stavbě – napiš, řekni nebo vyfoť.</p>
-  <div class="akce">${mic}<button type="button" class="velke" id="uFoto"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.2h3l1.6-2.4h6.8L17 8.2h3c.8 0 1.4.6 1.4 1.4v8.6c0 .8-.6 1.4-1.4 1.4H4c-.8 0-1.4-.6-1.4-1.4V9.6c0-.8.6-1.4 1.4-1.4z"/><circle cx="12" cy="13.4" r="3.6"/></svg>Vyfoť</button></div>
+  <div class="akce"><button type="button" class="velke" id="uFoto"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.2h3l1.6-2.4h6.8L17 8.2h3c.8 0 1.4.6 1.4 1.4v8.6c0 .8-.6 1.4-1.4 1.4H4c-.8 0-1.4-.6-1.4-1.4V9.6c0-.8.6-1.4 1.4-1.4z"/><circle cx="12" cy="13.4" r="3.6"/></svg>Vyfoť</button>${mic}</div>
   <div class="cipy"><small>Můžeš se zeptat třeba:</small>${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
   chat.querySelector('.uvod').prepend(model3d());
   $('uFoto').onclick = () => $('fFot').click();
