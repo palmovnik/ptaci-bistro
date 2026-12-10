@@ -647,8 +647,23 @@ export async function start(el, url) {
   const strom = hejno(SEDI, STROM);
   const DOMOV = new Group(); root.add(DOMOV);
   const doma = hejno(DOMA, DOMOV);
-  let domaSmi = false;   // ptáci na úvodním 3D: po prvním zavření víka (nebo po 3 s)
-  setTimeout(() => { domaSmi = true; kick(); }, 3000);
+  let domaSmi = false;   // ptáci na úvodním 3D: až se krmítko po otevření stránky samo složí
+  // ---- úvod: krmítko se po otevření stránky samo postaví (asi 5 s) v pořadí montáže z návodu ----
+  const SLOZ_LET = 1.0, SLOZ_ROZPETI = 3.6;   // let jednoho dílu, rozestup mezi první a poslední montáží (s)
+  const montaz = (g) => { const sc = data.screws[g]; return sc ? sc.st : (data.grp_st[g] || [0, 0])[1]; };
+  const sloz = (() => {
+    const m = [...new Set(Object.keys(G).map(montaz))].sort((a, b) => a - b);
+    const zpozd = {}; for (const g of Object.keys(G)) zpozd[g] = m.length > 1 ? m.indexOf(montaz(g)) / (m.length - 1) * SLOZ_ROZPETI : 0;
+    return { t0: performance.now() + 250, zpozd };
+  })();
+  let slozeni = sloz;
+  function dosloz() { if (!slozeni) return; slozeni = null; domaSmi = true; kick(); }
+  // k: 1 = díl ještě nepřiletěl (schovaný), mezi = letí, 0 = na místě
+  function slozK(g, now) {
+    const t = (now - slozeni.t0) / 1000 - slozeni.zpozd[g];
+    if (t <= 0) return slozeni.zpozd[g] === 0 ? 1 : null;   // první díly (dno) leží připravené hned
+    return 1 - ease(clamp01(t / SLOZ_LET));
+  }
 
   // popisky dílů
   const tagBox = document.createElement('div'); tagBox.className = 'm3d-tags'; tagBox.hidden = true; el.appendChild(tagBox);
@@ -676,7 +691,7 @@ export async function start(el, url) {
   const tip = el.querySelector('.m3d-tip');
   const cap = el.querySelector('.m3d-co');
   let touched = false;
-  controls.addEventListener('start', () => { controls.autoRotate = false; el.classList.add('posunuto'); if (!touched) { touched = true; tip && tip.classList.add('pryc'); } kick(); });
+  controls.addEventListener('start', () => { dosloz(); controls.autoRotate = false; el.classList.add('posunuto'); if (!touched) { touched = true; tip && tip.classList.add('pryc'); } kick(); });
   setTimeout(() => tip && tip.classList.add('pryc'), 5000);   // nápověda jen na chvíli
 
   // stav: víko (0–1), rozložení (0–1); cíle animují
@@ -691,6 +706,7 @@ export async function start(el, url) {
   function zavriVic() { ui.classList.remove('vic'); btn('vic')?.setAttribute('aria-expanded', false); }
   el.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    dosloz();   // ťuknutí na tlačítko během úvodního stavění → hned hotovo
     if (a === 'vic') { const on = ui.classList.toggle('vic'), b = btn('vic'); b.setAttribute('aria-expanded', on); return; }
     zavriVic();   // po výběru (i čehokoli jiného) se nabídka Víc zavře – zapnutou volbu ukazuje modré Víc
     if (a === 'domu' && B.s != null) { fitStage(true); return; }   // ve stavbě: jen srovnat kameru na etapu
@@ -976,6 +992,7 @@ export async function start(el, url) {
   let focus = null;
   function ukaz(cil, stavy = []) {
     const c = data.cile[cil]; if (!c) return false;
+    dosloz();
     resetPokusy();
     const objs = cilObjs(c);
     const needX = (c.sets && c.sets.length) || (c.parts || []).some((p) => /^(dira|odtok)/.test(p)) || stavy.includes('rentgen');
@@ -992,14 +1009,7 @@ export async function start(el, url) {
     sync(); kick();
     return true;
   }
-  // ukázka při první návštěvě: víko se otevře a zavře, nápověda i otáčení zůstanou
-  function ukazka() {   // víko jen „mrkne“ (pootevře se asi o 3 cm) – pak přiletí ptáci
-    if (B.s != null || touched) return false;
-    st.lidT = 0.45; kick();
-    setTimeout(() => { if (st.lidT === 0.45) { st.lidT = 0; kick(); } }, 1300);
-    return true;
-  }
-  el.m3d = { ukaz, ukazka, cile: data.cile, dbg: { camera, controls, root, kick: () => kick(), fly: (to, tt) => flyTo(new Vector3(...to), new Vector3(...tt)) } };
+  el.m3d = { ukaz, cile: data.cile, dbg: { camera, controls, root, kick: () => kick(), fly: (to, tt) => flyTo(new Vector3(...to), new Vector3(...tt)) } };
   let focusObjs = [];
   function focus_male(celek) {
     // kusy blízko u sebe (kroužek očka + jeho závit) spojit do jedné skupiny
@@ -1117,6 +1127,7 @@ export async function start(el, url) {
   const v3 = new Vector3();
   function kick() { idle = 0; if (visible && !document.hidden) renderer.setAnimationLoop(frame); }
   let last = performance.now(), frameN = 0;
+  const uvodSkryte = new Set();
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; frameN++;
     let moving = controls.autoRotate;
@@ -1135,7 +1146,7 @@ export async function start(el, url) {
     G.F.pivot.rotation.x = ang;
     for (const [g, o] of Object.entries(G)) {
       const sc = data.screws[g];
-      const x = sc ? sc.w.map((c) => c * sc.pull) : data.explode[g] || [0, 0, 0];   // vrut se při rozložení vysune ze své díry
+      let x = sc ? sc.w.map((c) => c * sc.pull) : data.explode[g] || [0, 0, 0];   // vrut se při rozložení vysune ze své díry
       let e = ex;
       if (B.s != null) {   // stavba: každá skupina se složí v etapě, kdy se montuje
         const tg = grpTarget(g), cur = exG[g] ?? tg, d = tg - cur;
@@ -1145,9 +1156,19 @@ export async function start(el, url) {
         if (poseStavba(g, o, e)) continue;
         if (!sc) e = 0;   // bez místa na stole se díl objeví rovnou na svém místě
       }
+      let skryt = false;
+      if (B.s == null && slozeni) {   // úvodní stavění: díl přiletí z rozložené polohy (o kus dál, ať je pohyb vidět)
+        const k = slozK(g, now);
+        if (k == null) skryt = true; else if (k > e) { e = k; x = x.map((c) => c * 1.3); }
+        if (sc && !skryt) skryt = k > 0.02;   // vrut se objeví až na svém místě
+        moving = true;
+      }
       o.outer.position.set(x[0] * e, x[1] * e, x[2] * e);
-      if (sc) o.outer.visible = !(B.s == null && !xray && ex > 0.01);   // rozložené bez Vrutů: vruty schovat (bez rentgenu by visely ve vzduchu)
+      if (sc) o.outer.visible = !skryt && !(B.s == null && !xray && ex > 0.01);
+      else o.outer.visible = !skryt;
+      if (skryt) uvodSkryte.add(g);   // rozložené bez Vrutů: vruty schovat (bez rentgenu by visely ve vzduchu)
     }
+    if (slozeni && Object.keys(G).every((g) => slozK(g, now) === 0)) dosloz();
     if (pokusFrame(now)) moving = true;
     // ptáci: let = plné snímky; jen sedí = stačí každý 3. snímek (šetří baterii)
     if (B.s != null) doma.reset(); else doma.nastav(domaSmi && !st.lidT && !st.exT && !xray && !B.meric && !B.ghost && tagBox.hidden, now);
@@ -1155,9 +1176,10 @@ export async function start(el, url) {
     if (ptaci === 2) moving = true;
     if (xray) vodítka(ex);
     G.H.outer.position.add(v3.set(...data.pin.dir).multiplyScalar(lift));
-    G.H.outer.visible = pinA > 0.01;
+    G.H.outer.visible = pinA > 0.01 && !uvodSkryte.has('H');
+    uvodSkryte.clear();
     pinMats.forEach((m) => { const f = m.userData.f ?? 1; m.opacity = (m.isLineBasicMaterial ? 0.5 : 1) * pinA * f; const tr = pinA * f < 0.999; if (tr !== m.transparent) { m.transparent = tr; m.needsUpdate = true; } m.depthWrite = pinA * f > 0.5; });
-    S.visible = B.s != null ? B.s >= data.etapy.length - 2 : st.ex < 0.03 && !xray && !B.ghost;
+    S.visible = B.s != null ? B.s >= data.etapy.length - 2 : st.ex < 0.03 && !xray && !B.ghost && !slozeni;   // zrní se nasype až do hotového krmítka
     if (controls.update()) moving = true;
     if (moving || ptaci !== 1 || frameN % 3 === 0 || lit) renderer.render(scene, camera);
     if (!tagBox.hidden) placeTags(frameN % 6 === 0);

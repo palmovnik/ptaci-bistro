@@ -333,20 +333,11 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=95a7c2e5').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf').then(ukazka)).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=7a04c7e4').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }
 
-// první návštěva: krmítko jednou samo otevře a zavře víko – je hned vidět, že se s ním dá hýbat
-function ukazka() {
-  if (localStorage.getItem('pb-ukazka')) return;
-  let sahl = false; M3D.addEventListener('pointerdown', () => { sahl = true; }, { once: true });
-  setTimeout(() => {
-    if (sahl || !M3D.isConnected || M3D.classList.contains('full') || M3D.classList.contains('bez3d')) return;
-    if (M3D.m3d && M3D.m3d.ukazka()) localStorage.setItem('pb-ukazka', '1');
-  }, 1500);
-}
 function uvod() {
   const cipy = ['Kterým směrem dát pant?', 'Proč krmíme slunečnici?', 'Jaký vrut patří do plexi?', 'Kdy krmítko schovat?'];
   const mic = Rozpoznani ? `<button type="button" class="velke hlavni" id="uMluv"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>Mluv</button>` : '';
