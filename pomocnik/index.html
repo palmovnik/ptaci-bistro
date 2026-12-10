@@ -131,6 +131,7 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d.hotovo canvas { opacity: 1; }
 .m3d > img { position: absolute; left: var(--l); top: 0; width: calc(100% - var(--l)); height: 100%; object-fit: contain; transition: opacity .5s; }
 .m3d.hotovo > img { opacity: 0; pointer-events: none; }
+.m3d:not(.bez3d) > img { display: none; }   /* fotka hotového krmítka jen jako záloha, když se 3D nenačte – jinak by prozradila úvodní stavění */
 .m3d.bez3d .m3d-ui, .m3d.bez3d .m3d-tip { display: none; }
 .m3d-ui { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); z-index: 4; width: 64px; display: flex; flex-direction: column; gap: 0; padding: 3px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px; box-shadow: 0 1px 2px rgba(29,36,48,.08), 0 4px 16px rgba(29,36,48,.08); }
 .m3d-ui button.ik { flex: none; border: 0; background: none; color: #56606e; width: 100%; min-height: 44px; padding: 3px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 15px; cursor: pointer; transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
@@ -333,7 +334,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=7a04c7e4').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=38ebf859').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }

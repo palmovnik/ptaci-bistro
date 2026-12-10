@@ -662,7 +662,11 @@ export async function start(el, url) {
   let zrniT = null;
   function dosloz(hned = true) {
     if (!slozeni) { if (hned && zrniT != null) { zrniT = -1e9; kick(); } return; }
-    slozeni = null; zrniT = hned ? -1e9 : performance.now(); if (hned) domaSmi = true; kick();
+    slozeni = null; zrniT = hned ? -1e9 : performance.now() + 1000; if (hned) { domaSmi = true; fly = null; } kick();
+    if (!hned) {   // kamera se sníží a podívá z boku přes plexi, jak se sype (zpět po nasypání)
+      const tt = new Vector3(0, 80, 0);
+      flyTo(new Vector3(-0.22, 0.12, 0.97).normalize().multiplyScalar(home().sub(TARGET).length() * 0.98).add(tt), tt);
+    }
   }
   // k: 1 = díl ještě nepřiletěl (schovaný), mezi = letí, 0 = na místě
   function slozK(g, now) {
@@ -974,10 +978,14 @@ export async function start(el, url) {
     // doladit podle rohů krabice: vše uvnitř obrazu nad panelem s malým okrajem
     const cam = camera.clone(), rohy = [];
     for (let i = 0; i < 8; i++) rohy.push(new Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
-    for (let it = 0; it < 4; it++) {
+    for (let it = 0; it < 7; it++) {
       cam.position.copy(dir).multiplyScalar(d).add(c); cam.lookAt(c); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
       let m = 0;
-      for (const p of rohy) { const q = p.clone().project(cam); m = Math.max(m, Math.abs(q.x) / 0.9, Math.abs(q.y - (1 - k)) / (k * 0.9)); }
+      for (const p of rohy) {
+        const q = p.clone().project(cam);
+        if (q.z > 1 || q.z < -1) { m = Math.max(m, 2.5); continue; }   // roh za kamerou: projekce by lhala, že se vejde
+        m = Math.max(m, Math.abs(q.x) / 0.9, Math.abs(q.y - (1 - k)) / (k * 0.9));
+      }
       d *= 0.35 + 0.65 * m;
     }
     d = Math.max(d, 520);
@@ -1109,6 +1117,7 @@ export async function start(el, url) {
   }
 
   // velikost
+  let refitT = null;
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
@@ -1124,6 +1133,7 @@ export async function start(el, url) {
       if (fly) { fly.to.sub(fly.tt).multiplyScalar(k).add(fly.tt); fly.from.sub(fly.tf).multiplyScalar(k).add(fly.tf); }   // i začátek letu, jinak kamera skočí
     }
     renderer.render(scene, camera);   // setSize smaže obraz – hned nakreslit, ať to necukne
+    if (B.s != null) { clearTimeout(refitT); refitT = setTimeout(() => fitStage(true), 120); }   // ve stavbě (třeba přechod na celou obrazovku na šířku) znovu zaměřit etapu
     kick();
   }
   new ResizeObserver(resize).observe(el);
@@ -1159,6 +1169,7 @@ export async function start(el, url) {
         exG[g] = Math.abs(d) < 1e-3 ? tg : cur + Math.sign(d) * Math.min(Math.abs(d), dt * (sc ? 1.1 : 0.8));
         if (exG[g] !== tg) moving = true;
         e = ease(exG[g]);
+        if (!sc) o.outer.visible = true;   // díl schovaný úvodním stavěním (stavba zapnutá dřív, než přiletěl)
         if (poseStavba(g, o, e)) continue;
         if (!sc) e = 0;   // bez místa na stole se díl objeví rovnou na svém místě
       }
@@ -1178,7 +1189,7 @@ export async function start(el, url) {
     if (zrniT != null) {
       const k = B.s != null ? 1 : ease(clamp01((now - zrniT) / ZRNI_MS));
       S.scale.z = Math.max(0.02, k); S.position.z = ZRNI_DNO * (1 - S.scale.z);
-      if (k < 1) moving = true; else { zrniT = null; domaSmi = true; }
+      if (k < 1) moving = true; else { if (zrniT > 0 && !touched) flyTo(home(), TARGET); zrniT = null; domaSmi = true; }
     }
     if (pokusFrame(now)) moving = true;
     // ptáci: let = plné snímky; jen sedí = stačí každý 3. snímek (šetří baterii)
