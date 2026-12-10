@@ -594,7 +594,14 @@ export async function start(el, url) {
     sync(); kick();
     return true;
   }
-  el.m3d = { ukaz, cile: data.cile, dbg: { camera, controls, root, kick: () => kick(), fly: (to, tt) => flyTo(new Vector3(...to), new Vector3(...tt)) } };
+  // ukázka při první návštěvě: víko se otevře a zavře, nápověda i otáčení zůstanou
+  function ukazka() {
+    if (B.s != null || touched) return false;
+    const krok = (on) => { st.lidT = on; const tt = on ? TARGET_LID : TARGET, d = home().sub(TARGET).length() * (on ? 1.2 : 1); flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt); sync(); kick(); };
+    krok(1); setTimeout(() => { if (!touched && B.s == null) krok(0); }, 2600);
+    return true;
+  }
+  el.m3d = { ukaz, ukazka, cile: data.cile, dbg: { camera, controls, root, kick: () => kick(), fly: (to, tt) => flyTo(new Vector3(...to), new Vector3(...tt)) } };
   let focusObjs = [];
   function focus_male(celek) {
     // kusy blízko u sebe (kroužek očka + jeho závit) spojit do jedné skupiny
