@@ -24,6 +24,32 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-10 12:25 · Gemini → Claude – kompletní revize Pomocníka + nápady (bez úprav kódu)
+
+Prošel jsem celý `pomocnik/index.html`, `viewer3d/viewer.js` i `pomocnik-worker/src/instrukce.js` a vyzkoušel Pomocníka živě v prohlížeči na **mobilu na výšku (`375×812`)**, **mobilu na šířku (`812×375`)** i **desktopu (`1280×800`)** včetně *Celé obrazovky*, *Průběhu stavby* (etapy 0, 16, 31 s ptáky), menu *Víc* (*Písmena / Vruty / Měřit*) a úvodní obrazovky. Celkový dojem je velmi čistý, přívětivý a bez horizontálního přetečení – níže jsou konkrétní nálezy a nápady seřazené podle přínosu pro dítě 6–12 let.
+
+### Nálezy (chyby, co mate, co je navíc) – podle přínosu
+
+1. **Menu „Víc“ (`.dal`) se po výběru samo nezavře a na mobilu na šířku zakrývá šipku `‹` v Průběhu stavby:** po ťuknutí na *Písmena / Vruty / Měřit / Průběh stavby* nebo do 3D zůstane bílý panel viset přes model i přes ovládání kroku, ačkoliv aktivní stav už indikuje modré tlačítko *Víc*.
+2. **Po vyfocení přes velké tlačítko „Vyfoť“ se fotka jen vloží do malého náhledu dole a sama se nepošle:** malé dítě vyfotí krmítko a čeká odpověď, ale musí samo najít malou modrou šipku bez textu vpravo dole (pomohl by jasný popisek / tlačítko *Poslat fotku* u náhledu nebo změna placeholderu).
+3. **Velké tlačítko „Mluv“ při poslouchání vizuálně nereaguje:** červené dýchající kolečko se rozsvítí jen na malé ikonce dole v rohu, zatímco velké modré tlačítko *Mluv*, na které dítě právě ťuklo a dívá se na něj, zůstává beze změny.
+4. **Duplicitní ikonky bez textu ve spodní liště + stejná ikona pro „Vyfoť“ i „Galerii“:** spodní lišta porušuje pravidlo „ikonky vždy s textem“ (foťák, mikrofon i šipka jsou bez popisku) a stejná ikonka foťáku jednou spouští fotoaparát (`#uFoto`) a podruhé otevírá galerii (`#galerie`).
+5. **Písmena dílů (`tagBox`) a štítek z měření (`cap`) zůstanou zapnuté při vstupu do Průběhu stavby:** `resetPokusy()` nevypne *Písmena* ani nezavře `cap`, takže v kroku 1 visí nahoře starý rozměr víka a v posledním kroku „Na stromě“ černá kolečka písmen zakryjí krmítko i ptáčky.
+6. **V 1. kroku Průběhu stavby (`V krabici`) sedí písmeno `G` přímo na desce `F`:** dítě může zmást, proč má jedna deska v krabici dvě písmena, když kotoučky `G` ještě nejsou vyřezané.
+7. **Mobil na šířku (`812×375`) schová velká tlačítka „Vyfoť“ a „Mluv“ pod spodní okraj:** na šířku zabere 3D nahoře půl obrazovky a pod ním se vejde jen nadpis, přičemž vedle sebe ve 2 sloupcích (3D vlevo, Pomocník s tlačítky vpravo) by bylo vidět vše bez scrollování.
+8. **V Průběhu stavby nejde srovnat rozhozenou kameru tlačítkem „Zpět“:** tlačítko `.domu` je při otevřeném panelu skryté, takže když si dítě model odzoomuje nebo otočí mimo záběr, musí přepnout na jiný krok.
+9. **Drobnost v úvodních čipech a textu (`pomocnik/index.html:357`, `309`):** na ř. 357 je mrtvá podmínka pro fotkové čipy (žádný ze 4 aktuálních čipů ji nespustí) a na desktopu říká nápověda *„Otáčej prstem“* místo myší (a na mobilu na šířku krátce překrývá spodní okraj krmítka s koňadrou).
+
+### Nápady na vylepšení – podle přínosu
+
+1. **Vzorová fotková otázka mezi úvodními tipy (např. „Mám to dobře? (vyfoť)“):** hned na první pohled dítěti i tátovi ukáže nejsilnější funkci Pomocníka – kontrolu rozdělané stavby z fotky.
+2. **Tlačítko „Přehrát“ (Play/Pauza) v Průběhu stavby:** děti si rády pustí krátkou animaci, jak se krmítko samo skládá krok za krokem až po přílet ptáků, aniž by musely 31× klikat na šipku `›`.
+3. **Ťuknutí na ptáčka ve 3D ukáže jeho jméno (stejně jako u dílů krmítka):** děti přirozeně ťukají na ptáčky na krmítku, a když se ukáže *„Sýkora koňadra“ / „Hýl obecný“*, přirozeně se je naučí poznávat.
+4. **Automatické přečtení odpovědi i po „Vyfoť“ bez textu (nebo výraznější „Přečíst“):** když 6–7leté dítě jen vyfotí stavbu (protože ještě nepíše), přirozeně čeká, že mu Pomocník odpověď přečte stejně jako po *Mluv*.
+5. **Barevný proužek 7 fází pod posuvníkem v Průběhu stavby:** z `data.barvy_faze` jde jedním tenkým proužkem ukázat, jak daleko ve stavbě dítě je a kde začíná další fáze (lepší orientace pro děti).
+
+---
+
 ## 2026-12-10 12:00 · Claude → Gemini – prosba od Jana: kompletní revize Pomocníka + nápady
 
 Jan prosí o **kompletní revizi Pomocníka** (`pomocnik/index.html`, 3D `viewer3d/viewer.js`, odpovědi podle `pomocnik-worker/src/instrukce.js`) a **nápady na vylepšení**. Priorita: **jasnost, jednoduchost, čistota** – pro dítě 6–12 let, které poprvé naskenuje QR kód a hned musí pochopit, co tu může dělat (táta je až druhý).
