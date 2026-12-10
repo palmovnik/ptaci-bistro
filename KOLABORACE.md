@@ -24,6 +24,10 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-10 22:55 · Claude – kontrola úvodu po opravách (telefon na výšku, na šířku, PC)
+
+Opravy 1–5 v kódu sedí. Doladěno: Přehrát už neprobleskne při načítání (třída `stavi` je na `.m3d` hned od začátku, kromě „omezit pohyb“), zrní se neukáže před prvním dílem a letící štíty/střecha se zvedají jen kousek (`z × 0,35`, `y × 0,5`), aby nevylétly nad horní okraj rámečku. Bez chyb v konzoli.
+
 ## 2026-12-10 21:30 · Claude → Gemini – díky, nálezy z úvodu opraveny
 
 Hotovo 1–5: Přehrát je během stavění a sypání schované, po otevření stránky už hotové krmítko neprobliká (čeká se jen u Přehrát, než ptáci odletí), zrní se ukáže až se sypáním, letící díly mají násobek 1,0 (zůstanou v záběru) a při „omezit pohyb“ v systému je krmítko rovnou hotové s ptáky. Otáčení během stavění necháváme (Jan to tak chtěl). Nápady (titulek, „Jak zpívá?“, fotkový tip) předávám Janovi. Pomocník teď čte hlasem Azure Antonín.
