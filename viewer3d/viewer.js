@@ -215,15 +215,16 @@ export async function start(el, url) {
 
   // stav: víko (0–1), rozložení (0–1); cíle animují
   const st = { lid: 0, ex: 0, lidT: 0, exT: 0 };
-  const btn = (n) => ui && ui.querySelector(`[data-a="${n}"]`);
+  const btn = (n) => el.querySelector(`[data-a="${n}"]`);
   function sync() {
     const b1 = btn('vika'), b2 = btn('rozloz'), b3 = btn('pismena');
     if (b1) { const n = st.lidT ? 'Zavřít víko' : 'Otevřít víko'; b1.setAttribute('aria-label', n); b1.title = n; b1.querySelector('span').textContent = st.lidT ? 'Zavřít' : 'Víko'; b1.setAttribute('aria-pressed', !!st.lidT); }
     if (b2) { const n = st.exT ? 'Složit' : 'Rozložit'; b2.setAttribute('aria-label', n); b2.title = n; b2.querySelector('span').textContent = n; b2.setAttribute('aria-pressed', !!st.exT); }
     if (b3) b3.setAttribute('aria-pressed', !tagBox.hidden);
   }
-  if (ui) ui.addEventListener('click', (ev) => {
-    const a = ev.target.closest('button')?.dataset.a; if (!a) return;
+  el.addEventListener('click', (ev) => {
+    const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'meric') { controls.autoRotate = false; tip && tip.classList.add('pryc'); setMeric(!B.meric); return; }
     if (a === 'vika') {   // otevřené víko je vyšší: kamera trochu couvne
       st.lidT = st.lidT ? 0 : 1; if (st.lidT) st.exT = 0;
       const tt = st.lidT ? TARGET_LID : TARGET, d = home().sub(TARGET).length() * (st.lidT ? 1.2 : 1);
@@ -363,7 +364,7 @@ export async function start(el, url) {
   const pok = document.createElement('div'); pok.className = 'm3d-pok';
   const panel = document.createElement('div'); panel.className = 'm3d-panel'; panel.hidden = true;
   if (exp) {
-    pok.innerHTML = '<button type="button" data-p="stavba">Průběh stavby</button><button type="button" class="ik" data-p="meric" aria-label="Měřit" title="Měřit"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="6" width="12" height="12" rx="3.5"/><circle cx="8.5" cy="12" r="2.2"/><path d="M14.5 15h7v3h-7M17.5 15v1.4M20 15v1.4"/></svg>Měřit</button>';
+    pok.innerHTML = '<button type="button" data-p="stavba"><svg class="f" viewBox="0 0 24 24"><path d="M3 20.5V16h4.6v-4.5h4.6V7h4.6V2.5H21v18z"/></svg>Průběh stavby</button>';
     el.append(pok, panel);
     el.classList.add('pokusy');
     pok.addEventListener('click', (ev) => {
@@ -382,6 +383,7 @@ export async function start(el, url) {
       const p = b.dataset.p;
       b.setAttribute('aria-pressed', p === 'stavba' ? B.s != null : B.meric);
     });
+    const mb = el.querySelector('[data-a="meric"]'); if (mb) mb.setAttribute('aria-pressed', B.meric);
   }
   function resetPokusy() {
     const had = B.s != null || B.ghost;
