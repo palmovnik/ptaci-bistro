@@ -117,7 +117,7 @@ figure.krok.detail figcaption { position: absolute; left: 0; top: 100%; backgrou
 .cist, .info button { min-height: 44px !important; }
 footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 /* 3D krmítko nahoře v úvodu */
-.m3d { position: relative; height: clamp(200px, 31vh, 400px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; background: radial-gradient(120% 90% at 50% 30%, #fff 0%, #EEF5FB 55%, #DCE9F5 100%); touch-action: none; user-select: none; -webkit-user-select: none; }
+.m3d { position: relative; height: clamp(200px, 31vh, 400px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
 .m3d canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 62px); display: block; cursor: grab; opacity: 0; transition: opacity .5s; }
 .m3d canvas:active { cursor: grabbing; }
 .m3d.hotovo canvas { opacity: 1; }
@@ -179,7 +179,6 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
     <button class="ikona" type="button" id="mluv" title="Zeptat se hlasem" aria-label="Zeptat se hlasem" hidden><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
     <button class="poslat" type="button" id="poslat" aria-label="Poslat" title="Poslat" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.2l6-6 6 6"/></svg></button>
   </div>
-  <div class="info"><button type="button" id="znovu"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg>Začít znovu</button></div>
   <input type="file" id="fGal" accept="image/*" multiple hidden>
   <input type="file" id="fFot" accept="image/*" capture="environment" hidden>
 </footer>
@@ -308,7 +307,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=3cfc872e').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf').then(ukazka)).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=5b1a6f60').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf').then(ukazka)).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }
@@ -465,6 +464,7 @@ if (Rozpoznani) {
     ticho();
     odemkniZvuk();   // iOS: odemkne pozdější přečtení odpovědi
     if (HLAS) speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
     rec = new Rozpoznani();
     rec.lang = 'cs-CZ'; rec.interimResults = true; rec.continuous = false;
     const puvodni = $('text').value.trim();
@@ -477,6 +477,8 @@ if (Rozpoznani) {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') bublina('on', '<p>Mikrofon není povolený. Povol ho v nastavení prohlížeče, nebo otázku napiš.</p>', 'chyba');
     };
     rec.onend = () => {
+      try { rec?.abort(); } catch (e) {}
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // iOS: pustí mikrofon (jinak svítí, že ho stránka pořád používá)
       rec = null; m.classList.remove('zapnuto'); m.setAttribute('aria-label', 'Zeptat se hlasem');
       $('text').placeholder = 'Napiš otázku';
       if (slova) { poslatHlasem = true; poslat(); }
@@ -486,7 +488,6 @@ if (Rozpoznani) {
     rec.start();
   };
 }
-$('znovu').addEventListener('click', ticho);
 
 $('galerie').onclick = () => $('fGal').click();
 $('fGal').onchange = (e) => { pridej(e.target.files); e.target.value = ''; };
@@ -495,7 +496,6 @@ $('poslat').onclick = poslat;
 $('text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer: fine)').matches) { e.preventDefault(); poslat(); } });
 $('text').addEventListener('input', (e) => { muze(); e.target.style.height = ''; e.target.style.height = Math.min(140, e.target.scrollHeight + 4) + 'px'; });
 document.addEventListener('paste', (e) => { const f = [...(e.clipboardData?.files || [])]; if (f.length) pridej(f); });
-$('znovu').onclick = () => { if (historie.length && !confirm('Začít znovu? Rozhovor se smaže.')) return; historie = []; fotky = []; $('text').value = ''; nahled(); uvod(); };
 chat.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('figure.krok')) { e.preventDefault(); e.target.click(); } });
 chat.addEventListener('click', (e) => {
   const u3 = e.target.closest('.ukaz3d'); if (u3) { ukaz3d(u3.dataset.cil, u3.dataset.stav ? u3.dataset.stav.split(':') : []); return; }

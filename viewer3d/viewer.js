@@ -5,7 +5,7 @@ import {
   BufferGeometry, Float32BufferAttribute, SphereGeometry, BoxGeometry, TorusGeometry, PlaneGeometry, CylinderGeometry, ConeGeometry,
   MeshStandardMaterial, LineBasicMaterial, ShadowMaterial, HemisphereLight, DirectionalLight,
   Matrix4, Vector3, LineDashedMaterial, Vector2, Quaternion, Euler, Color, Raycaster, PCFSoftShadowMap, DoubleSide, MathUtils,
-  Box3, MeshBasicMaterial,
+  Box3, MeshBasicMaterial, CatmullRomCurve3,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
@@ -206,63 +206,102 @@ export async function start(el, url) {
     s.scale.set(34 + (i % 3) * 8, 13, 8 + (i % 2) * 2); s.position.set(x, 104 + (x + 300) * 0.03, VZ(x) + 15); s.receiveShadow = true; STROM.add(s);
   }
   for (const e of data.eyes) STROM.add(valec([e.c[0], e.c[1], e.c[2] + e.R], [e.c[0], e.c[1], VZ(e.c[0]) - 12], 1.4, provaz, 1.4, 8));
-  // ptáci: hezcí než skuteční – kulatí, velké oči, jasné barvy
+  // ptáci: hezcí než skuteční – kulatí, velké oči, jasné barvy; kresba hlavy = nášivky přilepené k povrchu
   const PTACI = {
-    konadra: { zada: '#8DA65A', bricho: '#F4CE3A', hlava: '#22222A', tvar: '#FFFFFF', kridla: '#6C8AA6', pruh: '#22222A', zobak: '#2A2522' },
-    modrinka: { zada: '#86AE7A', bricho: '#F6D94E', hlava: '#3D90DA', tvar: '#FFFFFF', kridla: '#3F82CF', zobak: '#2A2522' },
-    hyl: { zada: '#8C929C', bricho: '#EC6A72', hlava: '#22222A', kridla: '#2E2E36', zobak: '#22222A', tvar: null },
-    brhlik: { zada: '#7290AE', bricho: '#F2B27C', hlava: '#7290AE', tvar: '#FFFFFF', kridla: '#5D7896', zobak: '#33302C' },
+    konadra: { zada: '#8FA85A', bricho: '#F5D03C', hlava: '#1F2027', kridla: '#6F8CA8', ocas: '#5C7690', zobak: '#2A2522', nohy: '#7C8790',
+      flek: [['#FFFFFF', [0.3, 0.92, -0.25], 0.5, 0.36]], pruh: '#1F2027' },
+    modrinka: { zada: '#8DB27E', bricho: '#F7DA4F', hlava: '#FFFFFF', kridla: '#3D85D6', ocas: '#3D85D6', zobak: '#2A2522', nohy: '#7C8790',
+      flek: [['#3D90DA', [0.05, 0, 1], 0.72, 0.72], ['#1E2A4A', [0.45, 0.85, 0.12], 0.6, 0.1], ['#1E2A4A', [-0.05, 0.62, -0.78], 0.62, 0.12]] },
+    hyl: { zada: '#8E949E', bricho: '#EE6670', hlava: '#EE6670', kridla: '#2B2B33', ocas: '#22222A', zobak: '#22222A', nohy: '#6B625A',
+      flek: [['#22222A', [0.3, 0, 1], 0.9, 0.9], ['#22222A', [1, 0, -0.08], 0.28, 0.26]], pruhKridlo: '#E9E9EE' },
+    brhlik: { zada: '#7592B2', bricho: '#F3B47E', hlava: '#7592B2', kridla: '#5D7896', ocas: '#56708C', zobak: '#33302C', nohy: '#9A8A70', dlouhy: true,
+      flek: [['#FFFFFF', [0.6, 0.5, -0.62], 0.55, 0.38], ['#1F2027', [0.42, 0.88, 0.14], 0.75, 0.1]] },
   };
   const koule = new SphereGeometry(1, 36, 26);
+  const ZZ = new Vector3(0, 0, 1), XX = new Vector3(1, 0, 0);
   function ptak(druh) {
-    const P = PTACI[druh], g = new Group(), telo = new Group(); g.add(telo);
+    const P = PTACI[druh], g = new Group(), telo = new Group(); g.add(telo); g.rotation.order = 'ZYX';
     const k = (m, pos, scl, par = telo, rot) => { const o = new Mesh(koule, m); o.position.set(...pos); o.scale.set(...scl); if (rot) o.rotation.set(...rot); o.castShadow = true; par.add(o); return o; };
-    k(mm(P.zada, 0.55), [0, 0, 0], [1.15, 1.0, 0.98]);
-    k(mm(P.bricho, 0.6), [0.36, 0, -0.18], [0.92, 0.86, 0.8]);
-    if (P.pruh) k(mm(P.pruh, 0.5), [1.06, 0, -0.22], [0.2, 0.17, 0.52]);
-    const ocas = new Group(); ocas.position.set(-0.95, 0, 0.15); ocas.rotation.y = -0.5; telo.add(ocas);
-    k(mm(P.kridla, 0.5), [-0.5, 0, 0], [0.72, 0.28, 0.1], ocas);
-    const kr = [1, -1].map((s) => { const w = new Group(); w.position.set(0.05, s * 0.7, 0.28); telo.add(w); k(mm(P.kridla, 0.5), [-0.45, s * 0.06, -0.06], [0.85, 0.15, 0.5], w, [s * 0.28, -0.2, 0]); return w; });
-    const hl = new Group(); hl.position.set(0.88, 0, 0.78); telo.add(hl);
-    k(mm(P.hlava, 0.45), [0, 0, 0], [0.78, 0.78, 0.76], hl);
-    if (P.tvar) for (const s of [1, -1]) k(mm(P.tvar, 0.6), [0.18, s * 0.55, -0.12], [0.42, 0.3, 0.34], hl);
-    if (P.pruh_oko) for (const s of [1, -1]) k(mm(P.pruh_oko, 0.5), [0.1, s * 0.55, 0.16], [0.62, 0.22, 0.075], hl, [0, 0, s * -0.35]);
+    const R = 0.7;
+    // nášivka: kousek koule těsně nad povrchem (kopíruje ho), elipsa s úhlovými poloosami a (vodorovně) × b (svisle)
+    const nasivka = (par, col, dir, a, b, rr = R) => {
+      for (const s of (Math.abs(dir[1]) > 0.05 ? [1, -1] : [1])) {
+        const y = new Vector3(dir[0], s * dir[1], dir[2]).normalize();
+        const x = new Vector3().crossVectors(y, Math.abs(y.z) > 0.8 ? XX : ZZ).normalize(), z = new Vector3().crossVectors(x, y);
+        const geo = new SphereGeometry(1, 40, 14, 0, Math.PI * 2, 0, 1), P3 = geo.attributes.position;
+        for (let i = 0; i < P3.count; i++) {
+          const vx = P3.getX(i), vy = P3.getY(i), vz = P3.getZ(i), th = Math.acos(Math.min(1, vy)), sn = Math.hypot(vx, vz) || 1;
+          const u = th * (vx / sn) * a, w = th * (vz / sn) * b, r = Math.hypot(u, w) || 1e-9, sr = Math.sin(r) / r;
+          P3.setXYZ(i, u * sr * rr * 1.012, Math.cos(r) * rr * 1.012, w * sr * rr * 1.012);
+        }
+        geo.computeVertexNormals();
+        const o = new Mesh(geo, mm(col, 0.5)); o.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(x, y, z)); par.add(o);
+      }
+    };
+    k(mm(P.zada, 0.55), [0, 0, 0], [1.1, 0.92, 0.95], telo, [0, -0.22, 0]);
+    const br = new Group(); br.position.set(0.34, 0, -0.18); br.scale.set(0.86, 0.82, 0.78); telo.add(br);
+    k(mm(P.bricho, 0.6), [0, 0, 0], [1, 1, 1], br);
+    if (P.pruh) nasivka(br, P.pruh, [1, 0, -0.15], 0.17, 0.75, 1);
+    const ocas = new Group(); ocas.position.set(-0.9, 0, 0.12); ocas.rotation.y = -0.42; telo.add(ocas);
+    k(mm(P.ocas, 0.5), [-0.55, 0, 0], [0.78, 0.3, 0.09], ocas);
+    const kr = [1, -1].map((s) => {
+      const w = new Group(); w.position.set(0.02, s * 0.74, 0.3); telo.add(w);
+      k(mm(P.kridla, 0.5), [-0.42, s * 0.04, -0.08], [0.82, 0.13, 0.48], w, [s * 0.22, -0.22, 0]);
+      if (P.pruhKridlo) k(mm(P.pruhKridlo, 0.5), [-0.18, s * 0.11, -0.12], [0.36, 0.05, 0.12], w, [s * 0.22, -0.22, 0]);
+      return w;
+    });
+    const hl = new Group(); hl.position.set(0.8, 0, 0.74); telo.add(hl);
+    k(mm(P.hlava, 0.45), [0, 0, 0], [R, R, R], hl);
+    for (const [c, d, a, b] of P.flek) nasivka(hl, c, d, a, b);
     const oko = mm('#121214', 0.12), lesk = new MeshBasicMaterial({ color: 0xffffff });
-    for (const s of [1, -1]) { k(oko, [0.48, s * 0.5, 0.16], [0.17, 0.17, 0.19], hl); k(lesk, [0.62, s * 0.56, 0.25], [0.055, 0.055, 0.055], hl); }
-    const zob = new Mesh(new ConeGeometry(0.17, 0.46, 20), mm(P.zobak, 0.4)); zob.rotation.z = -Math.PI / 2; zob.position.set(0.88, 0, -0.04); hl.add(zob);
+    for (const s of [1, -1]) {
+      const d = new Vector3(0.5, s * 0.82, 0.16).normalize();
+      k(oko, d.clone().multiplyScalar(R - 0.04).toArray(), [0.135, 0.135, 0.15], hl);
+      k(lesk, d.clone().multiplyScalar(R + 0.07).add(new Vector3(0.05, 0, 0.06)).toArray(), [0.04, 0.04, 0.04], hl);
+    }
+    const [zr, zd] = P.dlouhy ? [0.12, 0.5] : druh === 'hyl' ? [0.2, 0.3] : [0.13, 0.32];
+    const zob = new Mesh(new ConeGeometry(zr, zd, 20), mm(P.zobak, 0.4)); zob.rotation.z = -Math.PI / 2; zob.position.set(R + zd / 2 - 0.06, 0, -0.06); hl.add(zob);
     const nohy = new Group(); telo.add(nohy);
-    for (const s of [1, -1]) { const n = new Mesh(new CylinderGeometry(0.05, 0.05, 0.5, 8), mm('#6B625A', 0.7)); n.rotation.x = Math.PI / 2; n.position.set(0.15, s * 0.28, -0.98); nohy.add(n); }
+    const nm = mm(P.nohy, 0.7);
+    for (const s of [1, -1]) {
+      const n = new Mesh(new CylinderGeometry(0.055, 0.055, 0.36, 8), nm); n.rotation.x = Math.PI / 2; n.position.set(0.2, s * 0.26, -1.0); nohy.add(n);
+      for (const u of [-0.45, 0, 0.45]) { const p = valec([0.2, s * 0.26, -1.16], [0.2 + Math.cos(u) * 0.26, s * 0.26 + Math.sin(u) * 0.2, -1.18], 0.04, nm, 0.03, 6); p.castShadow = false; nohy.add(p); }
+      const p = valec([0.2, s * 0.26, -1.16], [0.02, s * 0.26, -1.18], 0.04, nm, 0.03, 6); p.castShadow = false; nohy.add(p);
+    }
     g.scale.setScalar(25);
     return { g, telo, hl, kr, nohy };
   }
-  // kam si sednou: [druh, místo (mm), natočení, odkud přiletí, zpoždění s]
+  // kam si sednou: [druh, místo (mm), natočení, dráha letu (body mimo střechu), zpoždění s]
   const SEDI = [
-    ['konadra', [92, 212, 38], 0.5, [700, 900, 520], 0.4],
-    ['modrinka', [290, 130, 38], 1.25, [900, 250, 700], 1.5],
-    ['hyl', [430, 122, VZ(430) + 17], 1.9, [1000, -200, 800], 2.6],
-    ['brhlik', [70, 118, 250], 1.35, [-700, 600, 750], 3.6],
+    ['konadra', [92, 212, 38], 0.5, [[700, 900, 520], [380, 560, 300], [170, 340, 110], [108, 262, 76]], 0.4],
+    ['modrinka', [290, 130, 38], 1.25, [[900, 250, 700], [620, 200, 380], [430, 150, 120], [345, 135, 80]], 1.5],
+    ['hyl', [430, 122, VZ(430) + 17], 1.9, [[1000, -200, 800], [760, -60, 700], [540, 60, 650]], 2.6],
+    ['brhlik', [70, 118, 250], 1.35, [[-700, 600, 750], [-420, 400, 560], [-150, 220, 380], [10, 140, 300]], 3.6],
   ];
-  const ptaci = SEDI.map(([d, p, h, z, t0]) => { const b = ptak(d); STROM.add(b.g); return { ...b, p: new Vector3(...p), h, z: new Vector3(...z), t0, f: Math.random() * 6 }; });
+  const LET = 2.8;
+  const ptaci = SEDI.map(([d, p, h, cesta, t0]) => {
+    const b = ptak(d); STROM.add(b.g);
+    const cil = new Vector3(...p); cil.z += 25 * 1.18;
+    const draha = new CatmullRomCurve3([...cesta.map((c) => new Vector3(...c)), cil], false, 'centripetal');
+    return { ...b, draha, h, t0, f: Math.random() * 6 };
+  });
   let stromT = 0;
   function stromFrame(now) {
     const t = (now - stromT) / 1000;
     for (const b of ptaci) {
-      const k = clamp01((t - b.t0) / 2.4), e = 1 - Math.pow(1 - k, 2.4);
-      const cil = b.p.clone(); cil.z += 25 * 1.22;
-      const c = b.z.clone().lerp(cil, 0.55); c.z += 160;
-      const a = b.z.clone().lerp(c, e), q = c.clone().lerp(cil, e), pos = a.lerp(q, e);
+      const k = clamp01((t - b.t0) / LET), e = 1 - Math.pow(1 - k, 2.2);
+      const pos = b.draha.getPointAt(e), tg = b.draha.getTangentAt(Math.min(e, 0.999));
       b.g.position.copy(pos);
       b.g.visible = t > b.t0 - 0.05;
       const letí = k < 1;
       if (letí) {
-        const smer = q.clone().sub(pos);
-        b.g.rotation.set(0, 0, Math.atan2(smer.y, smer.x));
+        b.g.rotation.set(0, -Math.asin(Math.max(-1, Math.min(1, tg.z))) * 0.5 * (1 - k * k), Math.atan2(tg.y, tg.x));
         const m = Math.sin(t * 26 + b.f) * 0.95;
         b.kr[0].rotation.x = -m; b.kr[1].rotation.x = m; b.nohy.visible = k > 0.85;
         b.telo.rotation.y = -0.15; b.hl.rotation.set(0, 0, 0);
       } else {
-        const s = t - b.t0 - 2.4;
-        b.g.rotation.z += (b.h - b.g.rotation.z) * 0.15;
+        const s = t - b.t0 - LET;
+        b.g.rotation.y = 0; b.g.rotation.z += (b.h - b.g.rotation.z) * 0.15;
         b.kr[0].rotation.x = b.kr[1].rotation.x = 0; b.nohy.visible = true; b.telo.rotation.y = 0;
         const zob = Math.pow(Math.max(0, Math.sin(s * 2.1 + b.f)), 6);   // zobání a rozhlížení
         b.hl.rotation.set(0, zob * 0.7, Math.sin(s * 0.9 + b.f) * 0.35 * (1 - zob));
