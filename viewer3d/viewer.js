@@ -455,6 +455,8 @@ export async function start(el, url) {
     el.append(panel);
     el.classList.add('pokusy');
   }
+  // Průběh stavby jen na celé obrazovce: po zmenšení se vypne
+  new MutationObserver(() => { if (!el.classList.contains('full') && B.s != null) prepniStavbu(); }).observe(el, { attributes: true, attributeFilter: ['class'] });
   function prepniStavbu() {
     controls.autoRotate = false; tip && tip.classList.add('pryc');
     const was = B.s != null;
@@ -493,10 +495,13 @@ export async function start(el, url) {
     pulse(nove, false, 2400);
     const E = data.etapy[s], col = data.barvy_faze[E.faze];
     panel.hidden = false;
-    panel.innerHTML = `<div class="m3d-st"><button type="button" data-s="-1" aria-label="Předchozí">‹</button><input type="range" min="0" max="${data.etapy.length - 1}" step="1" value="${s}" aria-label="Etapa stavby"><button type="button" data-s="1" aria-label="Další">›</button></div>
-      <div class="m3d-st-t"><b style="background:${col}">${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky}</span><br>${E.text}</div>`;
-    panel.querySelector('input').oninput = (e) => setStage(+e.target.value);
-    panel.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => setStage(B.s + +b.dataset.s); });
+    if (!panel.firstChild) {   // panel se staví jen jednou – posuvník pak jde táhnout plynule přes všechny kroky
+      panel.innerHTML = `<div class="m3d-st"><button type="button" data-s="-1" aria-label="Předchozí">‹</button><input type="range" min="0" max="${data.etapy.length - 1}" step="1" value="0" aria-label="Krok stavby"><button type="button" data-s="1" aria-label="Další">›</button></div><div class="m3d-st-t"></div>`;
+      panel.querySelector('input').addEventListener('input', (e) => { if (+e.target.value !== B.s) setStage(+e.target.value); });
+      panel.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => setStage(B.s + +b.dataset.s); });
+    }
+    const inp = panel.querySelector('input'); if (+inp.value !== s) inp.value = s;
+    panel.querySelector('.m3d-st-t').innerHTML = `<b style="background:${col}">${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky}</span><br>${E.text}`;
     const naStrome = s === data.etapy.length - 1;
     if (naStrome && !STROM.visible) stromT = performance.now();
     STROM.visible = naStrome; ground.position.y = naStrome ? -320 : 0;

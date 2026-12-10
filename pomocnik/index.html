@@ -321,7 +321,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=c06bb6bc').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=0d9719b1').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }
