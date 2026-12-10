@@ -131,8 +131,8 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d > img { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 62px); object-fit: contain; transition: opacity .5s; }
 .m3d.hotovo > img { opacity: 0; pointer-events: none; }
 .m3d.bez3d .m3d-ui, .m3d.bez3d .m3d-tip { display: none; }
-.m3d-ui { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 0; padding: 3px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px; box-shadow: 0 1px 2px rgba(29,36,48,.08), 0 4px 16px rgba(29,36,48,.08); }
-.m3d-ui button.ik { border: 0; background: none; color: #56606e; width: 58px; height: 50px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 15px; cursor: pointer; transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
+.m3d-ui { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); max-width: calc(100% - 12px); display: flex; gap: 0; padding: 3px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px; box-shadow: 0 1px 2px rgba(29,36,48,.08), 0 4px 16px rgba(29,36,48,.08); }
+.m3d-ui button.ik { flex: 0 1 58px; min-width: 0; border: 0; background: none; color: #56606e; width: 58px; height: 50px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 15px; cursor: pointer; transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
 .m3d-ui button.ik svg.f { width: 23px; height: 23px; fill: currentColor; display: block; }
 .m3d-ui button.ik span { font: 600 11px/1.1 Rubik, sans-serif; letter-spacing: .01em; }
 .m3d-ui button.ik[aria-pressed="true"] { background: #E4EEFA; color: var(--blue); }
@@ -143,7 +143,7 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d .domu { position: absolute; right: 58px; top: 10px; z-index: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.8); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
 .m3d .domu svg.i { width: 20px; height: 20px; }
 .m3d.full .domu { top: calc(10px + env(safe-area-inset-top)); }
-.m3d-tip { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(29,36,48,.78); color: #fff; font: 600 13px Rubik, sans-serif; padding: 6px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
+.m3d-tip { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); background: rgba(29,36,48,.78); color: #fff; font: 600 13px Rubik, sans-serif; padding: 6px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
 .m3d-tip.pryc { opacity: 0; }
 .m3d .naplno { position: absolute; right: 10px; top: 10px; z-index: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.8); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
 .m3d .naplno svg.i { width: 20px; height: 20px; }
@@ -160,7 +160,7 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d-pok button svg.f { width: 18px; height: 18px; fill: #7A55C2; }
 .m3d-pok button[aria-pressed="true"] svg.f { fill: #fff; }
 .m3d-pok button[aria-pressed="true"] { background: #7A55C2; color: #fff; }
-.m3d.pokusy .m3d-tip, .m3d.pokusy .m3d-co { top: 58px; }
+.m3d.pokusy .m3d-co { top: 58px; }
 .m3d-panel { position: absolute; left: 8px; right: 8px; bottom: 66px; z-index: 3; background: rgba(255,255,255,.95); border-radius: 14px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(29,36,48,.18); font: 14px/1.35 Rubik, sans-serif; color: var(--ink); }
 .m3d-st { display: flex; gap: 8px; align-items: center; }
 .m3d-st input { flex: 1; accent-color: #7A55C2; }
@@ -173,6 +173,7 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d:has(.m3d-panel:not([hidden])) .domu { display: none; }
 .ukaz3d { display: inline-flex; align-items: center; gap: 8px; border: 0; background: #7A55C2; color: #fff; font: 700 14px Rubik, sans-serif; min-height: 38px; padding: 0 14px; border-radius: 999px; cursor: pointer; margin: 4px 0 8px; }
 @media (max-width: 400px) { .m3d-ui button.ik { width: 54px; } .m3d-tip { font-size: 12px; } }
+@media (max-width: 350px) { .m3d-ui button.ik { height: 46px; } .m3d-ui button.ik svg.f { width: 20px; height: 20px; } .m3d-ui button.ik span { font-size: 9.5px; } .m3d-ui button.ik.stavba span { font-size: 9px; } .m3d-tip { font-size: 12px; } }
 </style>
 </head>
 <body>
