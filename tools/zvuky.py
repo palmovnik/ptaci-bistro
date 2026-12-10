@@ -8,7 +8,7 @@ NAME = {'konadra': ('Sýkora koňadra', 'zpěv'), 'strakapoud': ('Strakapoud vel
         'vrabec': ('Vrabec polní', 'hlas'), 'brhlik': ('Brhlík lesní', 'hlas'), 'modrinka': ('Sýkora modřinka', 'zpěv'), 'zvonek': ('Zvonek zelený', 'zpěv')}
 src = json.load(open(os.path.join(Z, 'zdroje.json'), encoding='utf-8'))
 PAGE = '''<!doctype html><html lang="cs"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>%(name)s – Ptačí bistro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>%(name)s – Ptačí bistro</title><link rel="icon" href="/ptaci-bistro/ikona.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/ptaci-bistro/ikona-180.png">
 <style>
 html,body{margin:0;height:100%%;background:#F4F8FC;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d2430}
 main{min-height:100%%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;text-align:center}

@@ -775,6 +775,7 @@ export async function start(el, url) {
 
   new IntersectionObserver((en) => { visible = en[0].isIntersecting; if (visible) kick(); else renderer.setAnimationLoop(null); }).observe(el);
   document.addEventListener('visibilitychange', () => { if (document.hidden) renderer.setAnimationLoop(null); else kick(); });
+  applyVis(); restyle();   // hned po načtení: tělesa jen pro Průběh stavby schovat
   resize();
   kick();
   requestAnimationFrame(() => el.classList.add('hotovo'));
