@@ -5,6 +5,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { INSTRUKCE } from './instrukce.js';
 import { KONTEXT, POHLEDY } from './kontext.js';
+import { ssml } from './hlas.js';
 
 const MODEL = 'claude-opus-5-5';
 const MAX_ZPRAV = 16;          // délka konverzace, kterou bereme
@@ -153,7 +154,6 @@ const limitVse = (env) => Number(env.LIMIT_VSE || 1000);
 // Text se nikam neukládá; tarif F0 je zdarma a po vyčerpání měsíčních znaků jen odmítne (nic nedoplácí).
 const MAX_HLAS = 3000;
 const limitHlas = (env) => Number(env.LIMIT_HLAS || 20000);   // znaků za den na sadu
-const xml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 async function hlas(req, env, cors) {
   const { kod, text } = await req.json();
   const sada = await overKod(kod, env);
@@ -163,8 +163,7 @@ async function hlas(req, env, cors) {
   const kH = `h:${sada}:${dnes()}`;
   const nH = Number((await env.POCTY.get(kH)) || 0);
   if (nH + t.length > limitHlas(env)) throw new Chyba('Předčítání má pro dnešek volno. Přečti si to s tátou, zítra to zase půjde.', 429);
-  const hlasJmeno = env.AZURE_HLAS || 'cs-CZ-AntoninNeural';
-  const ssml = `<speak version="1.0" xml:lang="cs-CZ"><voice name="${hlasJmeno}"><prosody rate="-4%">${xml(t)}</prosody></voice></speak>`;
+  const h = ssml(t, env);   // česky Antonín, celá anglická odpověď anglickým hlasem (src/hlas.js)
   const r = await fetch(`https://${env.AZURE_REGION || 'westeurope'}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
     headers: {
@@ -173,7 +172,7 @@ async function hlas(req, env, cors) {
       'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
       'User-Agent': 'ptaci-bistro-pomocnik',
     },
-    body: ssml,
+    body: h.ssml,
   });
   if (!r.ok) { console.error('azure', r.status, (await r.text()).slice(0, 200)); throw Object.assign(new Chyba('Hlas teď nejde.', 502), { azure: r.status }); }
   await env.POCTY.put(kH, String(nH + t.length), { expirationTtl: 172800 });   // KV není přesné, na hrubý limit stačí

@@ -14,6 +14,7 @@ LIMIT_SADA = "200"  # dotazů na sadu za den
 LIMIT_VSE = "1000"  # dotazů celkem za den
 AZURE_REGION = "swedencentral"   # oblast Azure Speech (West Europe nebere nové zákazníky) (klíč: npx wrangler secret put AZURE_SPEECH_KEY)
 AZURE_HLAS = "cs-CZ-AntoninNeural"   # nebo cs-CZ-VlastaNeural
+AZURE_HLAS_EN = "en-GB-RyanNeural"   # jen celé anglické odpovědi (Sada PLUS); česky čte vždy AZURE_HLAS
 
 [[kv_namespaces]]
 binding = "POCTY"
