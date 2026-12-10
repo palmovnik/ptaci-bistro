@@ -28,8 +28,8 @@ main { flex: 1; overflow-y: auto; padding: 18px 16px 8px; scroll-behavior: smoot
 .wrap { max-width: 680px; margin: 0 auto; }
 .msg { margin: 0 0 18px; display: flex; }
 .msg.ja { justify-content: flex-end; }
-.bub { font-size: 17.5px; line-height: 1.45; overflow-wrap: break-word; hyphens: auto; }
-body.tata .on .bub { font-size: 16.5px; }
+.bub { font-size: 16px; line-height: 1.45; overflow-wrap: break-word; hyphens: auto; }
+body.tata .on .bub { font-size: 15.5px; }
 .on .bub { width: 100%; }
 .ja .bub { max-width: 85%; background: var(--callout); padding: 10px 14px; border-radius: 18px 18px 6px 18px; }
 .bub p { margin: 0 0 8px; } .bub p:last-child { margin-bottom: 0; }
@@ -52,8 +52,8 @@ figure.krok figcaption { position: absolute; left: 10px; top: 10px; background: 
 .terc::after { content: ''; position: absolute; left: 92%; top: 92%; width: 70%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
 @media (prefers-reduced-motion: reduce) { .terc, .premysli i, .ikona.zapnuto { animation: none; } }
 @keyframes puls { 50% { transform: translate(-50%, -50%) scale(1.12); } }
-.uvod { margin: 6px 0 22px; font-size: 17.5px; line-height: 1.45; }
-.uvod h2 { margin: 0 0 6px; font-size: 26px; font-weight: 900; }
+.uvod { margin: 6px 0 22px; font-size: 16px; line-height: 1.45; }
+.uvod h2 { margin: 0 0 6px; font-size: 22px; font-weight: 900; }
 .uvod p { margin: 0 0 6px; }
 .cipy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .cipy button { border: 0; background: var(--callout); color: var(--blue); font: 600 15px Rubik, sans-serif; min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
@@ -75,7 +75,7 @@ footer { flex: none; background: #fff; padding: 8px max(12px, env(safe-area-inse
 .radek { display: flex; gap: 4px; align-items: flex-end; max-width: 680px; margin: 0 auto; background: var(--soft); border-radius: 26px; padding: 4px; }
 .ikona { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--blue); cursor: pointer; display: grid; place-items: center; padding: 0; }
 .ikona:active { background: #e3e9ef; }
-textarea { flex: 1; min-height: 44px; max-height: 140px; resize: none; border: 0; background: none; padding: 11px 6px; font: 400 17px/1.3 Rubik, sans-serif; color: var(--ink); }
+textarea { flex: 1; min-height: 44px; max-height: 140px; resize: none; border: 0; background: none; padding: 11px 6px; font: 400 16px/1.3 Rubik, sans-serif; color: var(--ink); }
 textarea:focus { outline: none; }
 textarea::placeholder { color: #6b7684; }
 .poslat { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0; }
@@ -98,8 +98,8 @@ textarea::placeholder { color: #6b7684; }
 .zaves figcaption { position: absolute; left: 10px; top: 10px; background: var(--ink); color: #fff; font: 800 13px Rubik, sans-serif; padding: 3px 10px; border-radius: 999px; }
 .zaves .zavrit { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 8px; color: #fff; background: rgba(255,255,255,.16); z-index: 1; }
 .zaves .zavrit:active { background: rgba(255,255,255,.3); }
-.stop { max-width: 480px; margin: 14vh auto 0; font-size: 18px; line-height: 1.45; text-align: center; }
-.stop h2 { margin: 0 0 8px; font-size: 26px; font-weight: 900; }
+.stop { max-width: 480px; margin: 14vh auto 0; font-size: 16px; line-height: 1.45; text-align: center; }
+.stop h2 { margin: 0 0 8px; font-size: 22px; font-weight: 900; }
 .stop img { width: 110px; }
 [hidden] { display: none !important; }
 :root { color-scheme: only light; }
@@ -312,7 +312,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=a7d8d560').then((m) => m.start(M3D, './3d/krmitko.json?v=cc100d15')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=849dc5b4').then((m) => m.start(M3D, './3d/krmitko.json?v=cc100d15')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }
