@@ -657,7 +657,13 @@ export async function start(el, url) {
     return { t0: performance.now() + 250, zpozd };
   })();
   let slozeni = sloz;
-  function dosloz() { if (!slozeni) return; slozeni = null; domaSmi = true; kick(); }
+  // po složení se nasype slunečnice: hladina za plexi stoupá od dna (2 s), pak přiletí ptáci
+  const ZRNI_DNO = Math.min(...data.seeds.map((s) => s[4])), ZRNI_MS = 2000;
+  let zrniT = null;
+  function dosloz(hned = true) {
+    if (!slozeni) { if (hned && zrniT != null) { zrniT = -1e9; kick(); } return; }
+    slozeni = null; zrniT = hned ? -1e9 : performance.now(); if (hned) domaSmi = true; kick();
+  }
   // k: 1 = díl ještě nepřiletěl (schovaný), mezi = letí, 0 = na místě
   function slozK(g, now) {
     const t = (now - slozeni.t0) / 1000 - slozeni.zpozd[g];
@@ -1168,7 +1174,12 @@ export async function start(el, url) {
       else o.outer.visible = !skryt;
       if (skryt) uvodSkryte.add(g);   // rozložené bez Vrutů: vruty schovat (bez rentgenu by visely ve vzduchu)
     }
-    if (slozeni && Object.keys(G).every((g) => slozK(g, now) === 0)) dosloz();
+    if (slozeni && Object.keys(G).every((g) => slozK(g, now) === 0)) dosloz(false);
+    if (zrniT != null) {
+      const k = B.s != null ? 1 : ease(clamp01((now - zrniT) / ZRNI_MS));
+      S.scale.z = Math.max(0.02, k); S.position.z = ZRNI_DNO * (1 - S.scale.z);
+      if (k < 1) moving = true; else { zrniT = null; domaSmi = true; }
+    }
     if (pokusFrame(now)) moving = true;
     // ptáci: let = plné snímky; jen sedí = stačí každý 3. snímek (šetří baterii)
     if (B.s != null) doma.reset(); else doma.nastav(domaSmi && !st.lidT && !st.exT && !xray && !B.meric && !B.ghost && tagBox.hidden, now);
@@ -1179,7 +1190,7 @@ export async function start(el, url) {
     G.H.outer.visible = pinA > 0.01 && !uvodSkryte.has('H');
     uvodSkryte.clear();
     pinMats.forEach((m) => { const f = m.userData.f ?? 1; m.opacity = (m.isLineBasicMaterial ? 0.5 : 1) * pinA * f; const tr = pinA * f < 0.999; if (tr !== m.transparent) { m.transparent = tr; m.needsUpdate = true; } m.depthWrite = pinA * f > 0.5; });
-    S.visible = B.s != null ? B.s >= data.etapy.length - 2 : st.ex < 0.03 && !xray && !B.ghost && !slozeni;   // zrní se nasype až do hotového krmítka
+    S.visible = B.s != null ? B.s >= data.etapy.length - 2 : st.ex < 0.03 && !xray && !B.ghost && !slozeni;   // zrní se nasype až do hotového krmítka (zrniT)
     if (controls.update()) moving = true;
     if (moving || ptaci !== 1 || frameN % 3 === 0 || lit) renderer.render(scene, camera);
     if (!tagBox.hidden) placeTags(frameN % 6 === 0);
