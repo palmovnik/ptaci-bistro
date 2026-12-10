@@ -673,7 +673,7 @@ export async function start(el, url) {
   function dosloz(hned = true) {
     if (!slozeni) { if (hned && zrniT != null) { zrniT = -1e9; kick(); } return; }
     slozeni = null; zrniT = hned ? -1e9 : performance.now() + 1000; if (hned) { domaSmi = true; fly = null; } kick();
-    if (!hned) {   // kamera se sníží a podívá z boku přes plexi, jak se sype (zpět po nasypání)
+    if (!hned && vratKameru) {   // kamera se sníží a podívá z boku přes plexi, jak se sype (zpět po nasypání)
       const tt = new Vector3(0, 80, 0);
       flyTo(new Vector3(-0.22, 0.12, 0.97).normalize().multiplyScalar(home().sub(TARGET).length() * 0.98).add(tt), tt);
     }
@@ -712,7 +712,8 @@ export async function start(el, url) {
   const tip = el.querySelector('.m3d-tip');
   const cap = el.querySelector('.m3d-co');
   let touched = false;
-  controls.addEventListener('start', () => { dosloz(); vratKameru = false; controls.autoRotate = false; el.classList.add('posunuto'); if (!touched) { touched = true; tip && tip.classList.add('pryc'); } kick(); });
+  controls.addEventListener('start', () => { vratKameru = false; if (slozeni || zrniT != null) fly = null;   // stavění běží dál, dítě jen otáčí kamerou
+    controls.autoRotate = false; el.classList.add('posunuto'); if (!touched) { touched = true; tip && tip.classList.add('pryc'); } kick(); });
   // nápověda až po úvodním stavění (a nasypání), jen na chvíli
   function ukazTip() { if (!tip || touched) return; tip.classList.remove('pryc'); setTimeout(() => tip.classList.add('pryc'), 6000); }
 
