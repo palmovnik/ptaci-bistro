@@ -155,6 +155,8 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d:has(.m3d-panel:not([hidden])) .domu { top: 58px; } .m3d.full:has(.m3d-panel:not([hidden])) .domu { top: calc(58px + env(safe-area-inset-top)); }   /* ve stavbě Přehrát není */
 .m3d-tip { position: absolute; left: calc(50% + var(--l) / 2); bottom: 8px; transform: translateX(-50%); background: rgba(255,255,255,.75); color: #7a8491; font: 400 13px Rubik, sans-serif; padding: 3px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
 .m3d-tip.pryc { opacity: 0; }
+.tiphlas { margin: 4px 0 10px; padding: 10px 12px; border-radius: 14px; background: #fff7e0; color: var(--ink); font-size: 14px; line-height: 1.4; }
+.tiphlas button { display: block; margin-top: 8px; min-height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: 600 14px Rubik, sans-serif; cursor: pointer; }
 .m3d .naplno { position: absolute; right: 8px; top: 8px; z-index: 3; }
 .m3d .prehrat { position: absolute; right: 8px; top: 58px; z-index: 3; }   /* pod Celá (pravý sloupec), ať se nebije s popiskem nahoře */
 .m3d.full .prehrat { top: calc(58px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
@@ -485,6 +487,19 @@ async function precti(text, btn) {
   const v = hlasCs(); if (v) u.voice = v;
   u.onend = u.onerror = () => { if (hraje === btn) ticho(); };
   speechSynthesis.speak(u);
+  tipHlas(btn, v);
+}
+// iPhone čte základním hlasem: jednou poradit hezčí (webová stránka do Nastavení odkázat nesmí, jen popsat cestu)
+function tipHlas(btn, v) {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios || (v && /premium|prémiov|enhanced|vylepšen/i.test(v.name))) return;
+  try { if (localStorage.getItem('pb-tip-hlas')) return; localStorage.setItem('pb-tip-hlas', '1'); } catch (e) { return; }
+  const msg = btn.closest('.msg'); if (!msg) return;
+  const d = document.createElement('div'); d.className = 'tiphlas';
+  d.innerHTML = '<b>Tvůj iPhone umí mnohem hezčí hlas!</b> Stáhni si ho: <b>Nastavení → Zpřístupnění → Předčítaný obsah → Hlasy → Čeština → Zuzana (Prémiová)</b>. <button type="button">Rozumím</button>';
+  d.querySelector('button').onclick = () => { d.hidden = true; };
+  msg.after(d);
+  requestAnimationFrame(() => d.scrollIntoView({ block: 'end', behavior: 'smooth' }));
 }
 if (HLAS) speechSynthesis.getVoices();
 if (Rozpoznani) {
