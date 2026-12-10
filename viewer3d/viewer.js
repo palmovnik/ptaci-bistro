@@ -675,7 +675,8 @@ export async function start(el, url) {
   const tip = el.querySelector('.m3d-tip');
   const cap = el.querySelector('.m3d-co');
   let touched = false;
-  controls.addEventListener('start', () => { controls.autoRotate = false; if (!touched) { touched = true; tip && tip.classList.add('pryc'); } kick(); });
+  controls.addEventListener('start', () => { controls.autoRotate = false; el.classList.add('posunuto'); if (!touched) { touched = true; tip && tip.classList.add('pryc'); } kick(); });
+  setTimeout(() => tip && tip.classList.add('pryc'), 5000);   // nápověda jen na chvíli
 
   // stav: víko (0–1), rozložení (0–1); cíle animují
   const st = { lid: 0, ex: 0, lidT: 0, exT: 0 };
@@ -688,6 +689,8 @@ export async function start(el, url) {
   }
   el.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
+    if (a === 'vic') { const on = ui.classList.toggle('vic'), b = btn('vic'); b.setAttribute('aria-expanded', on); return; }
+    el.classList.toggle('posunuto', a !== 'domu' && a !== 'stavba');   // „zpět na začátek“ jen když je kam se vracet
     if (a === 'meric') { controls.autoRotate = false; tip && tip.classList.add('pryc'); setMeric(!B.meric); return; }
     if (a === 'stavba') { prepniStavbu(); return; }
     if (a === 'vika') {   // otevřené víko je vyšší: kamera trochu couvne
@@ -703,7 +706,7 @@ export async function start(el, url) {
     }
     if (a === 'pismena') tagBox.hidden = !tagBox.hidden;
     if (a === 'vruty') setXray(!xray);
-    if (a === 'domu') { resetPokusy(); st.lidT = 0; st.exT = 0; flyTo(home(), TARGET); }
+    if (a === 'domu') { resetPokusy(); if (xray) setXray(false); tagBox.hidden = true; st.lidT = 0; st.exT = 0; flyTo(home(), TARGET); ui.classList.remove('vic'); btn('vic')?.setAttribute('aria-expanded', false); if (btn('vic')) btn('vic').querySelector('span').textContent = 'Víc'; }
     if ((a === 'vika' || a === 'rozloz') && B.s != null) { const l = st.lidT, x = st.exT; resetPokusy(); st.lidT = l; st.exT = x; }
     controls.autoRotate = false; if (!touched) { touched = true; tip && tip.classList.add('pryc'); }
     sync(); kick();
@@ -966,7 +969,7 @@ export async function start(el, url) {
     applyVis(); restyle();
     pulse(objs.map((o) => o.material).filter((m) => m && m.emissive), true, 3000);
     focus = { objs, zespodu: stavy.includes('zespodu') || (c.sets || []).some((x) => x.startsWith('vruty-dno')) };
-    controls.autoRotate = false; tip && tip.classList.add('pryc');
+    controls.autoRotate = false; tip && tip.classList.add('pryc'); el.classList.add('posunuto');
     if (cap) { cap.textContent = c.t; cap.hidden = false; clearTimeout(capT); capT = setTimeout(() => { cap.hidden = true; }, 4000); }
     sync(); kick();
     return true;
