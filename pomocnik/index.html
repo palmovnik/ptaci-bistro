@@ -317,7 +317,7 @@ function ukaz3d(cil, stavy) {   // [[3d:…]] z Pomocníka: krmítko nahoře uk�
 function model3d() {
   if (!M3D) {
     M3D = document.createElement('div');
-    M3D.className = 'm3d'; M3D.setAttribute('aria-live', 'off');
+    M3D.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'm3d' : 'm3d stavi';   // Přehrát schované hned od načtení (krmítko se bude stavět) M3D.setAttribute('aria-live', 'off');
     M3D.innerHTML = `<img src="${POHLEDY}hotovo-000.webp" alt="Hotové krmítko">
   <button type="button" class="naplno" aria-label="Celá obrazovka" title="Celá obrazovka"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Celá</span></button>
   <button type="button" class="prehrat" data-a="prehrat" aria-label="Přehrát stavění" title="Přehrát stavění"><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Přehrát</span></button>
@@ -341,7 +341,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=7b5e2c80').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=29a065b8').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }

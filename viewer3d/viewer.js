@@ -1191,7 +1191,7 @@ export async function start(el, url) {
       let skryt = false;
       if (B.s == null && slozeni) {   // úvodní stavění: díl přiletí z rozložené polohy (o kus dál, ať je pohyb vidět)
         const k = slozK(g, now);
-        if (k == null) skryt = true; else if (k > e) { e = k; x = x.map((c) => c * 1.0); }
+        if (k == null) skryt = true; else if (k > e) { e = k; x = [x[0], x[1] * 0.5, x[2] * 0.35]; }   // nahoru a dozadu jen kousek: štíty a střecha nevyletí z rámečku
         if (sc && !skryt) skryt = k > 0.02;   // vrut se objeví až na svém místě
         moving = true;
       }
@@ -1218,7 +1218,7 @@ export async function start(el, url) {
     G.H.outer.visible = pinA > 0.01 && !uvodSkryte.has('H');
     uvodSkryte.clear();
     pinMats.forEach((m) => { const f = m.userData.f ?? 1; m.opacity = (m.isLineBasicMaterial ? 0.5 : 1) * pinA * f; const tr = pinA * f < 0.999; if (tr !== m.transparent) { m.transparent = tr; m.needsUpdate = true; } m.depthWrite = pinA * f > 0.5; });
-    S.visible = B.s != null ? B.s >= data.etapy.length - 2 : st.ex < 0.03 && !xray && !B.ghost && !(slozeni && now >= slozeni.t0) && !(zrniT > 0 && now < zrniT);   // zrní se nasype až do hotového krmítka (zrniT)
+    S.visible = B.s != null ? B.s >= data.etapy.length - 2 : st.ex < 0.03 && !xray && !B.ghost && !(slozeni && !(slozeni.stoji && now < slozeni.t0)) && !(zrniT > 0 && now < zrniT);   // zrní se nasype až do hotového krmítka (zrniT)
     if (controls.update()) moving = true;
     if (moving || ptaci !== 1 || frameN % 3 === 0 || lit) renderer.render(scene, camera);
     if (!tagBox.hidden) placeTags(frameN % 6 === 0);
