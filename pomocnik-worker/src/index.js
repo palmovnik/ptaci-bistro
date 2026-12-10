@@ -66,7 +66,7 @@ export default {
     } catch (e) {
       const a = proJana(e, url.pathname);
       if (a) ctx.waitUntil(upozorni(env, ...a));
-      if (e instanceof Chyba) return json({ chyba: e.message }, e.status, cors);
+      if (e instanceof Chyba) return json({ chyba: e.message, ...(e.azure ? { azure: e.azure } : {}) }, e.status, cors);
       console.error('chyba', e?.status, e?.message);
       return json({ chyba: 'Pomocník teď neodpovídá. Zkus to za chvíli znovu.' }, 502, cors);
     }
