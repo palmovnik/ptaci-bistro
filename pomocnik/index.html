@@ -443,13 +443,32 @@ const HLAS = 'speechSynthesis' in window;
 const I_REPRO = '<svg class="i" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
 const I_STOP = '<svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg>';
 let poslatHlasem = false, hraje = null;
+// jazyk odpovědi – stejná funkce je v pomocnik-worker/src/hlas.js (test hlídá shodu); anglicky čte anglický hlas
+// [jazykTextu]
+function jazykTextu(t) {
+  const s = String(t || '').toLowerCase();
+  const pismen = (s.match(/\p{L}/gu) || []).length;
+  if (pismen < 12) return 'cs';
+  const hacky = (s.match(/[áčďéěíňóřšťúůýž]/g) || []).length;
+  if (hacky / pismen > 0.01) return 'cs';
+  const slova = s.match(/\p{L}+/gu) || [];
+  const EN = /^(the|and|you|your|is|are|it|to|of|with|this|that|for|on|in|can|do|what|how|first|then|use|screw|hole|drill|feeder|bird|birds|step|look|good|great|yes|no|be|have|will)$/;
+  const anglickych = slova.filter((w) => EN.test(w)).length;
+  return anglickych >= 2 && anglickych / slova.length >= 0.15 ? 'en' : 'cs';
+}
+// [/jazykTextu]
+function hlasEn() {
+  const v = speechSynthesis.getVoices().filter((x) => /^en/i.test(x.lang));
+  return v.find((x) => /^en-GB/i.test(x.lang) && /premium|enhanced/i.test(x.name)) || v.find((x) => /^en-GB/i.test(x.lang)) || v[0] || null;
+}
 function hlasCs() {
   const v = speechSynthesis.getVoices().filter((x) => /^cs/i.test(x.lang));
   return v.find((x) => /premium|prémiov/i.test(x.name)) || v.find((x) => /zuzana/i.test(x.name) && /enhanced|vylepšen/i.test(x.name)) || v.find((x) => /enhanced|vylepšen/i.test(x.name)) || v.find((x) => /zuzana|vlasta|antonín|antonin|google/i.test(x.name)) || v[0] || null;   // nejlepší stažený český hlas
 }
 function proCteni(t) {
+  const en = jazykTextu(t) === 'en';
   return t.replace(/\[\[[^\]]*\]\]/g, '').replace(/\*\*/g, '').replace(/^[-•*] /gm, '').replace(/^#+ /gm, '')
-    .replace(/(\d)\s*[×x]\s*(?=\d)/g, '$1 krát ').replace(/ø\s*(\d)/g, 'průměr $1').replace(/(\d)\s*–\s*(\d)/g, '$1 až $2')
+    .replace(/(\d)\s*[×x]\s*(?=\d)/g, en ? '$1 by ' : '$1 krát ').replace(/ø\s*(\d)/g, en ? 'diameter $1' : 'průměr $1').replace(/(\d)\s*–\s*(\d)/g, en ? '$1 to $2' : '$1 až $2')
     .replace(/(^|[\s(])č\. ?(\d)/g, '$1číslo $2').replace(/\n+/g, '\n').trim();
 }
 // přirozený hlas z Workeru (Azure); když není nastavený nebo selže, čte hlas z telefonu
@@ -483,8 +502,9 @@ async function precti(text, btn) {
   }
   if (!HLAS) { ticho(); return; }
   const u = new SpeechSynthesisUtterance(proCteni(text));
-  u.lang = 'cs-CZ'; u.rate = 0.95;
-  const v = hlasCs(); if (v) u.voice = v;
+  const en = jazykTextu(text) === 'en';
+  u.lang = en ? 'en-GB' : 'cs-CZ'; u.rate = 0.95;
+  const v = en ? hlasEn() : hlasCs(); if (v) u.voice = v;
   u.onend = u.onerror = () => { if (hraje === btn) ticho(); };
   speechSynthesis.speak(u);
 }
