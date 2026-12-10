@@ -45,17 +45,27 @@ const SYSTEM = [
 const dnesCesky = () => new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date());
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const cors = corsHeaders(req, env);
     if (req.method === 'OPTIONS') return new Response(null, { status: cors ? 204 : 403, headers: cors || {} });
     if (!cors) return json({ chyba: 'Nepovolený původ.' }, 403);
     const url = new URL(req.url);
     try {
       if (url.pathname === '/stav' && req.method === 'POST') return json(await stav(req, env), 200, cors);
-      if (url.pathname === '/chat' && req.method === 'POST') return json(await chat(req, env), 200, cors);
-      if (url.pathname === '/hlas' && req.method === 'POST') return await hlas(req, env, cors);
+      if (url.pathname === '/chat' && req.method === 'POST') {
+        const d = await chat(req, env);
+        ctx.waitUntil(vyreseno(env, ['kredit', 'klic', 'pretizeni', 'chyba'], 'Pomocník zase odpovídá.'));
+        return json(d, 200, cors);
+      }
+      if (url.pathname === '/hlas' && req.method === 'POST') {
+        const r = await hlas(req, env, cors);
+        ctx.waitUntil(vyreseno(env, ['hlas'], 'Předčítání hlasem zase funguje.'));
+        return r;
+      }
       return json({ chyba: 'Neznámá adresa.' }, 404, cors);
     } catch (e) {
+      const a = proJana(e, url.pathname);
+      if (a) ctx.waitUntil(upozorni(env, ...a));
       if (e instanceof Chyba) return json({ chyba: e.message }, e.status, cors);
       console.error('chyba', e?.status, e?.message);
       return json({ chyba: 'Pomocník teď neodpovídá. Zkus to za chvíli znovu.' }, 502, cors);
@@ -63,7 +73,47 @@ export default {
   },
 };
 
-class Chyba extends Error { constructor(msg, status) { super(msg); this.status = status; } }
+class Chyba extends Error { constructor(msg, status, typ) { super(msg); this.status = status; this.typ = typ; } }
+
+// ---- upozornění pro Jana (webhook Home Assistantu → notifikace na iPhone) ----
+// Jen problémy, na které má reagovat; každý druh nejvýš 1× za hodinu. Když se to spraví, přijde zpráva se stejným tagem.
+// Nikdy neposílá texty dětí ani kódy sad – jen druh problému, název sady a technickou hlášku.
+function proJana(e, cesta) {
+  if (e instanceof Chyba) {
+    if (e.typ === 'limit-vse') return ['limit-vse', 'Všechny sady dohromady vyčerpaly dnešní limit otázek – Pomocník do půlnoci (UTC) neodpovídá.'];
+    if (e.typ === 'limit-sada') return ['limit-sada', `${e.sada} vyčerpala dnešní limit otázek.`];
+    if (e.status === 413) return ['fotky', 'Požadavek s fotkami byl moc velký (413) – dítě nemohlo poslat otázku.'];
+    if (e.status === 502 && cesta === '/hlas') return ['hlas', `Předčítání hlasem (Azure) nejde – chyba ${e.azure ?? '?'} (kvóta nebo klíč).`];
+    return null;
+  }
+  const m = String(e?.message || e).slice(0, 200), s = e?.status;
+  if (/credit balance|billing|insufficient/i.test(m)) return ['kredit', 'Došel kredit u Anthropicu – Pomocník neodpovídá. Dobij kredit v Claude Console.'];
+  if (s === 401 || s === 403) return ['klic', `API klíč Pomocníka nefunguje (${s}) – Pomocník neodpovídá.`];
+  if (s === 429 || s === 529 || /overloaded|rate limit/i.test(m)) return ['pretizeni', `Claude API je přetížené nebo limit (${s}) – Pomocník teď neodpovídá.`];
+  return ['chyba', `Pomocník spadl na neočekávané chybě${s ? ` (${s})` : ''}: ${m}`];
+}
+async function upozorni(env, typ, text) {
+  try {
+    if (!env.HA_WEBHOOK) return;
+    if (await env.POCTY.get(`a:${typ}`)) return;
+    await env.POCTY.put(`a:${typ}`, '1', { expirationTtl: 3600 });
+    await env.POCTY.put(`a-trva:${typ}`, '1', { expirationTtl: 7 * 86400 });
+    await posliJanovi(env, typ, text);
+  } catch (e) { console.error('upozorneni', e?.message); }
+}
+async function vyreseno(env, typy, text) {
+  try {
+    if (!env.HA_WEBHOOK) return;
+    for (const typ of typy) {
+      if (!(await env.POCTY.get(`a-trva:${typ}`))) continue;
+      await env.POCTY.delete(`a-trva:${typ}`); await env.POCTY.delete(`a:${typ}`);
+      await posliJanovi(env, typ, `✅ ${text}`);
+    }
+  } catch (e) { console.error('vyreseno', e?.message); }
+}
+function posliJanovi(env, typ, text) {
+  return fetch(env.HA_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'Ptačí bistro – Pomocník', message: text, tag: `pomocnik-${typ}` }) });
+}
 
 function corsHeaders(req, env) {
   const origin = req.headers.get('Origin') || '';
@@ -125,7 +175,7 @@ async function hlas(req, env, cors) {
     },
     body: ssml,
   });
-  if (!r.ok) { console.error('azure', r.status, (await r.text()).slice(0, 200)); throw new Chyba('Hlas teď nejde.', 502); }
+  if (!r.ok) { console.error('azure', r.status, (await r.text()).slice(0, 200)); throw Object.assign(new Chyba('Hlas teď nejde.', 502), { azure: r.status }); }
   await env.POCTY.put(kH, String(nH + t.length), { expirationTtl: 172800 });   // KV není přesné, na hrubý limit stačí
   await zapisStat(env, sada, { hlas_znaky: t.length });
   return new Response(r.body, { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
@@ -155,8 +205,8 @@ async function pocitej(sada, env) {
   const d = dnes();
   const kS = `n:${sada}:${d}`, kV = `n:vse:${d}`;
   const [nS, nV] = await Promise.all([env.POCTY.get(kS), env.POCTY.get(kV)]).then((a) => a.map((x) => Number(x || 0)));
-  if (nS >= limitSada(env)) throw new Chyba('Pro dnešek už Pomocník odpověděl na hodně otázek. Zkus to zítra, nebo se podívej do návodu s tátou.', 429);
-  if (nV >= limitVse(env)) throw new Chyba('Pomocník má pro dnešek volno. Zkus to zítra.', 429);
+  if (nS >= limitSada(env)) throw Object.assign(new Chyba('Pro dnešek už Pomocník odpověděl na hodně otázek. Zkus to zítra, nebo se podívej do návodu s tátou.', 429, 'limit-sada'), { sada });
+  if (nV >= limitVse(env)) throw new Chyba('Pomocník má pro dnešek volno. Zkus to zítra.', 429, 'limit-vse');
   // KV není přesné počítadlo, na hrubý denní limit stačí
   await Promise.all([
     env.POCTY.put(kS, String(nS + 1), { expirationTtl: 172800 }),

@@ -86,5 +86,6 @@ Kartička „Nevíš si rady? 1. Zeptej se táty. 2. Neví si rady ani táta? Ze
 - `pomocnik-worker/` – Cloudflare Worker („vrátný“): API klíč jen v jeho šifrovaném úložišti, pouští jen platné kódy sad (uložené jako hash), denní limit na sadu i celkem, omezení velikosti fotek, CORS jen z GitHub Pages, fotky neukládá. Útratu navíc jistí limit workspace v Anthropic Console.
 - `tools/pomocnik.py` – po změně návodu přegeneruje `kontext.js` a obrázky kroků (potřebuje Pillow a PNG z `tools/vyrenderuj_kontrolu.sh`); pak `npx wrangler deploy` v `pomocnik-worker/`.
 - `tools/pomocnik_kody.py` – kódy sad a kartičky do `soukrome/` (**v .gitignore – kódy nesmí do veřejného repozitáře**; potřebuje `segno`). Zablokování kódu: smazat ho z `soukrome/kody-secret.json` a znovu `npx wrangler secret put KODY < ../soukrome/kody-secret.json`.
+- Upozornění pro Jana: když Pomocník neodpovídá (došel kredit, nefunguje klíč, přetížení, neočekávaná chyba, limity, Azure), Worker pošle POST `{title, message, tag}` na webhook Home Assistantu (secret `HA_WEBHOOK`, adresa hooks.nabu.casa). Každý druh nejvýš 1× za hodinu, po opravě přijde „✅ … zase funguje“ se stejným tagem. Bez textů dětí a bez kódů.
 
 ⚠️ Adresa `pomocnik/` je vytištěná v QR kódech – **nepřesouvat ani nepřejmenovávat**.
