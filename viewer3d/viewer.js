@@ -207,68 +207,367 @@ export async function start(el, url) {
   }
   for (const e of data.eyes) STROM.add(valec([e.c[0], e.c[1], e.c[2] + e.R], [e.c[0], e.c[1], VZ(e.c[0]) - 12], 1.4, provaz, 1.4, 8));
   // ==== PTÁCI 3D – ZAČÁTEK (vzhled ptáků: PTACI a ptak(); viz KOLABORACE.md) ====
-  // ptáci: hezcí než skuteční – kulatí, velké oči, jasné barvy; kresba hlavy = nášivky přilepené k povrchu
+  // Stylizovaní roztomilí 3D ptáci (podle ilustrací v ptaci/*.png):
+  // jednolitý kapkovitý tvar těla, sametově matné peří, vrstvená přiléhavá křídla s proužkem,
+  // vějířovitý vykrojený ocas, dvoudílný zahnutý zobák, živé oči s odlesky a opeřená stehýnka.
   const PTACI = {
-    konadra: { zada: '#8FA85A', bricho: '#F5D03C', hlava: '#1F2027', kridla: '#6F8CA8', ocas: '#5C7690', zobak: '#2A2522', nohy: '#7C8790',
-      flek: [['#FFFFFF', [0.3, 0.92, -0.25], 0.5, 0.36]], pruh: '#1F2027' },
-    modrinka: { zada: '#8DB27E', bricho: '#F7DA4F', hlava: '#FFFFFF', kridla: '#3D85D6', ocas: '#3D85D6', zobak: '#2A2522', nohy: '#7C8790',
-      flek: [['#3D90DA', [0.05, 0, 1], 0.72, 0.72], ['#1E2A4A', [0.45, 0.85, 0.12], 0.6, 0.1], ['#1E2A4A', [-0.05, 0.62, -0.78], 0.62, 0.12]] },
-    hyl: { zada: '#8E949E', bricho: '#EE6670', hlava: '#EE6670', kridla: '#2B2B33', ocas: '#22222A', zobak: '#22222A', nohy: '#6B625A',
-      flek: [['#22222A', [0.3, 0, 1], 0.9, 0.9], ['#22222A', [1, 0, -0.08], 0.28, 0.26]], pruhKridlo: '#E9E9EE' },
-    brhlik: { zada: '#7592B2', bricho: '#F3B47E', hlava: '#7592B2', kridla: '#5D7896', ocas: '#56708C', zobak: '#33302C', nohy: '#9A8A70', dlouhy: true,
-      flek: [['#FFFFFF', [0.6, 0.5, -0.62], 0.55, 0.38], ['#1F2027', [0.42, 0.88, 0.14], 0.75, 0.1]] },
+    konadra: {
+      zada: '#7E9648', bricho: '#F5CE3B', brichoStin: '#DFA822', hlava: '#1E222A',
+      kridlo: '#5D7994', kridloTm: '#3E546B', pruhKridlo: '#F7F8FA',
+      ocas: '#4C647D', podocas: '#ECEEE8', zobakH: '#2B303A', zobakD: '#454C58', nohy: '#5B6773',
+      tvar: [1.04, 0.84, 0.86], hlavaR: 0.65, hlavaPos: [0.56, 0, 0.56],
+      zobak: [0.115, 0.32, 0.035],
+      tvarBila: true, zatyBily: true, pruhBricho: '#1E222A',
+    },
+    modrinka: {
+      zada: '#89A854', bricho: '#F7DC4A', brichoStin: '#DFBB2C', hlava: '#FAFAFA',
+      kridlo: '#3A7EC6', kridloTm: '#275994', pruhKridlo: '#F7F8FA',
+      ocas: '#316BAA', podocas: '#F2D95C', zobakH: '#2B303A', zobakD: '#48505E', nohy: '#5F6E7C',
+      tvar: [1.0, 0.82, 0.84], hlavaR: 0.64, hlavaPos: [0.54, 0, 0.55],
+      zobak: [0.105, 0.28, 0.03],
+      cepice: '#428AD8', okoPruh: '#1B2A48', limec: '#1B2A48',
+    },
+    hyl: {
+      zada: '#8E969F', bricho: '#EE6252', brichoStin: '#D44B3C', hlava: '#EE6252',
+      kridlo: '#1D2027', kridloTm: '#14161B', pruhKridlo: '#F7F8FA',
+      ocas: '#1B1D24', podocas: '#F8F9FA', zobakH: '#242830', zobakD: '#3B404A', nohy: '#555860',
+      tvar: [1.04, 0.9, 0.9], hlavaR: 0.66, hlavaPos: [0.55, 0, 0.56],
+      zobak: [0.175, 0.27, 0.065],
+      hylCepice: '#1B1E24', bilyKostrc: true,
+    },
+    brhlik: {
+      zada: '#6B859E', bricho: '#F0AE6F', brichoStin: '#DA904E', hlava: '#FAFAFA',
+      kridlo: '#627B94', kridloTm: '#485F75', pruhKridlo: null,
+      ocas: '#5B748C', podocas: '#9E4B28', zobakH: '#36404B', zobakD: '#667380', nohy: '#6D6F70',
+      tvar: [1.08, 0.79, 0.8], hlavaR: 0.62, hlavaPos: [0.58, 0, 0.52],
+      zobak: [0.1, 0.54, 0.008],
+      brhlikCepice: '#6B859E', okoPruh: '#1B1F27', rezaveBoky: '#A24B26',
+    },
   };
-  const koule = new SphereGeometry(1, 36, 26);
+  const koule = new SphereGeometry(1, 24, 18);
   const ZZ = new Vector3(0, 0, 1), XX = new Vector3(1, 0, 0);
+
+  // pomocná funkce: sestaví hladký BufferGeometry z mřížky (nu × nv) s volitelným stínováním vrcholů
+  function mrizka(nu, nv, fn, closeV = false, flip = false) {
+    const pos = [], col = [], idx = [];
+    let hasCol = false;
+    const cols = nv + (closeV ? 0 : 1);
+    for (let i = 0; i <= nu; i++) {
+      const u = i / nu;
+      for (let j = 0; j < cols; j++) {
+        const v = closeV ? (j / nv) * Math.PI * 2 : j / nv;
+        const r = fn(u, v);
+        pos.push(r[0], r[1], r[2]);
+        if (r.length >= 6) { hasCol = true; col.push(r[3], r[4], r[5]); }
+      }
+    }
+    for (let i = 0; i < nu; i++) {
+      for (let j = 0; j < nv; j++) {
+        const j1 = closeV ? (j + 1) % nv : j + 1;
+        const a = i * cols + j, b = (i + 1) * cols + j, c = (i + 1) * cols + j1, d = i * cols + j1;
+        if (flip) idx.push(a, d, b, b, d, c);
+        else idx.push(a, b, d, b, c, d);
+      }
+    }
+    const g = new BufferGeometry();
+    g.setAttribute('position', new Float32BufferAttribute(pos, 3));
+    if (hasCol) g.setAttribute('color', new Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    return g;
+  }
+
   function ptak(druh) {
     const P = PTACI[druh], g = new Group(), telo = new Group(); g.add(telo); g.rotation.order = 'ZYX';
-    const k = (m, pos, scl, par = telo, rot) => { const o = new Mesh(koule, m); o.position.set(...pos); o.scale.set(...scl); if (rot) o.rotation.set(...rot); o.castShadow = true; par.add(o); return o; };
-    const R = 0.7;
-    // nášivka: kousek koule těsně nad povrchem (kopíruje ho), elipsa s úhlovými poloosami a (vodorovně) × b (svisle)
-    const nasivka = (par, col, dir, a, b, rr = R) => {
-      for (const s of (Math.abs(dir[1]) > 0.05 ? [1, -1] : [1])) {
+    const [rx, ry, rz] = P.tvar, R = P.hlavaR;
+    const peri = (c, r = 0.86, extra = {}) => mm(c, r, extra);
+    const periVC = (r = 0.86) => new MeshStandardMaterial({ vertexColors: true, roughness: r, metalness: 0 });
+    const addM = (geo, mat, par = telo, sh = true) => { const m = new Mesh(geo, mat); m.castShadow = sh; m.receiveShadow = true; par.add(m); return m; };
+
+    // kapkovitý povrch těla z jednotkového směru (dx dopředu, dy do strany, dz nahoru) + odsazení lift
+    const bodyPt = (dx, dy, dz, lift = 0) => {
+      const l = Math.hypot(dx, dy, dz) || 1;
+      const nx = dx / l, ny = dy / l, nz = dz / l;
+      const rear = Math.max(0, -nx), fwd = Math.max(0, nx);
+      const taper = 1 - 0.54 * Math.pow(rear, 1.55);
+      const chest = 1 + 0.14 * fwd * Math.max(0, -nz);
+      const x = nx * rx * chest + lift * nx;
+      const y = ny * ry * taper + lift * ny;
+      const z = nz * rz * taper - 0.24 * Math.pow(rear, 1.5) + 0.22 * fwd * Math.max(0, nz) - 0.05 * (1 - nx * nx) + lift * nz;
+      return [x, y, z];
+    };
+
+    // jemně tvarovaný povrch hlavy (lehce oválná, plnější tváře, hladký přechod k čelu)
+    const headPt = (dx, dy, dz, lift = 0) => {
+      const l = Math.hypot(dx, dy, dz) || 1;
+      const nx = dx / l, ny = dy / l, nz = dz / l;
+      const cheek = 1 + 0.05 * Math.max(0, -nz) * Math.abs(ny);
+      const x = nx * (R * 1.05 + lift);
+      const y = ny * (R * 0.98 * cheek + lift);
+      const z = nz * (R * 0.95 + lift);
+      return [x, y, z];
+    };
+
+    // povrchová záplata na libovolném tělese (surfFn) podle směru, tvaru poloměru rad(ang) a odsazení lift
+    const zaplata = (par, surfFn, col, dir, radFn, lift, sym = false, nu = 10, nv = 36) => {
+      const mat = peri(col, 0.86);
+      for (const s of (sym ? [1, -1] : [1])) {
         const y = new Vector3(dir[0], s * dir[1], dir[2]).normalize();
-        const x = new Vector3().crossVectors(y, Math.abs(y.z) > 0.8 ? XX : ZZ).normalize(), z = new Vector3().crossVectors(x, y);
-        const geo = new SphereGeometry(1, 40, 14, 0, Math.PI * 2, 0, 1), P3 = geo.attributes.position;
-        for (let i = 0; i < P3.count; i++) {
-          const vx = P3.getX(i), vy = P3.getY(i), vz = P3.getZ(i), th = Math.acos(Math.min(1, vy)), sn = Math.hypot(vx, vz) || 1;
-          const u = th * (vx / sn) * a, w = th * (vz / sn) * b, r = Math.hypot(u, w) || 1e-9, sr = Math.sin(r) / r;
-          P3.setXYZ(i, u * sr * rr * 1.012, Math.cos(r) * rr * 1.012, w * sr * rr * 1.012);
-        }
-        geo.computeVertexNormals();
-        const o = new Mesh(geo, mm(col, 0.5)); o.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(x, y, z)); par.add(o);
+        const ref = Math.abs(y.z) > 0.85 ? XX : ZZ;
+        const x = new Vector3().crossVectors(y, ref).normalize();
+        const z = new Vector3().crossVectors(x, y).normalize();
+        const geo = mrizka(nu, nv, (u, ang) => {
+          const r = u * radFn(ang, s);
+          const sr = Math.sin(r), cr = Math.cos(r);
+          const ca = Math.cos(ang), sa = Math.sin(ang);
+          const dx = y.x * cr + (x.x * ca + z.x * sa) * sr;
+          const dy = y.y * cr + (x.y * ca + z.y * sa) * sr;
+          const dz = y.z * cr + (x.z * ca + z.z * sa) * sr;
+          return surfFn(dx, dy, dz, lift);
+        }, true, true);
+        addM(geo, mat, par, false);
       }
     };
-    k(mm(P.zada, 0.55), [0, 0, 0], [1.1, 0.92, 0.95], telo, [0, -0.22, 0]);
-    const br = new Group(); br.position.set(0.34, 0, -0.18); br.scale.set(0.86, 0.82, 0.78); telo.add(br);
-    k(mm(P.bricho, 0.6), [0, 0, 0], [1, 1, 1], br);
-    if (P.pruh) nasivka(br, P.pruh, [1, 0, -0.15], 0.17, 0.75, 1);
-    const ocas = new Group(); ocas.position.set(-0.9, 0, 0.12); ocas.rotation.y = -0.42; telo.add(ocas);
-    k(mm(P.ocas, 0.5), [-0.55, 0, 0], [0.78, 0.3, 0.09], ocas);
+
+    // geodetický proužek po povrchu podél zadané 3D křivky bodů směru
+    const prouzek = (par, surfFn, col, pts, sirkaFn, lift, sym = false, seg = 24) => {
+      const mat = peri(col, 0.86);
+      for (const s of (sym ? [1, -1] : [1])) {
+        const curve = new CatmullRomCurve3(pts.map((p) => new Vector3(p[0], s * p[1], p[2]).normalize()));
+        const geo = mrizka(seg, 6, (u, v) => {
+          const c = curve.getPoint(u).normalize();
+          const tg = curve.getTangent(u).normalize();
+          const side = new Vector3().crossVectors(c, tg).normalize();
+          const w = (v - 0.5) * 2 * sirkaFn(u);
+          const d = c.clone().multiplyScalar(Math.cos(w)).addScaledVector(side, Math.sin(w)).normalize();
+          return surfFn(d.x, d.y, d.z, lift);
+        }, false, false);
+        addM(geo, mat, par, false);
+      }
+    };
+
+    // ---- 1. TĚLO (bříško s jemným přechodem stínu + plášť zad) ----
+    const cTop = new Color(P.bricho), cBot = new Color(P.brichoStin), tmp = new Color();
+    const teloGeo = mrizka(28, 36, (u, v) => {
+      const th = u * Math.PI, ph = v;
+      const dx = Math.cos(th), dy = Math.sin(th) * Math.sin(ph), dz = Math.sin(th) * Math.cos(ph);
+      const p = bodyPt(dx, dy, dz, 0);
+      const shade = clamp01((dz + 0.85) / 1.45);
+      tmp.copy(cBot).lerp(cTop, shade);
+      return [p[0], p[1], p[2], tmp.r, tmp.g, tmp.b];
+    }, true, true);
+    addM(teloGeo, periVC(0.86), telo, true);
+
+    // plášť zad (olivová / šedá / modrošedá) – přiléhá těsně k horní části těla
+    const zadaC = new Color(P.zada), zadaS = new Color(P.zada).multiplyScalar(0.86);
+    const zadaGeo = mrizka(22, 24, (u, v) => {
+      // u: od ocasu (0) k šíji (1), v: přes hřbet zleva doprava
+      const th = (1 - u * 0.74) * Math.PI; // zezadu až na šíji
+      const maxPhi = (0.34 + 0.24 * Math.sin(u * Math.PI)) * Math.PI;
+      const ph = (v - 0.5) * 2 * maxPhi;
+      const dx = Math.cos(th), dy = Math.sin(th) * Math.sin(ph), dz = Math.sin(th) * Math.cos(ph);
+      const p = bodyPt(dx, dy, dz, 0.014);
+      tmp.copy(zadaS).lerp(zadaC, clamp01(0.4 + dz * 0.65));
+      return [p[0], p[1], p[2], tmp.r, tmp.g, tmp.b];
+    }, false);
+    addM(zadaGeo, periVC(0.86), telo, false);
+
+    // znaky na těle podle druhu
+    if (P.pruhBricho) {
+      // koňadra: černá náprsenka a zužující se pruh dolů po žlutém bříšku
+      prouzek(telo, bodyPt, P.pruhBricho, [
+        [0.85, 0, 0.55], [0.98, 0, 0.15], [0.82, 0, -0.45], [0.35, 0, -0.92], [-0.2, 0, -0.96],
+      ], (u) => (u < 0.28 ? 0.34 - u * 0.55 : 0.19 - (u - 0.28) * 0.12), 0.02, false, 26);
+    }
+    if (P.bilyKostrc) {
+      // hýl: bílý kostřec a bílé spodní bříško
+      zaplata(telo, bodyPt, '#F8F9FA', [-0.62, 0, -0.78], (a) => 0.42 + 0.1 * Math.cos(2 * a), 0.019, false, 8, 28);
+      zaplata(telo, bodyPt, '#F8F9FA', [-0.88, 0, 0.46], (a) => 0.3 + 0.08 * Math.cos(2 * a), 0.019, false, 8, 24);
+    }
+    if (P.rezaveBoky) {
+      // brhlík: kaštanově rezavé boky a podocasí
+      zaplata(telo, bodyPt, P.rezaveBoky, [-0.45, 0.56, -0.68], (a) => 0.34 + 0.1 * Math.cos(2 * a), 0.019, true, 8, 26);
+    }
+
+    // ---- 2. OCAS (vějíř z 5 zaoblených per s jemným vykrojením uprostřed + podocasí) ----
+    const ocas = new Group(); ocas.position.set(-0.96, 0, -0.22); ocas.rotation.y = -0.38; telo.add(ocas);
+    const ocasMat = peri(P.ocas, 0.84), podocasMat = peri(P.podocas, 0.88);
+    // podocasní pírka (hladký přechod z těla do ocasu)
+    const pod = new Mesh(koule, podocasMat); pod.position.set(-0.08, 0, -0.08); pod.scale.set(0.32, 0.22, 0.13); ocas.add(pod);
+    for (let i = -2; i <= 2; i++) {
+      const t = i / 2;
+      const len = 0.92 + Math.abs(t) * 0.1; // vnější pera delší → roztomilé vykrojení
+      const ang = t * 0.16;
+      const pero = mrizka(10, 10, (u, a) => {
+        const w = Math.sin(u * Math.PI) * 0.095 + (1 - u) * 0.035;
+        const thk = (1 - u * 0.5) * 0.022;
+        const x = -u * len;
+        const y = Math.cos(a) * w;
+        const z = Math.sin(a) * thk + Math.abs(i) * 0.008;
+        return [x, y, z];
+      }, true, false);
+      const fm = addM(pero, ocasMat, ocas, true);
+      fm.rotation.z = ang;
+      fm.position.set(0, t * 0.055, -Math.abs(t) * 0.012);
+    }
+
+    // ---- 3. KŘÍDLA (přiléhavé vrstvené křídlo s letkami a bílým proužkem) ----
     const kr = [1, -1].map((s) => {
-      const w = new Group(); w.position.set(0.02, s * 0.74, 0.3); telo.add(w);
-      k(mm(P.kridla, 0.5), [-0.42, s * 0.04, -0.08], [0.82, 0.13, 0.48], w, [s * 0.22, -0.22, 0]);
-      if (P.pruhKridlo) k(mm(P.pruhKridlo, 0.5), [-0.18, s * 0.11, -0.12], [0.36, 0.05, 0.12], w, [s * 0.22, -0.22, 0]);
+      const w = new Group(); w.position.set(0.04, s * (ry * 0.78), 0.14); telo.add(w);
+      // hlavní klenutý štít křídla (těsně objímá bok těla a elegantně se zužuje k ocasu)
+      const kridloGeo = mrizka(16, 16, (u, a) => {
+        const len = 1.26;
+        const h = (0.36 * Math.sin(Math.pow(u, 0.74) * Math.PI) + 0.03 * (1 - u));
+        const thk = 0.072 * Math.sin(Math.pow(u, 0.65) * Math.PI) + 0.014;
+        const x = 0.16 - u * len;
+        const z = Math.cos(a) * h - u * 0.42;
+        const arch = Math.sin(u * Math.PI) * 0.055 - u * 0.08;
+        const y = s * (Math.sin(a) * thk + arch);
+        return [x, y, z];
+      }, true, s > 0);
+      addM(kridloGeo, peri(P.kridlo, 0.84), w, true);
+
+      // 3 vrstvené letky vzadu (tmavší špičky peří)
+      const tmMat = peri(P.kridloTm, 0.84);
+      for (let f = 0; f < 3; f++) {
+        const letka = mrizka(10, 10, (u, a) => {
+          const x = -0.2 - f * 0.12 - u * (0.76 - f * 0.05);
+          const h = (0.125 - f * 0.016) * Math.sin(Math.pow(u, 0.72) * Math.PI);
+          const thk = 0.024 * Math.sin(u * Math.PI) + 0.008;
+          const z = -0.09 - f * 0.08 - u * 0.32 + Math.cos(a) * h;
+          const y = s * (0.045 - f * 0.014 + Math.sin(a) * thk - u * 0.07);
+          return [x, y, z];
+        }, true, s > 0);
+        addM(letka, tmMat, w, false);
+      }
+
+      // výrazný bílý proužek přes vnější povrch křídla (koňadra, modřinka, hýl)
+      if (P.pruhKridlo) {
+        const pruhGeo = mrizka(12, 10, (u, a) => {
+          const wU = 0.28 + u * 0.24; // běží přes střed křídla
+          const x = 0.16 - wU * 1.26;
+          const z = (0.28 - u * 0.56) - wU * 0.42 + Math.cos(a) * 0.036;
+          const baseY = Math.sin(wU * Math.PI) * 0.055 - wU * 0.08 + 0.072 * Math.sin(Math.pow(wU, 0.65) * Math.PI) + 0.018;
+          const y = s * (baseY + Math.sin(a) * 0.016);
+          return [x, y, z];
+        }, true, s > 0);
+        addM(pruhGeo, peri(P.pruhKridlo, 0.82), w, false);
+      }
       return w;
     });
-    const hl = new Group(); hl.position.set(0.8, 0, 0.74); telo.add(hl);
-    k(mm(P.hlava, 0.45), [0, 0, 0], [R, R, R], hl);
-    for (const [c, d, a, b] of P.flek) nasivka(hl, c, d, a, b);
-    const oko = mm('#121214', 0.12), lesk = new MeshBasicMaterial({ color: 0xffffff });
-    for (const s of [1, -1]) {
-      const d = new Vector3(0.5, s * 0.82, 0.16).normalize();
-      k(oko, d.clone().multiplyScalar(R - 0.04).toArray(), [0.135, 0.135, 0.15], hl);
-      k(lesk, d.clone().multiplyScalar(R + 0.07).add(new Vector3(0.05, 0, 0.06)).toArray(), [0.04, 0.04, 0.04], hl);
+
+    // ---- 4. HLAVA (hladká oválná + přesná druhová kresba přilepená k povrchu) ----
+    const hl = new Group(); hl.position.set(...P.hlavaPos); telo.add(hl);
+    const hlavaGeo = mrizka(24, 32, (u, v) => {
+      const th = u * Math.PI, ph = v;
+      return headPt(Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th), 0);
+    }, true);
+    addM(hlavaGeo, peri(P.hlava, 0.84), hl, true);
+
+    if (P.tvarBila) {
+      // koňadra: velké zakulacené bílé tváře + malá bílá skvrnka v týle
+      zaplata(hl, headPt, '#FAFAFA', [0.22, 0.91, -0.24], (a) => {
+        const c = Math.cos(a), sn = Math.sin(a);
+        return 0.45 + 0.08 * c - 0.06 * sn;
+      }, 0.015, true, 10, 32);
+      if (P.zatyBily) zaplata(hl, headPt, '#F4F5EE', [-0.88, 0, -0.18], (a) => 0.18 + 0.04 * Math.cos(2 * a), 0.014, false, 6, 20);
     }
-    const [zr, zd] = P.dlouhy ? [0.12, 0.5] : druh === 'hyl' ? [0.2, 0.3] : [0.13, 0.32];
-    const zob = new Mesh(new ConeGeometry(zr, zd, 20), mm(P.zobak, 0.4)); zob.rotation.z = -Math.PI / 2; zob.position.set(R + zd / 2 - 0.06, 0, -0.06); hl.add(zob);
+    if (P.cepice) {
+      // modřinka: blankytná čepička nahoře (symetrická vlevo/vpravo, nechává čisté bílé čelo a obočí)
+      zaplata(hl, headPt, P.cepice, [0.04, 0, 0.999], (a) => 0.85 - 0.03 * Math.sin(a), 0.014, false, 12, 40);
+    }
+    if (P.limec) {
+      // modřinka: tmavě modrý límeček a šíje obepínající bílé tváře
+      prouzek(hl, headPt, P.limec, [
+        [0.48, 0, -0.82], [0.24, 0.76, -0.54], [-0.24, 0.9, -0.26], [-0.74, 0.54, -0.1], [-0.96, 0, 0.06],
+      ], (u) => 0.16 + 0.07 * Math.sin(u * Math.PI), 0.013, true, 24);
+    }
+    if (P.brhlikCepice) {
+      // brhlík: modrošedé temeno až ke kořeni zobáku a horní hraně proužku oka (žádné bílé čelo, jen bílé tváře a hrdlo)
+      zaplata(hl, headPt, P.brhlikCepice, [0.08, 0, 0.997], (a) => 1.52 + 0.07 * Math.sin(a), 0.013, false, 14, 44);
+    }
+    if (P.okoPruh) {
+      // modřinka a brhlík: plynulý, přirozeně vodorovný tmavý proužek od zobáku přes oko k šíji
+      prouzek(hl, headPt, P.okoPruh, [
+        [0.93, 0.24, -0.03], [0.8, 0.52, 0.04], [0.56, 0.81, 0.09], [0.04, 0.96, 0.04], [-0.52, 0.78, -0.14], [-0.9, 0.3, -0.22],
+      ], (u) => {
+        if (druh === 'brhlik') {
+          return u < 0.15 ? 0.055 + 0.03 * (u / 0.15) : (u > 0.85 ? 0.095 * ((1 - u) / 0.15 + 0.15) : 0.085 + 0.04 * Math.sin((u - 0.15) * Math.PI));
+        }
+        return u < 0.18 ? 0.042 + 0.016 * (u / 0.18) : (u > 0.82 ? 0.075 * ((1 - u) / 0.18 + 0.15) : 0.058 + 0.028 * Math.sin((u - 0.18) * Math.PI));
+      }, 0.018, true, 28);
+    }
+    if (P.hylCepice) {
+      // hýl: sytě černá kápě pokrývající temeno, čelo i oči + černá maska kolem zobáku (symetrická, jako v hyl.png)
+      zaplata(hl, headPt, P.hylCepice, [0.22, 0, 0.975], (a) => 1.32 + 0.16 * Math.sin(a) + 0.08 * Math.cos(a) * Math.cos(a), 0.015, false, 14, 44);
+      zaplata(hl, headPt, P.hylCepice, [0.97, 0, -0.14], (a) => 0.48 + 0.06 * Math.cos(2 * a), 0.015, false, 10, 32);
+    }
+
+    // ---- 5. OČI (usazené přirozeně v hlavě, tmavě hnědá duhovka + přesně orientovaný dvojitý odlesk) ----
+    const okoMat = new MeshStandardMaterial({ color: new Color('#141112'), roughness: 0.06, metalness: 0.06 });
+    const duhovkaMat = new MeshStandardMaterial({ color: new Color('#3B271D'), roughness: 0.2, metalness: 0 });
+    const leskMat = new MeshBasicMaterial({ color: 0xffffff });
+    const eyeZ = (druh === 'modrinka' || druh === 'brhlik') ? 0.09 : 0.14;
+    for (const s of [1, -1]) {
+      const ed = new Vector3(0.56, s * 0.81, eyeZ).normalize();
+      const ep = headPt(ed.x, ed.y, ed.z, -0.045);
+      const eyeG = new Group(); eyeG.position.set(...ep);
+      // explicitní báze: eyeX = dopředu podél oka, eyeY = vždy světově nahoru, eyeZ = ven z hlavy
+      const eyeX = new Vector3().crossVectors(ZZ, ed).normalize().multiplyScalar(s);
+      const eyeY = new Vector3().crossVectors(ed, eyeX).normalize();
+      eyeG.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(eyeX, eyeY, ed));
+      hl.add(eyeG);
+      const ir = new Mesh(koule, duhovkaMat); ir.scale.set(0.14, 0.14, 0.078); eyeG.add(ir);
+      const pu = new Mesh(koule, okoMat); pu.position.set(0, 0, 0.024); pu.scale.set(0.12, 0.12, 0.084); eyeG.add(pu);
+      // hlavní ostrý odlesk nahoře vpředu + malý sekundární odlesk dole vzadu
+      const l1 = new Mesh(koule, leskMat); l1.position.set(0.036, 0.042, 0.094); l1.scale.set(0.036, 0.036, 0.016); eyeG.add(l1);
+      const l2 = new Mesh(koule, leskMat); l2.position.set(-0.038, -0.036, 0.091); l2.scale.set(0.016, 0.016, 0.01); eyeG.add(l2);
+    }
+
+    // ---- 6. DVOU-DÍLNÝ ZAHNUTÝ ZOBÁK (horní a dolní čelist) ----
+    const [zr, zd, zCurve] = P.zobak;
+    const zobG = new Group(); zobG.position.set(R * 0.96, 0, -0.035); hl.add(zobG);
+    const zobH = mrizka(12, 14, (u, a) => {
+      const t = Math.pow(1 - u, 0.82);
+      const x = u * zd;
+      const y = Math.cos(a) * zr * t;
+      const rawZ = Math.sin(a) * zr * 0.78 * t;
+      const z = (rawZ > 0 ? rawZ : rawZ * 0.25) - zCurve * u * u + 0.01 * t;
+      return [x, y, z];
+    }, true, true);
+    addM(zobH, peri(P.zobakH, 0.36), zobG, true);
+    const zobD = mrizka(10, 12, (u, a) => {
+      const t = Math.pow(1 - u, 0.88);
+      const x = u * (zd * 0.86);
+      const y = Math.cos(a) * (zr * 0.76) * t;
+      const rawZ = Math.sin(a) * (zr * 0.56) * t;
+      const z = (rawZ < 0 ? rawZ : rawZ * 0.2) - zCurve * 0.55 * u * u - 0.012 * t;
+      return [x, y, z];
+    }, true, true);
+    addM(zobD, peri(P.zobakD, 0.44), zobG, false);
+
+    // ---- 7. NOŽKY (opeřená stehýnka + šikmé běháky + klenuté prsty na z = -1.18) ----
     const nohy = new Group(); telo.add(nohy);
-    const nm = mm(P.nohy, 0.7);
+    const nm = peri(P.nohy, 0.68);
+    const stehnoMat = peri(P.bilyKostrc ? '#F8F9FA' : P.brichoStin, 0.88);
     for (const s of [1, -1]) {
-      const n = new Mesh(new CylinderGeometry(0.055, 0.055, 0.36, 8), nm); n.rotation.x = Math.PI / 2; n.position.set(0.2, s * 0.26, -1.0); nohy.add(n);
-      for (const u of [-0.45, 0, 0.45]) { const p = valec([0.2, s * 0.26, -1.16], [0.2 + Math.cos(u) * 0.26, s * 0.26 + Math.sin(u) * 0.2, -1.18], 0.04, nm, 0.03, 6); p.castShadow = false; nohy.add(p); }
-      const p = valec([0.2, s * 0.26, -1.16], [0.02, s * 0.26, -1.18], 0.04, nm, 0.03, 6); p.castShadow = false; nohy.add(p);
+      const sy = s * 0.26;
+      // nadýchané opeřené stehýnko pod bříškem
+      const st = new Mesh(koule, stehnoMat); st.position.set(0.02, sy, -0.78); st.scale.set(0.15, 0.13, 0.14); nohy.add(st);
+      // šikmý běhák (od paty vzadu dolů-dopředu k prstům)
+      const kotnik = [-0.04, sy, -0.82], pata = [0.14, sy, -1.14];
+      nohy.add(valec(kotnik, pata, 0.042, nm, 0.036, 8));
+      // 3 přední klenuté prsty (dva články pro přirozený oblouk na bidýlku)
+      for (const u of [-0.42, 0, 0.42]) {
+        const mid = [pata[0] + Math.cos(u) * 0.15, sy + Math.sin(u) * 0.12, -1.135];
+        const tip = [pata[0] + Math.cos(u) * 0.27, sy + Math.sin(u) * 0.2, -1.18];
+        const p1 = valec(pata, mid, 0.032, nm, 0.028, 6); p1.castShadow = false; nohy.add(p1);
+        const p2 = valec(mid, tip, 0.028, nm, 0.018, 6); p2.castShadow = false; nohy.add(p2);
+      }
+      // zadní prst (palec)
+      const back = valec(pata, [pata[0] - 0.17, sy, -1.18], 0.03, nm, 0.018, 6); back.castShadow = false; nohy.add(back);
     }
+
     g.scale.setScalar(25);
     return { g, telo, hl, kr, nohy };
   }
