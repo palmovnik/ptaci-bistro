@@ -443,7 +443,7 @@ const I_STOP = '<svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="
 let poslatHlasem = false, hraje = null;
 function hlasCs() {
   const v = speechSynthesis.getVoices().filter((x) => /^cs/i.test(x.lang));
-  return v.find((x) => /premium|prémiov/i.test(x.name)) || v.find((x) => /enhanced|vylepšen/i.test(x.name)) || v.find((x) => /zuzana|vlasta|antonín|antonin|google/i.test(x.name)) || v[0] || null;   // nejlepší stažený český hlas
+  return v.find((x) => /premium|prémiov/i.test(x.name)) || v.find((x) => /zuzana/i.test(x.name) && /enhanced|vylepšen/i.test(x.name)) || v.find((x) => /enhanced|vylepšen/i.test(x.name)) || v.find((x) => /zuzana|vlasta|antonín|antonin|google/i.test(x.name)) || v[0] || null;   // nejlepší stažený český hlas
 }
 function proCteni(t) {
   return t.replace(/\[\[[^\]]*\]\]/g, '').replace(/\*\*/g, '').replace(/^[-•*] /gm, '').replace(/^#+ /gm, '')
