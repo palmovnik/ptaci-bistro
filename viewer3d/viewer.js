@@ -206,6 +206,7 @@ export async function start(el, url) {
     s.scale.set(34 + (i % 3) * 8, 13, 8 + (i % 2) * 2); s.position.set(x, 104 + (x + 300) * 0.03, VZ(x) + 15); s.receiveShadow = true; STROM.add(s);
   }
   for (const e of data.eyes) STROM.add(valec([e.c[0], e.c[1], e.c[2] + e.R], [e.c[0], e.c[1], VZ(e.c[0]) - 12], 1.4, provaz, 1.4, 8));
+  // ==== PTÁCI 3D – ZAČÁTEK (vzhled ptáků: PTACI a ptak(); viz KOLABORACE.md) ====
   // ptáci: hezcí než skuteční – kulatí, velké oči, jasné barvy; kresba hlavy = nášivky přilepené k povrchu
   const PTACI = {
     konadra: { zada: '#8FA85A', bricho: '#F5D03C', hlava: '#1F2027', kridla: '#6F8CA8', ocas: '#5C7690', zobak: '#2A2522', nohy: '#7C8790',
@@ -271,6 +272,7 @@ export async function start(el, url) {
     g.scale.setScalar(25);
     return { g, telo, hl, kr, nohy };
   }
+  // ==== PTÁCI 3D – KONEC ====
   // kam si sednou: [druh, místo (mm), natočení, dráha letu (body mimo střechu), zpoždění s]
   const SEDI = [
     ['konadra', [92, 212, 38], 0.5, [[700, 900, 520], [380, 560, 300], [170, 340, 110], [108, 262, 76]], 0.4],

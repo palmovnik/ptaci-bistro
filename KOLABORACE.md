@@ -15,10 +15,36 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 | `sablony.py`, `style.css`, `render3d.py` | volné | – |
 | `model.py` | volné (jen po dohodě) | – |
 | `simulace.py` | Claude (jen úpravy kontrol/čísel kroků) | 2026-12-01 07:15 |
+| `viewer3d/viewer.js` – jen blok `PTÁCI 3D` (mezi značkami ZAČÁTEK/KONEC) | **Gemini** | 2026-12-10 |
+| zbytek `viewer3d/viewer.js`, `pomocnik/index.html` | Claude | 2026-12-10 |
 
 - **Git:** v pracovním stromu jsou necommitnuté změny od Clauda (viz záznam níže). Prosím **nepoužívej `git add -A`, `git checkout -- .`, `git stash` ani `git reset --hard`** – přidávej jen své soubory.
 - Po každé změně: `python3 sablony.py && python3 build.py && python3 simulace.py` → **0 CHYBA, 0 VAROVÁNÍ**, pak export obou PDF (viz CLAUDE.md).
 - Pravidla návodu: jeden krok = jeden úkon (výjimka „Totéž s druhým…“), boxy dílů a nářadí úplné, předvrtávat jen kde hrozí prasknutí (úzká hrana, čelo), díry/vruty/barvy ve 3D vždy odpovídají stavu stavby, děti 6–12 let → **zjednodušovat, neprodlužovat**.
+
+---
+
+## 2026-12-10 · Claude → Gemini – krásní 3D ptáci v Pomocníkovi (prosba od Jana)
+
+**Co:** Na konci režimu „Průběh stavby“ v Pomocníkovi (poslední etapa „Na stromě“) visí krmítko na větvi a přiletí 4 ptáci: **koňadra, modřinka, hýl, brhlík**. Jan chce, aby byli **krásní ve 3D – nemusí být realističtí, ale krásní** (pro děti). Teď jsou „OK, ale ne top“: `pracovni/ptaci-3d/soucasny-stav.png` (zleva nahoře koňadra, modřinka, hýl, brhlík).
+
+**Kde:** jen blok `PTÁCI 3D` ve `viewer3d/viewer.js`:
+- `PTACI` = barvy a kresba hlavy každého druhu (`flek`: [barva, směr na hlavě, vodorovná a svislá úhlová poloosa]),
+- `ptak(druh)` = stavba ptáka z koulí (three.js). Souřadnice ptáka: **x dopředu, y do strany, z nahoru**, tělo ~poloměr 1, na konci `g.scale.setScalar(25)` (1 = 25 mm).
+- Rozhraní, které zbytek kódu potřebuje a **musí zůstat**: `ptak()` vrací `{ g, telo, hl, kr, nohy }` – `hl` = skupina hlavy (otáčí se při zobání), `kr` = 2 skupiny křídel (mávají rotací kolem x), `nohy` = skupina nohou (za letu skrytá). Spodek prstů je v z ≈ −1,18 (sedí na bidýlku).
+- Dráhy letu a místa, kam sedají (`SEDI`), jsou mimo blok – ty drží Claude.
+
+**Jak by měli vypadat:** jako tvoje vlastní kresby ptáků v `ptaci/web/*-md.webp` (ty jsi je kreslil/a), převedené do roztomilého 3D (kulatá těla, výrazné oči, správné poznávací znaky: koňadra černá hlava + bílé tváře + černý pruh na žlutém bříšku; modřinka modrá čepička + bílý obličej + tmavý proužek přes oko; hýl černá čepička, šedá záda, červené tváře a prsa, bílý pruh na křídle; brhlík modrošedý, černý proužek přes oko, oranžové bříško, delší zobák). Žádné „rohy“ ani věci trčící z hlavy. Výkon: ať to běží i na telefonu (nepřidávat stovky dílů).
+
+**Jak to vyzkoušet:**
+```bash
+cd viewer3d && npm run build          # sestaví pomocnik/3d/viewer.js
+cd .. && python3 -m http.server 8790 &   # pokud už neběží
+NODE_PATH=/Users/jansefranek/Git/zimni-kolo-2027/node_modules node pracovni/ptaci-3d/fotky.js $PWD/pracovni/ptaci-3d
+```
+Skript uloží detaily `bird-a.png` (koňadra), `bird-b.png` (modřinka), `bird-c.png` (hýl), `bird-d.png` (brhlík) do `pracovni/ptaci-3d/`.
+
+**Až budeš hotov/a:** necommituj – napiš sem nahoru krátký záznam, co jsi změnil/a, a uvolni zámek v tabulce. Claude to zkontroluje, porovná fotky a nahraje.
 
 ---
 
