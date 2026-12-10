@@ -157,7 +157,8 @@ ETAPY = [
     (6, 'Kolík', '62–63', 'Kolík H drží víko zavřené'),
     (7, 'Očka', '64', 'Očka na šňůru v koncích střechy'),
     (7, 'Kotoučky', '65', 'Poslední 4 kotoučky zakryjí vruty ve střeše'),
-    (7, 'Hotovo', '66–67', 'Slunečnice dovnitř a pověsit na strom'),
+    (7, 'Slunečnice', '66', 'Víko otevři a nasyp slunečnici'),
+    (7, 'Na stromě', '67', 'Pověs na větev – a ptáci přiletí!'),
 ]
 KROK_ETAPA = {}
 for i, (_, _, kr, _) in enumerate(ETAPY):
@@ -166,7 +167,7 @@ for i, (_, _, kr, _) in enumerate(ETAPY):
 assert sorted(KROK_ETAPA) == list(range(1, 68)), 'etapy musí pokrýt kroky 1–67'
 S_ = {k: i for i, k in enumerate(['krabice', 'sabD', 'rezD', 'rezB', 'rezC', 'kulatina', 'kotoucky', 'vrtA', 'vrtE', 'ockaE', 'dulkyF',
                                    'barvaA', 'barvaBC', 'barvaD', 'barvaEF', 'barvaG', 'lepF', 'lepE', 'kolik', 'dno', 'stity', 'vrtP',
-                                   'plexi', 'strecha', 'pantyF', 'viko', 'vrt8', 'kolikH', 'ocka', 'G4', 'hotovo'])}
+                                   'plexi', 'strecha', 'pantyF', 'viko', 'vrt8', 'kolikH', 'ocka', 'G4', 'slunecnice', 'strom'])}
 assert len(S_) == len(ETAPY)
 # skupina → [na stole od etapy, namontovaná v etapě]
 GRP_ST = {'A': [0, 19], 'B1': [3, 19], 'B2': [3, 19], 'C1': [4, 19], 'C2': [4, 19], 'D1': [0, 20], 'D2': [0, 20],
