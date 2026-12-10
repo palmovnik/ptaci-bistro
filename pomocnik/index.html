@@ -117,35 +117,36 @@ figure.krok.detail figcaption { position: absolute; left: 0; top: 100%; backgrou
 .cist, .info button { min-height: 44px !important; }
 footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 /* 3D krmítko nahoře v úvodu */
-.m3d { position: relative; height: clamp(200px, 31vh, 400px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
-.m3d canvas { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 62px); display: block; cursor: grab; opacity: 0; transition: opacity .5s; }
+.m3d { --l: 66px; position: relative; height: clamp(262px, 34vh, 420px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
+.m3d canvas { position: absolute; left: var(--l); top: 0; width: calc(100% - var(--l)); height: 100%; display: block; cursor: grab; opacity: 0; transition: opacity .5s; }
 .m3d canvas:active { cursor: grabbing; }
 .m3d.hotovo canvas { opacity: 1; }
-.m3d > img { position: absolute; left: 0; top: 0; width: 100%; height: calc(100% - 62px); object-fit: contain; transition: opacity .5s; }
+.m3d > img { position: absolute; left: var(--l); top: 0; width: calc(100% - var(--l)); height: 100%; object-fit: contain; transition: opacity .5s; }
 .m3d.hotovo > img { opacity: 0; pointer-events: none; }
 .m3d.bez3d .m3d-ui, .m3d.bez3d .m3d-tip { display: none; }
-.m3d-ui { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); max-width: calc(100% - 12px); display: flex; gap: 0; padding: 3px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px; box-shadow: 0 1px 2px rgba(29,36,48,.08), 0 4px 16px rgba(29,36,48,.08); }
-.m3d-ui button.ik { flex: 0 1 58px; min-width: 0; border: 0; background: none; color: #56606e; width: 58px; height: 50px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 15px; cursor: pointer; transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
-.m3d-ui button.ik svg.f { width: 23px; height: 23px; fill: currentColor; display: block; }
-.m3d-ui button.ik span { font: 600 11px/1.1 Rubik, sans-serif; letter-spacing: .01em; }
+.m3d-ui { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); width: 58px; display: flex; flex-direction: column; gap: 0; padding: 3px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px; box-shadow: 0 1px 2px rgba(29,36,48,.08), 0 4px 16px rgba(29,36,48,.08); }
+.m3d-ui button.ik { flex: none; border: 0; background: none; color: #56606e; width: 58px; height: 41px; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 15px; cursor: pointer; transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
+.m3d-ui button.ik svg.f { width: 20px; height: 20px; fill: currentColor; display: block; }
+.m3d-ui button.ik span { font: 600 10px/1.05 Rubik, sans-serif; letter-spacing: .01em; }
 .m3d-ui button.ik[aria-pressed="true"] { background: #E4EEFA; color: var(--blue); }
 .m3d-ui button.ik.stavba { color: #7A55C2; }
-.m3d-ui button.ik.stavba span { line-height: 1; font-size: 10.5px; }
+.m3d-ui button.ik.stavba span { line-height: 1; font-size: 9.5px; }
 .m3d-ui button.ik.stavba[aria-pressed="true"] { background: #7A55C2; color: #fff; }
 .m3d.bez3d .m3d-ui { display: none; } .m3d.bez3d > img { height: 100%; }
 .m3d .domu { position: absolute; right: 58px; top: 10px; z-index: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.8); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
 .m3d .domu svg.i { width: 20px; height: 20px; }
 .m3d.full .domu { top: calc(10px + env(safe-area-inset-top)); }
-.m3d-tip { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); background: rgba(29,36,48,.78); color: #fff; font: 600 13px Rubik, sans-serif; padding: 6px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
+.m3d-tip { position: absolute; left: calc(50% + var(--l) / 2); bottom: 10px; transform: translateX(-50%); background: rgba(29,36,48,.78); color: #fff; font: 600 13px Rubik, sans-serif; padding: 6px 12px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
 .m3d-tip.pryc { opacity: 0; }
 .m3d .naplno { position: absolute; right: 10px; top: 10px; z-index: 3; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.8); color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
 .m3d .naplno svg.i { width: 20px; height: 20px; }
 .m3d.bez3d .naplno { display: none; }
 .m3d.full { position: fixed; inset: 0; height: auto; margin: 0; border-radius: 0; z-index: 20; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .m3d.full .naplno { top: calc(10px + env(safe-area-inset-top)); }
-.m3d.full .m3d-ui { bottom: calc(8px + env(safe-area-inset-bottom)); }
-.m3d-co { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: var(--ink); color: #fff; font: 800 15px Rubik, sans-serif; padding: 7px 14px; border-radius: 999px; white-space: nowrap; pointer-events: none; z-index: 2; }
-.m3d-tags { position: absolute; left: 0; top: 0; right: 0; height: calc(100% - 62px); pointer-events: none; overflow: hidden; }
+.m3d.full .m3d-ui { left: calc(4px + env(safe-area-inset-left)); }
+.m3d.full { --l: calc(66px + env(safe-area-inset-left)); }
+.m3d-co { position: absolute; left: calc(50% + var(--l) / 2); top: 12px; transform: translateX(-50%); background: var(--ink); color: #fff; font: 800 15px Rubik, sans-serif; padding: 7px 14px; border-radius: 999px; white-space: nowrap; pointer-events: none; z-index: 2; }
+.m3d-tags { position: absolute; left: var(--l); top: 0; right: 0; height: 100%; pointer-events: none; overflow: hidden; }
 .m3d-tags span { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 14px/26px Rubik, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff; transition: opacity .25s; }
 /* Stavba po etapách, Měřit, ukázání z Pomocníka [[3d:…]] */
 .m3d-pok { position: absolute; left: 10px; top: 10px; z-index: 3; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 70px); }
@@ -154,19 +155,19 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d-pok button[aria-pressed="true"] svg.f { fill: #fff; }
 .m3d-pok button[aria-pressed="true"] { background: #7A55C2; color: #fff; }
 .m3d.pokusy .m3d-co { top: 58px; }
-.m3d-panel { position: absolute; left: 8px; right: 8px; bottom: 66px; z-index: 3; background: rgba(255,255,255,.95); border-radius: 14px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(29,36,48,.18); font: 14px/1.35 Rubik, sans-serif; color: var(--ink); }
+.m3d-panel { position: absolute; left: calc(var(--l) + 4px); right: 8px; bottom: 8px; z-index: 3; background: rgba(255,255,255,.95); border-radius: 14px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(29,36,48,.18); font: 14px/1.35 Rubik, sans-serif; color: var(--ink); }
 .m3d-st { display: flex; gap: 8px; align-items: center; }
 .m3d-st input { flex: 1; accent-color: #7A55C2; }
 .m3d-st button { border: 0; width: 36px; height: 36px; border-radius: 50%; background: #EEF2F6; font: 800 18px Rubik, sans-serif; color: var(--ink); cursor: pointer; }
 .m3d-st-t { margin-top: 6px; }
 .m3d-st-t b { color: #fff; padding: 1px 8px; border-radius: 999px; font-weight: 700; }
 .m3d-st-t span { color: #5b6573; font-size: 13px; }
-.m3d-mm { position: absolute; left: 0; top: 0; z-index: 2; background: #d62828; color: #fff; font: 800 14px Rubik, sans-serif; padding: 3px 9px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
-.m3d.full .m3d-panel { bottom: calc(66px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
+.m3d-mm { position: absolute; left: var(--l); top: 0; z-index: 2; background: #d62828; color: #fff; font: 800 14px Rubik, sans-serif; padding: 3px 9px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
+.m3d.full .m3d-panel { bottom: calc(8px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
 .m3d:has(.m3d-panel:not([hidden])) .domu { display: none; }
 .ukaz3d { display: inline-flex; align-items: center; gap: 8px; border: 0; background: #7A55C2; color: #fff; font: 700 14px Rubik, sans-serif; min-height: 38px; padding: 0 14px; border-radius: 999px; cursor: pointer; margin: 4px 0 8px; }
-@media (max-width: 400px) { .m3d-ui button.ik { width: 54px; } .m3d-tip { font-size: 12px; } }
-@media (max-width: 350px) { .m3d-ui button.ik { height: 46px; } .m3d-ui button.ik svg.f { width: 20px; height: 20px; } .m3d-ui button.ik span { font-size: 9.5px; } .m3d-ui button.ik.stavba span { font-size: 9px; } .m3d-tip { font-size: 12px; } }
+@media (max-width: 400px) { .m3d-tip { font-size: 12px; } }
+@media (max-width: 350px) { .m3d-tip { font-size: 12px; } }
 </style>
 </head>
 <body>
@@ -307,7 +308,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=5b1a6f60').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf').then(ukazka)).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=77cae337').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf').then(ukazka)).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }
