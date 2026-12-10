@@ -609,10 +609,10 @@ export async function start(el, url) {
     }
     function reset() { chce = false; for (const b of ptaci) { b.faze = 'pryc'; b.g.visible = false; } }
     function snimek(now) {
-      let aktivni = false;
+      let aktivni = 0;
       for (const b of ptaci) {
         if (b.faze === 'pryc') { b.g.visible = false; continue; }
-        aktivni = true;
+        aktivni = Math.max(aktivni, b.faze === 'sedi' ? 1 : 2);
         const t = (now - b.ts) / 1000;
         if (b.faze !== 'sedi') {
           if (t < 0) { b.g.visible = false; continue; }
@@ -683,7 +683,7 @@ export async function start(el, url) {
   const btn = (n) => el.querySelector(`[data-a="${n}"]`);
   function sync() {
     const b1 = btn('vika'), b2 = btn('rozloz'), b3 = btn('pismena');
-    if (b1) { const n = st.lidT ? 'Zavřít víko' : 'Otevřít víko'; b1.setAttribute('aria-label', n); b1.title = n; b1.querySelector('span').textContent = st.lidT ? 'Zavřít' : 'Víko'; b1.setAttribute('aria-pressed', !!st.lidT); }
+    if (b1) { const o = st.lidT >= 1, n = o ? 'Zavřít víko' : 'Otevřít víko'; b1.setAttribute('aria-label', n); b1.title = n; b1.querySelector('span').textContent = o ? 'Zavřít' : 'Víko'; b1.setAttribute('aria-pressed', o); }
     if (b2) { const n = st.exT ? 'Složit' : 'Rozložit'; b2.setAttribute('aria-label', n); b2.title = n; b2.querySelector('span').textContent = n; b2.setAttribute('aria-pressed', !!st.exT); }
     if (b3) b3.setAttribute('aria-pressed', !tagBox.hidden);
   }
@@ -694,7 +694,7 @@ export async function start(el, url) {
     if (a === 'meric') { controls.autoRotate = false; tip && tip.classList.add('pryc'); setMeric(!B.meric); return; }
     if (a === 'stavba') { prepniStavbu(); return; }
     if (a === 'vika') {   // otevřené víko je vyšší: kamera trochu couvne
-      st.lidT = st.lidT ? 0 : 1; if (st.lidT) st.exT = 0;
+      st.lidT = st.lidT >= 1 ? 0 : 1; if (st.lidT) st.exT = 0;   // během úvodního „mrknutí“ (0,45) ťuknutí víko otevře
       const tt = st.lidT ? TARGET_LID : TARGET, d = home().sub(TARGET).length() * (st.lidT ? 1.2 : 1);
       flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt);
     }
@@ -707,7 +707,6 @@ export async function start(el, url) {
     if (a === 'pismena') tagBox.hidden = !tagBox.hidden;
     if (a === 'vruty') setXray(!xray);
     if (a === 'domu') { resetPokusy(); if (xray) setXray(false); tagBox.hidden = true; st.lidT = 0; st.exT = 0; flyTo(home(), TARGET); ui.classList.remove('vic'); btn('vic')?.setAttribute('aria-expanded', false); if (btn('vic')) btn('vic').querySelector('span').textContent = 'Víc'; }
-    if ((a === 'vika' || a === 'rozloz') && B.s != null) { const l = st.lidT, x = st.exT; resetPokusy(); st.lidT = l; st.exT = x; }
     controls.autoRotate = false; if (!touched) { touched = true; tip && tip.classList.add('pryc'); }
     sync(); kick();
   });
@@ -836,21 +835,28 @@ export async function start(el, url) {
   }
   // Průběh stavby jen na celé obrazovce: po zmenšení se vypne
   new MutationObserver(() => { if (!el.classList.contains('full') && B.s != null) prepniStavbu(); }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  let stavbaFull = false;   // celou obrazovku zapnul Průběh stavby → po jeho konci ji zase vypne
   function prepniStavbu() {
     controls.autoRotate = false; tip && tip.classList.add('pryc');
     const was = B.s != null;
     st.lidT = 0; st.exT = 0;
     resetPokusy();
-    if (was) { flyTo(home(), TARGET); sync(); kick(); return; }
-    if (!el.classList.contains('full')) el.querySelector('.naplno')?.click();   // panel by malé okno zakryl
+    if (was) {
+      flyTo(home(), TARGET); sync(); kick();
+      if (stavbaFull && el.classList.contains('full')) { stavbaFull = false; el.querySelector('.naplno')?.click(); }
+      stavbaFull = false; return;
+    }
+    if (!el.classList.contains('full')) { stavbaFull = true; el.querySelector('.naplno')?.click(); }   // panel by malé okno zakryl
     setStage(0);
   }
   function syncPok() {
     const sb = el.querySelector('[data-a="stavba"]'); if (sb) sb.setAttribute('aria-pressed', B.s != null);
     const mb = el.querySelector('[data-a="meric"]'); if (mb) mb.setAttribute('aria-pressed', B.meric);
+    for (const a of ['vika', 'rozloz']) { const b = el.querySelector(`[data-a="${a}"]`); if (b) b.disabled = B.s != null; }   // ve stavbě by potichu stavbu ukončily
   }
   function resetPokusy() {
     const had = B.s != null || B.ghost;
+    focus = null;   // nedojetý „Ukázat ve 3D“ nesmí po chvíli přebít Zpět nebo stavbu
     B.s = null; B.ghost = null; panel.hidden = true; fitPrev = null; viewOffset(); STROM.visible = false; ground.position.y = 0;
     for (const o of Object.values(G)) o.outer.quaternion.identity();
     for (const k in exG) delete exG[k];
@@ -880,7 +886,8 @@ export async function start(el, url) {
       panel.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => setStage(B.s + +b.dataset.s); });
     }
     const inp = panel.querySelector('input'); if (+inp.value !== s) inp.value = s;
-    panel.querySelector('.m3d-st-t').innerHTML = `<b style="background:${col}">${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky}</span><br>${E.text}`;
+    panel.querySelector('.m3d-st-t').innerHTML = `<b style="background:${col}">Fáze ${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky} v návodu</span><br>${E.text}`;
+    viewOffset();   // text má různý počet řádků – posun obrazu nad panel podle nové výšky
     const naStrome = s === data.etapy.length - 1;
     if (naStrome && !STROM.visible) { strom.reset(); strom.nastav(true, performance.now()); }
     if (!naStrome) strom.reset();
@@ -1034,8 +1041,8 @@ export async function start(el, url) {
   const la = new Vector3(), lb = new Vector3(), lp = new Vector3(), tmp = new Vector3();
   function zmer(hit) {
     const o = hit.object, d = o.userData.part;
-    const rozm = data.rozmery[d] ? ` (${data.rozmery[d]})` : '';
-    const name = data.names[d] || d;
+    const rozm = data.rozmery[d] ? `\n${data.rozmery[d]}` : '';   // rozměry na druhý řádek
+    const name = (data.names[d] || d).replace(/\s*\([^)]*\)/g, '');
     const ed = edgeObjs.find((e) => e.userData.key === o.userData.key);
     if (!ed || KULATE.has(d)) {
       mSeg = null; mLine.visible = false; mDots.forEach((x) => { x.visible = false; }); mLab.hidden = true;
@@ -1087,8 +1094,9 @@ export async function start(el, url) {
     const k = (FIT / Math.min(1, camera.aspect)) / fit0;
     if (Math.abs(k - 1) > 0.01) {
       camera.position.sub(controls.target).multiplyScalar(k).add(controls.target);
-      if (fly) fly.to.sub(fly.tt).multiplyScalar(k).add(fly.tt);
+      if (fly) { fly.to.sub(fly.tt).multiplyScalar(k).add(fly.tt); fly.from.sub(fly.tf).multiplyScalar(k).add(fly.tf); }   // i začátek letu, jinak kamera skočí
     }
+    renderer.render(scene, camera);   // setSize smaže obraz – hned nakreslit, ať to necukne
     kick();
   }
   new ResizeObserver(resize).observe(el);
@@ -1130,19 +1138,20 @@ export async function start(el, url) {
       if (sc) o.outer.visible = !(B.s == null && !xray && ex > 0.01);   // rozložené bez Vrutů: vruty schovat (bez rentgenu by visely ve vzduchu)
     }
     if (pokusFrame(now)) moving = true;
-    if (STROM.visible && strom.snimek(now)) moving = true;
-    if (B.s != null) doma.reset(); else doma.nastav(domaSmi && !st.lidT && !st.exT, now);
-    if (doma.snimek(now)) moving = true;
+    // ptáci: let = plné snímky; jen sedí = stačí každý 3. snímek (šetří baterii)
+    if (B.s != null) doma.reset(); else doma.nastav(domaSmi && !st.lidT && !st.exT && !xray && !B.meric && !B.ghost && tagBox.hidden, now);
+    const ptaci = Math.max(STROM.visible ? strom.snimek(now) : 0, doma.snimek(now));
+    if (ptaci === 2) moving = true;
     if (xray) vodítka(ex);
     G.H.outer.position.add(v3.set(...data.pin.dir).multiplyScalar(lift));
     G.H.outer.visible = pinA > 0.01;
     pinMats.forEach((m) => { const f = m.userData.f ?? 1; m.opacity = (m.isLineBasicMaterial ? 0.5 : 1) * pinA * f; const tr = pinA * f < 0.999; if (tr !== m.transparent) { m.transparent = tr; m.needsUpdate = true; } m.depthWrite = pinA * f > 0.5; });
     S.visible = B.s != null ? B.s >= data.etapy.length - 2 : st.ex < 0.03 && !xray && !B.ghost;
     if (controls.update()) moving = true;
-    renderer.render(scene, camera);
+    if (moving || ptaci !== 1 || frameN % 3 === 0 || lit) renderer.render(scene, camera);
     if (!tagBox.hidden) placeTags(frameN % 6 === 0);
     if (B.meric || hl) placeMeasure();
-    if (!moving && ++idle > 30 && !lit && !hl) renderer.setAnimationLoop(null);
+    if (!moving && !ptaci && ++idle > 30 && !lit) renderer.setAnimationLoop(null);
   }
   const w3 = new Vector3();
   function placeTags(occl) {

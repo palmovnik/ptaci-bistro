@@ -38,8 +38,11 @@ const NASTROJE = [{
 
 const SYSTEM = [
   { type: 'text', text: INSTRUKCE },
-  { type: 'text', text: KONTEXT, cache_control: { type: 'ephemeral' } },
+  { type: 'text', text: KONTEXT, cache_control: { type: 'ephemeral', ttl: '1h' } },   // velký stálý prefix: 1 h (otázky chodí s pauzami)
 ];
+// druhý bod cache (5 min) je na textu poslední zprávy dítěte – delší TTL musí být v požadavku dřív než kratší
+
+const dnesCesky = () => new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date());
 
 export default {
   async fetch(req, env) {
@@ -99,6 +102,7 @@ const limitVse = (env) => Number(env.LIMIT_VSE || 1000);
 // Přečtení odpovědi přirozeným hlasem (Azure Speech, neurální hlas). Bez klíče vrátí 501 a stránka čte hlasem z telefonu.
 // Text se nikam neukládá; tarif F0 je zdarma a po vyčerpání měsíčních znaků jen odmítne (nic nedoplácí).
 const MAX_HLAS = 3000;
+const limitHlas = (env) => Number(env.LIMIT_HLAS || 20000);   // znaků za den na sadu
 const xml = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 async function hlas(req, env, cors) {
   const { kod, text } = await req.json();
@@ -106,6 +110,9 @@ async function hlas(req, env, cors) {
   if (!env.AZURE_SPEECH_KEY) throw new Chyba('Hlas není nastavený.', 501);
   if (typeof text !== 'string' || !text.trim()) throw new Chyba('Není co číst.', 400);
   const t = text.slice(0, MAX_HLAS);
+  const kH = `h:${sada}:${dnes()}`;
+  const nH = Number((await env.POCTY.get(kH)) || 0);
+  if (nH + t.length > limitHlas(env)) throw new Chyba('Předčítání má pro dnešek volno. Přečti si to s tátou, zítra to zase půjde.', 429);
   const hlasJmeno = env.AZURE_HLAS || 'cs-CZ-VlastaNeural';
   const ssml = `<speak version="1.0" xml:lang="cs-CZ"><voice name="${hlasJmeno}"><prosody rate="-4%">${xml(t)}</prosody></voice></speak>`;
   const r = await fetch(`https://${env.AZURE_REGION || 'westeurope'}.tts.speech.microsoft.com/cognitiveservices/v1`, {
@@ -119,6 +126,7 @@ async function hlas(req, env, cors) {
     body: ssml,
   });
   if (!r.ok) { console.error('azure', r.status, (await r.text()).slice(0, 200)); throw new Chyba('Hlas teď nejde.', 502); }
+  await env.POCTY.put(kH, String(nH + t.length), { expirationTtl: 172800 });   // KV není přesné, na hrubý limit stačí
   await zapisStat(env, sada, { hlas_znaky: t.length });
   return new Response(r.body, { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
 }
@@ -157,7 +165,7 @@ async function pocitej(sada, env) {
   return limitSada(env) - nS - 1;
 }
 
-function zpravy(vstup, rezim, sada) {
+function zpravy(vstup, sada) {
   if (!Array.isArray(vstup) || vstup.length === 0) throw new Chyba('Prázdná zpráva.', 400);
   const z = vstup.slice(-MAX_ZPRAV);
   while (z.length && z[0].role !== 'user') z.shift();
@@ -179,8 +187,12 @@ function zpravy(vstup, rezim, sada) {
     } else if (fotky.length) {
       content.push({ type: 'text', text: `[Tady byla ${fotky.length === 1 ? 'fotka' : 'fotky'}, už ji nevidíš.]` });
     }
-    if (i === z.length - 1) content.unshift({ type: 'text', text: (rezim === 'tata' ? 'Režim: táta (stručně)' : 'Režim: děti (naučně)') + (sada === 'Sada PLUS' ? ' · Sada PLUS – rodina žije v Anglii' : '') });
     content.push({ type: 'text', text: text || (fotky.length ? 'Podívej se na fotku. Je to správně?' : '…') });
+    if (i === z.length - 1) {
+      // bod cache na textu zprávy; poznámka (datum, sada) až za ním, ať se předpona v dalším kole nezmění
+      content[content.length - 1].cache_control = { type: 'ephemeral' };
+      content.push({ type: 'text', text: `[Poznámka: Dnes je ${dnesCesky()}.${sada === 'Sada PLUS' ? ' Sada PLUS – rodina žije v Anglii.' : ''}]` });
+    }
     return { role, content };
   });
 }
@@ -209,11 +221,11 @@ async function chat(req, env) {
   if (Number(req.headers.get('Content-Length') || 0) > 12_000_000) throw new Chyba('Fotky jsou moc velké. Pošli méně fotek.', 413);
   const vstup = await req.json();
   const sada = await overKod(vstup.kod, env);
-  const messages = zpravy(vstup.zpravy, vstup.rezim, sada);
+  const messages = zpravy(vstup.zpravy, sada);   // vstup.rezim (starší stránky) se ignoruje
   const zbyva = await pocitej(sada, env);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, ...(env.TEST_BASE_URL ? { baseURL: env.TEST_BASE_URL } : {}) });
 
-  const usage = { in: 0, out: 0, cr: 0, cw: 0 };
+  const usage = { in: 0, out: 0, cr: 0, cw: 0, cw1h: 0 };
   let res;
   for (let kolo = 0; kolo < MAX_KOL; kolo++) {
     res = await client.beta.messages.create({
@@ -231,6 +243,7 @@ async function chat(req, env) {
     usage.out += res.usage.output_tokens || 0;
     usage.cr += res.usage.cache_read_input_tokens || 0;
     usage.cw += res.usage.cache_creation_input_tokens || 0;
+    usage.cw1h += res.usage.cache_creation?.ephemeral_1h_input_tokens || 0;
     if (res.stop_reason !== 'tool_use') break;
     messages.push({ role: 'assistant', content: res.content });
     const vysledky = [];
@@ -253,8 +266,8 @@ async function chat(req, env) {
     messages.push({ role: 'user', content: vysledky });
   }
   console.log(JSON.stringify({ sada, model: res.model, stop: res.stop_reason, ...usage }));
-  // odhad ceny v USD (Opus 5.5: vstup 4, výstup 20, čtení cache 0,2, zápis cache 5 za 1M tokenů)
-  const usd = (usage.in * 4 + usage.out * 20 + usage.cr * 0.2 + usage.cw * 5) / 1e6;
+  // odhad ceny v USD (Opus 5.5: vstup 4, výstup 20, čtení cache 0,2, zápis cache 5 min 5 / 1 h 8 za 1M tokenů)
+  const usd = (usage.in * 4 + usage.out * 20 + usage.cr * 0.2 + (usage.cw - usage.cw1h) * 5 + usage.cw1h * 8) / 1e6;
   const sFotkou = (vstup.zpravy.at(-1)?.fotky || []).length ? 1 : 0;
   await zapisStat(env, sada, { dotazy: 1, fotky: sFotkou, odmitnuto: res.stop_reason === 'refusal' ? 1 : 0, usd });
 
