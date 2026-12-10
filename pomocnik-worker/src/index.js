@@ -163,7 +163,7 @@ async function hlas(req, env, cors) {
   const kH = `h:${sada}:${dnes()}`;
   const nH = Number((await env.POCTY.get(kH)) || 0);
   if (nH + t.length > limitHlas(env)) throw new Chyba('Předčítání má pro dnešek volno. Přečti si to s tátou, zítra to zase půjde.', 429);
-  const hlasJmeno = env.AZURE_HLAS || 'cs-CZ-VlastaNeural';
+  const hlasJmeno = env.AZURE_HLAS || 'cs-CZ-AntoninNeural';
   const ssml = `<speak version="1.0" xml:lang="cs-CZ"><voice name="${hlasJmeno}"><prosody rate="-4%">${xml(t)}</prosody></voice></speak>`;
   const r = await fetch(`https://${env.AZURE_REGION || 'westeurope'}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',

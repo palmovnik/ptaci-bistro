@@ -13,7 +13,7 @@ OBRAZKY_URL = "https://palmovnik.github.io/ptaci-bistro/pomocnik/kroky/"
 LIMIT_SADA = "200"  # dotazů na sadu za den
 LIMIT_VSE = "1000"  # dotazů celkem za den
 AZURE_REGION = "swedencentral"   # oblast Azure Speech (West Europe nebere nové zákazníky) (klíč: npx wrangler secret put AZURE_SPEECH_KEY)
-AZURE_HLAS = "cs-CZ-VlastaNeural"   # nebo cs-CZ-AntoninNeural
+AZURE_HLAS = "cs-CZ-AntoninNeural"   # nebo cs-CZ-VlastaNeural
 
 [[kv_namespaces]]
 binding = "POCTY"
