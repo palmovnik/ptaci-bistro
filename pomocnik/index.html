@@ -155,9 +155,12 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .m3d-tip { position: absolute; left: calc(50% + var(--l) / 2); bottom: 8px; transform: translateX(-50%); background: rgba(255,255,255,.75); color: #7a8491; font: 400 13px Rubik, sans-serif; padding: 3px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
 .m3d-tip.pryc { opacity: 0; }
 .m3d .naplno { position: absolute; right: 8px; top: 8px; z-index: 3; }
-.m3d .naplno, .m3d .domu { min-width: 52px; height: 44px; border: 0; border-radius: 14px; background: rgba(255,255,255,.86); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px 6px; }
-.m3d .naplno span, .m3d .domu span { font: 600 11px/1 Rubik, sans-serif; }
-.m3d .naplno svg.i { width: 19px; height: 19px; }
+.m3d .prehrat { position: absolute; right: 66px; top: 8px; z-index: 3; }
+.m3d.full .prehrat { top: calc(8px + env(safe-area-inset-top)); right: calc(66px + env(safe-area-inset-right)); }
+.m3d:has(.m3d-panel:not([hidden])) .prehrat, .m3d.bez3d .prehrat { display: none; }
+.m3d .naplno, .m3d .domu, .m3d .prehrat { min-width: 52px; height: 44px; border: 0; border-radius: 14px; background: rgba(255,255,255,.86); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px 6px; }
+.m3d .naplno span, .m3d .domu span, .m3d .prehrat span { font: 600 11px/1 Rubik, sans-serif; }
+.m3d .naplno svg.i, .m3d .prehrat svg.i { width: 19px; height: 19px; }
 .m3d.bez3d .naplno { display: none; }
 .m3d.full { position: fixed; inset: 0; height: auto; margin: 0; border-radius: 0; z-index: 20; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .m3d.full .naplno { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
@@ -314,6 +317,7 @@ function model3d() {
     M3D.className = 'm3d'; M3D.setAttribute('aria-live', 'off');
     M3D.innerHTML = `<img src="${POHLEDY}hotovo-000.webp" alt="Hotové krmítko">
   <button type="button" class="naplno" aria-label="Na celou obrazovku" title="Na celou obrazovku"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Celá</span></button>
+  <button type="button" class="prehrat" data-a="prehrat" aria-label="Přehrát stavění" title="Přehrát stavění"><svg class="i" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Přehrát</span></button>
   <div class="m3d-tip pryc">${matchMedia('(pointer: fine)').matches ? 'Otáčej myší · klikni na díl' : 'Otáčej prstem · ťukni na díl'}</div><div class="m3d-co" hidden></div>
   <button type="button" class="domu" data-a="domu" aria-label="Zpět na začátek" title="Zpět na začátek"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg><span>Zpět</span></button>
   <div class="m3d-ui" role="group" aria-label="Krmítko ve 3D"><button type="button" class="ik stavba" data-a="stavba" aria-pressed="false" aria-label="Průběh stavby" title="Průběh stavby"><svg class="f" viewBox="0 0 24 24"><path d="M3 20.5V16h4.6v-4.5h4.6V7h4.6V2.5H21v18z"/></svg><span>Průběh<br>stavby</span></button><button type="button" class="ik" data-a="vika" aria-pressed="false" aria-label="Otevřít víko" title="Otevřít víko"><svg class="f" viewBox="0 0 24 24"><path d="M2.4 11.6 11.4 4v2.9l-7.6 6.4z"/><path d="M12.6 4.2l8.6-2.4.7 2.5-8.7 2.4z"/><path fill-rule="evenodd" d="M6.2 12.2h11.6c.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2H6.2c-.7 0-1.2-.5-1.2-1.2v-6.6c0-.7.5-1.2 1.2-1.2zM10.5 16v5.2h3V16z"/></svg><span>Víko</span></button><button type="button" class="ik" data-a="rozloz" aria-pressed="false" aria-label="Rozložit" title="Rozložit"><svg class="f" viewBox="0 0 24 24"><path d="M1.8 9.6 10.4 2.4v2.9L3.6 11z"/><path d="M22.2 9.6 13.6 2.4v2.9l6.8 5.7z"/><rect x="5" y="13.6" width="14" height="7.8" rx="1.3"/><path d="M12 7.6v3.4M8.6 9.2l1.2 1.6M15.4 9.2l-1.2 1.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span>Rozložit</span></button><button type="button" class="ik" data-a="vic" aria-expanded="false" aria-label="Další možnosti" title="Další možnosti"><svg class="f" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg><span>Víc</span></button><div class="dal"><button type="button" class="ik" data-a="pismena" aria-pressed="false" aria-label="Písmena" title="Písmena"><svg class="f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.2 17 12 7.2l3.8 9.8M9.6 13.7h4.8" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Písmena</span></button><button type="button" class="ik" data-a="vruty" aria-pressed="false" aria-label="Vruty" title="Vruty"><svg class="f" viewBox="0 0 24 24"><rect x="5" y="2.6" width="14" height="4.6" rx="1.4"/><path d="M9.2 8.2h5.6v8L12 21.6l-2.8-5.4z"/><path d="M8.6 11.6l6.8-1.8M8.6 14.8l6.8-1.8" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="1.4"/></svg><span>Vruty</span></button><button type="button" class="ik" data-a="meric" aria-pressed="false" aria-label="Měřit" title="Měřit"><svg class="f" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 5.8h5.6c1.9 0 3.4 1.5 3.4 3.4v8.4H6c-1.9 0-3.4-1.5-3.4-3.4V9.2C2.6 7.3 4.1 5.8 6 5.8zm2.8 3.6a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6z"/><rect x="14" y="13.6" width="8" height="4" rx=".8"/><path d="M16.6 13.6v1.6M19.2 13.6v1.6" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="1.1"/></svg><span>Měřit</span></button></div></div>`;
@@ -334,7 +338,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=68a8f2be').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=20346bff').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }
