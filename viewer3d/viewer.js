@@ -702,7 +702,8 @@ export async function start(el, url) {
   const cap = el.querySelector('.m3d-co');
   let touched = false;
   controls.addEventListener('start', () => { dosloz(); controls.autoRotate = false; el.classList.add('posunuto'); if (!touched) { touched = true; tip && tip.classList.add('pryc'); } kick(); });
-  setTimeout(() => tip && tip.classList.add('pryc'), 5000);   // nápověda jen na chvíli
+  // nápověda až po úvodním stavění (a nasypání), jen na chvíli
+  function ukazTip() { if (!tip || touched) return; tip.classList.remove('pryc'); setTimeout(() => tip.classList.add('pryc'), 6000); }
 
   // stav: víko (0–1), rozložení (0–1); cíle animují
   const st = { lid: 0, ex: 0, lidT: 0, exT: 0 };
@@ -1189,7 +1190,7 @@ export async function start(el, url) {
     if (zrniT != null) {
       const k = B.s != null ? 1 : ease(clamp01((now - zrniT) / ZRNI_MS));
       S.scale.z = Math.max(0.02, k); S.position.z = ZRNI_DNO * (1 - S.scale.z);
-      if (k < 1) moving = true; else { if (zrniT > 0 && !touched) flyTo(home(), TARGET); zrniT = null; domaSmi = true; }
+      if (k < 1) moving = true; else { if (zrniT > 0 && !touched) { flyTo(home(), TARGET); ukazTip(); } zrniT = null; domaSmi = true; }
     }
     if (pokusFrame(now)) moving = true;
     // ptáci: let = plné snímky; jen sedí = stačí každý 3. snímek (šetří baterii)
