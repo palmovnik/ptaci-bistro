@@ -339,7 +339,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=20346bff').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
+    import('./3d/viewer.js?v=39a4920b').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); });
   }
   return M3D;
 }
@@ -443,7 +443,7 @@ const I_STOP = '<svg class="i" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="
 let poslatHlasem = false, hraje = null;
 function hlasCs() {
   const v = speechSynthesis.getVoices().filter((x) => /^cs/i.test(x.lang));
-  return v.find((x) => /zuzana|premium|enhanced/i.test(x.name)) || v[0] || null;
+  return v.find((x) => /premium|prémiov/i.test(x.name)) || v.find((x) => /enhanced|vylepšen/i.test(x.name)) || v.find((x) => /zuzana|vlasta|antonín|antonin|google/i.test(x.name)) || v[0] || null;   // nejlepší stažený český hlas
 }
 function proCteni(t) {
   return t.replace(/\[\[[^\]]*\]\]/g, '').replace(/\*\*/g, '').replace(/^[-•*] /gm, '').replace(/^#+ /gm, '')
