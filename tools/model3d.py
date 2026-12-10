@@ -31,7 +31,7 @@ def put(g, d, ss):
 put('A', 'A', [base(G_)])
 put('A', 'odtok', drainsA())
 r = rims(G_)
-put('B', 'B', r[:2]); put('C', 'C', r[2:])
+put('B1', 'B', [r[0]]); put('B2', 'B', [r[1]]); put('C1', 'C', [r[2]]); put('C2', 'C', [r[3]])
 put('D1', 'D', [gable(GABLE_X[0], Y_)]); put('D2', 'D', [gable(GABLE_X[1], Y_)])
 pl = plexi()
 put('P1', 'P', [pl[0]]); put('P2', 'P', [pl[1]])
@@ -86,26 +86,28 @@ def vrut(g_in, g_to, tip, w, L, head, t_in, pull, d, hole_in=True):
     sets[k] = (SET, ST)
 
 
-SET, ST = 'vruty-dno-B', 3
-for x, y in HB: vrut('A', 'B', (x, y, 30), (0, 0, -1), 30, 4, 18, 45, 'vrut35')
+SET, ST = 'vruty-dno-B', 19
+for x, y in HB: vrut('A', 'B1' if y < 100 else 'B2', (x, y, 30), (0, 0, -1), 30, 4, 18, 45, 'vrut35')
 SET = 'vruty-dno-C'
-for x, y in HC: vrut('A', 'C', (x, y, 30), (0, 0, -1), 30, 4, 18, 45, 'vrut35')
-SET, ST = 'vruty-dno-D', 4
+for x, y in HC: vrut('A', 'C1' if x < 150 else 'C2', (x, y, 30), (0, 0, -1), 30, 4, 18, 45, 'vrut35')
+SET, ST = 'vruty-dno-D', 20
 for x, y in HD: vrut('A', D_OF(x), (x, y, 30), (0, 0, -1), 30, 4, 18, 45, 'vrut35')
-SET, ST = 'vruty-plexi', 5
+SET, ST = 'vruty-plexi', 22
 for g, y, sg in (('P1', 178, 1), ('P2', 42, -1)):
     for x in (39, 261):
         for z in (53, 133):
             vrut(g, D_OF(x), (x, y - sg * 16, z), (0, sg, 0), 16, 3, 3, 30, 'vrut3')
-SET, ST = 'vruty-strecha', 6
+SET, ST = 'vruty-strecha', 23
 for x in (39, 261):
     for dd in E_SCREW_D:
         vrut('E', D_OF(x), Ept(x, dd, -30), nE, 30, 4, 18, 45, 'vrut35')
-SET, ST = 'vruty-pant', 7
+SET = 'vruty-pant'
 # panty: vruty 3 × 16 přes list pantu do víka F a do horní hrany střechy E
 for x in HINGE_X:
     for xo in (8, 32):
+        ST = 24
         vrut('F', 'F', add(add(add(AX, (x + xo, 0, 0)), sc(uF, 6)), sc(nF, -16 + HINGE_T)), nF, 16, 2.6, HINGE_T, 25, 'vrut3', hole_in=False)
+        ST = 25
         vrut('PE', 'E', add(add(add(AX, (x + xo, 0, 0)), sc(nE, 6)), sc(nF, -16 + HINGE_T)), nF, 16, 2.6, HINGE_T, 25, 'vrut3', hole_in=False)
 # očka: závit do čela střechy E
 for xs, sg in ((300, 1), (0, -1)):
@@ -120,38 +122,136 @@ SEED_BOXES = [[48, 252, 45, 175, 18, 92], [70, 230, 178, 194, 18, 22], [70, 230,
 
 
 
-# ---- stavba po etapách: [příprava, montáž] – v etapách 0–2 (fáze 1–3) leží díly rozložené, od etapy 3 se skládají ----
+# ---- stavba po etapách: jak vypadají díly po každém kroku návodu ----
+# Na začátku leží na stole (y ≥ 280, před krmítkem) materiál z krabice: desky A, E, F, 2× D (ještě obdélníky),
+# 2 hranolky a kulatina. Pak se řeže, vrtá, natírá a lepí; od kroku 33 díly ze stolu odlétají na místo.
 NE = 99
 ETAPY = [
-    (1, 'Řezání', '1–11', 'Nařezané díly: dno A, lišty B a C, štíty D, střecha E, víko F'),
-    (2, 'Šablony a vrtání', '12–21', 'Podle šablon důlky a díry ø4 – uvidíš je, když zapneš Vruty'),
-    (3, 'Barvy a výstupky', '22–32', 'Natřené díly a nalepené kotoučky G'),
-    (4, 'Dno', '33–36', 'Lišty B a C přišroubované zespodu ke dnu A'),
-    (5, 'Zásobník', '37–42', 'Štíty D na dně – šablona S, vruty zespodu'),
-    (5, 'Zásobník', '43–51', 'Plexi P zepředu a zezadu, vruty 3 × 16'),
+    (1, 'V krabici', '1', 'Desky A, E, F, 2× D, 2 hranolky a kulatina'),
+    (1, 'Štíty D', '2–3', 'Šablona D: rohy za čarou (červeně) půjdou pryč'),
+    (1, 'Štíty D', '4', 'Rohy uříznuté – štíty mají tvar domečku'),
+    (1, 'Lišty B', '5', 'Z prvního hranolku 2 dlouhé lišty B'),
+    (1, 'Lišty C', '6', 'Z druhého hranolku 2 krátké lišty C'),
+    (1, 'Kulatina', '7–9', 'Do konce kulatiny díra ø8 – bude z něj hlavička kolíku'),
+    (1, 'Kotoučky', '10–11', '30 kotoučků po 1 cm, všechno obroušené'),
+    (2, 'Dno A', '12–13', 'Díry ø4 podle šablony A: na vruty a odtoky'),
+    (2, 'Střecha E', '14–15', 'Důlky na kotoučky a 4 díry ø4 na vruty'),
+    (2, 'Střecha E', '16–18', 'Dírky ø2 na očka v obou koncích'),
+    (2, 'Víko F', '19–20', 'Důlky na kotoučky a na kolík'),
+    (3, 'Barvy', '21–22', 'Dno zelené – horní plocha zůstane holá'),
+    (3, 'Barvy', '23', 'Lišty B a C zelené'),
+    (3, 'Barvy', '24–26', 'Štíty žluté – vnitřní strana holá'),
+    (3, 'Barvy', '27', 'Střecha E a víko F červené'),
+    (3, 'Barvy', '28–29', 'Kotoučky červené'),
+    (3, 'Výstupky', '30', '13 kotoučků na víko F'),
+    (3, 'Výstupky', '31', '10 kotoučků na střechu E'),
+    (3, 'Kolík', '32', 'Dřívko v kotoučku s dírou = kolík H'),
+    (4, 'Dno', '33–37', 'Lišty B a C přišroubované zespodu ke dnu A'),
+    (5, 'Zásobník', '38–42', 'Štíty D na dně – vruty zespodu'),
+    (5, 'Plexi', '43–46', 'Díry ø4 v plexi, hrany obroušené, fólie pryč'),
+    (5, 'Zásobník', '47–51', 'Plexi zepředu a zezadu, vruty 3 × 16'),
     (6, 'Střecha', '52–54', 'Pevná střecha E – 4 vruty do štítů'),
-    (6, 'Střecha', '55–59', 'Víko F na dvou pantech'),
-    (6, 'Střecha', '60–63', 'Díra ø8 a kolík H – drží víko zavřené'),
-    (7, 'Ptačí menu', '64–65', 'Očka na šňůru a poslední 4 kotoučky na hlavy vrutů'),
-    (7, 'Ptačí menu', '66–67', 'Slunečnice a pověšení na strom'),
+    (6, 'Panty', '55–56', 'Panty přišroubované k víku F'),
+    (6, 'Víko', '57–59', 'Víko F na pantech ke střeše E'),
+    (6, 'Kolík', '60–61', 'Díra ø8 přes víko do štítu'),
+    (6, 'Kolík', '62–63', 'Kolík H drží víko zavřené'),
+    (7, 'Očka', '64', 'Očka na šňůru v koncích střechy'),
+    (7, 'Kotoučky', '65', 'Poslední 4 kotoučky zakryjí vruty ve střeše'),
+    (7, 'Hotovo', '66–67', 'Slunečnice dovnitř a pověsit na strom'),
 ]
 KROK_ETAPA = {}
 for i, (_, _, kr, _) in enumerate(ETAPY):
-    a, b = [int(v) for v in kr.split('–')]
-    for n in range(a, b + 1): KROK_ETAPA[n] = i
-GRP_ST = {'A': [0, 3], 'B': [0, 3], 'C': [0, 3], 'D1': [0, 4], 'D2': [0, 4], 'P1': [NE, 5], 'P2': [NE, 5], 'E': [0, 6],
-          'E4': [NE, 9], 'F': [0, 7], 'PE': [NE, 7], 'H': [NE, 8], 'O': [NE, 9]}
+    a_, b_ = (kr.split('–') + [kr])[:2]
+    for n in range(int(a_), int(b_) + 1): KROK_ETAPA[n] = i
+assert sorted(KROK_ETAPA) == list(range(1, 68)), 'etapy musí pokrýt kroky 1–67'
+S_ = {k: i for i, k in enumerate(['krabice', 'sabD', 'rezD', 'rezB', 'rezC', 'kulatina', 'kotoucky', 'vrtA', 'vrtE', 'ockaE', 'dulkyF',
+                                   'barvaA', 'barvaBC', 'barvaD', 'barvaEF', 'barvaG', 'lepF', 'lepE', 'kolik', 'dno', 'stity', 'vrtP',
+                                   'plexi', 'strecha', 'pantyF', 'viko', 'vrt8', 'kolikH', 'ocka', 'G4', 'hotovo'])}
+assert len(S_) == len(ETAPY)
+# skupina → [na stole od etapy, namontovaná v etapě]
+GRP_ST = {'A': [0, 19], 'B1': [3, 19], 'B2': [3, 19], 'C1': [4, 19], 'C2': [4, 19], 'D1': [0, 20], 'D2': [0, 20],
+          'P1': [21, 22], 'P2': [21, 22], 'E': [0, 23], 'E4': [NE, 29], 'F': [0, 25], 'PE': [24, 25], 'H': [18, 27], 'O': [NE, 28], 'T': [0, 0]}
+PAINT = {'A': 11, 'B1': 12, 'B2': 12, 'C1': 12, 'C2': 12, 'D1': 13, 'D2': 13, 'E': 14, 'F': 14}   # kdy se díl natře
+EXTRA = {}    # id tělesa → [od, montáž, do, nátěr] pro tělesa, která jsou jen během stavby
+
+
+def extra(g, d, ss, st):
+    for s in ss:
+        solids.append((g, d, s)); EXTRA[id(s)] = st
+
+
+# štíty D jsou v krabici obdélníky 130 × 205: rohy za čarou (krok 3 červeně) se v kroku 4 uříznou
+for g, x0 in (('D1', GABLE_X[0]), ('D2', GABLE_X[1])):
+    rohy = lambda m: [prism([(x0, 45, 158), (x0, 45, 223), (x0, 110, 223)], (18, 0, 0), m),
+                      prism([(x0, 175, 158), (x0, 110, 223), (x0, 175, 223)], (18, 0, 0), m)]
+    extra(g, 'D', [box(x0, x0 + 18, 45, 175, 18, 223, 'wood')], [0, 20, 1, -1])   # celý obdélník (krok 1)
+    extra(g, 'odpad', rohy('cut'), [1, 20, 2, -1])
+# hranolky 20 × 20 × 500 a kulatina ø20 × 500 na stole
+extra('T', 'hranolek', [box(-280, 220, 590, 610, 0, 20, 'wood')], [0, NE, 3, -1])
+extra('T', 'hranolek', [box(-280, 220, 630, 650, 0, 20, 'wood')], [0, NE, 4, -1])
+extra('T', 'kulatina', [cyl((-280, 690, 10), (1, 0, 0), 10, 500, 'wood2')], [0, NE, 6, -1])
+extra('T', 'dirka', [cyl((220, 690, 10), (1, 0, 0), 4, 0.4, 'dark', n=20)], [5, NE, 6, -1])
+# 30 kotoučků: 13 na víko F, 10 na střechu E, 1 s dírou na kolík, 4 na konec, 2 náhradní
+pryc = [16] * 13 + [17] * 10 + [18] + [29] * 6
+for i in range(30):
+    x, y = 260 + (i % 10) * 26, 715 + (i // 10) * 26
+    extra('T', 'G', [cyl((x, y, 0), (0, 0, 1), 10, 10, 'red')], [6, NE, pryc[i], 15])
+    if pryc[i] == 18: extra('T', 'dirka', [cyl((x, y, 10), (0, 0, 1), 4, 0.4, 'dark', n=20)], [6, NE, 18, -1])
+# důlky po šablonách E a F (zmizí pod kotoučky), dírky ø2 na očka
+for x in STUD_X:
+    for d in STUD_D:
+        if x not in (39, 261):
+            extra('E', 'dulek', [cyl(Ept(x, d + 18, 0.05), nE, 1.5, 0.35, 'dark', n=12)], [8, 23, 17, -1])
+        extra('F', 'dulek', [cyl(Fpt(x, d, 0.05), nF, 1.5, 0.35, 'dark', n=12)], [10, 25, 26 if (x, d) == PIN_P else 16, -1])
+for xs, sg in ((300, 1), (0, -1)):
+    extra('E', 'dira2', [cyl(add(add(add(AX, sc(uE, EYE_D)), sc(nE, 9)), (xs, 0, 0)), (sg, 0, 0), 1.2, 0.45, 'dark', n=14)], [9, 23, 28, -1])
 
 
 def etapa(g, d, s):
-    if g in sets: return [NE, sets[g][1]]
-    if d == 'G': return [2, GRP_ST[g][1]] if g != 'E4' else [NE, 9]
-    if d == 'pant': return [NE, 7]
-    if d in ('dira8', 'dirka'): return [NE, 8]
-    if d == 'odtok': return [1, 3]
-    if id(s) in hst: return [1 if d == 'dira4' and g in ('A', 'E') else hst[id(s)], hst[id(s)]]
-    if d == 'vrut': return [NE, 5]
-    return GRP_ST[g]
+    if id(s) in EXTRA: return EXTRA[id(s)]
+    if g in sets: return [NE, sets[g][1], NE, -1]
+    if d == 'G': return {'E4': [NE, 29, NE, 15], 'E': [17, 23, NE, 15], 'F': [16, 25, NE, 15]}[g]
+    if d == 'pant': return [24, 25, NE, -1]
+    if d in ('dira8', 'dirka'): return [26, 26, NE, -1]
+    if d == 'odtok': return [7, 19, NE, -1]
+    if id(s) in hst:
+        m = hst[id(s)]
+        if d == 'dira4': return [{'A': 7, 'E': 8}.get(g, 21), m, m, -1]   # díra ø4 je vidět, dokud do ní nepřijde vrut
+        return [NE, m, NE, -1]
+    if d == 'vrut': return [NE, 22, NE, -1]
+    if g == 'H': return [18, 27, NE, 15]
+    if d == 'D': return [1, 20, NE, 13]   # tvar štítu (od kroku 2; v kroku 1 je místo něj obdélník)
+    return GRP_ST[g] + [NE, PAINT.get(g, -1)]
+
+
+# kde díly čekají na stole: otočení (kvaternion) a kam přijde jejich střed; dno stolu z = 0
+def q_ax(ax, deg):
+    h = math.radians(deg) / 2; ax = nrm(ax)
+    return (ax[0] * math.sin(h), ax[1] * math.sin(h), ax[2] * math.sin(h), math.cos(h))
+def q_mul(a, b):
+    ax, ay, az, aw = a; bx, by, bz, bw = b
+    return (aw * bx + ax * bw + ay * bz - az * by, aw * by - ax * bz + ay * bw + az * bx, aw * bz + ax * by - ay * bx + az * bw, aw * bw - ax * bx - ay * by - az * bz)
+def q_rot(q, v):
+    u = q[:3]; w = q[3]
+    t_ = sc(cross(u, v), 2)
+    return add(add(v, sc(t_, w)), cross(u, t_))
+STUL = {   # skupina: (díly, otočení, střed x, y na stole)
+    'A': (['A'], (0, 0, 0, 1), 150, 390),
+    'B1': (['B'], (0, 0, 0, 1), -160, 600), 'B2': (['B'], (0, 0, 0, 1), 90, 600),
+    'C1': (['C'], q_ax((0, 0, 1), 90), -200, 640), 'C2': (['C'], q_ax((0, 0, 1), 90), -30, 640),
+    'D1': (['D'], q_ax((0, 1, 0), 90), -150, 345), 'D2': (['D'], q_mul(q_ax((0, 0, 1), 180), q_ax((0, 1, 0), -90)), -150, 495),
+    'E': (['E'], q_ax((1, 0, 0), -45), 480, 372), 'F': (['F'], q_ax((1, 0, 0), 45), 480, 580),
+    'P1': (['P'], q_ax((1, 0, 0), 90), 150, 345), 'P2': (['P'], q_ax((1, 0, 0), -90), 150, 465),
+    'H': (['H'], q_ax((1, 0, 0), 225), 580, 740),
+}
+CEK = {}
+for g, (ds, q, tx, ty) in STUL.items():
+    V = [v for gg, d, s in solids if gg == g and d in ds and s not in xray for v in s.verts]
+    c = tuple((min(v[i] for v in V) + max(v[i] for v in V)) / 2 for i in range(3))
+    R = [q_rot(q, v) for v in V]
+    rc = q_rot(q, c)
+    CEK[g] = {'c': [r1(x) for x in c], 't': [tx, ty, r1(rc[2] - min(v[2] for v in R))], 'q': [round(x, 5) for x in q]}
+CEK['PE'] = CEK['F']   # panty jedou s víkem
 
 
 out_solids = []
@@ -183,13 +283,15 @@ ROZMERY = {
 GX = {'D1': -120, 'D2': 120}
 mE = add(sc(nE, 120), (0, 0, 220)); mF = add(sc(nF, 210), (0, 0, 130))
 data = {
-    'mats': {**{k: {'c': v[0], 'a': v[1]} for k, v in MATS.items()}, 'drill2': {'c': '#1E8A3A', 'a': 1}, 'drill4': {'c': '#C8102E', 'a': 1}, 'drill8': {'c': '#0B5CAD', 'a': 1}},
+    'mats': {**{k: {'c': v[0], 'a': v[1]} for k, v in MATS.items()}, 'cut': {'c': '#E58A8A', 'a': 1}, 'drill2': {'c': '#1E8A3A', 'a': 1}, 'drill4': {'c': '#C8102E', 'a': 1}, 'drill8': {'c': '#0B5CAD', 'a': 1}},
     'screws': screws,
     'solids': out_solids,
     'eyes': [{'c': [r1(c) for c in eye_ov(xs, sg)['pts'][0]], 'R': EYE_R - 1.3, 'w': 1.3} for xs, sg in ((300, 1), (0, -1))],
     'etapy': [{'faze': f, 'nazev': n, 'kroky': k, 'text': t} for f, n, k, t in ETAPY],
     'krok_etapa': KROK_ETAPA,
     'grp_st': GRP_ST,
+    'cek': CEK,
+    'eye_st': [NE, 28, NE, -1],
     'barvy_faze': {1: '#E07B00', 2: '#0B5CAD', 3: '#B83280', 4: '#2E8B57', 5: '#0E8C8C', 6: '#C8402E', 7: '#7A55C2'},
     # cíle, na které může ukázat Pomocník ([[3d:<cíl>:<stav>…]])
     'cile': {
@@ -212,20 +314,20 @@ data = {
     'lid': {'y': AX[1], 'z': AX[2], 'open': math.pi},
     'pin': {'dir': [r1(c) for c in nF], 'lift': 75},
     # rozložení: posun skupin (mm)
-    'explode': {'A': [0, 0, 0], 'B': [0, 0, 50], 'C': [0, 0, 50], 'D1': [-120, 0, 130], 'D2': [120, 0, 130],
+    'explode': {'A': [0, 0, 0], 'B1': [0, 0, 50], 'B2': [0, 0, 50], 'C1': [0, 0, 50], 'C2': [0, 0, 50], 'T': [0, 0, 0], 'D1': [-120, 0, 130], 'D2': [120, 0, 130],
                 'P1': [0, 130, 130], 'P2': [0, -130, 130], 'E': [r1(c) for c in mE], 'F': [r1(c) for c in mF],
                 'H': [r1(c) for c in add(mF, sc(nF, 90))], 'PE': [r1(c) for c in mF], 'E4': [r1(c) for c in add(mE, sc(nE, 40))], 'O': [r1(c) for c in mE]},
     # popisky (bod v mm, skupina, která ho nese)
-    'tags': [['A', [265, 222, 9], 'A'], ['B', [150, 220, 28], 'B'], ['C', [10, 160, 30], 'C'],
+    'tags': [['A', [265, 222, 9], 'A'], ['B', [150, 220, 28], 'B2'], ['C', [10, 160, 30], 'C1'],
              ['D', [41, 110, 120], 'D1'], ['D', [261, 110, 120], 'D2'],
              ['P', [150, 178, 60], 'P1'], ['P', [150, 42, 60], 'P2'],
              ['E', [r1(c) for c in Ept(130, 120, 2)], 'E'], ['F', [r1(c) for c in Fpt(130, 85, 2)], 'F'],
              ['G', [r1(c) for c in Fpt(224, 77, 12)], 'F'], ['H', [r1(c) for c in Fpt(261, 40, 14)], 'H']],
-    'tag_st': {'A': [0, 3], 'B': [0, 3], 'C': [0, 3], 'D1': [0, 4], 'D2': [0, 4], 'P1': [NE, 5], 'P2': [NE, 5], 'E': [0, 6], 'F': [0, 7], 'H': [NE, 8]},
+    'tag_st': {g: GRP_ST[g] for g in ('A', 'B2', 'C1', 'D1', 'D2', 'P1', 'P2', 'E', 'F', 'H')},
     'names': {'A': 'A · dno', 'B': 'B · dlouhá lišta', 'C': 'C · krátká lišta', 'D': 'D · štít', 'P': 'P · plexi',
               'E': 'E · pevná střecha', 'F': 'F · víko (otvírá se)', 'G': 'G · výstupek – kotouček', 'H': 'H · kolík (drží víko zavřené)',
               'pant': 'Pant', 'ocko': 'Očko na šňůru', 'vrut': 'Vrut 3 × 16 v plexi', 'vrut3': 'Vrut 3 × 16', 'vrut35': 'Vrut 3,5 × 30', 'dira8': 'Díra ø8 pro kolík H (modrá)', 'dira2': 'Předvrtaná díra ø2 (zelená)', 'dira4': 'Průchozí díra ø4 (červená)', 'odtok': 'Odtoková dírka ø4 (červená)',
-              'dirka': 'Dírka pro kolík H', 'seed': 'Slunečnice'},
+              'dirka': 'Dírka pro kolík H', 'seed': 'Slunečnice', 'hranolek': 'Hranolek 20 × 20 – nařežeš z něj lišty', 'kulatina': 'Kulatina ø20 – nařežeš z ní kotoučky', 'dulek': 'Důlek po šabloně – sem přijde kotouček', 'odpad': 'Roh za čarou – uřízne se'},
 }
 path = os.path.join(ROOT, 'pomocnik', '3d', 'krmitko.json')
 with open(path, 'w') as f:

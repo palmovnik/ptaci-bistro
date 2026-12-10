@@ -152,7 +152,7 @@ export async function start(el, url) {
     const t = new Mesh(new TorusGeometry(e.R, e.w, 10, 32), m);
     t.position.set(...e.c); t.rotation.x = Math.PI / 2; t.castShadow = true;
     t.userData.part = 'ocko'; pickable.push(t); parts.ocko.push(m); m.userData.c0 = m.color.clone();
-    Object.assign(t.userData, { g: 'O', st: [99, 9] }); allObjs.push(t); meshes.push(t);
+    Object.assign(t.userData, { g: 'O', st: data.eye_st }); allObjs.push(t); meshes.push(t);
     grp('O').content.add(t);
   }
 
@@ -200,7 +200,7 @@ export async function start(el, url) {
   const controls = new OrbitControls(camera, canvas);
   controls.target.copy(TARGET);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
-  controls.minDistance = 260; controls.maxDistance = 2600;
+  controls.minDistance = 260; controls.maxDistance = 4200;
   controls.maxPolarAngle = Math.PI * 0.62;
   controls.autoRotate = true; controls.autoRotateSpeed = -0.9;
   controls.screenSpacePanning = true;
@@ -218,8 +218,8 @@ export async function start(el, url) {
   const btn = (n) => ui && ui.querySelector(`[data-a="${n}"]`);
   function sync() {
     const b1 = btn('vika'), b2 = btn('rozloz'), b3 = btn('pismena');
-    if (b1) { b1.textContent = st.lidT ? 'Zavřít víko' : 'Otevřít víko'; b1.setAttribute('aria-pressed', !!st.lidT); }
-    if (b2) { b2.textContent = st.exT ? 'Složit' : 'Rozložit'; b2.setAttribute('aria-pressed', !!st.exT); }
+    if (b1) { const n = st.lidT ? 'Zavřít víko' : 'Otevřít víko'; b1.setAttribute('aria-label', n); b1.title = n; b1.querySelector('span').textContent = st.lidT ? 'Zavřít' : 'Víko'; b1.setAttribute('aria-pressed', !!st.lidT); }
+    if (b2) { const n = st.exT ? 'Složit' : 'Rozložit'; b2.setAttribute('aria-label', n); b2.title = n; b2.querySelector('span').textContent = n; b2.setAttribute('aria-pressed', !!st.exT); }
     if (b3) b3.setAttribute('aria-pressed', !tagBox.hidden);
   }
   if (ui) ui.addEventListener('click', (ev) => {
@@ -303,6 +303,8 @@ export async function start(el, url) {
   let hl = null;   // zvýraznění {mats, t0, dur, steady}
   const WOOD = new Color(data.mats.wood.c);
   const appear = (o) => { const [p, m] = o.userData.st || [0, 0]; return p < NE ? p : m; };
+  const gone = (o) => { const x = o.userData.st; return x && x.length > 2 ? x[2] : NE; };
+  const paintSt = (o) => { const x = o.userData.st; return x && x.length > 3 ? x[3] : -1; };
   function grpTarget(g) {
     const sc = data.screws[g];
     const m = sc ? sc.st : (data.grp_st[g] || [0, 0])[1];
@@ -313,9 +315,12 @@ export async function start(el, url) {
     for (const o of allObjs) {
       const u = o.userData;
       if (B.s == null) { o.visible = u.isX ? xray && (!B.ghost || B.ghost.has(o)) : u.hideX ? !xray : true; continue; }
-      const base = B.s >= appear(o), cur = u.st && u.st[1] === B.s;
-      if (u.isX) o.visible = base && (xray || (!!data.screws[u.g] && cur));
-      else if (u.hideX) o.visible = base && !xray && !cur;
+      const a = B.s >= appear(o), base = a && B.s < gone(o), cur = u.st && u.st[1] === B.s;
+      if (u.isX) {
+        if (xray) o.visible = a;
+        else if (data.screws[u.g]) o.visible = a && (cur || u.part === 'vrut35');   // vrut 3,5 × 30 nemá zvlášť hlavičku
+        else o.visible = base && /^(dira4|dira8|odtok)$/.test(u.part);            // vyvrtané díry jsou vidět i bez rentgenu
+      } else if (u.hideX) o.visible = base && !xray && !cur;
       else o.visible = base;
     }
   }
@@ -327,7 +332,6 @@ export async function start(el, url) {
       let f = 1;
       const isShell = shell.includes(m);
       if (xray && isShell) f *= m.isLineBasicMaterial ? 0.44 : 0.3;
-      if (B.s != null && B.s >= 3 && u.st && u.st[1] > B.s) f *= 0.4;
       if (B.ghost && !B.ghost.has(o)) f *= m.isLineBasicMaterial ? 0.3 : 0.14;
       m.userData.f = f;
       if (u.g === 'H') continue;   // kolík řídí smyčka (vytahování)
@@ -335,8 +339,8 @@ export async function start(el, url) {
       const tr = m.userData.tr0 || f < 0.999;
       if (tr !== m.transparent) m.needsUpdate = true;
       m.transparent = tr; m.opacity = (m.userData.op0 ?? 1) * f; m.depthWrite = (m.userData.dw0 ?? true) && f > 0.999;
-      // fáze 1–2: dřevo ještě není natřené
-      if (m.userData.c0 && ['green', 'yellow', 'red'].includes(m.userData.mat)) m.color.copy(B.s != null && B.s < 2 ? WOOD : m.userData.c0);
+      // stavba: dřevo, které ještě není natřené
+      if (m.userData.c0 && ['green', 'yellow', 'red'].includes(m.userData.mat)) m.color.copy(B.s != null && B.s < paintSt(o) ? WOOD : m.userData.c0);
     }
     kick();
   }
@@ -359,7 +363,7 @@ export async function start(el, url) {
   const pok = document.createElement('div'); pok.className = 'm3d-pok';
   const panel = document.createElement('div'); panel.className = 'm3d-panel'; panel.hidden = true;
   if (exp) {
-    pok.innerHTML = '<button type="button" data-p="stavba">Stavba</button><button type="button" data-p="meric">Měřit</button>';
+    pok.innerHTML = '<button type="button" data-p="stavba">Průběh stavby</button><button type="button" class="ik" data-p="meric" aria-label="Měřit" title="Měřit"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="6" width="12" height="12" rx="3.5"/><circle cx="8.5" cy="12" r="2.2"/><path d="M14.5 15h7v3h-7M17.5 15v1.4M20 15v1.4"/></svg>Měřit</button>';
     el.append(pok, panel);
     el.classList.add('pokusy');
     pok.addEventListener('click', (ev) => {
@@ -381,7 +385,8 @@ export async function start(el, url) {
   }
   function resetPokusy() {
     const had = B.s != null || B.ghost;
-    B.s = null; B.ghost = null; panel.hidden = true;
+    B.s = null; B.ghost = null; panel.hidden = true; fitPrev = null; viewOffset();
+    for (const o of Object.values(G)) o.outer.quaternion.identity();
     for (const k in exG) delete exG[k];
     setMeric(false);
     pulse([]);
@@ -393,24 +398,77 @@ export async function start(el, url) {
   // ---- stavba po etapách: díly čekají rozložené a skládají se v pořadí návodu ----
   function setStage(s) {
     s = Math.max(0, Math.min(data.etapy.length - 1, s));
-    const prev = B.s; B.s = s; st.lidT = 0; st.exT = 0; st.ex = 0;
-    if (prev == null) for (const g in G) exG[g] = grpTarget(g);
+    const prev = B.s; B.s = s; st.lidT = 0; st.exT = 0; st.ex = 0; st.lid = 0;
+    if (prev == null) { if (xray) setXray(false); for (const g in G) exG[g] = grpTarget(g); }
     applyVis(); restyle();
-    const nove = allObjs.filter((o) => o.visible && o.userData.st && (o.userData.st[1] === s || o.userData.st[0] === s) && o.material && o.material.emissive).map((o) => o.material);
+    // zvýraznit, co v této etapě přibylo nebo se změnilo
+    const zmena = (o) => { const x = o.userData.st || []; return x[0] === s || x[1] === s || x[3] === s; };
+    const ubyl = new Set(allObjs.filter((o) => gone(o) === s && o.userData.g !== 'T').map((o) => o.userData.g + '|' + o.userData.part));
+    const nove = allObjs.filter((o) => o.visible && o.material && o.material.emissive && (zmena(o) || ubyl.has(o.userData.g + '|' + o.userData.part))).map((o) => o.material);
     pulse(nove, false, 2400);
     const E = data.etapy[s], col = data.barvy_faze[E.faze];
     panel.hidden = false;
     panel.innerHTML = `<div class="m3d-st"><button type="button" data-s="-1" aria-label="Předchozí">‹</button><input type="range" min="0" max="${data.etapy.length - 1}" step="1" value="${s}" aria-label="Etapa stavby"><button type="button" data-s="1" aria-label="Další">›</button></div>
-      <div class="m3d-st-t"><b style="background:${col}">${E.faze} · ${E.nazev}</b> <span>kroky ${E.kroky}</span><br>${E.text}</div>`;
+      <div class="m3d-st-t"><b style="background:${col}">${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky}</span><br>${E.text}</div>`;
     panel.querySelector('input').oninput = (e) => setStage(+e.target.value);
     panel.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => setStage(B.s + +b.dataset.s); });
-    const rozl = Object.keys(G).some((g) => grpTarget(g) === 1 && G[g].outer.children.some((c) => worldVisibleCheck(c)));
-    const tt = rozl ? TARGET_EX : TARGET, d = home().sub(TARGET).length() * (rozl ? 1.8 : 1.3);
-    if (prev == null || rozlPrev !== rozl) flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt);
-    rozlPrev = rozl;
+    if (prev == null) setTimeout(() => fitStage(true), 150);   // po přepnutí na celou obrazovku
+    else fitStage(false);
     syncPok(); sync(); kick();
   }
-  let rozlPrev = null;
+  // poloha skupiny ve stavbě: e = 1 čeká na stole, 0 je na svém místě
+  const qI = new Quaternion(), qT = new Quaternion(), vC = new Vector3(), vT = new Vector3();
+  function poseStavba(g, o, e) {
+    const ck = data.cek[g];
+    if (!ck) { o.outer.quaternion.identity(); return false; }
+    qT.set(...ck.q); o.outer.quaternion.slerpQuaternions(qI, qT, e);
+    vC.set(...ck.c); vT.set(...ck.t);
+    const p = vC.clone().lerp(vT, e); p.z += Math.sin(Math.PI * e) * 90;   // obloukem nad ostatními díly
+    o.outer.position.copy(p.sub(vC.applyQuaternion(o.outer.quaternion)));
+    return true;
+  }
+  // stavba: obraz se posune nad panel s posuvníkem (jinak by panel zakryl spodek)
+  function viewOffset() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (B.s == null || panel.hidden || !w || !h) { camera.clearViewOffset(); return 1; }
+    const ph = Math.max(0, Math.min(h * 0.5, h - panel.offsetTop));
+    camera.setViewOffset(w, h, 0, ph / 2, w, h);
+    return (h - ph) / h;
+  }
+  // kamera: vejde se všechno, co je v etapě vidět (díly už na svém místě)
+  let fitPrev = null;
+  function fitStage(force) {
+    const saved = Object.entries(G).map(([g, o]) => [o, o.outer.position.clone(), o.outer.quaternion.clone()]);
+    for (const [g, o] of Object.entries(G)) {
+      const sc = data.screws[g], e = grpTarget(g);
+      if (!poseStavba(g, o, e)) { const x = sc ? sc.w.map((c) => c * sc.pull) : [0, 0, 0]; o.outer.position.set(x[0] * e, x[1] * e, x[2] * e); }
+    }
+    root.updateMatrixWorld(true);
+    const box = new Box3();
+    for (const o of allObjs) if (o.isMesh && worldVisible(o) && !data.screws[o.userData.g]) box.expandByObject(o);
+    for (const [o, p, q] of saved) { o.outer.position.copy(p); o.outer.quaternion.copy(q); }
+    root.updateMatrixWorld(true);
+    if (box.isEmpty()) return;
+    const c = box.getCenter(new Vector3()), r = box.getSize(new Vector3()).length() / 2;
+    if (!force && fitPrev && c.distanceTo(fitPrev.c) < 0.12 * r && Math.abs(r / fitPrev.r - 1) < 0.12) return;
+    fitPrev = { c, r };
+    const k = viewOffset();   // část výšky nad panelem
+    const vf = Math.atan(Math.tan(MathUtils.degToRad(camera.fov) / 2) * k), hf = Math.atan(Math.tan(MathUtils.degToRad(camera.fov) / 2) * camera.aspect);
+    let d = Math.max(r / Math.sin(Math.min(vf, hf)) * 0.8, 520);
+    const dir = camera.position.clone().sub(controls.target).normalize();
+    if (dir.y < 0.42) { dir.y = 0.42; dir.normalize(); }
+    // doladit podle rohů krabice: vše uvnitř obrazu nad panelem s malým okrajem
+    const cam = camera.clone(), rohy = [];
+    for (let i = 0; i < 8; i++) rohy.push(new Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
+    for (let it = 0; it < 4; it++) {
+      cam.position.copy(dir).multiplyScalar(d).add(c); cam.lookAt(c); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+      let m = 0;
+      for (const p of rohy) { const q = p.clone().project(cam); m = Math.max(m, Math.abs(q.x) / 0.9, Math.abs(q.y - (1 - k)) / (k * 0.9)); }
+      d *= 0.35 + 0.65 * m;
+    }
+    d = Math.max(d, 520);
+    flyTo(dir.multiplyScalar(d).add(c), c);
+  }
   function worldVisibleCheck(o) { let v = false; o.traverse((c) => { if ((c.isMesh || c.isLineSegments) && c.visible) v = true; }); return v; }
 
   function cilObjs(c) {
@@ -542,6 +600,7 @@ export async function start(el, url) {
     renderer.setSize(w, h, false);
     const fit0 = FIT / Math.min(1, camera.aspect || 1);
     camera.aspect = w / h;
+    viewOffset();
     camera.updateProjectionMatrix();
     // nový poměr stran (třeba celá obrazovka): kamera se oddálí/přiblíží tak, aby krmítko vypadalo stejně
     const k = (FIT / Math.min(1, camera.aspect)) / fit0;
@@ -583,6 +642,8 @@ export async function start(el, url) {
         exG[g] = Math.abs(d) < 1e-3 ? tg : cur + Math.sign(d) * Math.min(Math.abs(d), dt * (sc ? 1.1 : 0.8));
         if (exG[g] !== tg) moving = true;
         e = ease(exG[g]);
+        if (poseStavba(g, o, e)) continue;
+        if (!sc) e = 0;   // bez místa na stole se díl objeví rovnou na svém místě
       }
       o.outer.position.set(x[0] * e, x[1] * e, x[2] * e);
       if (sc) o.outer.visible = !(B.s == null && !xray && ex > 0.01);   // rozložené bez Vrutů: vruty schovat (bez rentgenu by visely ve vzduchu)
@@ -592,7 +653,7 @@ export async function start(el, url) {
     G.H.outer.position.add(v3.set(...data.pin.dir).multiplyScalar(lift));
     G.H.outer.visible = pinA > 0.01;
     pinMats.forEach((m) => { const f = m.userData.f ?? 1; m.opacity = (m.isLineBasicMaterial ? 0.5 : 1) * pinA * f; const tr = pinA * f < 0.999; if (tr !== m.transparent) { m.transparent = tr; m.needsUpdate = true; } m.depthWrite = pinA * f > 0.5; });
-    S.visible = B.s != null ? B.s >= 10 : st.ex < 0.03 && !xray && !B.ghost;
+    S.visible = B.s != null ? B.s >= data.etapy.length - 1 : st.ex < 0.03 && !xray && !B.ghost;
     if (controls.update()) moving = true;
     renderer.render(scene, camera);
     if (!tagBox.hidden) placeTags(frameN % 6 === 0);
