@@ -4,7 +4,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Object3D, Mesh, LineSegments, InstancedMesh,
   BufferGeometry, Float32BufferAttribute, SphereGeometry, BoxGeometry, TorusGeometry, PlaneGeometry, CylinderGeometry, ConeGeometry,
   MeshStandardMaterial, LineBasicMaterial, ShadowMaterial, HemisphereLight, DirectionalLight,
-  Matrix4, Vector3, LineDashedMaterial, Vector2, Quaternion, Euler, Color, Raycaster, PCFSoftShadowMap, DoubleSide, MathUtils,
+  Matrix4, Vector3, LineDashedMaterial, Vector2, Quaternion, Euler, Color, Raycaster, PCFShadowMap, DoubleSide, MathUtils,
   Box3, MeshBasicMaterial, CatmullRomCurve3,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -72,7 +72,7 @@ export async function start(el, url) {
   try { renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (e) { el.classList.add('bez3d'); return; }
   const data = await (await fetch(url)).json();
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = PCFShadowMap;
   el.prepend(canvas);
 
   const scene = new Scene();
@@ -134,7 +134,7 @@ export async function start(el, url) {
       obj.userData.part = d; m.userData.c0 = m.color.clone(); m.userData.op0 = m.opacity; m.userData.tr0 = m.transparent; m.userData.dw0 = m.depthWrite;
       meshes.push(obj);
       if (data.screws[g]) (setMats[data.screws[g].set] || (setMats[data.screws[g].set] = [])).push(m);
-      if (mat !== 'plexi' || true) pickable.push(obj);
+      pickable.push(obj);
       (parts[d] || (parts[d] = [])).push(m);
       if (g === 'H') { m.transparent = true; pinMats.push(m); }
       else if (!isX && mat !== 'plexi' && mat !== 'metal' && mat !== 'dark') shell.push(m);
@@ -573,16 +573,17 @@ export async function start(el, url) {
   }
   // ==== PTÁCI 3D – KONEC ====
   // kam si sednou: [druh, místo (mm), natočení, dráha letu (body mimo střechu), zpoždění s]
+  // dráhy začínají vysoko po stranách a za krmítkem (kamera je vpředu vpravo, +x +y) – ptáci nesmí letět těsně kolem kamery
   const SEDI = [
-    ['konadra', [92, 212, 38], 0.5, [[700, 900, 520], [380, 560, 300], [170, 340, 110], [108, 262, 76]], 0.4],
-    ['modrinka', [290, 130, 38], 1.25, [[900, 250, 700], [620, 200, 380], [430, 150, 120], [345, 135, 80]], 1.5],
+    ['konadra', [92, 212, 38], 0.5, [[820, -260, 660], [540, 300, 330], [170, 340, 110], [108, 262, 76]], 0.4],
+    ['modrinka', [290, 130, 38], 1.25, [[950, -150, 700], [640, 120, 380], [430, 150, 120], [345, 135, 80]], 1.5],
     ['hyl', [430, 122, VZ(430) + 17], 1.9, [[1000, -200, 800], [760, -60, 700], [540, 60, 650]], 2.6],
     ['brhlik', [70, 118, 250], 1.35, [[-700, 600, 750], [-420, 400, 560], [-150, 220, 380], [10, 140, 300]], 3.6],
   ];
   // na úvodním 3D (bez větve): sedí na krmítku, při otevření/rozložení odletí a pak se vrátí
   const DOMA = [
-    ['konadra', [92, 212, 38], 0.5, [[700, 900, 520], [380, 560, 300], [170, 340, 110], [108, 262, 76]], 0.3],
-    ['modrinka', [290, 130, 38], 1.25, [[900, 250, 700], [620, 200, 380], [430, 150, 120], [345, 135, 80]], 1.2],
+    ['konadra', [92, 212, 38], 0.5, [[820, -260, 660], [540, 300, 330], [170, 340, 110], [108, 262, 76]], 0.3],
+    ['modrinka', [290, 130, 38], 1.25, [[950, -150, 700], [640, 120, 380], [430, 150, 120], [345, 135, 80]], 1.2],
     ['hyl', [205, 10, 38], -1.45, [[300, -900, 600], [260, -450, 300], [220, -140, 90], [208, -42, 70]], 2.0],
     ['brhlik', [70, 118, 250], 1.35, [[-700, 600, 750], [-420, 400, 560], [-150, 220, 380], [10, 140, 300]], 2.9],
   ];
@@ -592,8 +593,20 @@ export async function start(el, url) {
     const ptaci = defs.map(([d, p, h, cesta, t0]) => {
       const b = ptak(d); parent.add(b.g); b.g.visible = false; b.g.userData.druh = d;
       const cil = new Vector3(...p); cil.z += 25 * 1.18;
-      return { ...b, cil, body: cesta.map((c) => new Vector3(...c)), h, t0, f: Math.random() * 6, faze: 'pryc', ts: 0, draha: null };
+      const stin = []; b.g.traverse((o) => { if (o.isMesh && o.castShadow) stin.push(o); });
+      return { ...b, cil, body: cesta.map((c) => new Vector3(...c)), h, t0, f: Math.random() * 6, faze: 'pryc', ts: 0, draha: null, stin, stinOn: true, stinOk: false };
     });
+    // stín jen u sedícího ptáka, a jen když pod ním (ve směru slunce) je blízko plocha – letící pták by kreslil šedou skvrnu daleko na zemi
+    const setStin = (b, on) => { if (b.stinOn !== on) { b.stinOn = on; b.stin.forEach((o) => { o.castShadow = on; }); } };
+    ptaci.forEach((b) => setStin(b, false));
+    const sRay = new Raycaster(), sP = new Vector3(), sD = new Vector3();
+    function stinBlizko(b) {
+      root.updateMatrixWorld(true);
+      b.g.getWorldPosition(sP); sD.copy(sun.position).normalize().negate();
+      sRay.set(sP, sD); sRay.far = 160;
+      const cile = [ground, ...pickable.filter((o) => !o.isInstancedMesh && worldVisible(o)), ...(STROM.visible ? STROM.children : [])];
+      return sRay.intersectObjects(cile, false).length > 0;
+    }
     let chce = false;
     const prilet = (b, kdy) => { b.faze = 'prilet'; b.ts = kdy; b.draha = new CatmullRomCurve3([...b.body, b.cil], false, 'centripetal'); };
     function nastav(want, now) {
@@ -612,6 +625,7 @@ export async function start(el, url) {
     function snimek(now) {
       let aktivni = 0;
       for (const b of ptaci) {
+        setStin(b, b.faze === 'sedi' && b.stinOk);
         if (b.faze === 'pryc') { b.g.visible = false; continue; }
         aktivni = Math.max(aktivni, b.faze === 'sedi' ? 1 : 2);
         const t = (now - b.ts) / 1000;
@@ -626,7 +640,7 @@ export async function start(el, url) {
           b.kr[0].rotation.x = -m; b.kr[1].rotation.x = m; b.nohy.visible = pri ? k > 0.85 : k < 0.12;
           b.telo.rotation.y = -0.15; b.telo.position.z = 0; b.hl.rotation.set(0, 0, 0);
           if (k >= 1) {
-            if (pri) { b.faze = 'sedi'; b.ts = now; }
+            if (pri) { b.faze = 'sedi'; b.ts = now; b.stinOk = stinBlizko(b); }
             else if (chce) prilet(b, now + 400 + b.t0 * 500);
             else { b.faze = 'pryc'; b.g.visible = false; }
           }
@@ -697,8 +711,120 @@ export async function start(el, url) {
 
   // ovládání
   const FIT = 880, TARGET = new Vector3(0, 105, 0), TARGET_EX = new Vector3(0, 190, 0), TARGET_LID = new Vector3(0, 150, 0), DIR = new Vector3(-0.42, 0.36, 0.83).normalize();
-  // vzdálenost kamery tak, aby krmítko vyplnilo rámeček na šířku i na výšku
-  const home = () => DIR.clone().multiplyScalar(FIT / Math.min(1, camera.aspect || 1)).add(TARGET);
+  // ---- záběr: vše, co má být vidět, se vejde do volné plochy plátna mezi tlačítka ----
+  // volná plocha (px plátna): vpravo sloupec Celá/Přehrát/Zpět, dole panel Průběhu stavby; levý sloupec je vedle plátna
+  function volno() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    let R = 0, colB = 0;   // šířka pravého sloupce a jeho spodek (pod ním je plátno zase volné)
+    if (w) {
+      const cr = canvas.getBoundingClientRect();
+      for (const b of el.querySelectorAll('.naplno, .prehrat, .domu')) {
+        if (!b.offsetParent) continue;   // i dočasně schované (Přehrát při stavění, Zpět) – můžou se kdykoli ukázat
+        const br = b.getBoundingClientRect();
+        R = Math.max(R, Math.min(w * 0.3, cr.right - br.left + 4)); colB = Math.max(colB, br.bottom - cr.top + 4);
+      }
+    }
+    const ph = B.s != null && !panel.hidden && h ? Math.max(0, Math.min(h * 0.5, h - panel.offsetTop)) : 0;
+    return { w, h, R, ph, colB };
+  }
+  // střed obrazu (kam míří kamera) posunutý doleva od pravého sloupce (o offX × jeho šířka) a nad panel stavby
+  let offX = 0.5;
+  function viewOffset() {
+    const { w, h, R, ph } = volno();
+    if (!w || !h || (!R && !ph)) { camera.clearViewOffset(); return 1; }
+    camera.setViewOffset(w, h, R * offX, ph / 2, w, h);
+    return (h - ph) / h;
+  }
+  // posun vybrat tak, aby bylo krmítko co největší (vysoké plátno: sloupec je jen nahoře, pod ním se smí doprava)
+  function vyberOffX() {
+    let best = 0.5, bd = Infinity;
+    for (const k of [0.5, 0.25, 0]) { offX = k; viewOffset(); const d = homeD(DIR, true); if (d < bd * 0.99) { bd = d; best = k; } }
+    offX = best; viewOffset();
+  }
+  const cam2 = new PerspectiveCamera(), pq = new Vector3();
+  // promítnout body z kamery ve směru dir od tt ve vzdálenosti d → {m: kolikrát se nevejde, bx: rámeček v px, rect}
+  function promitni(pts, dir, tt, d, top) {
+    const { w, h, R, ph, colB } = volno();
+    const ok = Math.max(8, Math.min(16, w * 0.03));
+    const x0 = ok, x1 = w - R - ok, y0 = ok + top, y1 = h - ph - ok;
+    const cx = w / 2 - R * offX, cy = (h - ph) / 2;   // sem se promítne tt (viewOffset)
+    cam2.position.copy(dir).multiplyScalar(d).add(tt); cam2.lookAt(tt); cam2.updateMatrixWorld();
+    let m = 0, bx0 = Infinity, bx1 = -Infinity, by0 = Infinity, by1 = -Infinity;
+    for (const p of pts) {
+      pq.copy(p).project(cam2);
+      if (pq.z > 1 || pq.z < -1) { m = Math.max(m, 3); continue; }   // bod za kamerou
+      const px = (pq.x * 0.5 + 0.5) * w, py = (-pq.y * 0.5 + 0.5) * h;
+      bx0 = Math.min(bx0, px); bx1 = Math.max(bx1, px); by0 = Math.min(by0, py); by1 = Math.max(by1, py);
+      const xr = py < colB ? x1 : w - ok;   // pod pravým sloupcem tlačítek smí obraz až k okraji
+      m = Math.max(m, px < cx ? (cx - px) / Math.max(1, cx - x0) : (px - cx) / Math.max(1, xr - cx), py < cy ? (cy - py) / Math.max(1, cy - y0) : (py - cy) / Math.max(1, y1 - cy));
+    }
+    return { m, bx: [bx0, bx1, by0, by1], rc: [x0, x1, y0, y1], w, h };
+  }
+  function fitDist(pts, dir, tt, top = 0) {
+    cam2.copy(camera); cam2.updateProjectionMatrix();
+    let d = 1200;
+    for (let it = 0; it < 14; it++) {
+      const { m } = promitni(pts, dir, tt, d, top);
+      if (!isFinite(m) || m <= 0) break;
+      d *= Math.max(0.4, Math.min(2.5, m));
+      if (Math.abs(m - 1) < 0.004) break;
+    }
+    return Math.min(4000, Math.max(200, d));
+  }
+  // záběr: vzdálenost + (stred) posun cíle, aby obrázek ležel uprostřed volné plochy
+  function zaber(pts, dir, tt, { stred = false, top = 0 } = {}) {
+    dir = dir.clone().normalize(); tt = tt.clone();
+    let d = fitDist(pts, dir, tt, top);
+    for (let k = 0; stred && k < 3; k++) {
+      const { bx, rc, h } = promitni(pts, dir, tt, d, top);
+      if (!isFinite(bx[0])) break;
+      const sx = (bx[0] + bx[1]) / 2 - (rc[0] + rc[1]) / 2, sy = (bx[2] + bx[3]) / 2 - (rc[2] + rc[3]) / 2;
+      const wpp = 2 * d * Math.tan(MathUtils.degToRad(cam2.fov) / 2) / h;   // mm na px v hloubce cíle
+      const right = new Vector3().setFromMatrixColumn(cam2.matrixWorld, 0), up = new Vector3().setFromMatrixColumn(cam2.matrixWorld, 1);
+      tt.addScaledVector(right, sx * wpp).addScaledVector(up, -sy * wpp);
+      d = fitDist(pts, dir, tt, top);
+    }
+    return { pos: dir.multiplyScalar(d).add(tt), tt };
+  }
+  // rohy obalových krabic těles (těsnější než jedna krabice kolem všeho)
+  function rohy(objs, out = []) {
+    const b = new Box3();
+    for (const o of objs) {
+      b.setFromObject(o); if (b.isEmpty()) continue;
+      for (let i = 0; i < 8; i++) out.push(new Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z));
+    }
+    return out;
+  }
+  // tělesa hotového krmítka (bez dílů jen pro Průběh stavby a bez rentgenu)
+  const domaObj = (o) => !o.userData.isX && !(o.userData.st && o.userData.st.length > 2 && o.userData.st[2] < 99);
+  // dočasně nastavit pózu (víko, rozložení), změřit fn() a vrátit zpět
+  function vPoze(lid, ex, fn) {
+    const sv = Object.values(G).map((o) => [o, o.outer.position.clone(), o.outer.quaternion.clone()]), rx = G.F.pivot.rotation.x;
+    G.F.pivot.rotation.x = lid * data.lid.open;
+    for (const [g, o] of Object.entries(G)) {
+      const sc = data.screws[g], x = sc ? sc.w.map((c) => c * sc.pull) : data.explode[g] || [0, 0, 0];
+      o.outer.position.set(x[0] * ex, x[1] * ex, x[2] * ex); o.outer.quaternion.identity();
+    }
+    root.updateMatrixWorld(true);
+    const r = fn();
+    for (const [o, p, q] of sv) { o.outer.position.copy(p); o.outer.quaternion.copy(q); }
+    G.F.pivot.rotation.x = rx; root.updateMatrixWorld(true);
+    return r;
+  }
+  // otevírané víko je cestou výš než úplně otevřené: změřit i mezipolohy
+  const ptsPoza = (lid, ex) => (lid ? [0.45, 0.7, 1] : [0]).flatMap((l) => vPoze(l, ex, () => rohy(meshes.filter((o) => domaObj(o) && !data.screws[o.userData.g] && !(lid && o.userData.g === 'H')))));
+  let homePts = null, homeKruh = null;
+  // domů: celé krmítko i s ptáky na něm; když se samo otáčí, musí se vejít ze všech stran
+  function homeD(dir = DIR, kruh = controls.autoRotate) {
+    if (!homePts) {
+      homePts = ptsPoza(0, 0);
+      for (const d of DOMA) { const p = new Vector3(...d[1]).applyMatrix4(root.matrix); p.y += 30; homePts.push(p.clone().add(new Vector3(30, 40, 30)), p.clone().add(new Vector3(-30, 0, -30))); }
+      homeKruh = [];
+      for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a); for (const p of homePts) { const x = p.x - TARGET.x, z = p.z - TARGET.z; homeKruh.push(new Vector3(TARGET.x + x * c - z * sn, p.y, TARGET.z + x * sn + z * c)); } }
+    }
+    return fitDist(kruh ? homeKruh : homePts, dir, TARGET);
+  }
+  const home = () => DIR.clone().multiplyScalar(homeD()).add(TARGET);
   const controls = new OrbitControls(camera, canvas);
   controls.target.copy(TARGET);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -706,14 +832,14 @@ export async function start(el, url) {
   controls.maxPolarAngle = Math.PI * 0.62;
   controls.autoRotate = true; controls.autoRotateSpeed = -0.9;
   controls.screenSpacePanning = true;
-  camera.position.copy(home());
+  camera.position.copy(DIR).multiplyScalar(FIT).add(TARGET);   // přesně se zaměří při prvním resize()
   controls.update();
 
   const ui = el.querySelector('.m3d-ui');
   const tip = el.querySelector('.m3d-tip');
   const cap = el.querySelector('.m3d-co');
   let touched = false;
-  controls.addEventListener('start', () => { vratKameru = false; if (slozeni || zrniT != null) fly = null;   // stavění běží dál, dítě jen otáčí kamerou
+  controls.addEventListener('start', () => { vratKameru = false; focus = null; if (slozeni || zrniT != null) fly = null;   // stavění běží dál, dítě jen otáčí kamerou
     controls.autoRotate = false; el.classList.add('posunuto'); if (!touched) { touched = true; tip && tip.classList.add('pryc'); } kick(); });
   // nápověda až po úvodním stavění (a nasypání), jen na chvíli
   function ukazTip() { if (!tip || touched) return; tip.classList.remove('pryc'); setTimeout(() => tip.classList.add('pryc'), 6000); }
@@ -731,6 +857,7 @@ export async function start(el, url) {
   el.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
     if (a === 'prehrat') { prehrat(); return; }
+    focus = null;   // jiné tlačítko: záběr na cíl z „Ukázat ve 3D“ už neplatí
     dosloz();   // ťuknutí na tlačítko během úvodního stavění → hned hotovo
     if (a === 'vic') { const on = ui.classList.toggle('vic'), b = btn('vic'); b.setAttribute('aria-expanded', on); return; }
     zavriVic();   // po výběru (i čehokoli jiného) se nabídka Víc zavře – zapnutou volbu ukazuje modré Víc
@@ -738,16 +865,13 @@ export async function start(el, url) {
     el.classList.toggle('posunuto', a !== 'domu' && a !== 'stavba');   // „zpět na začátek“ jen když je kam se vracet
     if (a === 'meric') { controls.autoRotate = false; tip && tip.classList.add('pryc'); setMeric(!B.meric); return; }
     if (a === 'stavba') { prepniStavbu(); return; }
-    if (a === 'vika') {   // otevřené víko je vyšší: kamera trochu couvne
-      st.lidT = st.lidT >= 1 ? 0 : 1; if (st.lidT) st.exT = 0;   // během úvodního „mrknutí“ (0,45) ťuknutí víko otevře
-      const tt = st.lidT ? TARGET_LID : TARGET, d = home().sub(TARGET).length() * (st.lidT ? 1.2 : 1);
-      flyTo(camera.position.clone().sub(controls.target).normalize().multiplyScalar(d).add(tt), tt);
-    }
-    if (a === 'rozloz') {   // rozložené díly zaberou víc místa: kamera couvne a zvedne se
-      st.exT = st.exT ? 0 : 1; if (st.exT) st.lidT = 0;
-      const tt = st.exT ? TARGET_EX : TARGET, d = home().sub(TARGET).length() * (st.exT ? 1.8 : 1);
+    if (a === 'vika' || a === 'rozloz') {   // otevřené víko / rozložené díly zaberou víc místa: kamera je celé zabere do volné plochy
+      if (a === 'vika') { st.lidT = st.lidT >= 1 ? 0 : 1; if (st.lidT) st.exT = 0; }   // během úvodního „mrknutí“ (0,45) ťuknutí víko otevře
+      else { st.exT = st.exT ? 0 : 1; if (st.exT) st.lidT = 0; }
       const dir = camera.position.clone().sub(controls.target).normalize();
-      flyTo(dir.multiplyScalar(d).add(tt), tt);
+      if (st.exT && dir.y < 0.3) { dir.y = 0.3; dir.normalize(); }   // rozložené: trochu shora, ať se díly nekryjí
+      if (!st.lidT && !st.exT) flyTo(dir.multiplyScalar(homeD(dir, false)).add(TARGET), TARGET);
+      else { const z = zaber(ptsPoza(st.lidT, st.exT), dir, st.exT ? TARGET_EX : TARGET_LID, { stred: true }); flyTo(z.pos, z.tt); }
     }
     if (a === 'pismena') tagBox.hidden = !tagBox.hidden;
     if (a === 'vruty') setXray(!xray);
@@ -809,9 +933,10 @@ export async function start(el, url) {
     if (B.meric) { zmer(hit); return; }
     cap.textContent = data.names[d] || d; cap.hidden = false;
     clearTimeout(capT); capT = setTimeout(() => { cap.hidden = true; }, 3200);
-    if (lit) lit.forEach((m) => m.emissive.setHex(0));
+    const zhasni = () => { if (lit) lit.forEach((m) => m.emissive.setHex(0)); lit = null; if (hl) hlFrame(performance.now()); };   // trvalé zvýraznění z „Ukázat ve 3D“ (hl) vrátit
+    zhasni();
     lit = parts[d] || []; lit.forEach((m) => { m.emissive.setHex(0xffd65a); m.emissiveIntensity = 0.42; });
-    clearTimeout(hiT); hiT = setTimeout(() => { lit.forEach((m) => m.emissive.setHex(0)); lit = null; kick(); }, 1400);
+    clearTimeout(hiT); hiT = setTimeout(() => { zhasni(); kick(); }, 1400);
     kick();
   });
   function worldVisible(o) { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; }
@@ -852,7 +977,7 @@ export async function start(el, url) {
       let f = 1;
       const isShell = shell.includes(m);
       if (xray && isShell) f *= m.isLineBasicMaterial ? 0.44 : 0.3;
-      if (B.ghost && !B.ghost.has(o)) f *= m.isLineBasicMaterial ? 0.3 : 0.14;
+      if (B.ghost && !B.ghost.has(o)) f *= m.isLineBasicMaterial ? 0.25 : 0.12;
       m.userData.f = f;
       if (u.g === 'H') continue;   // kolík řídí smyčka (vytahování)
       if (m.isLineBasicMaterial) { m.opacity = m.userData.op0 * f; continue; }
@@ -873,8 +998,8 @@ export async function start(el, url) {
     if (!hl) return false;
     const k = (now - hl.t0) / hl.dur;
     if (k >= 1 && !hl.steady) { hl.mats.forEach((m) => m.emissive.setHex(0)); hl = null; return true; }
-    const i = k >= 1 ? 0.3 : 0.18 + 0.32 * (0.5 + 0.5 * Math.sin(k * Math.PI * 6 - Math.PI / 2));
-    hl.mats.forEach((m) => { if (m.emissive) { m.emissive.setHex(0xffc23a); m.emissiveIntensity = i; } });
+    const i = k >= 1 ? (hl.steady ? 0.55 : 0.3) : 0.18 + 0.32 * (0.5 + 0.5 * Math.sin(k * Math.PI * 6 - Math.PI / 2));
+    hl.mats.forEach((m) => { if (m.emissive) { m.emissive.setHex(hl.steady ? 0xff9f1a : 0xffc23a); m.emissiveIntensity = i; } });
     return k < 1;
   }
 
@@ -959,14 +1084,7 @@ export async function start(el, url) {
     o.outer.position.copy(p.sub(vC.applyQuaternion(o.outer.quaternion)));
     return true;
   }
-  // stavba: obraz se posune nad panel s posuvníkem (jinak by panel zakryl spodek)
-  function viewOffset() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    if (B.s == null || panel.hidden || !w || !h) { camera.clearViewOffset(); return 1; }
-    const ph = Math.max(0, Math.min(h * 0.5, h - panel.offsetTop));
-    camera.setViewOffset(w, h, 0, ph / 2, w, h);
-    return (h - ph) / h;
-  }
+  // stavba: obraz se posune nad panel s posuvníkem (viewOffset výše – jinak by panel zakryl spodek)
   // kamera: vejde se všechno, co je v etapě vidět (díly už na svém místě)
   let fitPrev = null;
   function fitStage(force) {
@@ -985,28 +1103,15 @@ export async function start(el, url) {
     const c = box.getCenter(new Vector3()), r = box.getSize(new Vector3()).length() / 2;
     if (!force && fitPrev && c.distanceTo(fitPrev.c) < 0.12 * r && Math.abs(r / fitPrev.r - 1) < 0.12) return;
     fitPrev = { c, r };
-    const k = viewOffset();   // část výšky nad panelem
-    const vf = Math.atan(Math.tan(MathUtils.degToRad(camera.fov) / 2) * k), hf = Math.atan(Math.tan(MathUtils.degToRad(camera.fov) / 2) * camera.aspect);
-    let d = Math.max(r / Math.sin(Math.min(vf, hf)) * 0.8, 520);
+    viewOffset();   // obraz nad panelem a vlevo od tlačítek
     const dir = camera.position.clone().sub(controls.target).normalize();
     if (dir.y < 0.42) { dir.y = 0.42; dir.normalize(); }
-    // doladit podle rohů krabice: vše uvnitř obrazu nad panelem s malým okrajem
-    const cam = camera.clone(), rohy = [];
-    for (let i = 0; i < 8; i++) rohy.push(new Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
-    for (let it = 0; it < 7; it++) {
-      cam.position.copy(dir).multiplyScalar(d).add(c); cam.lookAt(c); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-      let m = 0;
-      for (const p of rohy) {
-        const q = p.clone().project(cam);
-        if (q.z > 1 || q.z < -1) { m = Math.max(m, 2.5); continue; }   // roh za kamerou: projekce by lhala, že se vejde
-        m = Math.max(m, Math.abs(q.x) / 0.9, Math.abs(q.y - (1 - k)) / (k * 0.9));
-      }
-      d *= 0.35 + 0.65 * m;
-    }
-    d = Math.max(d, 520);
+    // rohy krabice: vše uvnitř volné plochy nad panelem s malým okrajem
+    const pts = [];
+    for (let i = 0; i < 8; i++) pts.push(new Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z));
+    const d = Math.max(fitDist(pts, dir, c), 520);
     flyTo(dir.multiplyScalar(d).add(c), c);
   }
-  function worldVisibleCheck(o) { let v = false; o.traverse((c) => { if ((c.isMesh || c.isLineSegments) && c.visible) v = true; }); return v; }
 
   function cilObjs(c) {
     const ps = new Set(c.parts || []), ss = new Set(c.sets || []);
@@ -1018,7 +1123,7 @@ export async function start(el, url) {
   }
 
   // ---- ukázání z Pomocníka: [[3d:cíl:stav…]] ----
-  let focus = null;
+  let focus = null;   // {objs, zesp} – záběr na cíl (při změně velikosti plátna se přepočítá, dokud dítě neotočí kamerou)
   function ukaz(cil, stavy = []) {
     const c = data.cile[cil]; if (!c) return false;
     dosloz();
@@ -1032,18 +1137,18 @@ export async function start(el, url) {
     if (c.parts && c.parts.includes('seed')) B.ghost = null;
     applyVis(); restyle();
     pulse(objs.map((o) => o.material).filter((m) => m && m.emissive), true, 3000);
-    focus = { objs, zespodu: stavy.includes('zespodu') || (c.sets || []).some((x) => x.startsWith('vruty-dno')) };
     controls.autoRotate = false; tip && tip.classList.add('pryc'); el.classList.add('posunuto');
     if (cap) { cap.textContent = c.t; cap.hidden = false; clearTimeout(capT); capT = setTimeout(() => { cap.hidden = true; }, 4000); }
+    focus = { objs, zesp: stavy.includes('zespodu') || (c.sets || []).some((x) => x.startsWith('vruty-dno')) };
+    zaberCil();   // kamera letí hned – záběr se spočítá pro cílovou pózu (otevřené víko / rozložené díly)
     sync(); kick();
     return true;
   }
-  el.m3d = { ukaz, cile: data.cile, dbg: { camera, controls, root, kick: () => kick(), fly: (to, tt) => flyTo(new Vector3(...to), new Vector3(...tt)) } };
-  let focusObjs = [];
-  function focus_male(celek) {
+  el.m3d = { ukaz, cile: data.cile };
+  function focus_male(objs, celek, ref) {
     // kusy blízko u sebe (kroužek očka + jeho závit) spojit do jedné skupiny
     const kusy = [];
-    for (const o of focusObjs) {
+    for (const o of objs) {
       if (!o.isMesh || o.isInstancedMesh) continue;
       const bx = new Box3().setFromObject(o); if (bx.isEmpty() || bx.getSize(new Vector3()).length() > 120) continue;   // jen malé kusy
       const k = kusy.find((x) => x.distanceToPoint(bx.getCenter(new Vector3())) < 40);
@@ -1052,28 +1157,32 @@ export async function start(el, url) {
     if (kusy.length < 2 || kusy.length > 3) return null;
     const max = Math.max(...kusy.map((b) => b.getSize(new Vector3()).length()));
     if (max > 150 || celek.getSize(new Vector3()).length() < max * 2.5) return null;
-    const cam = camera.position;
-    return kusy.reduce((a, b) => (b.getCenter(new Vector3()).distanceTo(cam) < a.getCenter(new Vector3()).distanceTo(cam) ? b : a));
+    return kusy.reduce((a, b) => (b.getCenter(new Vector3()).distanceTo(ref) < a.getCenter(new Vector3()).distanceTo(ref) ? b : a));
   }
-  function focusFrame() {
-    if (!focus || Math.abs(st.ex - st.exT) > 1e-3 || Math.abs(st.lid - st.lidT) > 1e-3) return;
-    root.updateMatrixWorld(true);
-    focusObjs = focus.objs;
-    let box = new Box3();
-    focus.objs.forEach((o) => box.expandByObject(o));
-    const zesp = focus.zespodu; focus = null;
-    if (box.isEmpty()) return;
-    // malé samostatné díly daleko od sebe (2 očka na koncích střechy, 2 panty): přiblížit na ten blíž ke kameře
-    const male = focus_male(box);
-    if (male) box = male;
-    const c = box.getCenter(new Vector3()), r = Math.max(45, box.getSize(new Vector3()).length() / 2);
-    const fov = MathUtils.degToRad(camera.fov) / 2, d = Math.max(home().sub(TARGET).length() * (male || r < 120 ? 0.58 : 0.8), (r / Math.sin(fov)) * 1.6 / Math.min(1, camera.aspect));
+  // záběr na cíl: cíl celý ve volné ploše (mezi tlačítky, pod popiskem nahoře) a kolem něj kus krmítka, ať je vidět, kde je
+  function zaberCil() {
+    if (!focus) return;
+    const { objs, zesp } = focus;
     let dir = DIR.clone();
     if (zesp) { controls.maxPolarAngle = Math.PI * 0.92; dir.y = 0; dir.normalize().multiplyScalar(0.72); dir.y = -0.7; dir.normalize(); }
     else if (dir.y < 0.25) { dir.y = 0.35; dir.normalize(); }
-    flyTo(dir.multiplyScalar(d).add(c), c);
+    const top = cap && !cap.hidden ? cap.offsetTop + cap.offsetHeight + 4 : 0;
+    const z = vPoze(st.lidT, st.exT, () => {
+      const vis = objs.filter((o) => (o.isMesh || o.isInstancedMesh) && o.visible);
+      let box = new Box3(); vis.forEach((o) => box.expandByObject(o));
+      if (box.isEmpty()) return null;
+      // malé samostatné díly daleko od sebe (2 očka na koncích střechy, 2 panty): přiblížit na ten blíž ke kameře
+      const male = focus_male(vis, box, box.getCenter(new Vector3()).addScaledVector(dir, 900));
+      if (male) box = male;
+      const pts = male ? [] : rohy(vis);
+      // okolí: v každém směru aspoň ~16 cm krmítka kolem cíle (malý pant by jinak vyplnil celý obraz a nebylo by vidět, kde je)
+      const okoli = box.clone(), cc = box.getCenter(new Vector3()), sz = box.getSize(new Vector3());
+      for (const k of ['x', 'y', 'z']) { const half = Math.max(sz[k] / 2 + 12, 45); okoli.min[k] = cc[k] - half; okoli.max[k] = cc[k] + half; }
+      for (let i = 0; i < 8; i++) pts.push(new Vector3(i & 1 ? okoli.max.x : okoli.min.x, i & 2 ? okoli.max.y : okoli.min.y, i & 4 ? okoli.max.z : okoli.min.z));
+      return zaber(pts, dir, box.getCenter(new Vector3()), { stred: true, top });
+    });
+    if (z) flyTo(z.pos, z.tt);
   }
-
   // ---- měření hrany ťuknutím ----
   const mGeo = new BufferGeometry(); mGeo.setAttribute('position', new Float32BufferAttribute(new Float32Array(6), 3));
   const mLine = new LineSegments(mGeo, new LineBasicMaterial({ color: 0xd62828, depthTest: false, transparent: true }));
@@ -1116,39 +1225,41 @@ export async function start(el, url) {
     cap.textContent = name + rozm; cap.hidden = false; clearTimeout(capT); capT = setTimeout(() => { cap.hidden = true; }, 3500);
     kick();
   }
-  const w1 = new Vector3(), w2 = new Vector3();
+  const w1 = new Vector3(), w2 = new Vector3(), mPos = { x: 0, y: 0 };
   function placeMeasure() {
     if (!mSeg) return;
     mSeg.obj.localToWorld(w1.copy(mSeg.a)); mSeg.obj.localToWorld(w2.copy(mSeg.b));
     const P = mGeo.attributes.position; P.setXYZ(0, w1.x, w1.y, w1.z); P.setXYZ(1, w2.x, w2.y, w2.z); P.needsUpdate = true;
     mDots[0].position.copy(w1); mDots[1].position.copy(w2);
     const m = w1.clone().lerp(w2, 0.5).project(camera);
-    mLab.style.transform = `translate(${(m.x * 0.5 + 0.5) * canvas.clientWidth}px, ${(-m.y * 0.5 + 0.5) * canvas.clientHeight}px) translate(-50%, -130%)`;
+    mPos.x = (m.x * 0.5 + 0.5) * canvas.clientWidth; mPos.y = (-m.y * 0.5 + 0.5) * canvas.clientHeight;
+    mLab.style.transform = `translate(${mPos.x}px, ${mPos.y}px) translate(-50%, -130%)`;
   }
 
   function pokusFrame(now) {
-    focusFrame();
     return hlFrame(now);
   }
 
   // velikost
-  let refitT = null;
+  let refitT = null, homeD0 = 0;
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    const fit0 = FIT / Math.min(1, camera.aspect || 1);
     camera.aspect = w / h;
-    viewOffset();
     camera.updateProjectionMatrix();
+    vyberOffX();
     // nový poměr stran (třeba celá obrazovka): kamera se oddálí/přiblíží tak, aby krmítko vypadalo stejně
-    const k = (FIT / Math.min(1, camera.aspect)) / fit0;
+    const hd = homeD(DIR, true);
+    if (!homeD0) { camera.position.copy(home()); controls.update(); }   // první zaměření
+    const k = homeD0 ? hd / homeD0 : 1; homeD0 = hd;
     if (Math.abs(k - 1) > 0.01) {
       camera.position.sub(controls.target).multiplyScalar(k).add(controls.target);
       if (fly) { fly.to.sub(fly.tt).multiplyScalar(k).add(fly.tt); fly.from.sub(fly.tf).multiplyScalar(k).add(fly.tf); }   // i začátek letu, jinak kamera skočí
     }
     renderer.render(scene, camera);   // setSize smaže obraz – hned nakreslit, ať to necukne
     if (B.s != null) { clearTimeout(refitT); refitT = setTimeout(() => fitStage(true), 120); }   // ve stavbě (třeba přechod na celou obrazovku na šířku) znovu zaměřit etapu
+    else if (focus) { clearTimeout(refitT); refitT = setTimeout(zaberCil, 120); }   // „Ukázat ve 3D“: znovu zabrat cíl
     kick();
   }
   new ResizeObserver(resize).observe(el);
@@ -1221,25 +1332,45 @@ export async function start(el, url) {
     S.visible = B.s != null ? B.s >= data.etapy.length - 2 : st.ex < 0.03 && !xray && !B.ghost && !(slozeni && !(slozeni.stoji && now < slozeni.t0)) && !(zrniT > 0 && now < zrniT);   // zrní se nasype až do hotového krmítka (zrniT)
     if (controls.update()) moving = true;
     if (moving || ptaci !== 1 || frameN % 3 === 0 || lit) renderer.render(scene, camera);
+    if (B.meric || hl) placeMeasure();   // nejdřív měření: písmena se jeho štítku vyhnou
     if (!tagBox.hidden) placeTags(frameN % 6 === 0);
-    if (B.meric || hl) placeMeasure();
     if (!moving && !ptaci && ++idle > 30 && !lit) renderer.setAnimationLoop(null);
   }
   const w3 = new Vector3();
+  // posuny písmena, když by se překrylo s jiným (nejdřív na místě, pak kousek vedle; jinak se schová)
+  const POSUN = [[0, 0]];
+  for (const r of [16, 26]) for (let i = 0; i < 8; i++) POSUN.push([Math.round(Math.cos(i * Math.PI / 4) * r), Math.round(Math.sin(i * Math.PI / 4) * r)]);
   function placeTags(occl) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
+    const occ = occl ? pickable.filter((o) => o.userData.part !== 'seed' && worldVisible(o) && !(o.material && o.material.transparent)) : null;   // slunečnice nezakrývá (a semínek je moc)
     for (const t of tags) {
       t.o.getWorldPosition(w3);
-      const dist = w3.distanceTo(camera.position);
-      if (occl) {
+      t.dist = w3.distanceTo(camera.position);
+      if (occ) {
         ray.set(camera.position, w3.clone().sub(camera.position).normalize());
-        const hit = ray.intersectObjects(pickable.filter((o) => worldVisible(o) && !(o.material && o.material.transparent)), false)[0];
-        t.vis = hit && hit.distance < dist - 10 ? 0.28 : 1;
+        const hit = ray.intersectObjects(occ, false)[0];
+        t.vis = hit && hit.distance < t.dist - 10 ? 0.28 : 1;
       }
       w3.project(camera);
-      const ts = data.tag_st[t.g], hide = (t.g === 'H' && !G.H.outer.visible) || (B.s != null && ts && B.s < (ts[0] < 99 ? ts[0] : ts[1])) || (B.s != null && t.t === 'G' && B.s < 16);   // kotoučky G jsou na F až od etapy 16
-      t.s.style.transform = `translate(${(w3.x * 0.5 + 0.5) * w}px, ${(-w3.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
-      t.s.style.opacity = hide ? 0 : t.vis;
+      const ts = data.tag_st[t.g];
+      t.hide = w3.z > 1 || (t.g === 'H' && !G.H.outer.visible) || (B.s != null && ts && B.s < (ts[0] < 99 ? ts[0] : ts[1])) || (B.s != null && t.t === 'G' && B.s < 16);   // kotoučky G jsou na F až od etapy 16
+      t.x = (w3.x * 0.5 + 0.5) * w; t.y = (-w3.y * 0.5 + 0.5) * h;
+    }
+    // překryvy: přednost mají viditelná (nezakrytá) a bližší písmena; štítek měření je překážka
+    const lab = !mLab.hidden && mLab.offsetWidth ? { x0: mPos.x - mLab.offsetWidth / 2 - 14, x1: mPos.x + mLab.offsetWidth / 2 + 14, y0: mPos.y - mLab.offsetHeight * 1.3 - 14, y1: mPos.y - mLab.offsetHeight * 0.3 + 14 } : null;
+    const placed = [], D2 = 29 * 29;
+    for (const t of tags.slice().sort((a, b) => (b.vis - a.vis) || (a.dist - b.dist))) {
+      let pos = null;
+      if (!t.hide) {
+        for (const [dx, dy] of POSUN) {
+          const x = t.x + dx, y = t.y + dy;
+          if (lab && x > lab.x0 && x < lab.x1 && y > lab.y0 && y < lab.y1) continue;
+          if (placed.some((p) => (p[0] - x) ** 2 + (p[1] - y) ** 2 < D2)) continue;
+          pos = [x, y]; break;
+        }
+      }
+      if (pos) { placed.push(pos); t.s.style.transform = `translate(${pos[0]}px, ${pos[1]}px) translate(-50%, -50%)`; }
+      t.s.style.opacity = pos ? t.vis : 0;
     }
   }
 

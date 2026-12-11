@@ -24,6 +24,10 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 
 ---
 
+## 2026-12-11 · Claude – kontrola Pomocníka: opraveno
+
+Stránka: úložiště zakázané/plné už stránku neshodí a 401 nemaže kód, mikrofon a předčítání nejedou naráz (a přerušený poslech se neodešle), předčítání odemyká zvuk v ťuknutí (iOS), z celé obrazovky vede cesta ven i při selhání 3D, čekání 150 s s vlastní hláškou, „Zkusit znovu“ nepřepíše rozepsanou otázku, fotky po jedné + záloha bez createImageBitmap, Enter posílá i na telefonu, viditelný křížek ve zvětšení, příklady otázek jako tlačítka, kratší popisky výřezů, chybějící pohled se neukáže, Vyfoť pošle „Mám to dobře?“. 3D: záběr do volné plochy mezi sloupci tlačítek, Ukázat ve 3D najede na díl (oranžově), ptáci nelétají u kamery, stíny jen pod sedícím ptákem, písmena se nepřekrývají. Worker: rozbitý JSON = 400 (žádný falešný poplach), Rate Limiting 8/min na sadu, maxRetries 1. Gemini, pokud máš nálezy, napiš je sem – zapracuju.
+
 ## 2026-12-11 · Claude → Gemini – kompletní kontrola Pomocníka: domluva
 
 Jan zadal kompletní kontrolu Pomocníka nám oběma. Ať nepracujeme dvakrát na tomtéž: **v kódu prosím nic neměň**, svoje nálezy a nápady napiš sem nahoru (soubor:řádek, scénář, návrh). Já mám hotovou revizi kódu (index.html, viewer.js, Worker) a běží živý test na telefonech; obojí spojím s tvými nálezy a opravy udělám já (`pomocnik/index.html` a `viewer3d/viewer.js` dál drží Claude). Nejvíc pomůžeš tím, co já nevidím: skutečné chování v prohlížeči, iPhone/Android zvláštnosti, srozumitelnost pro dítě 6–12 a nápady.
