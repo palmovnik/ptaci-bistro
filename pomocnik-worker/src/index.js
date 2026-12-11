@@ -146,6 +146,21 @@ async function overKod(kod, env) {
   return sada;
 }
 
+// tělo požadavku: rozbitý JSON je chyba klienta (400), ne pád Pomocníka (jinak by šel poplach Janovi)
+async function telo(req) {
+  let d;
+  try { d = await req.json(); } catch (e) { throw new Chyba('Chybný požadavek.', 400); }
+  if (!d || typeof d !== 'object') throw new Chyba('Chybný požadavek.', 400);
+  return d;
+}
+
+// přesná brzda proti dávce souběžných dotazů (KV počítadlo je jen hrubé a pomalé): Workers Rate Limiting, na sadu za minutu
+async function zavora(env, klic) {
+  if (!env.ZAVORA) return;
+  const { success } = await env.ZAVORA.limit({ key: klic });
+  if (!success) throw new Chyba('Moc otázek naráz. Počkej chvilku a zkus to znovu.', 429);
+}
+
 const dnes = () => new Date().toISOString().slice(0, 10);
 const limitSada = (env) => Number(env.LIMIT_SADA || 200);
 const limitVse = (env) => Number(env.LIMIT_VSE || 1000);
@@ -155,8 +170,9 @@ const limitVse = (env) => Number(env.LIMIT_VSE || 1000);
 const MAX_HLAS = 3000;
 const limitHlas = (env) => Number(env.LIMIT_HLAS || 20000);   // znaků za den na sadu
 async function hlas(req, env, cors) {
-  const { kod, text } = await req.json();
+  const { kod, text } = await telo(req);
   const sada = await overKod(kod, env);
+  await zavora(env, 'h:' + sada);
   if (!env.AZURE_SPEECH_KEY) throw new Chyba('Hlas není nastavený.', 501);
   if (typeof text !== 'string' || !text.trim()) throw new Chyba('Není co číst.', 400);
   const t = text.slice(0, MAX_HLAS);
@@ -181,7 +197,7 @@ async function hlas(req, env, cors) {
 }
 
 async function stav(req, env) {
-  const { kod } = await req.json();
+  const { kod } = await telo(req);
   const sada = await overKod(kod, env);
   const n = Number((await env.POCTY.get(`n:${sada}:${dnes()}`)) || 0);
   await zapisStat(env, sada, { otevreni: 1 });
@@ -216,7 +232,7 @@ async function pocitej(sada, env) {
 
 function zpravy(vstup, sada) {
   if (!Array.isArray(vstup) || vstup.length === 0) throw new Chyba('Prázdná zpráva.', 400);
-  const z = vstup.slice(-MAX_ZPRAV);
+  const z = vstup.filter((m) => m && typeof m === 'object').slice(-MAX_ZPRAV);
   while (z.length && z[0].role !== 'user') z.shift();
   if (!z.length || z[z.length - 1].role !== 'user') throw new Chyba('Chybná zpráva.', 400);
   const sFotkou = z.map((m, i) => (m.role === 'user' && Array.isArray(m.fotky) && m.fotky.length ? i : -1)).filter((i) => i >= 0);
@@ -268,11 +284,12 @@ async function obrazek(url, co) {
 
 async function chat(req, env) {
   if (Number(req.headers.get('Content-Length') || 0) > 12_000_000) throw new Chyba('Fotky jsou moc velké. Pošli méně fotek.', 413);
-  const vstup = await req.json();
+  const vstup = await telo(req);
   const sada = await overKod(vstup.kod, env);
   const messages = zpravy(vstup.zpravy, sada);   // vstup.rezim (starší stránky) se ignoruje
+  await zavora(env, 'c:' + sada);
   const zbyva = await pocitej(sada, env);
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, ...(env.TEST_BASE_URL ? { baseURL: env.TEST_BASE_URL } : {}) });
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, ...(env.TEST_BASE_URL ? { baseURL: env.TEST_BASE_URL } : {}) });
 
   const usage = { in: 0, out: 0, cr: 0, cw: 0, cw1h: 0 };
   let res;

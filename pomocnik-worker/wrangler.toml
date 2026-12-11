@@ -20,5 +20,11 @@ AZURE_HLAS_EN = "en-GB-RyanNeural"   # jen celé anglické odpovědi (Sada PLUS)
 binding = "POCTY"
 id = "5fe23dbf5d094baa8d9513e71b1dc754"
 
+# brzda na sadu: nejvýš 8 požadavků (dotazů nebo předčítání zvlášť) za minutu – proti dávce souběžných dotazů
+[[ratelimits]]
+name = "ZAVORA"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
 [observability]
 enabled = true
