@@ -59,6 +59,7 @@ def zvuky():
 
 ROZMERY = """- Dno A 300 × 220 × 18, kolem něj 4 lišty 20 × 20 (vysoké 20 nad dnem) – ptáci na nich sedí.
 - Štíty D 2×: 130 široké, špička 205 nad dnem; stojí 30 mm od konců dna.
+- Sražená (zaoblená) hrana štítu D: každý přířez D 130 × 205 má jednu dlouhou hranu původní ze spárovky – rohy má lehce sražené, zaoblené – a druhou dlouhou hranu řezanou, ostrou. To je v pořádku, ne vada. Dlouhé hrany jsou svislé boky štítu (na oba se šroubuje plexi), krátké hrany jsou dole (na dno) a nahoře (tam se řeže špička). Kam sražená hrana přijde, NEZÁLEŽÍ: oba boky nesou plexi stejně, vrut jde doprostřed hrany a sražení 1–2 mm mu nevadí, štít je souměrný, takže šablona D ani natírání (nenatřená strana dovnitř) se tím nemění. Hezčí je dát oba štíty sraženou hranou na stejnou stranu krmítka – stačí je tak přiložit už v kroku 11. Sraženou hranu nezabrušovat do ostra a ostrou hranu v kroku 11 jen lehce zabrousit jako ostatní hrany.
 - Dvě plexi okna 240 × 110 × 3 mezi štíty, zásobník zrní je mezi nimi.
 - Střecha ze dvou desek pod 45°: pevná zadní E 300 × 185 (přišroubovaná 4 vruty do štítů), přední víko F 300 × 170 na 2 pantech 25 × 40 (75 mm od konců), zavírá se kolíkem H.
 - Okapy přesahují dno, ať voda kape mimo, a jsou asi 65 mm nad lištami, ať se pták pod ně vejde.
