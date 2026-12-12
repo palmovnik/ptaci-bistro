@@ -662,6 +662,7 @@ export async function start(el, url) {
   const DOMOV = new Group(); root.add(DOMOV);
   const doma = hejno(DOMA, DOMOV);
   const KLID = matchMedia('(prefers-reduced-motion: reduce)').matches;   // omezení pohybu v systému: bez úvodního stavění
+  const FILM = el.dataset.film != null;   // ukázka pro tátu (/ukazka/): stavba po etapách se přehraje sama, bez úvodního stavění
   let domaSmi = KLID;   // ptáci na úvodním 3D: až se krmítko po otevření stránky samo složí
   // ---- úvod: krmítko se po otevření stránky samo postaví (asi 5 s) v pořadí montáže z návodu ----
   const SLOZ_LET = 1.3, SLOZ_ROZPETI = 4.8;   // let jednoho dílu, rozestup mezi první a poslední montáží (s)
@@ -671,7 +672,7 @@ export async function start(el, url) {
     const zpozd = {}; for (const g of Object.keys(G)) zpozd[g] = m.length > 1 ? m.indexOf(montaz(g)) / (m.length - 1) * SLOZ_ROZPETI : 0;
     return { t0: performance.now() + 250, zpozd };
   })();
-  let slozeni = KLID ? null : sloz, vratKameru = true;   // vratKameru: po nasypání vrátit kameru (ne, když dítě mezitím samo otáčí)
+  let slozeni = KLID || FILM ? null : sloz, vratKameru = true;   // vratKameru: po nasypání vrátit kameru (ne, když dítě mezitím samo otáčí)
   // po složení se nasype slunečnice: hladina za plexi stoupá od dna (2 s), pak přiletí ptáci
   const ZRNI_DNO = Math.min(...data.seeds.map((s) => s[4])), ZRNI_MS = 2600;
   let zrniT = null;
@@ -943,7 +944,8 @@ export async function start(el, url) {
 
   // ================= POKUSY: stavba po etapách, měření, ukázání z Pomocníka =================
   const NE = 99;
-  const B = { s: null, meric: false, ghost: null };   // stav pokusů: etapa stavby, měření, potlačené díly
+  const B = { s: null, meric: false, ghost: null };
+  let filmRychl = 1;   // ukázka: rychlejší skládání dílů   // stav pokusů: etapa stavby, měření, potlačené díly
   const exG = {};
   let hl = null;   // zvýraznění {mats, t0, dur, steady}
   const WOOD = new Color(data.mats.wood.c);
@@ -1011,7 +1013,7 @@ export async function start(el, url) {
     el.classList.add('pokusy');
   }
   // Průběh stavby jen na celé obrazovce: po zmenšení se vypne
-  new MutationObserver(() => { if (!el.classList.contains('full') && B.s != null) prepniStavbu(); }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { if (!FILM && !el.classList.contains('full') && B.s != null) prepniStavbu(); }).observe(el, { attributes: true, attributeFilter: ['class'] });
   let stavbaFull = false;   // celou obrazovku zapnul Průběh stavby → po jeho konci ji zase vypne
   function prepniStavbu() {
     controls.autoRotate = false; tip && tip.classList.add('pryc');
@@ -1063,7 +1065,7 @@ export async function start(el, url) {
       panel.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => setStage(B.s + +b.dataset.s); });
     }
     const inp = panel.querySelector('input'); if (+inp.value !== s) inp.value = s;
-    panel.querySelector('.m3d-st-t').innerHTML = `<b style="background:${col}">Fáze ${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky} v návodu</span><br>${E.text}`;
+    panel.querySelector('.m3d-st-t').innerHTML = FILM ? `<b style="background:${col}">Fáze ${E.faze} · ${E.nazev}</b>` : `<b style="background:${col}">Fáze ${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky} v návodu</span><br>${E.text}`;
     viewOffset();   // text má různý počet řádků – posun obrazu nad panel podle nové výšky
     const naStrome = s === data.etapy.length - 1;
     if (naStrome && !STROM.visible) { strom.reset(); strom.nastav(true, performance.now()); }
@@ -1144,7 +1146,20 @@ export async function start(el, url) {
     sync(); kick();
     return true;
   }
-  el.m3d = { ukaz, cile: data.cile };
+  // ukázka pro tátu: celá stavba po etapách sama za sebou (asi 30 s), na konci krmítko na stromě k prohlížení
+  let filmT = null;
+  function film(ms = 850) {
+    clearTimeout(filmT); resetPokusy(); controls.autoRotate = false; tip && tip.classList.add('pryc');
+    filmRychl = 2.2;   // díly letí rychleji, ať stihnou doletět, než přijde další etapa
+    let s = 0;
+    const dalsi = () => {
+      setStage(s);
+      if (++s < data.etapy.length) filmT = setTimeout(dalsi, s === 1 ? 1400 : ms);
+      else { filmRychl = 1; ukazTip(); }
+    };
+    dalsi();
+  }
+  el.m3d = { ukaz, cile: data.cile, film };
   function focus_male(objs, celek, ref) {
     // kusy blízko u sebe (kroužek očka + jeho závit) spojit do jedné skupiny
     const kusy = [];
@@ -1292,7 +1307,7 @@ export async function start(el, url) {
       let e = ex;
       if (B.s != null) {   // stavba: každá skupina se složí v etapě, kdy se montuje
         const tg = grpTarget(g), cur = exG[g] ?? tg, d = tg - cur;
-        exG[g] = Math.abs(d) < 1e-3 ? tg : cur + Math.sign(d) * Math.min(Math.abs(d), dt * (sc ? 1.1 : 0.8));
+        exG[g] = Math.abs(d) < 1e-3 ? tg : cur + Math.sign(d) * Math.min(Math.abs(d), dt * filmRychl * (sc ? 1.1 : 0.8));
         if (exG[g] !== tg) moving = true;
         e = ease(exG[g]);
         if (!sc) o.outer.visible = true;   // díl schovaný úvodním stavěním (stavba zapnutá dřív, než přiletěl)
