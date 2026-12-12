@@ -189,6 +189,8 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
   .nahled img { width: 48px; height: 48px; }
 }   /* na šířku musí být pod 3D vidět i Pomocník */
 @media (max-width: 350px) { .m3d-tip { font-size: 12px; } }
+.uvod.ukazka > .m3d { height: clamp(320px, 62vh, 620px); }   /* ukázka pro tátu (#ukazka): jen 3D stavění, bez chatu */
+.ukazka .tip { color: var(--muted); font-size: 15px; }
 @media (pointer: fine) and (min-width: 1000px) { .m3d.full .m3d-ui button.ik span, .m3d.full .naplno span, .m3d.full .prehrat span, .m3d.full .domu span { font-size: 13px; } }
 </style>
 </head>
@@ -598,7 +600,18 @@ $('zaves').onclick = (e) => { if (!e.target.closest('figure') || e.target.closes
 $('zaves').querySelector('.zavrit').onclick = zavrit;
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zavrit(); if (e.key === 'Tab' && $('zaves').classList.contains('on')) { e.preventDefault(); $('zaves').querySelector('.zavrit').focus(); } });
 
-if (!kod) stop('Naskenuj QR kód', 'Pomocníka otevřeš QR kódem z kartičky „Nevíš si rady?“, která je v krabici se stavebnicí. Kartičku si nech u návodu – telefon může kód časem zapomenout.');
+// #ukazka: veřejná ukázka stavění pro tátu (odkaz /ukazka/) – jen 3D, bez kódu a bez chatu
+function ukazka() {
+  $('dole').hidden = true; document.title = 'Ptačí bistro · takhle se postaví';
+  chat.innerHTML = `<div class="uvod ukazka">
+  <div class="pozdrav"><img src="../ptaci/web/konadra-sm.webp" alt=""><h1>Ptačí bistro</h1></div>
+  <p><b>Dřevěná stavebnice krmítka.</b> Takhle se postaví – krok za krokem podle návodu.</p>
+  <p class="tip"><b>Přehrát</b> stavění zopakuje, <b>Průběh stavby</b> ukáže všech 32 etap od prken v krabici po krmítko na stromě. Krmítkem jde otáčet ${matchMedia('(pointer: fine)').matches ? 'myší' : 'prstem'}.</p></div>`;
+  chat.querySelector('.uvod').prepend(model3d());
+}
+
+if (/^#ukazka/.test(location.hash)) ukazka();
+else if (!kod) stop('Naskenuj QR kód', 'Pomocníka otevřeš QR kódem z kartičky „Nevíš si rady?“, která je v krabici se stavebnicí. Kartičku si nech u návodu – telefon může kód časem zapomenout.');
 else {
   uvod();
   api('/stav', { kod }).catch((e) => {
