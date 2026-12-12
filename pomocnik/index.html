@@ -191,7 +191,8 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 @media (max-width: 350px) { .m3d-tip { font-size: 12px; } }
 .uvod.ukazka > .m3d { height: clamp(320px, 62vh, 620px); }   /* ukázka pro tátu (#ukazka): jen 3D stavění, bez chatu */
 .ukazka .tip { color: var(--muted); font-size: 15px; }
-.m3d.film .m3d-ui, .m3d.film .naplno, .m3d.film .prehrat, .m3d.film .domu, .m3d.film .m3d-st, .m3d.film .m3d-tip { display: none; }   /* ukázka: jen přehrávání */
+.m3d.film .m3d-ui, .m3d.film .naplno, .m3d.film .prehrat, .m3d.film .domu, .m3d.film .m3d-st, .m3d.film .m3d-tip { display: none; }
+.m3d.filmuje .m3d-st { display: none; } .m3d.filmuje .m3d-panel { right: auto; padding: 6px 8px; }   /* přehrávání stavby: jen název fáze */   /* ukázka: jen přehrávání */
 .m3d.film { margin-bottom: 10px; } .m3d.film .m3d-panel { left: 8px; right: auto; padding: 6px 8px; }
 .ukazka .akce { margin: 0 0 16px; } .ukazka .akce .velke { width: 100%; }
 @media (pointer: fine) and (min-width: 1000px) { .m3d.full .m3d-ui button.ik span, .m3d.full .naplno span, .m3d.full .prehrat span, .m3d.full .domu span { font-size: 13px; } }
@@ -346,7 +347,7 @@ function model3d() {
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=8eb9c8cc').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
+    import('./3d/viewer.js?v=de9e64b9').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
   }
   return M3D;
 }

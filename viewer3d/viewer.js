@@ -857,7 +857,8 @@ export async function start(el, url) {
   function zavriVic() { ui.classList.remove('vic'); btn('vic')?.setAttribute('aria-expanded', false); }
   el.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
-    if (a === 'prehrat') { prehrat(); return; }
+    if (a === 'prehrat') { if (B.s == null) film(); return; }
+    if (filmJede || filmT) zastavFilm();   // jiné tlačítko během přehrávání: konec přehrávání
     focus = null;   // jiné tlačítko: záběr na cíl z „Ukázat ve 3D“ už neplatí
     dosloz();   // ťuknutí na tlačítko během úvodního stavění → hned hotovo
     if (a === 'vic') { const on = ui.classList.toggle('vic'), b = btn('vic'); b.setAttribute('aria-expanded', on); return; }
@@ -945,7 +946,8 @@ export async function start(el, url) {
   // ================= POKUSY: stavba po etapách, měření, ukázání z Pomocníka =================
   const NE = 99;
   const B = { s: null, meric: false, ghost: null };
-  let filmRychl = 1;   // ukázka: rychlejší skládání dílů   // stav pokusů: etapa stavby, měření, potlačené díly
+  let filmRychl = 1, filmJede = false, filmT = null;   // filmJede: běží přehrávání stavby kus po kusu (ukázka i Přehrát v Pomocníkovi)
+  let filmRychlX = 0;   // ukázka: rychlejší skládání dílů   // stav pokusů: etapa stavby, měření, potlačené díly
   const exG = {};
   let hl = null;   // zvýraznění {mats, t0, dur, steady}
   const WOOD = new Color(data.mats.wood.c);
@@ -1022,7 +1024,7 @@ export async function start(el, url) {
     el.classList.add('pokusy');
   }
   // Průběh stavby jen na celé obrazovce: po zmenšení se vypne
-  new MutationObserver(() => { if (!FILM && !el.classList.contains('full') && B.s != null) prepniStavbu(); }).observe(el, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { if (!filmJede && !filmT && !FILM && !el.classList.contains('full') && B.s != null) prepniStavbu(); }).observe(el, { attributes: true, attributeFilter: ['class'] });
   let stavbaFull = false;   // celou obrazovku zapnul Průběh stavby → po jeho konci ji zase vypne
   function prepniStavbu() {
     controls.autoRotate = false; tip && tip.classList.add('pryc');
@@ -1060,7 +1062,7 @@ export async function start(el, url) {
     s = Math.max(0, Math.min(data.etapy.length - 1, s));
     const prev = B.s; B.s = s; st.lidT = 0; st.exT = 0; st.ex = 0; st.lid = 0;
     B.pend = null; B.pendG = null;
-    if (FILM && prev != null && s === prev + 1) {
+    if (filmJede && prev != null && s === prev + 1) {
       B.pend = new Set(allObjs.filter((o) => visAt(o, s) !== visAt(o, s - 1) || (natiratelny(o) && paintSt(o) === s)));
       B.pendG = new Set(Object.keys(G).filter((g) => grpTarget(g, true) !== (() => { B.s = s - 1; const t = grpTarget(g, true); B.s = s; return t; })()));
     }
@@ -1070,7 +1072,7 @@ export async function start(el, url) {
     const zmena = (o) => { const x = o.userData.st || []; return x[0] === s || x[1] === s || x[3] === s; };
     const ubyl = new Set(allObjs.filter((o) => gone(o) === s && o.userData.g !== 'T').map((o) => o.userData.g + '|' + o.userData.part));
     const nove = allObjs.filter((o) => o.visible && o.material && o.material.emissive && (zmena(o) || ubyl.has(o.userData.g + '|' + o.userData.part))).map((o) => o.material);
-    if (!FILM) pulse(nove, false, 2400);
+    if (!filmJede) pulse(nove, false, 2400);
     const E = data.etapy[s], col = data.barvy_faze[E.faze];
     panel.hidden = false;
     if (!panel.firstChild) {   // panel se staví jen jednou – posuvník pak jde táhnout plynule přes všechny kroky
@@ -1079,7 +1081,7 @@ export async function start(el, url) {
       panel.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => setStage(B.s + +b.dataset.s); });
     }
     const inp = panel.querySelector('input'); if (+inp.value !== s) inp.value = s;
-    panel.querySelector('.m3d-st-t').innerHTML = FILM ? `<b style="background:${col}">Fáze ${E.faze} · ${E.nazev}</b>` : `<b style="background:${col}">Fáze ${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky} v návodu</span><br>${E.text}`;
+    panel.querySelector('.m3d-st-t').innerHTML = filmJede ? `<b style="background:${col}">Fáze ${E.faze} · ${E.nazev}</b>` : `<b style="background:${col}">Fáze ${E.faze} · ${E.nazev}</b> <span>${E.kroky.includes('–') ? 'kroky' : 'krok'} ${E.kroky} v návodu</span><br>${E.text}`;
     viewOffset();   // text má různý počet řádků – posun obrazu nad panel podle nové výšky
     const naStrome = s === data.etapy.length - 1;
     if (naStrome && !STROM.visible) { strom.reset(); strom.nastav(true, performance.now()); }
@@ -1143,6 +1145,7 @@ export async function start(el, url) {
   function ukaz(cil, stavy = []) {
     const c = data.cile[cil]; if (!c) return false;
     dosloz();
+    if (filmJede || filmT) { clearTimeout(filmT); filmT = null; filmJede = false; filmRychl = 1; B.pend = null; B.pendG = null; el.classList.remove('filmuje'); }   // Ukázat ve 3D přeruší přehrávání
     resetPokusy();
     const objs = cilObjs(c);
     const needX = (c.sets && c.sets.length) || (c.parts || []).some((p) => /^(dira|odtok)/.test(p)) || stavy.includes('rentgen');
@@ -1161,7 +1164,6 @@ export async function start(el, url) {
     return true;
   }
   // ukázka pro tátu: celá stavba po etapách sama za sebou (asi 30 s), na konci krmítko na stromě k prohlížení
-  let filmT = null;
   const FILM_MS = 20000;   // celé přehrání asi 20 s
   function udalosti() {   // co se v etapě mění, rozdělené na malé kousky v pořadí: díly přiletí, díry/vruty/kotoučky po jednom, natírání kus po kusu
     const skup = [...B.pendG].sort((a, b) => (data.screws[a] ? 1 : 0) - (data.screws[b] ? 1 : 0)).map((g) => ({ g, objs: [...B.pend].filter((o) => o.userData.g === g) }));
@@ -1178,8 +1180,15 @@ export async function start(el, url) {
     kusy.sort((a, b) => a.p.x - b.p.x || a.p.y - b.p.y || a.p.z - b.p.z);
     return [...skup, ...kusy, ...barva.values()];
   }
+  function zastavFilm() {
+    clearTimeout(filmT); filmT = null; filmJede = false; filmRychl = 1; B.pend = null; B.pendG = null; el.classList.remove('filmuje');
+    resetPokusy(); if (!FILM) { el.classList.remove('posunuto'); domaSmi = true; flyTo(home(), TARGET); sync(); kick(); }
+  }
   function film() {
     clearTimeout(filmT); resetPokusy(); controls.autoRotate = false; tip && tip.classList.add('pryc');
+    zavriVic(); if (xray) setXray(false); tagBox.hidden = true; if (cap) cap.hidden = true; st.lidT = 0; st.exT = 0;
+    slozeni = null; zrniT = null; domaSmi = false; touched = true; el.classList.toggle('posunuto', !FILM);   // Pomocník: Zpět přehrávání zastaví
+    filmJede = true; el.classList.add('filmuje');
     filmRychl = 3;   // díly letí rychle, ať stihnou doletět
     // odhad počtu kousků pro rozpočet času (díry, vruty, natírání)
     let n = 0;
@@ -1201,7 +1210,11 @@ export async function start(el, url) {
           return;
         }
         if (++s < data.etapy.length) filmT = setTimeout(etapa, s === 1 ? 900 : PAUZA);
-        else { filmRychl = 1; B.pend = null; B.pendG = null; ukazTip(); }
+        else {
+          filmRychl = 1; B.pend = null; B.pendG = null; filmJede = false; el.classList.remove('filmuje');
+          if (FILM) { filmT = null; ukazTip(); }
+          else filmT = setTimeout(zastavFilm, 2600);   // Pomocník: chvíli na stromě, pak zpátky ke krmítku s ptáky
+        }
       };
       filmT = setTimeout(dalsi, s === 0 ? 0 : 60);
     };
