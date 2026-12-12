@@ -952,23 +952,32 @@ export async function start(el, url) {
   const appear = (o) => { const [p, m] = o.userData.st || [0, 0]; return p < NE ? p : m; };
   const gone = (o) => { const x = o.userData.st; return x && x.length > 2 ? x[2] : NE; };
   const paintSt = (o) => { const x = o.userData.st; return x && x.length > 3 ? x[3] : -1; };
-  function grpTarget(g) {
+  function grpTarget(g, plain) {
     const sc = data.screws[g];
     const m = sc ? sc.st : (data.grp_st[g] || [0, 0])[1];
-    return B.s >= m ? 0 : 1;
+    const S = !plain && B.pendG && B.pendG.has(g) ? B.s - 1 : B.s;
+    return S >= m ? 0 : 1;
+  }
+  // ukázka: díly čekající v etapě na svou chvilku (díra po díře, natírání kus po kusu) se kreslí jako v etapě předtím
+  const sO = (o) => (B.pend && B.pend.has(o) ? B.s - 1 : B.s);
+  const natiratelny = (o) => o.material && o.material.userData && o.material.userData.c0 && ['green', 'yellow', 'red'].includes(o.material.userData.mat);
+  function visAt(o, S) {
+    const u = o.userData;
+    const a = S >= appear(o), base = a && S < gone(o), cur = u.st && u.st[1] === S;
+    if (u.isX) {
+      if (xray) return a;
+      if (data.screws[u.g]) return a && (cur || u.part === 'vrut35');   // vrut 3,5 × 30 nemá zvlášť hlavičku
+      return base && /^(dira4|dira8|odtok)$/.test(u.part);              // vyvrtané díry jsou vidět i bez rentgenu
+    }
+    if (u.hideX) return base && !xray && !cur;
+    return base;
   }
   // viditelnost dílů podle etapy a rentgenu
   function applyVis() {
     for (const o of allObjs) {
       const u = o.userData;
       if (B.s == null) { o.visible = u.isX ? xray && (!B.ghost || B.ghost.has(o)) && (gone(o) >= NE || u.part === 'dira4') : u.hideX ? !xray : gone(o) >= NE; continue; }
-      const a = B.s >= appear(o), base = a && B.s < gone(o), cur = u.st && u.st[1] === B.s;
-      if (u.isX) {
-        if (xray) o.visible = a;
-        else if (data.screws[u.g]) o.visible = a && (cur || u.part === 'vrut35');   // vrut 3,5 × 30 nemá zvlášť hlavičku
-        else o.visible = base && /^(dira4|dira8|odtok)$/.test(u.part);            // vyvrtané díry jsou vidět i bez rentgenu
-      } else if (u.hideX) o.visible = base && !xray && !cur;
-      else o.visible = base;
+      o.visible = visAt(o, sO(o));
     }
   }
   // průhlednost: rentgen, čekající díly (stavba), potlačené díly (ukázání z Pomocníka)
@@ -987,7 +996,7 @@ export async function start(el, url) {
       if (tr !== m.transparent) m.needsUpdate = true;
       m.transparent = tr; m.opacity = (m.userData.op0 ?? 1) * f; m.depthWrite = (m.userData.dw0 ?? true) && f > 0.999;
       // stavba: dřevo, které ještě není natřené
-      if (m.userData.c0 && ['green', 'yellow', 'red'].includes(m.userData.mat)) m.color.copy(B.s != null && B.s < paintSt(o) ? WOOD : m.userData.c0);
+      if (m.userData.c0 && ['green', 'yellow', 'red'].includes(m.userData.mat)) m.color.copy(B.s != null && sO(o) < paintSt(o) ? WOOD : m.userData.c0);
     }
     kick();
   }
@@ -1050,13 +1059,18 @@ export async function start(el, url) {
   function setStage(s) {
     s = Math.max(0, Math.min(data.etapy.length - 1, s));
     const prev = B.s; B.s = s; st.lidT = 0; st.exT = 0; st.ex = 0; st.lid = 0;
+    B.pend = null; B.pendG = null;
+    if (FILM && prev != null && s === prev + 1) {
+      B.pend = new Set(allObjs.filter((o) => visAt(o, s) !== visAt(o, s - 1) || (natiratelny(o) && paintSt(o) === s)));
+      B.pendG = new Set(Object.keys(G).filter((g) => grpTarget(g, true) !== (() => { B.s = s - 1; const t = grpTarget(g, true); B.s = s; return t; })()));
+    }
     if (prev == null) { if (xray) setXray(false); tagBox.hidden = true; if (cap) cap.hidden = true; sync(); for (const g in G) exG[g] = grpTarget(g); }
     applyVis(); restyle();
     // zvýraznit, co v této etapě přibylo nebo se změnilo
     const zmena = (o) => { const x = o.userData.st || []; return x[0] === s || x[1] === s || x[3] === s; };
     const ubyl = new Set(allObjs.filter((o) => gone(o) === s && o.userData.g !== 'T').map((o) => o.userData.g + '|' + o.userData.part));
     const nove = allObjs.filter((o) => o.visible && o.material && o.material.emissive && (zmena(o) || ubyl.has(o.userData.g + '|' + o.userData.part))).map((o) => o.material);
-    pulse(nove, false, 2400);
+    if (!FILM) pulse(nove, false, 2400);
     const E = data.etapy[s], col = data.barvy_faze[E.faze];
     panel.hidden = false;
     if (!panel.firstChild) {   // panel se staví jen jednou – posuvník pak jde táhnout plynule přes všechny kroky
@@ -1092,7 +1106,7 @@ export async function start(el, url) {
   function fitStage(force) {
     const saved = Object.entries(G).map(([g, o]) => [o, o.outer.position.clone(), o.outer.quaternion.clone()]);
     for (const [g, o] of Object.entries(G)) {
-      const sc = data.screws[g], e = grpTarget(g);
+      const sc = data.screws[g], e = grpTarget(g, true);
       if (!poseStavba(g, o, e)) { const x = sc ? sc.w.map((c) => c * sc.pull) : [0, 0, 0]; o.outer.position.set(x[0] * e, x[1] * e, x[2] * e); }
     }
     root.updateMatrixWorld(true);
@@ -1148,16 +1162,50 @@ export async function start(el, url) {
   }
   // ukázka pro tátu: celá stavba po etapách sama za sebou (asi 30 s), na konci krmítko na stromě k prohlížení
   let filmT = null;
-  function film(ms = 850) {
+  const FILM_MS = 20000;   // celé přehrání asi 20 s
+  function udalosti() {   // co se v etapě mění, rozdělené na malé kousky v pořadí: díly přiletí, díry/vruty/kotoučky po jednom, natírání kus po kusu
+    const skup = [...B.pendG].sort((a, b) => (data.screws[a] ? 1 : 0) - (data.screws[b] ? 1 : 0)).map((g) => ({ g, objs: [...B.pend].filter((o) => o.userData.g === g) }));
+    const vSkup = new Set(B.pendG);
+    const zbyle = [...B.pend].filter((o) => !vSkup.has(o.userData.g));
+    const barva = new Map(), kusy = [];
+    const pos = (o) => { const v = new Vector3(); o.getWorldPosition(v); return v; };
+    for (const o of zbyle) {
+      if (visAt(o, B.s) === visAt(o, B.s - 1)) {   // jen natření: celý díl naráz
+        const k = o.userData.g + '|' + o.userData.part;
+        if (!barva.has(k)) barva.set(k, { objs: [] }); barva.get(k).objs.push(o);
+      } else kusy.push({ objs: [o], p: pos(o) });
+    }
+    kusy.sort((a, b) => a.p.x - b.p.x || a.p.y - b.p.y || a.p.z - b.p.z);
+    return [...skup, ...kusy, ...barva.values()];
+  }
+  function film() {
     clearTimeout(filmT); resetPokusy(); controls.autoRotate = false; tip && tip.classList.add('pryc');
-    filmRychl = 2.2;   // díly letí rychleji, ať stihnou doletět, než přijde další etapa
+    filmRychl = 3;   // díly letí rychle, ať stihnou doletět
+    // odhad počtu kousků pro rozpočet času (díry, vruty, natírání)
+    let n = 0;
+    for (let s = 1; s < data.etapy.length; s++) n += allObjs.filter((o) => visAt(o, s) !== visAt(o, s - 1) || (natiratelny(o) && paintSt(o) === s)).length;
+    const PAUZA = 220, krok = Math.max(12, Math.min(140, (FILM_MS - PAUZA * data.etapy.length) / Math.max(1, n)));
     let s = 0;
-    const dalsi = () => {
+    const etapa = () => {
       setStage(s);
-      if (++s < data.etapy.length) filmT = setTimeout(dalsi, s === 1 ? 1400 : ms);
-      else { filmRychl = 1; ukazTip(); }
+      const ev = s === 0 ? [] : udalosti();
+      let i = 0;
+      const dalsi = () => {
+        if (i < ev.length) {
+          const e = ev[i++];
+          for (const o of e.objs) B.pend.delete(o);
+          if (e.g) B.pendG.delete(e.g);
+          applyVis(); restyle();
+          pulse(e.objs.filter((o) => o.material && o.material.emissive).map((o) => o.material), false, 450);
+          filmT = setTimeout(dalsi, krok * Math.max(1, e.objs.length > 1 && !e.g ? 3 : 1) / (e.g ? 0.5 : 1));
+          return;
+        }
+        if (++s < data.etapy.length) filmT = setTimeout(etapa, s === 1 ? 900 : PAUZA);
+        else { filmRychl = 1; B.pend = null; B.pendG = null; ukazTip(); }
+      };
+      filmT = setTimeout(dalsi, s === 0 ? 0 : 60);
     };
-    dalsi();
+    etapa();
   }
   el.m3d = { ukaz, cile: data.cile, film };
   function focus_male(objs, celek, ref) {
