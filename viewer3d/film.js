@@ -795,7 +795,7 @@ export async function start(el, url, ui) {
   // Kamera stojí vždy před pracovním místem (díly leží za ním) a skoro se nehýbe:
   // požadovaný úhel se jen jemně natočí kolem jednoho směru.
   const AZ0 = Math.PI - 0.3;
-  const zezadu = () => cur >= 24 && cur <= 27;   // panty, víko, kolík: kamera obletí dozadu
+  const zezadu = () => (cur >= 24 && cur <= 27) || cur === 30;   // panty, víko, kolík a slunečnice (víko se otvírá dozadu): kamera obletí dozadu
   const klidAz = (az) => AZ0 + 0.25 * (az + 0.4) + (zezadu() ? Math.PI : 0);
   const klidEl = (el) => (el < 0 ? el : 0.62 + 0.3 * (Math.min(el, 1.1) - 0.5));
   function shot(list, { az = null, el = null, pad = 1.2, grow = 0, bok = 0 } = {}) {
@@ -1528,7 +1528,7 @@ export async function start(el, url, ui) {
       await zaber(desky('A', 'E', 'F', 'D1', 'D2'), { az: -0.5, el: 0.45, pad: 1.3 });
     },
     async slunecnice() {
-      await zaber(desky('A', 'E', 'F', 'D1', 'D2'), { az: 0.35, el: 0.55, pad: 1.45 });
+      await zaber(desky('A', 'E', 'F', 'D1', 'D2'), { az: 0.35, el: 1.05, pad: 1.45 });   // zezadu a shora: je vidět do otevřené budky
       akce('Slunečnice');
       const H = mojeG('H');
       offG.H = new Vector3();
