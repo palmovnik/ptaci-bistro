@@ -779,7 +779,13 @@ export async function start(el, url, ui) {
     }
     return b;
   }
-  function shot(list, { az = cam.az, el = cam.el, pad = 1.2, grow = 0 } = {}) {
+  // Kamera stojí vždy před pracovním místem (díly leží za ním) a skoro se nehýbe:
+  // požadovaný úhel se jen jemně natočí kolem jednoho směru.
+  const AZ0 = Math.PI - 0.3;
+  const klidAz = (az) => AZ0 + 0.25 * (az + 0.4);
+  const klidEl = (el) => (el < 0 ? el : 0.62 + 0.3 * (Math.min(el, 1.1) - 0.5));
+  function shot(list, { az = null, el = null, pad = 1.2, grow = 0 } = {}) {
+    az = az == null ? cam.az : klidAz(az); el = el == null ? cam.el : klidEl(el); pad *= 1.12;
     const b = wbox(list); if (grow) b.expandByScalar(grow);
     const t = b.getCenter(new Vector3());
     return { t, az, el, d: fitD(corners(b), t, dirOf(az, el), pad) };
@@ -787,7 +793,7 @@ export async function start(el, url, ui) {
   let drift0 = 0;
   function camApply() {
     if (camFree) return;
-    const az = cam.az + 0.07 * Math.sin((ft - drift0) * 0.00022);   // jemné pomalé kroužení, ať obraz žije
+    const az = cam.az;
     camera.position.copy(dirOf(az, cam.el).multiplyScalar(cam.d).add(cam.t));
     camera.lookAt(cam.t);
   }
@@ -1133,7 +1139,7 @@ export async function start(el, url, ui) {
     return { A: pick(tri[ia]), B: pick(tri[ib]), n: (top ? a1.clone().sub(a0) : a0.clone().sub(a1)).normalize() };
   }
   // ---- díl, na kterém se pracuje, se přesune stranou na volné místo (nářadí pak nezasahuje do ostatních dílů) ----
-  const MISTO = () => (cur < 19 ? new Vector3(0, 0, -20) : new Vector3(-1000, 0, 330));
+  const MISTO = () => (cur < 19 ? new Vector3(0, 0, -60) : new Vector3(0, 0, -480));   // pracovní místo vpředu, před kamerou
   async function vyjmi(list, cam = null, ms = 900) {
     const gs = new Set(), its = [];
     for (const it of list) { const g = it.userData.g; if (data.cek[g]) gs.add(g); else its.push(it); }
@@ -1426,13 +1432,13 @@ export async function start(el, url, ui) {
     async vrt8() {
       const d = P((u) => /^(dira8|dirka)$/.test(u.d)), f = d.find((it) => it.userData.g === 'F' && it.userData.d === 'dira8') || d[0];
       const h = diraInfo(f);
-      await zaber([...desky('F'), h.entry.clone().addScaledVector(h.out, 200)], { az: 0.5, el: 0.7, pad: 1.1 });
+      await zaber([...desky('F'), h.entry.clone().addScaledVector(h.out, 200)], { az: 0.5, el: 0.7, pad: 1.5 });
       akce('Díra ø8 na kolík');
       await vrtej({ items: [f, ...d.filter((x) => x !== f)] }, 8, 1.8, h.len + 34);
       tools.vrtacka.visible = false;
     },
     async kolikH() {
-      await zaber([...desky('F', 'E'), ...mojeG('H')], { az: 0.1, el: 0.6, pad: 1.1 });
+      await zaber([...desky('F', 'E'), ...mojeG('H')], { az: 0.1, el: 0.6, pad: 1.4 });
       akce('Kolík');
       await priletG(['H'], 2000);
       await zaber([...mojeG('H'), ...desky('F')], { az: 0.4, el: 0.6, pad: 1.6 });
