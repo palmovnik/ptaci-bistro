@@ -968,6 +968,14 @@ export async function start(el, url, ui) {
     const s = new Group(); s.add(valecY(1.5, 78, OCEL, 0, 10, 1.5)); s.add(valecY(3.6, 2, OCEL, 78, 14));   // hřebík 3 × 80 jako důlčík
     tools.spendlik = s;
   }
+  // lepidlo (bílá lahvička s modrou etiketou a žlutou špičkou, jako ikona v návodu): špička v počátku, lahvička nahoru
+  {
+    const g = new Group(), bila = mat('#f4f5f7', { roughness: 0.35 });
+    g.add(soustruh([[0, 0], [1.2, 0], [2.5, 4], [6, 22], [7, 24], [0, 24]], mat('#F7D117', { roughness: 0.4 }), 20));
+    g.add(soustruh([[0, 22], [8, 22], [12, 28], [16, 36], [16.5, 96], [15, 100], [0, 101]], bila, 28));
+    g.add(soustruh([[16.8, 50], [16.9, 50], [16.9, 80], [16.8, 80]], mat('#0A6CC4', { roughness: 0.4 }), 28));
+    tools.lepidlo = g;
+  }
   for (const t of Object.values(tools)) { t.visible = false; toolRoot.add(t); }
   const temps = new Set();   // dočasné kusy (šablona, zbytek hranolku, barva za štětcem)
   function temp(o, parent = scene) { parent.add(o); temps.add(o); return o; }
@@ -1213,9 +1221,26 @@ export async function start(el, url, ui) {
     resolve(list); kopie.forEach((o) => { o.material.dispose(); untemp(o); });
   }
   // kotoučky přeletí ze stolu na desku (lepení)
+  // kapky lepidla: první dvě nanese lahvička, ostatní naskočí; kapka zmizí pod kotoučkem
+  const kapkaGeo = new SphereGeometry(4.2, 14, 10), kapkaMat = mat('#fbfbf7', { roughness: 0.2 });
+  async function lepidlo(body) {
+    const L = tools.lepidlo, q = qUp(Y), kapky = new Map();
+    const kapka = (c) => { const k = temp(new Mesh(kapkaGeo, kapkaMat)); k.position.copy(c).add(new Vector3(0, -3.5, 0)); k.scale.set(1, 0.01, 1); kapky.set(c, k); return k; };
+    for (const c of body.slice(0, 2)) {
+      await presun(L, c.clone().add(new Vector3(0, 14, 0)), q, 450);
+      const k = kapka(c);
+      await tween(450, (t) => { const e = easeS(t); L.position.y = c.y + 14 - 8 * Math.sin(Math.PI * e); L.scale.set(1 + 0.06 * Math.sin(Math.PI * e), 1, 1 + 0.06 * Math.sin(Math.PI * e)); k.scale.set(e, 0.45 * e + 0.01, e); });
+    }
+    const p0 = L.position.clone();
+    await tween(250, (t) => L.position.copy(p0).add(new Vector3(0, 200 * t, 0))); L.visible = false; L.scale.set(1, 1, 1);
+    const zb = body.slice(2).map(kapka); let n = 0;
+    await tween(350, (t) => { const m = Math.ceil(t * zb.length); for (; n < m; n++) zb[n].scale.set(1, 0.45, 1); });
+    return kapky;
+  }
   async function prilep(src, tgt, duly = [], { ms = 900, rozestup = 260 } = {}) {
     const zbyle = src.slice();
     const tg = had(tgt.map((it) => ({ it, c: wc(it) })));
+    const kapky = await lepidlo(tg.map((x) => x.c));
     const prace = tg.map(({ it, c }, i) => {
       let bi = 0; zbyle.forEach((s, j) => { if (wc(s).distanceTo(c) < wc(zbyle[bi]).distanceTo(c)) bi = j; });
       const s = zbyle.splice(bi, 1)[0];
@@ -1224,6 +1249,7 @@ export async function start(el, url, ui) {
         resolve([s]); it.userData.force = true; applyState();
         await tween(ms, (k) => { const e = ease(k); const p = from.clone().lerp(c, e); p.y += Math.sin(Math.PI * e) * 90; shiftWorld(it, c, p); });
         it.position.set(0, 0, 0); delete it.userData.force;
+        const kp = kapky.get(c); if (kp) untemp(kp);
         const d = duly.filter((x) => pend.has(x)).sort((a, b) => wc(a).distanceTo(c) - wc(b).distanceTo(c))[0];
         resolve(d && wc(d).distanceTo(c) < 15 ? [it, d] : [it]); glow([it], 400);
       });
