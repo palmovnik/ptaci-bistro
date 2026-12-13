@@ -933,6 +933,7 @@ export async function start(el, url) {
     if (!hit || !cap) return;
     const d = hit.object.userData.part;
     if (B.meric) { zmer(hit); return; }
+    if ((d === 'F' || hit.object.userData.g === 'F') && B.s == null && !filmJede && btn('vika')) { btn('vika').click(); cap.textContent = st.lidT ? 'Víko se otevře' : 'Víko se zavře'; cap.hidden = false; clearTimeout(capT); capT = setTimeout(() => { cap.hidden = true; }, 2000); kick(); return; }   // ťuknutí na víko ho otevře / zavře
     cap.textContent = data.names[d] || d; cap.hidden = false;
     clearTimeout(capT); capT = setTimeout(() => { cap.hidden = true; }, 3200);
     const zhasni = () => { if (lit) lit.forEach((m) => m.emissive.setHex(0)); lit = null; if (hl) hlFrame(performance.now()); };   // trvalé zvýraznění z „Ukázat ve 3D“ (hl) vrátit
