@@ -8,7 +8,7 @@ import {
   BufferGeometry, Float32BufferAttribute, SphereGeometry, BoxGeometry, TorusGeometry, PlaneGeometry, CylinderGeometry,
   MeshStandardMaterial, LineBasicMaterial, ShadowMaterial, HemisphereLight, DirectionalLight, MeshBasicMaterial,
   Matrix4, Vector3, Quaternion, Euler, Color, Raycaster, PCFShadowMap, DoubleSide, MathUtils, Box3, Plane, CatmullRomCurve3,
-  LatheGeometry, CapsuleGeometry, Vector2, CanvasTexture, RepeatWrapping, Shape, ExtrudeGeometry,
+  LatheGeometry, CapsuleGeometry, Vector2, CanvasTexture, RepeatWrapping,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -1006,28 +1006,6 @@ export async function start(el, url, ui) {
     g.add(rbox(100, 26, 68, 7, new MeshStandardMaterial({ map: tx, roughness: 1 }), 0, 13, 0));
     tools.houba = g;
   }
-  // svinovací metr: žluté oblé pouzdro s černým gumovým pásem, pásek podél +X (háček v počátku), délka se mění
-  {
-    const g = new Group(), cv = document.createElement('canvas'); cv.width = 512; cv.height = 32;
-    const cx = cv.getContext('2d'); cx.fillStyle = '#F7D117'; cx.fillRect(0, 0, 512, 32); cx.fillStyle = '#1b1b1b';
-    for (let i = 0; i < 100; i++) cx.fillRect(i * 5.12, 0, 1.2, i % 10 === 0 ? 14 : i % 5 === 0 ? 10 : 6);
-    cx.fillStyle = '#C8102E'; cx.font = 'bold 13px sans-serif'; cx.fillText('10', 3, 28);
-    const tx = new CanvasTexture(cv); tx.wrapS = RepeatWrapping;
-    const pasek = new Mesh(new BoxGeometry(1, 0.6, 19), [mat('#d9b90f'), mat('#d9b90f'), new MeshStandardMaterial({ map: tx, roughness: 0.45, metalness: 0.15 }), mat('#d9b90f'), mat('#d9b90f'), mat('#d9b90f')]);
-    pasek.position.y = 0.3; pasek.receiveShadow = true; g.add(pasek);
-    const MOSAZ = mat('#C9A227', { metalness: 0.7, roughness: 0.3 });
-    g.add(box(1.4, 9, 19, MOSAZ, -0.7, -3.5, 0)); g.add(box(4, 0.8, 19, MOSAZ, 1.3, 0.9, 0));   // háček přes konec
-    const tvar = (w, h, r, r0) => { const sh = new Shape(); sh.moveTo(r0, 0); sh.lineTo(w - r, 0); sh.quadraticCurveTo(w, 0, w, r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h); sh.lineTo(r, h); sh.quadraticCurveTo(0, h, 0, h - r); sh.lineTo(0, r0); sh.quadraticCurveTo(0, 0, r0, 0); return sh; };
-    const pouzdro = new Group(); g.add(pouzdro);
-    const ext = (sh, d, bev, m) => { const geo = new ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: 16 }); geo.translate(0, 0, -d / 2); const o = new Mesh(geo, m); o.castShadow = true; return o; };
-    pouzdro.add(ext(tvar(66, 66, 20, 5), 26, 3, mat('#F7C600', { roughness: 0.4 })));
-    const pas = ext(tvar(66, 66, 20, 5), 12, 4.2, mat('#2a2e35', { roughness: 0.85 })); pouzdro.add(pas);   // gumový pás po obvodu
-    for (const sz of [-1, 1]) { const k = new Mesh(new CylinderGeometry(17, 17, 2, 32), mat('#c9ced6', { metalness: 0.7, roughness: 0.3 })); k.rotation.x = Math.PI / 2; k.position.set(36, 36, sz * 15.5); pouzdro.add(k); }
-    pouzdro.add(rbox(16, 8, 10, 3, mat('#C8102E', { roughness: 0.4 }), 18, 69, 0));   // aretace
-    g.userData = { delka(L) { pasek.scale.x = Math.max(1, L); pasek.position.x = L / 2; tx.repeat.x = L / 100; pouzdro.position.x = L; } };
-    g.userData.delka(1);
-    tools.metr = g;
-  }
   // tužka: šestiboká žlutá, hrot v počátku, osa +Y
   {
     const g = new Group();
@@ -1757,7 +1735,7 @@ export async function start(el, url, ui) {
       const xr = (konec + dal) / 2;
       if (i === 1) akce('Druhý řez', true);
       let cara = null;
-      if (i === 0 && d === 'B') { akce('Odměř a označ'); cara = await odmer(sb, odMax ? sb.max.x : sb.min.x, xr, hz); akce(text); }
+      if (i === 0 && d === 'B') { akce('Čára tužkou'); cara = await odmer(sb, odMax ? sb.max.x : sb.min.x, xr, hz); akce(text); }
       await rezPokos(xr, hz, H, i === 0 ? 1600 : 450, i > 0);
       if (cara) untemp(cara);
       stock.userData.force = false; resolve([k.it]);
@@ -1804,13 +1782,9 @@ export async function start(el, url, ui) {
     }
     Hb.visible = false;
   }
-  // metr a tužka: odměřit od konce hranolku a udělat čáru, kde se řízne (kroky 5, 6)
+  // tužka: čára, kde se řízne (kroky 5, 6)
   async function odmer(sb, x0, xr, hz) {
-    const M = tools.metr, T = tools.tuzka, dir = Math.sign(xr - x0), L = Math.abs(xr - x0), yT = sb.max.y;
-    const qm = new Quaternion().setFromAxisAngle(Y, dir > 0 ? 0 : Math.PI);
-    M.userData.delka(1);
-    await presun(M, new Vector3(x0, yT, hz), qm, 450);
-    await tween(1100, (k) => M.userData.delka(1 + (L - 1) * easeS(k)));
+    const T = tools.tuzka, dir = Math.sign(xr - x0), yT = sb.max.y;
     const W = sb.max.z - sb.min.z, z0 = sb.min.z - 1, xl = xr + dir * 2;
     const qT = qUp(new Vector3(dir * 0.35, 1, -0.3)), cara = temp(new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial({ color: 0x333333 })));
     cara.visible = false;
@@ -1820,8 +1794,6 @@ export async function start(el, url, ui) {
       cara.visible = e > 0.02; cara.scale.set(1.4, 0.4, Math.max(0.3, (W + 2) * e)); cara.position.set(xl, yT + 0.3, z0 + (W + 2) * e / 2);
     });
     T.visible = false;
-    await tween(500, (k) => M.userData.delka(1 + (L - 1) * (1 - easeS(k))));
-    M.visible = false;
     return cara;
   }
   async function barvy(text, gs, ms) {
