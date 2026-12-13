@@ -8,7 +8,7 @@ import {
   BufferGeometry, Float32BufferAttribute, SphereGeometry, BoxGeometry, TorusGeometry, PlaneGeometry, CylinderGeometry,
   MeshStandardMaterial, LineBasicMaterial, ShadowMaterial, HemisphereLight, DirectionalLight, MeshBasicMaterial,
   Matrix4, Vector3, Quaternion, Euler, Color, Raycaster, PCFShadowMap, DoubleSide, MathUtils, Box3, Plane, CatmullRomCurve3,
-  LatheGeometry, CapsuleGeometry, Vector2, CanvasTexture, RepeatWrapping,
+  LatheGeometry, CapsuleGeometry, Vector2, CanvasTexture, RepeatWrapping, Shape, ExtrudeGeometry,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -997,26 +997,33 @@ export async function start(el, url, ui) {
     tools.lepidlo = g;
   }
   const rbox = (sx, sy, sz, r, m, x = 0, y = 0, z = 0) => { const o = new Mesh(new RoundedBoxGeometry(sx, sy, sz, 3, r), m); o.position.set(x, y, z); o.castShadow = true; return o; };
-  // brusná houbička: žlutá pěna se zelenou brusnou vrstvou (spodek v počátku)
+  // brusná houbička: černá (jako v balení), spodek v počátku, delší strana podél +X
   {
-    const g = new Group();
-    g.add(rbox(96, 10, 64, 3, mat('#2f8a4a', { roughness: 0.95 }), 0, 5, 0));
-    g.add(rbox(96, 24, 64, 7, mat('#F4D35E', { roughness: 0.9 }), 0, 20, 0));
+    const g = new Group(), cv = document.createElement('canvas'); cv.width = cv.height = 64;
+    const cx = cv.getContext('2d'); cx.fillStyle = '#16171a'; cx.fillRect(0, 0, 64, 64);
+    for (let i = 0; i < 700; i++) { const v = 22 + Math.floor(rnd() * 26); cx.fillStyle = `rgb(${v},${v},${v + 3})`; cx.fillRect(rnd() * 64, rnd() * 64, 1, 1); }
+    const tx = new CanvasTexture(cv); tx.wrapS = tx.wrapT = RepeatWrapping; tx.repeat.set(2, 2);
+    g.add(rbox(100, 26, 68, 7, new MeshStandardMaterial({ map: tx, roughness: 1 }), 0, 13, 0));
     tools.houba = g;
   }
-  // svinovací metr: žluté pouzdro, pásek podél +X (konec pásku v počátku), délka se mění
+  // svinovací metr: žluté oblé pouzdro s černým gumovým pásem, pásek podél +X (háček v počátku), délka se mění
   {
-    const g = new Group(), cv = document.createElement('canvas'); cv.width = 256; cv.height = 16;
-    const cx = cv.getContext('2d'); cx.fillStyle = '#F7D117'; cx.fillRect(0, 0, 256, 16); cx.fillStyle = '#1b1b1b';
-    for (let i = 0; i < 10; i++) cx.fillRect(i * 25.6, 0, 2, i % 5 === 0 ? 11 : 7);
+    const g = new Group(), cv = document.createElement('canvas'); cv.width = 512; cv.height = 32;
+    const cx = cv.getContext('2d'); cx.fillStyle = '#F7D117'; cx.fillRect(0, 0, 512, 32); cx.fillStyle = '#1b1b1b';
+    for (let i = 0; i < 100; i++) cx.fillRect(i * 5.12, 0, 1.2, i % 10 === 0 ? 14 : i % 5 === 0 ? 10 : 6);
+    cx.fillStyle = '#C8102E'; cx.font = 'bold 13px sans-serif'; cx.fillText('10', 3, 28);
     const tx = new CanvasTexture(cv); tx.wrapS = RepeatWrapping;
-    const pasekM = new MeshStandardMaterial({ map: tx, roughness: 0.5, metalness: 0.2 });
-    const pasek = new Mesh(new BoxGeometry(1, 0.8, 19), pasekM); pasek.position.y = 0.4; pasek.receiveShadow = true; g.add(pasek);
-    g.add(box(2, 10, 19, mat('#8d939c', { metalness: 0.6 }), -1, -4, 0));   // háček přes konec
+    const pasek = new Mesh(new BoxGeometry(1, 0.6, 19), [mat('#d9b90f'), mat('#d9b90f'), new MeshStandardMaterial({ map: tx, roughness: 0.45, metalness: 0.15 }), mat('#d9b90f'), mat('#d9b90f'), mat('#d9b90f')]);
+    pasek.position.y = 0.3; pasek.receiveShadow = true; g.add(pasek);
+    const MOSAZ = mat('#C9A227', { metalness: 0.7, roughness: 0.3 });
+    g.add(box(1.4, 9, 19, MOSAZ, -0.7, -3.5, 0)); g.add(box(4, 0.8, 19, MOSAZ, 1.3, 0.9, 0));   // háček přes konec
+    const tvar = (w, h, r, r0) => { const sh = new Shape(); sh.moveTo(r0, 0); sh.lineTo(w - r, 0); sh.quadraticCurveTo(w, 0, w, r); sh.lineTo(w, h - r); sh.quadraticCurveTo(w, h, w - r, h); sh.lineTo(r, h); sh.quadraticCurveTo(0, h, 0, h - r); sh.lineTo(0, r0); sh.quadraticCurveTo(0, 0, r0, 0); return sh; };
     const pouzdro = new Group(); g.add(pouzdro);
-    pouzdro.add(rbox(68, 68, 34, 12, mat('#F7C600', { roughness: 0.45 }), 34, 34, 0));
-    pouzdro.add(rbox(52, 52, 36, 10, mat('#2a2e35', { roughness: 0.7 }), 34, 34, 0));
-    pouzdro.add(rbox(14, 30, 8, 3, mat('#C8102E', { roughness: 0.4 }), 34, 64, 0));
+    const ext = (sh, d, bev, m) => { const geo = new ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: bev, bevelSize: bev, bevelSegments: 4, curveSegments: 16 }); geo.translate(0, 0, -d / 2); const o = new Mesh(geo, m); o.castShadow = true; return o; };
+    pouzdro.add(ext(tvar(66, 66, 20, 5), 26, 3, mat('#F7C600', { roughness: 0.4 })));
+    const pas = ext(tvar(66, 66, 20, 5), 12, 4.2, mat('#2a2e35', { roughness: 0.85 })); pouzdro.add(pas);   // gumový pás po obvodu
+    for (const sz of [-1, 1]) { const k = new Mesh(new CylinderGeometry(17, 17, 2, 32), mat('#c9ced6', { metalness: 0.7, roughness: 0.3 })); k.rotation.x = Math.PI / 2; k.position.set(36, 36, sz * 15.5); pouzdro.add(k); }
+    pouzdro.add(rbox(16, 8, 10, 3, mat('#C8102E', { roughness: 0.4 }), 18, 69, 0));   // aretace
     g.userData = { delka(L) { pasek.scale.x = Math.max(1, L); pasek.position.x = L / 2; tx.repeat.x = L / 100; pouzdro.position.x = L; } };
     g.userData.delka(1);
     tools.metr = g;
@@ -1769,22 +1776,31 @@ export async function start(el, url, ui) {
     delete stock.userData.force; resolve([stock]);
     await ns.vrat();
   }
-  // broušení (krok 11): houbička přejede štít, ostatní díly naráz
+  // broušení (krok 11): černá houbička objede hrany dna (zabrousí rohy), ostatní díly naráz
   async function brus() {
-    const vse = desky('A', 'D1', 'D2', 'E', 'F', 'B1', 'B2', 'C1', 'C2');
-    await zaber(vse, { az: -0.4, el: 0.95, pad: 1.1 });
-    akce('Brousíme');
-    const Hb = tools.houba, D1 = desky('D1'), b = wbox(D1), sz = b.getSize(new Vector3()), c = b.getCenter(new Vector3());
-    const ax = sz.x >= sz.z ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1), L = Math.max(sz.x, sz.z) / 2 - 55;
-    const q = new Quaternion().setFromUnitVectors(new Vector3(1, 0, 0), ax), top = new Vector3(c.x, b.max.y, c.z);
-    await presun(Hb, top, q, 500);
-    await tween(2400, (k) => { const p = top.clone().addScaledVector(ax, Math.sin(k * Math.PI * 4) * L); Hb.position.copy(p); if (rnd() < 0.3) piliny(p.clone().addScaledVector(ax, 48 * Math.sign(Math.cos(k * Math.PI * 4))), 1, 0.25); });
+    const A = desky('A');
+    await zaber(desky('A', 'D1', 'D2', 'E', 'F'), { az: -0.4, el: 0.95, pad: 1.1 });
+    akce('Brousíme hrany');
+    const Hb = tools.houba, b = wbox(A), y = b.max.y, m = 2;
+    const C = [new Vector3(b.min.x + m, y, b.min.z + m), new Vector3(b.max.x - m, y, b.min.z + m), new Vector3(b.max.x - m, y, b.max.z - m), new Vector3(b.min.x + m, y, b.max.z - m)];
+    const out = [new Vector3(0, 0, -1), new Vector3(1, 0, 0), new Vector3(0, 0, 1), new Vector3(-1, 0, 0)];
+    const qE = (i) => { const u = C[(i + 1) % 4].clone().sub(C[i]).normalize(); return qBasis(u, out[i].clone().add(Y).normalize()); };   // houbička šikmo na hraně
+    await presun(Hb, C[0], qE(0), 450);
+    for (let i = 0; i < 4; i++) {
+      const a = C[i], e = C[(i + 1) % 4], u = e.clone().sub(a).normalize();
+      if (i) await tween(160, (k) => Hb.quaternion.slerpQuaternions(qE(i - 1), qE(i), easeS(k)));
+      await tween(900, (k) => {
+        const p = a.clone().lerp(e, easeS(k)).addScaledVector(u, Math.sin(k * Math.PI * 6) * 14);
+        Hb.position.copy(p); if (rnd() < 0.45) piliny(p.clone().addScaledVector(out[i], 4), 1, 0.25);
+      });
+    }
     akce('Všechno stejně', true);
-    for (const g of ['D2', 'A', 'E', 'F', 'B1', 'C1']) {
+    const q0 = new Quaternion();
+    for (const g of ['D1', 'D2', 'E', 'F', 'B1', 'C1']) {
       const l = desky(g); if (!l.length) continue;
       const bb = wbox(l), cc = bb.getCenter(new Vector3()), t = new Vector3(cc.x, bb.max.y, cc.z);
-      await presun(Hb, t, q, 170);
-      await tween(200, (k) => Hb.position.copy(t).addScaledVector(ax, Math.sin(k * Math.PI * 2) * 22));
+      await presun(Hb, t, q0, 170);
+      await tween(200, (k) => { Hb.position.copy(t).add(new Vector3(Math.sin(k * Math.PI * 2) * 22, 0, 0)); if (rnd() < 0.3) piliny(t, 1, 0.25); });
     }
     Hb.visible = false;
   }
@@ -1808,17 +1824,6 @@ export async function start(el, url, ui) {
     M.visible = false;
     return cara;
   }
-  // páska na okraje dna před natíráním (krok 21) – leží na dně a otáčí se s ním
-  async function paskaNaDno() {
-    const m = new MeshStandardMaterial({ color: '#4A8FD8', roughness: 0.9, transparent: true, opacity: 1 }), par = G.A.content, o = [];
-    for (const [x0, x1, y0, y1] of [[0, 300, 0, 19], [0, 300, 201, 220], [0, 19, 19, 201], [281, 300, 19, 201]]) {
-      const b = temp(new Mesh(new BoxGeometry(x1 - x0, y1 - y0, 0.6), m), par); b.position.set((x0 + x1) / 2, (y0 + y1) / 2, 18.4); b.scale.set(0.001, 1, 1);
-      if (x1 - x0 < 30) b.scale.set(1, 0.001, 1);
-      o.push(b);
-    }
-    for (const b of o) await tween(700, (k) => { const e = Math.max(0.001, easeS(k)); if (b.scale.x < 1) b.scale.x = e; else b.scale.y = e; });
-    return { pryc: () => tween(600, (k) => { m.opacity = 1 - k; o.forEach((b) => { b.position.z = 18.4 + 25 * k; }); }).then(() => o.forEach(untemp)) };
-  }
   async function barvy(text, gs, ms) {
     const list = P((u, it) => gs.includes(u.g) && meshesOf(it).some(paintable));
     await zaber(list, { az: -0.35, el: 0.95, pad: 1.4 });
@@ -1829,12 +1834,9 @@ export async function start(el, url, ui) {
       if (i === 0) {
         const g0 = l[0].userData.g, ns = await vyjmi(desky(g0), { pad: 1.6 }, 700);
         const obrat = g0 === 'A';   // dno má vrch bez barvy: obrátí se a natře se spodek
-        let pas = null;
-        if (obrat) { akce('Okraje páskou'); pas = await paskaNaDno(); akce(text); }
         if (obrat) await tween(3500, (k) => { flipG[g0] = easeS(k); applyState(); });
         await natri(l, ms);
-        if (obrat) { tools.stetec.visible = false; await tween(3500, (k) => { flipG[g0] = 1 - easeS(k); applyState(); }); delete flipG[g0];
-          akce('Schne, pak pásku pryč'); await drz(700); await pas.pryc(); }
+        if (obrat) { tools.stetec.visible = false; await tween(3500, (k) => { flipG[g0] = 1 - easeS(k); applyState(); }); delete flipG[g0]; }
         await ns.vrat(700);
       }
       else { if (i === 1) { tools.stetec.visible = false; akce('Ostatní stejně', true); } await sleep(150); resolve(l); }
