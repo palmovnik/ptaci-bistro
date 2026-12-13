@@ -773,17 +773,35 @@ export async function start(el, url, ui) {
     const hit = rayS.intersectObjects(items.filter((it) => it.visible), true)[0];
     return hit ? hit.point.clone() : null;
   }
-  function priStartu() {
-    if (konec) return;
+  function priStartu() {   // v pauze a na konci: volná kamera, otáčí se kolem místa, kde se pracuje
+    if (!(paused || konec)) return;
     const f = stredDeni(); if (f) stredCil = { z: controls.target.clone(), f, t0: performance.now() };
-    if (paused) return;
-    navrat = null; drzi = true; camFree = true;
   }
   controls.addEventListener('start', priStartu);
-  controls.addEventListener('end', () => { if (drzi) pustil = performance.now(); });
-  canvas.addEventListener('pointerdown', () => { pustil = Infinity; });
-  window.addEventListener('pointerup', () => { if (drzi) pustil = performance.now(); });
-  canvas.addEventListener('wheel', () => { if (drzi) pustil = performance.now(); }, { passive: true });
+  // za běhu filmu: jeden prst jen nakloní / natočí pohled, kamera dál sleduje film; po puštění se náklon sám vrátí
+  let natAz = 0, natEl = 0, prst = null, natPustil = 0, natZ = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (paused || konec || prst) return;
+    prst = { id: e.pointerId, x: e.clientX, y: e.clientY }; natZ = null;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', (e) => {
+    if (!prst || e.pointerId !== prst.id) return;
+    const sc = 5.5 / Math.max(300, canvas.clientWidth);
+    natAz -= (e.clientX - prst.x) * sc; natEl += (e.clientY - prst.y) * sc * 0.8;
+    natAz = Math.max(-1.6, Math.min(1.6, natAz)); natEl = Math.max(-0.9 - cam.el * 0, Math.min(0.9, natEl));
+    prst.x = e.clientX; prst.y = e.clientY;
+  });
+  const pustPrst = (e) => { if (prst && e.pointerId === prst.id) { prst = null; natPustil = performance.now(); } };
+  canvas.addEventListener('pointerup', pustPrst); canvas.addEventListener('pointercancel', pustPrst);
+  function tickNaklon(now) {   // po puštění chvilku drží, pak se svižně vrátí do záběru filmu
+    if (prst || (!natAz && !natEl)) return;
+    if (now - natPustil < VRAT_PO) return;
+    if (!natZ) natZ = { az: natAz, el: natEl, t0: now };
+    const k = easeS(Math.min(1, (now - natZ.t0) / VRAT_MS));
+    natAz = natZ.az * (1 - k); natEl = natZ.el * (1 - k);
+    if (k >= 1) { natAz = natEl = 0; natZ = null; }
+  }
   controls.maxPolarAngle = Math.PI * 0.95; controls.minDistance = 150; controls.maxDistance = 5000; controls.screenSpacePanning = true;
   let panelH = 0;
   function viewOffset() {
@@ -833,7 +851,8 @@ export async function start(el, url, ui) {
   function startNavrat() { navrat = { t0: performance.now(), pos: camera.position.clone(), tgt: controls.target.clone() }; camFree = false; drzi = false; }
   function camApply() {
     if (camFree) return;
-    const pos = dirOf(cam.az, cam.el).multiplyScalar(cam.d).add(cam.t);
+    const el = Math.max(-1.35, Math.min(1.5, cam.el + natEl));
+    const pos = dirOf(cam.az + natAz, el).multiplyScalar(cam.d).add(cam.t);
     if (navrat) {
       const k = easeS(Math.min(1, (performance.now() - navrat.t0) / VRAT_MS));
       camera.position.lerpVectors(navrat.pos, pos, k);
@@ -1558,7 +1577,7 @@ export async function start(el, url, ui) {
         for (const it of s) it.userData.force = true; applyState();
         await sleep(j * 500);
         await tween(2200, (k) => {
-          const e = ease(k), q = new Quaternion().setFromAxisAngle(ax, (1 - e) * Math.PI * 6);
+          const e = ease(k), q = new Quaternion().setFromAxisAngle(ax, -(1 - e) * Math.PI * 6);   // očko se zašroubovává po směru hodinových ručiček
           for (const it of s) { it.quaternion.copy(q); it.position.copy(pc).sub(pc.clone().applyQuaternion(q)).add(new Vector3(sg * 16 * (1 - e), 0, 0)); }
         });
         for (const it of s) { it.position.set(0, 0, 0); it.quaternion.identity(); delete it.userData.force; }
@@ -1766,9 +1785,10 @@ export async function start(el, url, ui) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     viewOffset();
     if (!paused) { ft += dt * 1000 * speed; tickTweens(); tickChips(dt * speed); }
-    for (const t of [tools.vrtacka, tools.srob]) if (t.visible && t.userData.spinning && !paused) t.userData.spin.quaternion.multiply(spinQ.setFromAxisAngle(Y, dt * speed * (t === tools.srob ? 9 : 40)));
+    for (const t of [tools.vrtacka, tools.srob]) if (t.visible && t.userData.spinning && !paused) t.userData.spin.quaternion.multiply(spinQ.setFromAxisAngle(Y, -dt * speed * (t === tools.srob ? 9 : 40)));   // po směru hodinových ručiček při pohledu od rukojeti = utahování
     if (STROM.visible) strom.snimek(now);
-    if (camFree && drzi && !paused && !konec && now - pustil > VRAT_PO) startNavrat();
+    controls.enabled = paused || konec;
+    tickNaklon(now);
     if (stredCil && camFree) { const k = easeS(Math.min(1, (now - stredCil.t0) / 450)); controls.target.lerpVectors(stredCil.z, stredCil.f, k); if (k >= 1) stredCil = null; }
     if (camFree) controls.update(); else camApply();
     renderer.render(scene, camera);
