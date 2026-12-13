@@ -685,7 +685,7 @@ export async function start(el, url, ui) {
   const grpE = (g, s) => (s >= montaz(g) ? 0 : 1);
 
   let cur = 0, lidAng = 0;
-  const pend = new Set(), pendG = new Set(), animG = {}, offG = {};
+  const pend = new Set(), pendG = new Set(), animG = {}, offG = {}, flipG = {};
   const qI = new Quaternion(), qT = new Quaternion(), vC = new Vector3(), vT = new Vector3();
   // otočení budky (víko a kolík jsou vzadu): 0 = čelem ke kameře, 1 = otočená o 180° kolem svislé osy
   let tocit = 0;
@@ -704,6 +704,12 @@ export async function start(el, url, ui) {
     else if (g !== 'T') { const qR = qTurn(); o.outer.quaternion.copy(qR); o.outer.position.copy(STRED).sub(STRED.clone().applyQuaternion(qR)); }
     else { o.outer.quaternion.identity(); o.outer.position.set(0, 0, 0); }
     if (offG[g]) o.outer.position.add(offG[g]);
+    if (flipG[g] && ck) {   // obrácení desky kolem její podélné osy (nadzvedne se, ať nezajede do stolu)
+      const f = flipG[g], Qf = new Quaternion().setFromAxisAngle(new Vector3(1, 0, 0), Math.PI * f);
+      const pc = vT.set(...ck.t).add(offG[g] || new Vector3()); pc.z += 0;
+      o.outer.quaternion.premultiply(Qf);
+      o.outer.position.sub(pc).applyQuaternion(Qf).add(pc); o.outer.position.z += Math.sin(Math.PI * f) * 130;
+    }
   }
   function applyState() {
     const s = cur;
@@ -718,7 +724,6 @@ export async function start(el, url, ui) {
   }
   function setStage(s, withPend) {
     cur = s; pend.clear(); pendG.clear();
-    tocit = s >= 26 && s <= 28 ? 1 : 0;   // víko (25) budku otočí, očka (28) ji vrátí
     if (withPend && s > 0) {
       for (const it of items) { const u = it.userData; if (visAt(u, s) !== visAt(u, s - 1) || (paintSt(u) === s && meshesOf(it).some(paintable))) pend.add(it); }
       for (const g of Object.keys(G)) if (grpE(g, s) !== grpE(g, s - 1)) pendG.add(g);
@@ -790,7 +795,8 @@ export async function start(el, url, ui) {
   // Kamera stojí vždy před pracovním místem (díly leží za ním) a skoro se nehýbe:
   // požadovaný úhel se jen jemně natočí kolem jednoho směru.
   const AZ0 = Math.PI - 0.3;
-  const klidAz = (az) => AZ0 + 0.25 * (az + 0.4);
+  const zezadu = () => cur >= 24 && cur <= 27;   // panty, víko, kolík: kamera obletí dozadu
+  const klidAz = (az) => AZ0 + 0.25 * (az + 0.4) + (zezadu() ? Math.PI : 0);
   const klidEl = (el) => (el < 0 ? el : 0.62 + 0.3 * (Math.min(el, 1.1) - 0.5));
   function shot(list, { az = null, el = null, pad = 1.2, grow = 0, bok = 0 } = {}) {
     az = az == null ? cam.az : klidAz(az) + bok; el = el == null ? cam.el : klidEl(el); pad *= 1.12;
@@ -1070,9 +1076,25 @@ export async function start(el, url, ui) {
     resolve(P((u, it) => u.d === 'dira4' && wc(it).distanceTo(b) < 12));
     await tween(220 * t, (k) => Sr.position.copy(headW().addScaledVector(wW, 1.5 + 50 * k)));
   }
+  async function predvrt(sg, t = 0.8) {   // předvrtání ø2 v místě vrutu (zelený vrták)
+    const sc = data.screws[sg], D = tools.vrtacka;
+    root.updateMatrixWorld(true);
+    const wW = v3(sc.w).transformDirection(G[sc.in].content.matrixWorld);
+    const tip = G[sc.in].content.localToWorld(v3(vrutHlava(sg)));   // hlava vrutu v cíli = ústí díry
+    if (D.visible && D.userData.dia !== 2) { const b = D.userData.bit; await tween(200, (k) => b.scale.y = 1 - k); D.userData.setBit(2); await tween(200, (k) => b.scale.y = k); }
+    else D.userData.setBit(2);
+    D.userData.dia = 2;
+    const q = qUp(wW), above = tip.clone().addScaledVector(wW, 30), deep = tip.clone().addScaledVector(wW, -18);
+    await presun(D, above, q, 500 * t);
+    D.userData.spinning = true;
+    await tween(800 * t, (k) => { D.position.lerpVectors(above, deep, easeS(k)); if (k > 0.2) piliny(tip, 1, 0.5); });
+    await tween(300 * t, (k) => D.position.lerpVectors(deep, above.clone().addScaledVector(wW, 60), easeS(k)));
+    D.userData.spinning = false; D.visible = false;
+  }
   async function srobVse(sgs, { pomalu = 2, maly = false } = {}) {
     root.updateMatrixWorld(true);
     sgs = had(sgs.map((g) => ({ g, c: G[g].outer.localToWorld(v3(data.screws[g].b)) }))).map((x) => x.g);
+    if (sgs.length) await predvrt(sgs[0]);
     for (let i = 0; i < Math.min(pomalu, sgs.length); i++) await srob(sgs[i], 1, maly);
     tools.srob.visible = false;
     const zb = sgs.slice(pomalu); if (!zb.length) return;
@@ -1147,6 +1169,7 @@ export async function start(el, url, ui) {
     return { A: pick(tri[ia]), B: pick(tri[ib]), n: (top ? a1.clone().sub(a0) : a0.clone().sub(a1)).normalize() };
   }
   // ---- díl, na kterém se pracuje, se přesune stranou na volné místo (nářadí pak nezasahuje do ostatních dílů) ----
+  let kulNs = null;
   const MISTO = () => (cur < 19 ? new Vector3(0, 0, -60) : new Vector3(0, 0, -340));   // pracovní místo vpředu, před kamerou
   async function vyjmi(list, cam = null, ms = 900) {
     const gs = new Set(), its = [];
@@ -1195,11 +1218,8 @@ export async function start(el, url, ui) {
   const desky = (...gs) => items.filter((it) => gs.includes(it.userData.g) && /^[A-HP]$/.test(it.userData.d) && it.visible);
   const KROKY = {
     async krabice() {
-      const all = vidim();
-      tagsOn(true);
-      await fly(shot(all, { az: -0.5, el: 0.95, pad: 1.05 }), 300);   // bez kroužení: rovnou přehled
-      await drz(1300);
-      tagsOn(false);
+      await fly(shot(vidim(), { az: -0.5, el: 0.95, pad: 1.05 }), 300);   // jen krátký přehled, bez popisků
+      await drz(500);
     },
     async sabD() {
       // obdélník → tvar štítu + rohy hned, rohy zatím v barvě dřeva (bez přetahování ploch a blikání)
@@ -1248,14 +1268,17 @@ export async function start(el, url, ui) {
     rezC: () => hranolek('C', 'Řežeme lišty C'),
     async kulatina() {
       const d = P((u) => u.d === 'dirka')[0], tyc = items.find((it) => it.userData.d === 'kulatina');
-      const ns = await vyjmi([tyc, d], { az: 0.2, el: 0.5, pad: 1.3 });
+      const disky = items.filter((it) => it.userData.g === 'T' && it.userData.d === 'G');
+      const dd = items.filter((it) => it.userData.g === 'T' && it.userData.d === 'dirka' && it !== d);
+      const ns = await vyjmi([tyc, d, ...disky, ...dd], { az: 0.2, el: 0.5, pad: 1.3 });
+      kulNs = ns;   // tyč se nevrací: hned se z ní řežou kotoučky
       const h = diraInfo(d);
       await zaber([tyc, h.entry.clone().addScaledVector(h.out, 300), h.entry.clone().add(new Vector3(0, 120, 0))], { az: 0.2, el: 0.5, pad: 1.1, ms: 900 });
       akce('Díra ø8');
+      await dulek({ items: [d] }, 0.8);
+      tools.kladivo.visible = false;
       await vrtej({ items: [d] }, 8, 1.4, 14);
       tools.vrtacka.visible = false;
-      glow([tyc], 500);
-      await ns.vrat();
     },
     async kotoucky() {
       const tyc = items.find((it) => it.userData.d === 'kulatina'), dirTyc = P((u) => u.d === 'dirka' && gone(u) === cur)[0];
@@ -1268,7 +1291,9 @@ export async function start(el, url, ui) {
       const ty = tyc.userData.c.y, tz = tyc.userData.c.z, R = Math.max(...tyc.userData.V.map((p) => p[2])) - tz;
       tyc.userData.force = true; applyState();
       // stranou jde tyč i místo pro kotoučky (kotoučky pak doskáčou kousek vedle, ne přes celý stůl)
-      const ns = await vyjmi([tyc, dirTyc, ...disky, dirDisk], { az: -0.4, el: 0.85, pad: 1.1 }), dm = ns.dm;
+      const ns = kulNs || await vyjmi([tyc, dirTyc, ...disky, dirDisk], { az: -0.4, el: 0.85, pad: 1.1 }), dm = ns.dm;
+      kulNs = null;
+      await zaber([tyc, ...disky], { az: -0.4, el: 0.85, pad: 1.1, ms: 900 });
       const W = (x) => root.localToWorld(new Vector3(x, ty, tz).add(dm));
       akce('Kotouček 1 cm');
       const q90 = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), Math.PI / 2);
@@ -1306,6 +1331,8 @@ export async function start(el, url, ui) {
       akce('Šablona A');
       const s = await sablonyNa(A, 0.5);
       const d = had(shluky(P((u) => u.g === 'A' && /^(dira4|odtok)$/.test(u.d))));
+      akce('Důlek špendlíkem');
+      await dulek(d[0], 0.8); tools.kladivo.visible = false;
       await opakuj(d, (x, t) => vrtej(x, 4, t), 'Díry ø4', 'Ostatní díry', tools.vrtacka);
       tools.vrtacka.visible = false;
       await s.pryc();
@@ -1439,7 +1466,6 @@ export async function start(el, url, ui) {
     },
     async viko() {
       await zaber([...desky('A', 'D1', 'D2', 'E', 'F')], { az: -0.55, el: 0.6, pad: 1.1 });
-      await otoc(1);
       akce('Víko');
       await priletG(['F', 'PE'], 2100);
       await zaber(desky('E', 'F'), { az: 0.2, el: 0.75, pad: 1.4 });
@@ -1457,14 +1483,17 @@ export async function start(el, url, ui) {
       const h8 = diraInfo(mojeG('F').find((it) => it.userData.d === 'dira8') || mojeG('H')[0]);
       await zaber([h8.entry.clone().addScaledVector(h8.out, 60)], { az: 0.1, el: 0.3, pad: 1.0, grow: 80, bok: 0.9 });
       akce('Kolík');
-      await priletG(['H'], 1600);
-      glow(mojeG('H'), 800);
-      await sleep(900);
+      const dirK = v3(data.pin.dir), zvedK = 140;
+      offG.H = new Vector3();
+      await tween(3000, (k) => { animG.H = 1 - ease(k); offG.H.copy(dirK).multiplyScalar(zvedK * ease(k)); applyState(); });
+      await tween(2500, (k) => { offG.H.copy(dirK).multiplyScalar(zvedK * (1 - easeS(k))); applyState(); });   // zasunout do díry
+      delete animG.H; delete offG.H; pendG.delete('H'); applyState();
+      glow(mojeG('H'), 600);
+      await sleep(500);
       await zaber([...desky('F', 'E')], { az: 0.1, el: 0.6, pad: 1.3, ms: 1000 });
     },
     async ocka() {
       const o = P((u) => u.g === 'O');
-      await otoc(0);
       await zaber(desky('E', 'F', 'D1', 'D2'), { az: -1.0, el: 0.4, pad: 1.25 });
       akce('Očka');
       const strany = [o.filter((it) => it.userData.c.x > 150), o.filter((it) => it.userData.c.x <= 150)];
@@ -1562,7 +1591,14 @@ export async function start(el, url, ui) {
     const po = gs.map((g) => list.filter((it) => it.userData.g === g));
     const kusy = po.filter((l) => l.length);
     for (const [i, l] of kusy.entries()) {
-      if (i === 0) { const ns = await vyjmi(desky(l[0].userData.g), { pad: 1.6 }, 700); await natri(l, ms); await ns.vrat(700); }
+      if (i === 0) {
+        const g0 = l[0].userData.g, ns = await vyjmi(desky(g0), { pad: 1.6 }, 700);
+        const obrat = g0 === 'A';   // dno má vrch bez barvy: obrátí se a natře se spodek
+        if (obrat) await tween(3500, (k) => { flipG[g0] = easeS(k); applyState(); });
+        await natri(l, ms);
+        if (obrat) { tools.stetec.visible = false; await tween(3500, (k) => { flipG[g0] = 1 - easeS(k); applyState(); }); delete flipG[g0]; }
+        await ns.vrat(700);
+      }
       else { if (i === 1) { tools.stetec.visible = false; akce('Ostatní stejně', true); } await sleep(150); resolve(l); }
     }
     tools.stetec.visible = false;
@@ -1588,6 +1624,7 @@ export async function start(el, url, ui) {
     for (const m of allMeshes(items)) { if (m.material.emissive) m.material.emissive.setHex(0); if (m.material.userData.mat === 'cut') m.material.color.copy(m.material.userData.c0); }
     for (const k in animG) delete animG[k];
     for (const k in offG) delete offG[k];
+    kulNs = null; for (const k in flipG) delete flipG[k];
     lidAng = 0; tagsOn(false);
   }
   async function hraj(od) {
