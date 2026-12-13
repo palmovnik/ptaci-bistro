@@ -763,7 +763,23 @@ export async function start(el, url, ui) {
   const dirOf = (az, el) => new Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enabled = true;
-  controls.addEventListener('start', () => { if (konec || paused) return; navrat = null; drzi = true; camFree = true; });
+  // střed otáčení = místo, kde se právě pracuje: hrot viditelného nářadí, jinak díl přímo uprostřed obrazu
+  let stredCil = null;
+  const rayS = new Raycaster();
+  function stredDeni() {
+    const t = Object.values(tools).find((x) => x.visible && x !== tools.pokos);
+    if (t) return t.getWorldPosition(new Vector3());
+    rayS.set(camera.position, controls.target.clone().sub(camera.position).normalize());
+    const hit = rayS.intersectObjects(items.filter((it) => it.visible), true)[0];
+    return hit ? hit.point.clone() : null;
+  }
+  function priStartu() {
+    if (konec) return;
+    const f = stredDeni(); if (f) stredCil = { z: controls.target.clone(), f, t0: performance.now() };
+    if (paused) return;
+    navrat = null; drzi = true; camFree = true;
+  }
+  controls.addEventListener('start', priStartu);
   controls.addEventListener('end', () => { if (drzi) pustil = performance.now(); });
   canvas.addEventListener('pointerdown', () => { pustil = Infinity; });
   window.addEventListener('pointerup', () => { if (drzi) pustil = performance.now(); });
@@ -813,7 +829,7 @@ export async function start(el, url, ui) {
   let drift0 = 0;
   // divák může kamerou otáčet i během filmu; po chvilce bez dotyku se plynule vrátí do záběru filmu
   let navrat = null, drzi = false, pustil = 0;
-  const VRAT_PO = 2500, VRAT_MS = 1200;
+  const VRAT_PO = 1000, VRAT_MS = 700;   // návrat kamery: brzy a svižně
   function startNavrat() { navrat = { t0: performance.now(), pos: camera.position.clone(), tgt: controls.target.clone() }; camFree = false; drzi = false; }
   function camApply() {
     if (camFree) return;
@@ -1753,6 +1769,7 @@ export async function start(el, url, ui) {
     for (const t of [tools.vrtacka, tools.srob]) if (t.visible && t.userData.spinning && !paused) t.userData.spin.quaternion.multiply(spinQ.setFromAxisAngle(Y, dt * speed * (t === tools.srob ? 9 : 40)));
     if (STROM.visible) strom.snimek(now);
     if (camFree && drzi && !paused && !konec && now - pustil > VRAT_PO) startNavrat();
+    if (stredCil && camFree) { const k = easeS(Math.min(1, (now - stredCil.t0) / 450)); controls.target.lerpVectors(stredCil.z, stredCil.f, k); if (k >= 1) stredCil = null; }
     if (camFree) controls.update(); else camApply();
     renderer.render(scene, camera);
     placeTags();
