@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
+<title>Ptačí bistro · takhle se postaví</title>
+<meta property="og:title" content="Ptačí bistro · takhle se postaví">
+<meta property="og:description" content="Dřevěná stavebnice krmítka – podívej se ve 3D, jak se krok za krokem postaví.">
+<meta property="og:image" content="https://palmovnik.github.io/ptaci-bistro/ukazka/obalka.jpg">
+<meta property="og:url" content="https://palmovnik.github.io/ptaci-bistro/film/">
+<meta property="og:type" content="website">
+<link rel="icon" href="/ptaci-bistro/ikona.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/ptaci-bistro/ikona-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap">
+<style>
+/* Film stavby: celé ovládání je v přehrávači (viewer3d/film-ui.js), stránka jen dodá plochu */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #f4f1ea; }
+#film { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<div id="film"></div>
+<script type="module">
+import { prehravac } from './viewer.js?v=24';
+prehravac(document.getElementById('film'), '../pomocnik/3d/krmitko.json');
+</script>
+</body>
+</html>
