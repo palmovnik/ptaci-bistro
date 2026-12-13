@@ -726,7 +726,7 @@ export async function start(el, url, ui) {
   // ================= HODINY FILMU: tweeny jdou podle filmového času (pauza, rychlost) =================
   let ft = 0, speed = 1, paused = false, run = 0;
   let K = 1;   // tempo etapy: příprava dílů svižněji, montáž o něco pomaleji (Jan: začátek ~3×, montáž ~2×)
-  const tempo = (s) => (s <= 18 ? 0.3 : 0.5);
+  const tempo = (s) => (s <= 18 ? 0.18 : 0.26);
   const tws = [];
   function tween(ms, fn) {
     const my = run;
@@ -802,7 +802,7 @@ export async function start(el, url, ui) {
     let daz = to.az - f.az;
     if (!long) daz = Math.atan2(Math.sin(daz), Math.cos(daz));
     const lift = Math.min(0.28, f.t.distanceTo(to.t) / 1800);   // dlouhý přelet: kamera se cestou zvedne nad stůl
-    return tween(ms * Math.max(K, 0.6) / K, (k) => {   // kamera nikdy necuká: let aspoň 0,6 původní délky
+    return tween(ms * Math.max(K, 0.42) / K, (k) => {   // kamera nikdy necuká: let aspoň 0,6 původní délky
       if (my !== flyN) return;
       const e = easeS(k);
       cam.t.lerpVectors(f.t, to.t, e); cam.az = f.az + daz * e;
@@ -1059,8 +1059,15 @@ export async function start(el, url, ui) {
   async function srobVse(sgs, { pomalu = 2, maly = false } = {}) {
     root.updateMatrixWorld(true);
     sgs = had(sgs.map((g) => ({ g, c: G[g].outer.localToWorld(v3(data.screws[g].b)) }))).map((x) => x.g);
-    for (let i = 0; i < sgs.length; i++) { if (i === pomalu) akce('…a další vruty stejně', true); await srob(sgs[i], i < pomalu ? 1 : 0.18, maly); }
+    for (let i = 0; i < Math.min(pomalu, sgs.length); i++) await srob(sgs[i], 1, maly);
     tools.srob.visible = false;
+    const zb = sgs.slice(pomalu); if (!zb.length) return;
+    akce('Další vruty', true);
+    for (const g of zb) { animG[g] = 1; resolve(items.filter((it) => it.userData.g === g)); }
+    await tween(800, (k) => { zb.forEach((g, j) => { animG[g] = 1 - ease(clamp01(k * 2 - j / zb.length)); }); applyState(); });
+    for (const g of zb) { delete animG[g]; pendG.delete(g); }
+    applyState();
+    for (const g of zb) { const b = G[g].outer.localToWorld(v3(data.screws[g].b)); resolve(P((u, it) => u.d === 'dira4' && wc(it).distanceTo(b) < 12)); }
   }
   // natírání štětcem: barva přibývá za štětcem (ořezová rovina)
   async function natri(list, ms) {
@@ -1149,24 +1156,29 @@ export async function start(el, url, ui) {
   // ================= SCÉNÁŘ: co se v které etapě děje =================
   const akce = (t, ff = false) => ui && ui.akce && ui.akce(t, ff);
   const RYCHLE = 0.07;   // opakované kroky: první dva ukázat, zbytek „přetočit“
-  async function opakuj(list, fn, text, dalsi) {
-    for (let i = 0; i < list.length; i++) {
-      if (i === 0 && text) akce(text);
-      if (i === 2 && dalsi) akce(dalsi, true);
-      await fn(list[i], i < 2 ? 1 : RYCHLE, i);
-    }
+  // opakované kroky: první dva ukázat celé, zbytek naskáče naráz (jako kotoučky na střechu)
+  async function opakuj(list, fn, text, dalsi, nastroj) {
+    if (text) akce(text);
+    for (let i = 0; i < Math.min(2, list.length); i++) await fn(list[i], 1, i);
+    const zb = list.slice(2); if (!zb.length) return;
+    if (dalsi) akce(dalsi, true);
+    if (nastroj) { const t = nastroj, p0 = t.position.clone(); await tween(250, (k) => t.position.copy(p0).add(new Vector3(0, 220 * k, 0))); t.visible = false; t.userData.spinning = false; }
+    await naskakej(zb.map((x) => x.items));
   }
+  async function naskakej(skupiny, ms = 700) {
+    let n = 0;
+    await tween(ms, (k) => { const m = Math.ceil(k * skupiny.length); if (m > n) { resolve(skupiny.slice(n, m).flat()); n = m; } });
+  }
+  const drz = (ms) => tween(ms / K, null);   // chvilka na přečtení (nezrychluje se tempem etapy)
   const vidim = () => items.filter((it) => it.visible && meshesOf(it).length);
   const mojeG = (g, f = () => true) => items.filter((it) => it.userData.g === g && f(it.userData));
   const desky = (...gs) => items.filter((it) => gs.includes(it.userData.g) && /^[A-HP]$/.test(it.userData.d) && it.visible);
   const KROKY = {
     async krabice() {
-      akce('Všechno, co je v krabici, leží na stole');
       const all = vidim();
       tagsOn(true);
-      await sleep(600);
-      await zaber(all, { az: -0.5, el: 0.95, pad: 1.05, ms: 7200, long: true });
-      await sleep(900);
+      await fly(shot(all, { az: -0.5, el: 0.95, pad: 1.05 }), 300);   // bez kroužení: rovnou přehled
+      await drz(1300);
       tagsOn(false);
     },
     async sabD() {
@@ -1176,7 +1188,7 @@ export async function start(el, url, ui) {
       resolve([...P((u) => u.d === 'D'), ...rohy]);
       const D = desky('D1', 'D2');
       await zaber(D, { az: -0.15, el: 1.1, pad: 1.5 });
-      akce('Podle šablony D nakreslíme čáru – rohy za ní půjdou pryč');
+      akce('Čára podle šablony');
       const s = await sablonyNa(D);
       const cary = rohy.map((r) => { const c = rezCara(r); c.m = temp(new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial({ color: 0xC8102E }))); c.m.visible = false; return c; });
       await tween(800, (k) => cary.forEach((c) => {
@@ -1197,8 +1209,8 @@ export async function start(el, url, ui) {
         const ns = await vyjmi(desky(l[0].userData.g), { az: -0.3, el: 0.95, pad: 1.45 });
         for (const r of l) {
           const c = rezCara(r), pomalu = n < 2;
-          if (n === 0) akce('Japonskou pilkou uřízneme roh podél čáry');
-          if (n === 2) akce('…a další rohy stejně', true);
+          if (n === 0) akce('Řežeme roh');
+          if (n === 2) akce('Další rohy', true);
           await rezPilou(c.A, c.B, c.n, pomalu ? 1600 : 350, !pomalu);
           const c0 = wc(r), b = wbox(desky(r.userData.g)), ven = c0.clone().sub(b.getCenter(new Vector3())).setY(0).normalize();
           r.userData.force = true;
@@ -1209,17 +1221,17 @@ export async function start(el, url, ui) {
         tools.pila.visible = false;
         await ns.vrat(j === po.length - 1 ? 900 : 600);
       }
-      akce('Štíty mají tvar domečku');
+      akce('');
       await sleep(600);
     },
-    rezB: () => hranolek('B', 'Z prvního hranolku 2 dlouhé lišty B'),
-    rezC: () => hranolek('C', 'Z druhého hranolku 2 krátké lišty C'),
+    rezB: () => hranolek('B', 'Řežeme lišty B'),
+    rezC: () => hranolek('C', 'Řežeme lišty C'),
     async kulatina() {
       const d = P((u) => u.d === 'dirka')[0], tyc = items.find((it) => it.userData.d === 'kulatina');
       const ns = await vyjmi([tyc, d], { az: 0.2, el: 0.5, pad: 1.3 });
       const h = diraInfo(d);
       await zaber([tyc, h.entry.clone().addScaledVector(h.out, 300), h.entry.clone().add(new Vector3(0, 120, 0))], { az: 0.2, el: 0.5, pad: 1.1, ms: 900 });
-      akce('Do konce kulatiny vyvrtáme díru ø8 (modrý vrták)');
+      akce('Díra ø8');
       await vrtej({ items: [d] }, 8, 1.4, 14);
       tools.vrtacka.visible = false;
       glow([tyc], 500);
@@ -1238,7 +1250,7 @@ export async function start(el, url, ui) {
       // stranou jde tyč i místo pro kotoučky (kotoučky pak doskáčou kousek vedle, ne přes celý stůl)
       const ns = await vyjmi([tyc, dirTyc, ...disky, dirDisk], { az: -0.4, el: 0.85, pad: 1.1 }), dm = ns.dm;
       const W = (x) => root.localToWorld(new Vector3(x, ty, tz).add(dm));
-      akce('V pokosnici uřízneme kotouček 1 cm – od navrtaného konce');
+      akce('Kotouček 1 cm');
       const q90 = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), Math.PI / 2);
       const skok = async (it, extra, xk, ms) => {
         const c = it.userData.c, cT = c.clone().add(dm), start = new Vector3(xk - 5, ty, tz).add(dm);
@@ -1250,19 +1262,20 @@ export async function start(el, url, ui) {
         for (const o of [it, ...extra]) { o.position.copy(dm); o.quaternion.identity(); delete o.userData.force; }
         resolve([it, ...extra]);
       };
-      for (let i = 0; i < poradi.length; i++) {
-        const pomalu = i < 2, xk = x1 - i * 11, xr = xk - 10.5;
-        if (i === 2) akce('…a dalších 28 kotoučků stejně', true);
-        await rezPokos(W(xr).x, W(0).z, tz + R, pomalu ? 1500 : 110, !pomalu);
+      const delka = (n) => { const s = (x1 - n * 11 - x0) / L0; tyc.scale.x = s; tyc.position.x = x0 * (1 - s) + dm.x; };
+      for (let i = 0; i < 2; i++) {
+        const xk = x1 - i * 11, xr = xk - 10.5;
+        await rezPokos(W(xr).x, W(0).z, tz + R, 1500);
         if (i === 0) resolve([dirTyc]);
-        const s = (xr - 0.5 - x0) / L0; tyc.scale.x = s; tyc.position.x = x0 * (1 - s) + dm.x;
-        const sk = skok(poradi[i], i === 0 ? [dirDisk] : [], xk, pomalu ? 700 : 260);
-        if (pomalu) await sk; else sk.catch(() => {});
+        delka(i + 1);
+        await skok(poradi[i], i === 0 ? [dirDisk] : [], xk, 700);
       }
-      await sleep(300);
       tools.pila.visible = false; tools.pokos.visible = false;
-      akce('Zbytek kulatiny už nepotřebujeme. Kotoučky obrousíme.');
-      await tween(500, (k) => fade([tyc], 1 - k));
+      akce('Dalších 28', true);
+      const zb = poradi.slice(2);
+      let n = 0;
+      await tween(800, (k) => { const m = Math.ceil(k * zb.length); if (m > n) { resolve(zb.slice(n, m)); n = m; delka(2 + m); } });
+      await tween(400, (k) => fade([tyc], 1 - k));
       tyc.userData.force = false; applyState(); fade([tyc], 1); tyc.scale.x = 1; tyc.position.copy(dm);
       await ns.vrat();
       delete tyc.userData.force; resolve([tyc]);
@@ -1270,10 +1283,10 @@ export async function start(el, url, ui) {
     async vrtA() {
       const A = desky('A');
       const ns = await vyjmi(A, { az: -0.3, el: 1.1, pad: 1.35 });
-      akce('Šablonu A přilepíme na dno');
+      akce('Šablona A');
       const s = await sablonyNa(A, 0.5);
       const d = had(shluky(P((u) => u.g === 'A' && /^(dira4|odtok)$/.test(u.d))));
-      await opakuj(d, (x, t) => vrtej(x, 4, t), 'Díry ø4 (červený vrták) – na vruty a odtoky', '…a ostatní díry stejně');
+      await opakuj(d, (x, t) => vrtej(x, 4, t), 'Díry ø4', 'Ostatní díry', tools.vrtacka);
       tools.vrtacka.visible = false;
       await s.pryc();
       await ns.vrat();
@@ -1281,10 +1294,10 @@ export async function start(el, url, ui) {
     async vrtE() {
       const ns = await vyjmi(desky('E'), { az: -0.4, el: 1.1, pad: 1.4 });
       const du = had(shluky(P((u) => u.d === 'dulek')));
-      await opakuj(du, (x, t) => dulek(x, t), 'Špendlíkem a kladívkem důlky – sem přijdou kotoučky', '…a ostatní důlky stejně');
+      await opakuj(du, (x, t) => dulek(x, t), 'Důlky na kotoučky', 'Ostatní důlky', tools.kladivo);
       tools.kladivo.visible = false;
       const d = had(shluky(P((u) => u.d === 'dira4')));
-      await opakuj(d, (x, t) => vrtej(x, 4, t), 'A 4 díry ø4 na vruty', '…a ostatní díry stejně');
+      await opakuj(d, (x, t) => vrtej(x, 4, t), 'Díry ø4', 'Ostatní díry', tools.vrtacka);
       tools.vrtacka.visible = false;
       await ns.vrat();
     },
@@ -1292,7 +1305,7 @@ export async function start(el, url, ui) {
       const ns = await vyjmi(desky('E'), { az: 0.15, el: 0.6, pad: 1.4 });
       const d = shluky(P((u) => u.d === 'dira2'), 40);
       const E = desky('E');
-      akce('Dírky ø2 (zelený vrták) na očka – v obou koncích střechy');
+      akce('Dírky ø2 na očka');
       for (let i = 0; i < d.length; i++) {
         const h = diraInfo(d[i].items[0]);
         await zaber([E[0], h.entry.clone().addScaledVector(h.out, 280)], { az: 0.15, el: 0.4, pad: 1.05 });
@@ -1304,14 +1317,14 @@ export async function start(el, url, ui) {
     async dulkyF() {
       const ns = await vyjmi(desky('F'), { az: -0.3, el: 1.1, pad: 1.4 });
       const du = had(shluky(P((u) => u.d === 'dulek')));
-      await opakuj(du, (x, t) => dulek(x, t), 'Důlky na víku F – pro kotoučky a kolík', '…a ostatní důlky stejně');
+      await opakuj(du, (x, t) => dulek(x, t), 'Důlky na víku', 'Ostatní důlky', tools.kladivo);
       tools.kladivo.visible = false;
       await ns.vrat();
     },
-    barvaA: () => barvy('Dno natřeme zeleně – horní plocha zůstane holá', ['A'], 3600),
+    barvaA: () => barvy('Dno zeleně', ['A'], 3600),
     barvaBC: () => barvy('Lišty B a C zeleně', ['B1', 'B2', 'C1', 'C2'], 1700),
     barvaD: () => barvy('Štíty žlutě', ['D1', 'D2'], 2600),
-    barvaEF: () => barvy('Střecha E a víko F červeně', ['E', 'F'], 3000),
+    barvaEF: () => barvy('Střecha a víko červeně', ['E', 'F'], 3000),
     async barvaG() {
       const g = P((u) => u.g === 'T' && u.d === 'G');
       const ns = await vyjmi(g, { az: -0.2, el: 1.1, pad: 1.8 });
@@ -1323,19 +1336,19 @@ export async function start(el, url, ui) {
     async lepF() {
       const tg = P((u) => u.g === 'F' && u.d === 'G'), src = P((u) => u.g === 'T' && u.d === 'G');
       await zaber([...desky('F'), ...src], { az: -0.2, el: 1.0, pad: 1.15 });
-      akce('13 kotoučků přilepíme na víko F');
+      akce('Kotoučky na víko');
       await prilep(src, tg, P((u) => u.d === 'dulek'));
     },
     async lepE() {
       const tg = P((u) => u.g === 'E' && u.d === 'G'), src = P((u) => u.g === 'T' && u.d === 'G');
       await zaber([...desky('E'), ...src], { az: -0.2, el: 1.0, pad: 1.15 });
-      akce('10 kotoučků na střechu E');
+      akce('Kotoučky na střechu');
       await prilep(src, tg, P((u) => u.d === 'dulek'));
     },
     async kolik() {
       const H = P((u) => u.g === 'H'), src = P((u) => u.g === 'T');
       await zaber([...H, ...src], { az: -0.6, el: 0.7, pad: 2.2 });
-      akce('Dřívko vlepíme do kotoučku s dírou – vznikne kolík H');
+      akce('Kolík H');
       const c = wbox(H).getCenter(new Vector3()), from = wbox(src).getCenter(new Vector3());
       for (const it of src) it.userData.force = true;
       await tween(900, (k) => { const e = ease(k), p = from.clone().lerp(c, e); p.y += Math.sin(Math.PI * e) * 60; for (const it of src) shiftWorld(it, from, p); });
@@ -1346,10 +1359,10 @@ export async function start(el, url, ui) {
     async dno() {
       const gs = ['A', 'B1', 'B2', 'C1', 'C2'];
       await zaber([...desky(...gs), new Vector3(-150, 0, -110), new Vector3(150, 60, 110)], { az: -0.55, el: 0.62, pad: 1.1 });
-      akce('Dno a lišty jdou na své místo');
+      akce('Dno a lišty');
       await priletG(['A'], 1900);
       await priletG(['B1', 'B2', 'C1', 'C2'], 1500, 450);
-      akce('Lišty přišroubujeme zespodu – vruty 3,5 × 30');
+      akce('Vruty zespodu');
       await zaber(desky(...gs), { az: -0.5, el: -0.42, pad: 1.25 });
       await srobVse([...pendG].filter((g) => data.screws[g]));
       resolve(P(() => true));
@@ -1357,9 +1370,9 @@ export async function start(el, url, ui) {
     },
     async stity() {
       await zaber([...desky('A', 'D1', 'D2')], { az: -0.6, el: 0.6, pad: 1.1 });
-      akce('Štíty D postavíme na dno');
+      akce('Štíty na dno');
       await priletG(['D1', 'D2'], 1900, 600);
-      akce('Vruty zespodu do štítů');
+      akce('Vruty zespodu');
       await zaber(desky('A', 'D1', 'D2'), { az: -0.45, el: -0.4, pad: 1.2 });
       await srobVse([...pendG].filter((g) => data.screws[g]));
       await zaber(desky('A', 'D1', 'D2'), { az: -0.5, el: 0.5, pad: 1.3 });
@@ -1367,35 +1380,35 @@ export async function start(el, url, ui) {
     async vrtP() {
       const Pp = P((u) => u.d === 'P');
       const ns = await vyjmi(Pp, { az: -0.3, el: 1.05, pad: 1.5 });
-      akce('Plexi: díry ø4, hrany obroušené, fólie pryč');
+      akce('Díry do plexi');
       for (const it of Pp) it.userData.force = true; applyState();
       await tween(700, (k) => fade(Pp, Math.max(0.05, k)));
       for (const it of Pp) delete it.userData.force; resolve(Pp); fade(Pp, 1);
       const d = had(shluky(P((u) => u.d === 'dira4')));
-      await opakuj(d, (x, t) => vrtej(x, 4, t), null, '…a ostatní díry stejně');
+      await opakuj(d, (x, t) => vrtej(x, 4, t), null, 'Ostatní díry', tools.vrtacka);
       tools.vrtacka.visible = false;
       await ns.vrat();
     },
     async plexi() {
       await zaber([...desky('A', 'D1', 'D2', 'P1', 'P2')], { az: -0.5, el: 0.55, pad: 1.1 });
-      akce('Plexi zepředu a zezadu');
+      akce('Plexi');
       await priletG(['P1', 'P2'], 1800, 500);
-      akce('Přišroubujeme malými vruty 3 × 16');
+      akce('Malé vruty');
       await zaber(desky('A', 'D1', 'D2'), { az: -0.25, el: 0.35, pad: 1.25 });
       await srobVse([...pendG].filter((g) => data.screws[g]), { maly: true });
     },
     async strecha() {
       await zaber([...desky('A', 'D1', 'D2', 'E')], { az: -0.6, el: 0.6, pad: 1.1 });
-      akce('Pevná střecha E');
+      akce('Střecha');
       await priletG(['E'], 2100);
-      akce('4 vruty do štítů');
+      akce('Vruty do štítů');
       await zaber(desky('E', 'D1', 'D2'), { az: -0.9, el: 0.9, pad: 1.3 });
       await srobVse([...pendG].filter((g) => data.screws[g]));
     },
     async pantyF() {
       const pa = P((u) => u.d === 'pant');
       await zaber([...desky('F'), ...pa], { az: -0.3, el: 1.0, pad: 1.6 });
-      akce('Panty přišroubujeme k víku F');
+      akce('Panty');
       for (const it of pa) it.userData.force = true; applyState();
       const c = pa.map(wc);
       await tween(800, (k) => pa.forEach((it, i) => shiftWorld(it, c[i], c[i].clone().add(new Vector3(0, 70 * (1 - ease(k)), 0)))));
@@ -1405,7 +1418,7 @@ export async function start(el, url, ui) {
     },
     async viko() {
       await zaber([...desky('A', 'D1', 'D2', 'E', 'F')], { az: -0.55, el: 0.6, pad: 1.1 });
-      akce('Víko F na pantech ke střeše E');
+      akce('Víko');
       await priletG(['F', 'PE'], 2100);
       await zaber(desky('E', 'F'), { az: 0.2, el: 0.75, pad: 1.4 });
       await srobVse([...pendG].filter((g) => data.screws[g]), { maly: true });
@@ -1414,13 +1427,13 @@ export async function start(el, url, ui) {
       const d = P((u) => /^(dira8|dirka)$/.test(u.d)), f = d.find((it) => it.userData.g === 'F' && it.userData.d === 'dira8') || d[0];
       const h = diraInfo(f);
       await zaber([...desky('F'), h.entry.clone().addScaledVector(h.out, 200)], { az: 0.5, el: 0.7, pad: 1.1 });
-      akce('Díra ø8 (modrý vrták) přes víko do štítu');
+      akce('Díra ø8 na kolík');
       await vrtej({ items: [f, ...d.filter((x) => x !== f)] }, 8, 1.8, h.len + 34);
       tools.vrtacka.visible = false;
     },
     async kolikH() {
       await zaber([...desky('F', 'E'), ...mojeG('H')], { az: 0.1, el: 0.6, pad: 1.1 });
-      akce('Kolík H drží víko zavřené');
+      akce('Kolík');
       await priletG(['H'], 2000);
       await zaber([...mojeG('H'), ...desky('F')], { az: 0.4, el: 0.6, pad: 1.6 });
       glow(mojeG('H'), 800);
@@ -1429,7 +1442,7 @@ export async function start(el, url, ui) {
     async ocka() {
       const o = P((u) => u.g === 'O');
       await zaber(desky('E', 'F', 'D1', 'D2'), { az: -1.0, el: 0.4, pad: 1.25 });
-      akce('Očka na šňůru zašroubujeme do konců střechy');
+      akce('Očka');
       const strany = [o.filter((it) => it.userData.c.x > 150), o.filter((it) => it.userData.c.x <= 150)];
       await Promise.all(strany.map(async (s, j) => {
         const nit = s.find((it) => it.userData.isX) || s[0], ax = nit.userData.axis.clone(), pc = nit.userData.c.clone();
@@ -1447,7 +1460,7 @@ export async function start(el, url, ui) {
     async G4() {
       const tg = P((u) => u.g === 'E4'), src = P((u) => u.g === 'T' && u.d === 'G');
       await zaber([...desky('E'), ...src], { az: -0.4, el: 0.8, pad: 1.1 });
-      akce('Poslední 4 kotoučky zakryjí vruty ve střeše');
+      akce('Poslední kotoučky');
       const pouzite = src.slice().sort((a, b) => wc(a).z - wc(b).z).slice(0, tg.length);
       await prilep(pouzite, tg);
       const zbyle = src.filter((x) => !pouzite.includes(x));
@@ -1458,7 +1471,7 @@ export async function start(el, url, ui) {
     },
     async slunecnice() {
       await zaber(desky('A', 'E', 'F', 'D1', 'D2'), { az: 0.35, el: 0.55, pad: 1.45 });
-      akce('Víko otevřeme a nasypeme slunečnici');
+      akce('Slunečnice');
       const H = mojeG('H');
       offG.H = new Vector3();
       const dirM = v3(data.pin.dir);
@@ -1474,7 +1487,7 @@ export async function start(el, url, ui) {
       delete offG.H; fade(H, 1); applyState();
     },
     async strom() {
-      akce('Pověs na větev – a ptáci přiletí!');
+      akce('Ptáci přiletí!');
       strom.reset(); strom.nastav(true, performance.now());
       const pts = [new Vector3(-420, -200, -220), new Vector3(330, 720, 220)];
       await zaber(pts, { az: -0.5, el: 0.18, pad: 1.0, ms: 2600 });
@@ -1489,7 +1502,7 @@ export async function start(el, url, ui) {
     const kb = kusy.map((it) => ({ it, b: wbox([it]) }));
     const odMax = kb.some((k) => Math.abs(k.b.max.x - sb.max.x) < 2) && !kb.some((k) => Math.abs(k.b.min.x - sb.min.x) < 2);
     kb.sort((a, b) => (odMax ? b.b.max.x - a.b.max.x : a.b.min.x - b.b.min.x));
-    akce(text + ' – změříme, označíme a uřízneme v pokosnici');
+    akce(text);
     let zbytek = null;
     const zbytekBox = (x0, x1) => {
       if (zbytek) untemp(zbytek);
@@ -1501,7 +1514,7 @@ export async function start(el, url, ui) {
       const k = kb[i], konec = odMax ? k.b.min.x : k.b.max.x, dal = kb[i + 1] ? (odMax ? kb[i + 1].b.max.x : kb[i + 1].b.min.x) : konec + (odMax ? -1.5 : 1.5);
       const xr = (konec + dal) / 2;
       if (i === 0) await zaber([new Vector3(xr - 180, 0, hz - 80), new Vector3(xr + 180, 60, hz + 80)], { az: -0.5, el: 0.65, pad: 1.1, ms: 900 });
-      if (i === 1) akce('…a druhý řez stejně', true);
+      if (i === 1) akce('Druhý řez', true);
       await rezPokos(xr, hz, H, i === 0 ? 1600 : 450, i > 0);
       stock.userData.force = false; resolve([k.it]);
       const zx0 = dal, zx1 = odMax ? sb.min.x : sb.max.x;
@@ -1510,7 +1523,7 @@ export async function start(el, url, ui) {
     }
     tools.pila.visible = false; tools.pokos.visible = false;
     if (zbytek) {
-      akce('Odřezek dáme stranou');
+      
       const p0 = zbytek.position.clone();
       zbytek.material = zbytek.material.clone(); zbytek.material.transparent = true;
       await tween(600, (k) => { zbytek.position.copy(p0).add(new Vector3(0, 30 * Math.sin(Math.PI * k), 40 * k)); zbytek.material.opacity = 1 - k; });
@@ -1524,7 +1537,11 @@ export async function start(el, url, ui) {
     await zaber(list, { az: -0.35, el: 0.95, pad: 1.4 });
     akce(text);
     const po = gs.map((g) => list.filter((it) => it.userData.g === g));
-    for (const l of po) if (l.length) { const ns = await vyjmi(desky(l[0].userData.g), { pad: 1.6 }, 700); await natri(l, ms); await ns.vrat(700); }
+    const kusy = po.filter((l) => l.length);
+    for (const [i, l] of kusy.entries()) {
+      if (i === 0) { const ns = await vyjmi(desky(l[0].userData.g), { pad: 1.6 }, 700); await natri(l, ms); await ns.vrat(700); }
+      else { if (i === 1) { tools.stetec.visible = false; akce('Ostatní stejně', true); } await sleep(150); resolve(l); }
+    }
     tools.stetec.visible = false;
   }
   async function obecne() {   // pro jistotu: co nemá vlastní scénu, se jen ukáže
@@ -1560,6 +1577,7 @@ export async function start(el, url, ui) {
         setStage(s, true);
         if (ui && ui.etapa) ui.etapa(s, data.etapy[s], data.barvy_faze[data.etapy[s].faze]);
         akce('');
+        if (s > 0) await drz(450);   // chvilka na přečtení nového kroku
         const f = sedi && KROKY[KROK_JMENA[s]];
         await (f ? f() : obecne());
         pend.clear(); pendG.clear(); applyState();
@@ -1568,7 +1586,7 @@ export async function start(el, url, ui) {
     } catch (e) { if (e !== ABORT) console.error(e); return; }
     if (my !== run) return;
     konec = true;
-    akce('Hotovo! Kamerou můžeš otáčet.');
+    akce('Hotovo!');
     controls.target.copy(cam.t); camFree = true; controls.enabled = true; controls.autoRotate = true; controls.autoRotateSpeed = -0.6;
     if (ui && ui.konec) ui.konec();
   }
@@ -1641,7 +1659,7 @@ export async function start(el, url, ui) {
   // start: vysoký přehled zezadu přes celý stůl
   resize();
   setStage(0, false);
-  Object.assign(cam, shot(vidim(), { az: 2.55, el: 0.62, pad: 1.0 }));
+  Object.assign(cam, shot(vidim(), { az: -0.5, el: 0.95, pad: 1.05 }));
   camApply();
   renderer.setAnimationLoop(frame);
   requestAnimationFrame(() => el.classList.add('hotovo'));
