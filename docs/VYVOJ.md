@@ -16,6 +16,7 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 | `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`) |
 | `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (120× OK) |
 | `style.css` | Vzhled a tiskové styly návodu |
+| `film/`, `viewer3d/film.js` | Testovací filmová 3D ukázka stavby (`/film/`): přehled dílů na stole, pak kamera přiblíží každý krok (pilka, pokosnice, vrtačka, štětec, šroubovák). Čte stejná data `pomocnik/3d/krmitko.json`; sestavení `cd viewer3d && npm run build:film`. Ptáci a větev jsou kopie bloku PTÁCI 3D z `viewer.js`. |
 | `CLAUDE.md` | Instrukce pro AI agenty (Claude / Gemini): pracovní postup, povinné kontroly a konstrukční pravidla |
 
 ## Přegenerování a kontrola
