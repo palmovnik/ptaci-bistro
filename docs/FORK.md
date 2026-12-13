@@ -6,7 +6,7 @@ Ptačí bistro si může postavit kdokoliv. Když si repozitář forkneš, vět�
 
 Pak nemusíš měnit nic. QR kódy se zvuky ptáků vedou na původní web a ten zůstane zapnutý napořád. Jen **Pomocník** (chat) bez vlastního kódu nefunguje – kartičku „Nevíš si rady?“ do krabice nedávej.
 
-Jediné, co zastará, je datum **Ptačí hodinky** (8.–10. 1. 2027) v dopisu a v listu Pro tátu. Najdeš ho v `build.py` (hledej `2027`).
+Jediné, co zastará, je datum **Ptačí hodinky** (8.–10. 1. 2027) v dopisu a v listu Pro tátu. Najdeš ho v `generator/build.py` (hledej `2027`).
 
 ## Chceš vlastní web a QR kódy
 

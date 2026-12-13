@@ -10,16 +10,17 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 
 | Soubor | Role |
 | --- | --- |
-| `model.py` | **Jediný zdroj pravdy (Single Source of Truth)** pro všechny rozměry, díry, vruty, panty, očka a střešní výstupky (`A–H`, `P`, `STUD_X`, `STUD_D`, `E_SCREW_D`, `PIN_P`, `EYE_D`). |
-| `render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
-| `kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
-| `build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `pro-tatu.html` (list pro tátu), `karticka.html` (kartička s ptáky na parapet), `dopis.html` (dopis k dárku – Ptačí hodinka je tam, ne na stránce Hotovo), `krabice.html` (polep krabice, samolepka A4 s ořezem 280 × 190), `stitky.html` (štítky na sáčky – jen číslo a název, obsah sáčků je v `PACK` a NAKUPNI-SEZNAM.md), `plus.html` (sada PLUS: strany „Než začneš“ s `TOOLS_PLUS` a „Díly“ bez slunečnice + Pro tátu – vzniká z běžných stránek náhradou) a `ptaci-bistro-tisk.html` (tisk, 54 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
-| `birds.py` | Ptáci pro nauku o ptácích: kresby od Gemini z `ptaci/web/` (CSS třídy `.bi-<druh>-sm/md/lg`, vložené jednou), velikost podle skutečné délky – `birdsp(sp, w, rel)`, `birdscene`, `bimg`; vektorová kresba v SVG je jen záloha. |
+| Kořen repa | Jen hotové výstupy webu (`*.html`, `Ptaci-bistro-*.pdf`, ikony) – každý soubor je živá adresa na GitHub Pages, **nepřesouvat**. Generátory (Python, CSS) jsou v `generator/`, spouštěj je z kořene (`python3 generator/build.py`); výstupy zapisují do kořene. |
+| `generator/model.py` | **Jediný zdroj pravdy (Single Source of Truth)** pro všechny rozměry, díry, vruty, panty, očka a střešní výstupky (`A–H`, `P`, `STUD_X`, `STUD_D`, `E_SCREW_D`, `PIN_P`, `EYE_D`). |
+| `generator/render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
+| `generator/kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
+| `generator/build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `pro-tatu.html` (list pro tátu), `karticka.html` (kartička s ptáky na parapet), `dopis.html` (dopis k dárku – Ptačí hodinka je tam, ne na stránce Hotovo), `krabice.html` (polep krabice, samolepka A4 s ořezem 280 × 190), `stitky.html` (štítky na sáčky – jen číslo a název, obsah sáčků je v `PACK` a NAKUPNI-SEZNAM.md), `plus.html` (sada PLUS: strany „Než začneš“ s `TOOLS_PLUS` a „Díly“ bez slunečnice + Pro tátu – vzniká z běžných stránek náhradou) a `ptaci-bistro-tisk.html` (tisk, 54 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
+| `generator/birds.py` | Ptáci pro nauku o ptácích: kresby od Gemini z `ptaci/web/` (CSS třídy `.bi-<druh>-sm/md/lg`, vložené jednou), velikost podle skutečné délky – `birdsp(sp, w, rel)`, `birdscene`, `bimg`; vektorová kresba v SVG je jen záloha. |
 | `ptaci/` | 7 kreseb ptáků od Gemini (zdroj, 1600 px, průhledné PNG); `ptaci/web/` = zmenšené PNG (sm/md/lg) a `meta.json`, které čte `birds.py`. |
 | `tools/` | `ptaci_priprav.py` (připraví `ptaci/web/`, Pillow), `vyrenderuj_kontrolu.sh` (vše přegeneruje, exportuje PDF a připraví PNG pro kontrolu), `krokove_vyrezy.py` (výřezy kroků). |
-| `sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`): **D, P, S** na A4 a **A, E, F** na A3. |
-| `simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
-| `style.css` | Kompletní vzhled i tiskové styly (`@page` A4 na šířku). |
+| `generator/sablony.py` | Generátor 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`): **D, P, S** na A4 a **A, E, F** na A3. |
+| `generator/simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
+| `generator/style.css` | Kompletní vzhled i tiskové styly (`@page` A4 na šířku). |
 | `tools/model3d.py`, `viewer3d/` | 3D prohlížeč nahoře v Pomocníkovi: `tools/model3d.py` vyexportuje díly z `model.py` do `pomocnik/3d/krmitko.json` (spustit po každé změně modelu); `viewer3d/viewer.js` (three.js) se sestaví `cd viewer3d && npm install && npm run build` do `pomocnik/3d/viewer.js`. Po otevření stránky se krmítko za asi 6 s samo postaví (tlačítko Přehrát to zopakuje) v pořadí montáže (`sloz` ve viewer.js), pak přiletí ptáci. V Pomocníkovi jsou vidět jen dvě tlačítka dole uprostřed – **Rozložit** a **3D stavba** – a víko se otevře ťuknutím na střechu (levé menu je schované CSS, jeho funkce dál používá `[[3d:…]]`). Umí: víko, rozložení, písmena, Vruty (rentgen), **3D stavba** (otevře film stavby krok za krokem z `film/viewer.js` – zdroj `viewer3d/film.js` + `film-ui.js`, `npm run build:film`; stejný film je na `/film/` a v ukázce `/ukazka/`), původní Průběh stavby ve viewer.js (32 etap po krocích návodu: materiál na stole se řeže, vrtá, natírá a skládá – `ETAPY`, `STUL` v `tools/model3d.py`; poslední etapa „Na stromě“ = větev a přilétající ptáci; ptáci sedí i na úvodním 3D – odletí při otevření víka, rozložení nebo Průběhu stavby a vrátí se), Měřit a značku `[[3d:CÍL:stav]]` z Pomocníka (cíle v `tools/model3d.py`, popis v `pomocnik-worker/src/instrukce.js` – měnit obojí spolu). |
 | `README.md`, `docs/` | README = krátký přehled pro čtenáře (co to je, odkazy, co potřebuješ, co dostaneš); bez cen, nákupního seznamu a sady PLUS. Repo je projekt pro kohokoliv, ne Janova dokumentace. Co upravit po forku, je v `docs/FORK.md` – při změně adres, QR nebo Workeru ho aktualizuj. Technický popis je v `docs/VYVOJ.md`, záznamy spolupráce a kontrol v `docs/KOLABORACE.md` a `docs/KONTROLY.md`. |
 | `NAKUPNI-SEZNAM.md` | Jednoduchý nákupní seznam na **jednu sadu** pro kohokoliv + co patří do kterého sáčku (udržovat v souladu s `build.py`). Bez sady PLUS a bez Janových objednávek – ty jsou v `docs/NAKUP-7-SAD.md` (záznam nákupu 7 sad, čte ho `tools/pomocnik.py`). |
@@ -32,7 +33,7 @@ Každou změnu v kódu **vždy** dotáhni až k přegenerovaným výstupům a ov
 
 ### 1. Přegenerování a 3D simulace
 ```bash
-python3 sablony.py && python3 build.py && python3 simulace.py | tee simulace-vysledek.txt
+python3 generator/sablony.py && python3 generator/build.py && python3 generator/simulace.py | tee generator/simulace-vysledek.txt
 ```
 - **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 120× `OK`).
 - Pokud měníš jakýkoliv rozměr, díru, vrut, výstupek nebo šablonu, přidej/uprav odpovídající kontrolu i v `simulace.py`.

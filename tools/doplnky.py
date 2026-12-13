@@ -55,7 +55,7 @@ STETCE = ('<svg viewBox="-2 0 50 40">' + _stetec(0, 8, 8, '#758264') + _stetec(1
 
 # Pokosnice jako v návodu (render3d), podle skutečné: černá U-lišta, rovné drážky naproti sobě, šikmé 45°.
 import sys, re as _re
-sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'generator'))
 from render3d import box as _box, render as _render, MATS as _MATS
 _MATS['navy'] = ('#26306E', 1.0); _MATS['yel'] = ('#F2B51B', 1.0)
 def _pokos_svg():

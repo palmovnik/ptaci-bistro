@@ -3,7 +3,7 @@ Každá varianta přebarví 3D materiály a inkoust, vymění písmo a vzhled p�
 import os, re, sys, importlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'generator'))
 OUTD = os.path.join(ROOT, 'design', 'out')
 os.makedirs(OUTD, exist_ok=True)
 
@@ -212,10 +212,10 @@ def build_variant(key, cfg):
     for m, c in cfg['mats'].items():
         render3d.MATS[m] = (c, render3d.MATS[m][1])
     render3d.INK = cfg['ink']; birds.INK = cfg['ink']
-    src = open(os.path.join(ROOT, 'build.py'), encoding='utf-8').read()
-    src = src.replace("OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ptaci-bistro.html')",
+    src = open(os.path.join(ROOT, 'generator', 'build.py'), encoding='utf-8').read()
+    src = src.replace("OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ptaci-bistro.html')",
                       "OUT = %r" % os.path.join(OUTD, '_full_' + key + '.html'))
-    g = {'__file__': os.path.join(ROOT, 'build.py'), '__name__': 'varianta'}
+    g = {'__file__': os.path.join(ROOT, 'generator', 'build.py'), '__name__': 'varianta'}
     cwd = os.getcwd(); os.chdir(ROOT)
     try:
         exec(compile(src, 'build.py', 'exec'), g)

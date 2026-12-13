@@ -6,10 +6,10 @@ Dřevěné krmítko pro ptáky jako dárková stavebnice. Dítě (6–12 let) ho
 
 ## Podívej se
 
-<a href="https://palmovnik.github.io/ptaci-bistro/ukazka/"><img src="docs/img/stavba.gif" width="600" alt="3D animace: krmítko se postaví kus po kusu"></a>
+<a href="https://palmovnik.github.io/ptaci-bistro/film/"><img src="docs/img/stavba.gif" width="600" alt="3D film: krmítko se postaví krok za krokem – řezání, vrtání, natírání a skládání"></a>
 
 - **[Návod na webu](https://palmovnik.github.io/ptaci-bistro/ptaci-bistro.html)** – celý návod, 67 kroků s obrázky.
-- **[3D ukázka stavby](https://palmovnik.github.io/ptaci-bistro/ukazka/)** – krmítko se samo postaví kus po kusu.
+- **[3D film stavby](https://palmovnik.github.io/ptaci-bistro/film/)** – krmítko se postaví krok za krokem: řezání, vrtání, natírání i skládání.
 - **[Hlas sýkory koňadry](https://palmovnik.github.io/ptaci-bistro/z/konadra)** – sem vedou QR kódy z Ptačích přestávek v návodu.
 
 ## Co dostaneš
@@ -50,7 +50,7 @@ Všechno je hotové k tisku. Tiskni ze složky [`tisk/`](tisk/), vždy na **100 
 
 ## Pro vývojáře
 
-Návod, šablony i webové stránky generuje čistý Python 3 z jednoho 3D modelu (`model.py`). Jak je přegenerovat a jak funguje Pomocník, je v **[docs/VYVOJ.md](docs/VYVOJ.md)**. Pravidla pro AI agenty jsou v [CLAUDE.md](CLAUDE.md).
+Návod, šablony i webové stránky generuje čistý Python 3 z jednoho 3D modelu (`generator/model.py`). Jak je přegenerovat a jak funguje Pomocník, je v **[docs/VYVOJ.md](docs/VYVOJ.md)**. Pravidla pro AI agenty jsou v [CLAUDE.md](CLAUDE.md).
 
 **Chceš si udělat vlastní kopii?** Co upravit po forku (QR kódy, web, Pomocník), je v **[docs/FORK.md](docs/FORK.md)**.
 

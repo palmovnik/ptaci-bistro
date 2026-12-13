@@ -14,7 +14,7 @@ Spuštění: python3 tools/pohledy.py [id …]   (bez argumentu vše)
 import json, os, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'generator'))
 from model import *          # noqa: E402,F403
 import math                  # noqa: E402
 from PIL import Image        # noqa: E402

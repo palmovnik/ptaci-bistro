@@ -10,7 +10,7 @@ Spuštění: python3 tools/model3d.py   (pak cd viewer3d && npm run build, jen k
 import json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, 'generator'))
 from model import *          # noqa: E402,F403
 from render3d import MATS    # noqa: E402
 
