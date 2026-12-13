@@ -1,10 +1,12 @@
-# Ptačí bistro
+# <img src="ikona.svg" width="44" align="top" alt=""> Ptačí bistro
 
 Dřevěné krmítko pro ptáky jako dárková stavebnice. Dítě (6–12 let) ho s tátou postaví podle obrázkového návodu krok za krokem – v krabici je materiál předřezaný a rozdělený do sáčků. Lišty a kotoučky si dítě uřízne samo.
 
-![Ptačí bistro – obálka návodu](ukazka/obalka.jpg)
+![Návod Ptačí bistro a hotové krmítko](docs/img/hero.jpg)
 
 ## Podívej se
+
+<a href="https://palmovnik.github.io/ptaci-bistro/ukazka/"><img src="docs/img/stavba.gif" width="600" alt="3D animace: krmítko se postaví kus po kusu"></a>
 
 - **[Návod na webu](https://palmovnik.github.io/ptaci-bistro/ptaci-bistro.html)** – celý návod, 67 kroků s obrázky.
 - **[3D ukázka stavby](https://palmovnik.github.io/ptaci-bistro/ukazka/)** – krmítko se samo postaví kus po kusu.
