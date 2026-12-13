@@ -8,6 +8,7 @@ import {
   BufferGeometry, Float32BufferAttribute, SphereGeometry, BoxGeometry, TorusGeometry, PlaneGeometry, CylinderGeometry,
   MeshStandardMaterial, LineBasicMaterial, ShadowMaterial, HemisphereLight, DirectionalLight, MeshBasicMaterial,
   Matrix4, Vector3, Quaternion, Euler, Color, Raycaster, PCFShadowMap, DoubleSide, MathUtils, Box3, Plane, CatmullRomCurve3,
+  LatheGeometry, CapsuleGeometry, Vector2,
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
@@ -761,8 +762,13 @@ export async function start(el, url, ui) {
   let camFree = false;   // pauza / konec: kamerou otáčí divák
   const dirOf = (az, el) => new Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enabled = false;
-  controls.minDistance = 150; controls.maxDistance = 5000; controls.screenSpacePanning = true;
+  controls.enableDamping = true; controls.dampingFactor = 0.08; controls.enabled = true;
+  controls.addEventListener('start', () => { if (konec || paused) return; navrat = null; drzi = true; camFree = true; });
+  controls.addEventListener('end', () => { if (drzi) pustil = performance.now(); });
+  canvas.addEventListener('pointerdown', () => { pustil = Infinity; });
+  window.addEventListener('pointerup', () => { if (drzi) pustil = performance.now(); });
+  canvas.addEventListener('wheel', () => { if (drzi) pustil = performance.now(); }, { passive: true });
+  controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 150; controls.maxDistance = 5000; controls.screenSpacePanning = true;
   let panelH = 0;
   function viewOffset() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -805,11 +811,23 @@ export async function start(el, url, ui) {
     return { t, az, el, d: fitD(corners(b), t, dirOf(az, el), pad) };
   }
   let drift0 = 0;
+  // divák může kamerou otáčet i během filmu; po chvilce bez dotyku se plynule vrátí do záběru filmu
+  let navrat = null, drzi = false, pustil = 0;
+  const VRAT_PO = 2500, VRAT_MS = 1200;
+  function startNavrat() { navrat = { t0: performance.now(), pos: camera.position.clone(), tgt: controls.target.clone() }; camFree = false; drzi = false; }
   function camApply() {
     if (camFree) return;
-    const az = cam.az;
-    camera.position.copy(dirOf(az, cam.el).multiplyScalar(cam.d).add(cam.t));
-    camera.lookAt(cam.t);
+    const pos = dirOf(cam.az, cam.el).multiplyScalar(cam.d).add(cam.t);
+    if (navrat) {
+      const k = easeS(Math.min(1, (performance.now() - navrat.t0) / VRAT_MS));
+      camera.position.lerpVectors(navrat.pos, pos, k);
+      controls.target.lerpVectors(navrat.tgt, cam.t, k);
+      camera.lookAt(controls.target);
+      if (k >= 1) navrat = null;
+      return;
+    }
+    camera.position.copy(pos);
+    camera.lookAt(cam.t); controls.target.copy(cam.t);
   }
   function camFromView() {   // po pauze, kdy divák otáčel: film pokračuje odtud
     const r = camera.position.clone().sub(controls.target);
@@ -860,16 +878,30 @@ export async function start(el, url, ui) {
     g.add(box(L, 5, W + 2 * T, m, 0, -2.5, 0));
     tools.pokos = g;
   }
-  // vrtačka: špička vrtáku v počátku, vrták nahoru (+Y), tělo nad ním, rukojeť do strany
+  // vrtačka (aku, pistolová): špička vrtáku v počátku, osa vrtáku +Y; sklíčidlo, oranžové tělo, gumová rukojeť do strany, baterie
+  const soustruh = (prof, m, seg = 32) => { const o = new Mesh(new LatheGeometry(prof.map(([r, y]) => new Vector2(r, y)), seg), m); o.castShadow = true; return o; };
   {
     const g = new Group(), spin = new Group(); g.add(spin);
-    const bit = valecY(1, 62, OCEL, 0, 10); spin.add(bit);
-    const pruh = valecY(1.2, 8, mat('#C8102E'), 44, 10); spin.add(pruh);
-    spin.add(valecY(13, 34, TMAVA, 62, 18, 11));
-    const telo = mat('#F28C28', { roughness: 0.5 });   // oranžová jako ikona v návodu
-    g.add(valecY(25, 130, telo, 96, 24)); g.add(valecY(26, 12, TMAVA, 226, 24));
-    const ruk = box(34, 120, 30, TMAVA, 0, 0, 0); ruk.position.set(70, 180, 0); ruk.rotation.z = -1.25; g.add(ruk);
-    g.add(box(60, 34, 46, telo, 125, 210, 0));
+    const ORANZ = mat('#F28C28', { roughness: 0.42 }), GUMA = mat('#2a2e35', { roughness: 0.8 }), CHROM = mat('#d9dde3', { metalness: 0.85, roughness: 0.25 });
+    const bit = valecY(1, 62, OCEL, 0, 12); spin.add(bit);
+    const pruh = valecY(1.2, 8, mat('#C8102E'), 44, 12); spin.add(pruh);
+    // sklíčidlo: kuželové, černé s drážkami a chromovým kroužkem
+    spin.add(soustruh([[0, 60], [5, 60], [9, 64], [13, 72], [15, 82], [15.5, 96], [14, 100], [0, 100]], GUMA));
+    for (let i = 0; i < 8; i++) { const r = box(1.6, 22, 2.4, mat('#3a3f47'), 0, 85, 0); r.position.set(Math.cos(i * Math.PI / 4) * 15.3, 85, Math.sin(i * Math.PI / 4) * 15.3); r.rotation.y = -i * Math.PI / 4; spin.add(r); }
+    g.add(soustruh([[0, 100], [16, 100], [17, 104], [16, 108], [0, 108]], CHROM));
+    // tělo s motorem: oblé, oranžové, vzadu tmavé víčko s větracími štěrbinami
+    g.add(soustruh([[0, 106], [19, 106], [24, 116], [27, 140], [28.5, 175], [28, 205], [26, 222], [0, 222]], ORANZ));
+    g.add(soustruh([[0, 222], [26, 222], [24, 232], [18, 240], [8, 244], [0, 245]], GUMA));
+    for (let i = 0; i < 3; i++) g.add(soustruh([[28.6, 186 + i * 7], [29.2, 187 + i * 7], [29.2, 190 + i * 7], [28.6, 191 + i * 7]], GUMA));
+    // rukojeť: gumová kapsle šikmo do strany, přechod v oranžové
+    const ruk = new Mesh(new CapsuleGeometry(15, 52, 8, 20), GUMA); ruk.castShadow = true;
+    ruk.position.set(68, 208, 0); ruk.rotation.z = -1.32; ruk.scale.set(1.05, 1, 1.3); g.add(ruk);
+    const krk = new Mesh(new CapsuleGeometry(17, 20, 8, 20), ORANZ); krk.position.set(30, 200, 0); krk.rotation.z = -1.32; krk.scale.set(1, 1, 1.2); g.add(krk);
+    const spoust = box(14, 10, 12, mat('#C8102E', { roughness: 0.4 }), 40, 182, 0); spoust.rotation.z = -0.25; g.add(spoust);
+    // baterie na konci rukojeti
+    const bat = new Group(); bat.position.set(118, 222, 0); bat.rotation.z = -1.32 - Math.PI / 2; g.add(bat);
+    const batT = new Mesh(new CapsuleGeometry(14, 40, 6, 16), GUMA); batT.rotation.z = Math.PI / 2; batT.scale.set(1, 1, 1.8); batT.castShadow = true; bat.add(batT);
+    const batP = new Mesh(new CapsuleGeometry(5, 50, 4, 12), ORANZ); batP.rotation.z = Math.PI / 2; batP.position.y = 12; batP.scale.set(1, 1, 4.6); bat.add(batP);
     g.userData = { spin, bit, pruh, setBit(d) { bit.scale.set(d / 2, bit.scale.y, d / 2); pruh.scale.set(d / 2, 1, d / 2); pruh.material.color.set(DIA_COL[d] || '#888'); } };
     tools.vrtacka = g;
   }
@@ -882,10 +914,12 @@ export async function start(el, url, ui) {
     tools.stetec = g;
   }
   // šroubovák: hrot v počátku, násada nahoru
+  const CHROM_S = mat('#d9dde3', { metalness: 0.85, roughness: 0.25 });
   {
     const g = new Group(), spin = new Group(); g.add(spin);
-    spin.add(valecY(2.6, 95, OCEL, 0, 10, 2.6)); spin.add(valecY(14, 100, mat('#C8102E', { roughness: 0.45 }), 95, 8, 12));
-    spin.add(valecY(14.5, 14, mat('#8f1020', { roughness: 0.45 }), 150, 8));
+    spin.add(valecY(2.6, 95, CHROM_S, 4, 12, 2.6)); spin.add(soustruh([[0, 0], [1.2, 0.5], [2.6, 4], [0, 4]], CHROM_S, 12));   // dřík a hrot PH
+    spin.add(soustruh([[0, 95], [7, 95], [9, 100], [12, 112], [13.5, 135], [15, 170], [14, 185], [10, 192], [0, 194]], mat('#C8102E', { roughness: 0.35 }), 24));
+    for (let i = 0; i < 6; i++) { const r = box(4, 60, 3, mat('#22262c', { roughness: 0.8 }), 0, 0, 0); const a = i * Math.PI / 3; r.position.set(Math.cos(a) * 14, 150, Math.sin(a) * 14); r.rotation.y = -a; spin.add(r); }
     g.userData = { spin };
     tools.srob = g;
   }
@@ -1635,7 +1669,7 @@ export async function start(el, url, ui) {
   }
   async function hraj(od) {
     const my = run;
-    konec = false; controls.enabled = camFree = false; controls.autoRotate = false;
+    konec = false; camFree = false; drzi = false; controls.enabled = true; controls.autoRotate = false;
     if (ui && ui.hraje) ui.hraje(true);
     try {
       for (let s = od; s < N; s++) {
@@ -1661,7 +1695,7 @@ export async function start(el, url, ui) {
     for (const tw of tws.splice(0)) tw.rej(ABORT);
     await new Promise((r) => setTimeout(r, 0));   // staré akce doběhnou (zahodí se) dřív, než začne nová
     uklid();
-    if (camFree) { camFromView(); }
+    if (camFree) startNavrat();
     paused = false; if (ui && ui.pauza) ui.pauza(false);
     s = Math.max(0, Math.min(N - 1, s));
     if (s > 0) setStage(s - 1, false);
@@ -1670,8 +1704,8 @@ export async function start(el, url, ui) {
   function pauza(on = !paused) {
     if (konec) return;
     paused = on;
-    if (on) { controls.target.copy(cam.t); camFree = true; controls.enabled = true; }
-    else { camFromView(); camFree = false; controls.enabled = false; }
+    if (on) { camFree = true; controls.enabled = true; navrat = null; }
+    else startNavrat();   // po pauze se kamera plynule vrátí do filmu
     if (ui && ui.pauza) ui.pauza(on);
   }
   el.film = { skoc, pauza, rychlost: (x) => { speed = x; }, dalsi: () => skoc(cur + 1), zpet: () => skoc(cur - 1), znovu: () => skoc(0), etapy: data.etapy, barvy: data.barvy_faze, get cur() { return cur; }, get ft() { return ft; }, get konec() { return konec; } };
@@ -1718,6 +1752,7 @@ export async function start(el, url, ui) {
     if (!paused) { ft += dt * 1000 * speed; tickTweens(); tickChips(dt * speed); }
     for (const t of [tools.vrtacka, tools.srob]) if (t.visible && t.userData.spinning && !paused) t.userData.spin.quaternion.multiply(spinQ.setFromAxisAngle(Y, dt * speed * (t === tools.srob ? 9 : 40)));
     if (STROM.visible) strom.snimek(now);
+    if (camFree && drzi && !paused && !konec && now - pustil > VRAT_PO) startNavrat();
     if (camFree) controls.update(); else camApply();
     renderer.render(scene, camera);
     placeTags();
