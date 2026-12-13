@@ -390,7 +390,7 @@ log('INFO', 15, 'zásobník pojme ~%.1f l (~%.1f kg slunečnice); v balení 3 kg
 
 # ================================================================= šablony A3 vs. stavba
 import re, os
-_h = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sablony.html')).read()
+_h = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'vystup', 'sablony.html')).read()
 _sheets = re.split(r'<section class="sheet[^"]*">', _h)[1:]
 COLD = {'#C8102E': 'červená', '#1E8A3A': 'zelená', '#0B5CAD': 'modrá', '#7B3FB5': 'fialová'}
 # barva značky = průměr vrtáku: červená ø4 (dřevo, odtoky i plexi), modrá ø8

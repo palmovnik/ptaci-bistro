@@ -69,7 +69,7 @@ Metr, vrtačka, vrták do dřeva **ø8** (dlouhý aspoň 11 cm), vrták do kovu 
 
 ## Nařezání
 
-Podle [nářezového plánu](Ptaci-bistro-rezy.pdf). Spárovku si můžeš nechat nařezat v prodejně: příčně **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který se podélně rozřízne na **2× D 130 × 205**. Ze zbytku nařež 5 odřezků asi 75 × 300 mm – jsou to podložky při vrtání a natírání. Lišty a kotoučky dítě uřízne samo podle návodu.
+Podle [nářezového plánu](tisk/Ptaci-bistro-rezy.pdf). Spárovku si můžeš nechat nařezat v prodejně: příčně **A 220 mm, E 185 mm, F 170 mm** a pás **205 mm**, který se podélně rozřízne na **2× D 130 × 205**. Ze zbytku nařež 5 odřezků asi 75 × 300 mm – jsou to podložky při vrtání a natírání. Lišty a kotoučky dítě uřízne samo podle návodu.
 
 ## Tisk
 

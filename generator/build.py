@@ -2,6 +2,7 @@ import math, os, re
 from model import *
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ptaci-bistro.html')   # výstupy webu leží v kořeni repa (živé adresy na Pages)
+VYST = os.path.join(os.path.dirname(OUT), 'vystup')   # tiskové HTML (a PDF z nich) jsou ve vystup/
 F = 'Rubik, system-ui, sans-serif'
 RED, BLUE, INKC = '#C8102E', '#0B5CAD', '#1d2430'
 
@@ -932,16 +933,17 @@ if sum(a != b for a, b in zip(_tata, _tata_plus)) < 1 or any('vrták do dřeva �
 def _doc(pp, extra=''):
     return ('<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>'
             + html.replace(''.join(pages), ''.join(pp)).replace(SHOP, extra) + '</body></html>')
-open(OUT.replace('.html', '-tisk.html'), 'w').write(_doc(_book))
-open(OUT.replace('ptaci-bistro.html', 'stitky.html'), 'w').write(_doc(_lab))
-open(OUT.replace('ptaci-bistro.html', 'pro-tatu.html'), 'w').write(_doc(_tata))
-open(OUT.replace('ptaci-bistro.html', 'karticka.html'), 'w').write(_doc(_card))
-open(OUT.replace('ptaci-bistro.html', 'dopis.html'), 'w').write(_doc(_dopis))
-open(OUT.replace('ptaci-bistro.html', 'krabice.html'), 'w').write(_doc(_box))
+os.makedirs(VYST, exist_ok=True)
+open(os.path.join(VYST, 'ptaci-bistro-tisk.html'), 'w').write(_doc(_book))
+open(os.path.join(VYST, 'stitky.html'), 'w').write(_doc(_lab))
+open(os.path.join(VYST, 'pro-tatu.html'), 'w').write(_doc(_tata))
+open(os.path.join(VYST, 'karticka.html'), 'w').write(_doc(_card))
+open(os.path.join(VYST, 'dopis.html'), 'w').write(_doc(_dopis))
+open(os.path.join(VYST, 'krabice.html'), 'w').write(_doc(_box))
 # sada PLUS: náhrada strany „Než začneš“ v návodu + Pro tátu s nářadím v balení; štítky sáčků zvlášť
 _off = lambda pg: _re.sub(r'<div class="prog">.*?</div>', '<div class="prog prog-off"></div>', pg, flags=_re.S)
 _HOD = re.search(r'<div class="hodinka">.*?</div>', _dopis[0], flags=re.S).group(0)
 _dopis_plus = [_dopis[0].replace(_HOD, '<div class="hodinka">' + nbsp('<b>Pověste ho co nejdřív</b><span>Ptáci krmítko objeví za pár dní a&nbsp;chodí na něj celou zimu. Kartička s&nbsp;ptáky vám pomůže poznat, kdo přiletěl – v&nbsp;Anglii uvidíte i&nbsp;ptáky, kteří na kartičce nejsou.</span>') + '</div>')]
 if 'Česko' in _dopis_plus[0] or 'birdlife' in _dopis_plus[0]: raise SystemExit('PLUS: dopis')
-open(OUT.replace('ptaci-bistro.html', 'plus.html'), 'w').write(_doc([_off(PLUS_PAGE), _off(PLUS_DILY)] + _tata_plus + _dopis_plus))
+open(os.path.join(VYST, 'plus.html'), 'w').write(_doc([_off(PLUS_PAGE), _off(PLUS_DILY)] + _tata_plus + _dopis_plus))
 print('pages', len(pages), 'parts', parts_total)

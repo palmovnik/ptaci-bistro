@@ -10,11 +10,11 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 
 | Soubor | Role |
 | --- | --- |
-| Kořen repa | Jen hotové výstupy webu (`*.html`, `Ptaci-bistro-*.pdf`, ikony) – každý soubor je živá adresa na GitHub Pages, **nepřesouvat**. Generátory (Python, CSS) jsou v `generator/`, spouštěj je z kořene (`python3 generator/build.py`); výstupy zapisují do kořene. |
+| Kořen repa, `vystup/`, `tisk/` | V kořeni je jen web (`ptaci-bistro.html`, `404.html`, ikony), README, CLAUDE.md a NAKUPNI-SEZNAM.md – nepřidávej tam další soubory. Tiskové HTML a vektorová PDF (`Ptaci-bistro-*.pdf`) jsou ve `vystup/`, rastrové kopie k tisku v `tisk/`. Generátory (Python, CSS) jsou v `generator/`, spouštěj je z kořene (`python3 generator/build.py`). Webové adresy (`z/`, `pomocnik/`, `film/`, `ukazka/`, `ptaci-bistro.html`, `tisk/`) nepřesouvat. |
 | `generator/model.py` | **Jediný zdroj pravdy (Single Source of Truth)** pro všechny rozměry, díry, vruty, panty, očka a střešní výstupky (`A–H`, `P`, `STUD_X`, `STUD_D`, `E_SCREW_D`, `PIN_P`, `EYE_D`). |
 | `generator/render3d.py` | Vlastní 3D vektorový SVG renderer se skrytými hranami a řazením ploch (`_sep`). |
 | `generator/kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D ilustrací, piktogramů nářadí (`STEP_TOOLS`) a krátkých textů. |
-| `generator/build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `pro-tatu.html` (list pro tátu), `karticka.html` (kartička s ptáky na parapet), `dopis.html` (dopis k dárku – Ptačí hodinka je tam, ne na stránce Hotovo), `krabice.html` (polep krabice, samolepka A4 s ořezem 280 × 190), `stitky.html` (štítky na sáčky – jen číslo a název, obsah sáčků je v `PACK` a NAKUPNI-SEZNAM.md), `plus.html` (sada PLUS: strany „Než začneš“ s `TOOLS_PLUS` a „Díly“ bez slunečnice + Pro tátu – vzniká z běžných stránek náhradou) a `ptaci-bistro-tisk.html` (tisk, 54 stran). Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
+| `generator/build.py` | Generátor celého návodu: vytváří `ptaci-bistro.html` (web + nákupní seznam), `pro-tatu.html` (list pro tátu), `karticka.html` (kartička s ptáky na parapet), `dopis.html` (dopis k dárku – Ptačí hodinka je tam, ne na stránce Hotovo), `krabice.html` (polep krabice, samolepka A4 s ořezem 280 × 190), `stitky.html` (štítky na sáčky – jen číslo a název, obsah sáčků je v `PACK` a NAKUPNI-SEZNAM.md), `plus.html` (sada PLUS: strany „Než začneš“ s `TOOLS_PLUS` a „Díly“ bez slunečnice + Pro tátu – vzniká z běžných stránek náhradou) a `ptaci-bistro-tisk.html` (tisk, 54 stran) – vše kromě `ptaci-bistro.html` do `vystup/`. Obsahuje i `TOOLS_INCLUDED`, štítky na sáčky (`labels`) a nákupní seznam (`shop`). |
 | `generator/birds.py` | Ptáci pro nauku o ptácích: kresby od Gemini z `ptaci/web/` (CSS třídy `.bi-<druh>-sm/md/lg`, vložené jednou), velikost podle skutečné délky – `birdsp(sp, w, rel)`, `birdscene`, `bimg`; vektorová kresba v SVG je jen záloha. |
 | `ptaci/` | 7 kreseb ptáků od Gemini (zdroj, 1600 px, průhledné PNG); `ptaci/web/` = zmenšené PNG (sm/md/lg) a `meta.json`, které čte `birds.py`. |
 | `tools/` | `ptaci_priprav.py` (připraví `ptaci/web/`, Pillow), `vyrenderuj_kontrolu.sh` (vše přegeneruje, exportuje PDF a připraví PNG pro kontrolu), `krokove_vyrezy.py` (výřezy kroků). |
@@ -43,32 +43,32 @@ python3 generator/sablony.py && python3 generator/build.py && python3 generator/
 # Návod (54 stran, A4 na šířku)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-navod.pdf" \
-  "file://$PWD/ptaci-bistro-tisk.html"
+  --print-to-pdf="vystup/Ptaci-bistro-navod.pdf" \
+  "file://$PWD/vystup/ptaci-bistro-tisk.html"
 
 # Štítky na sáčky (samostatně – do návodu nepatří)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-stitky.pdf" \
-  "file://$PWD/stitky.html"
+  --print-to-pdf="vystup/Ptaci-bistro-stitky.pdf" \
+  "file://$PWD/vystup/stitky.html"
 
 # List „Pro tátu – přečti první“ (samostatně)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-pro-tatu.pdf" \
-  "file://$PWD/pro-tatu.html"
+  --print-to-pdf="vystup/Ptaci-bistro-pro-tatu.pdf" \
+  "file://$PWD/vystup/pro-tatu.html"
 
 # Kartička s ptáky na parapet (samostatně, 2× A5 na A4 – na tvrdší papír, do sáčku 7)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-karticka.pdf" \
-  "file://$PWD/karticka.html"
+  --print-to-pdf="vystup/Ptaci-bistro-karticka.pdf" \
+  "file://$PWD/vystup/karticka.html"
 
 # Šablony 1 : 1 (6 listů: D, P, S na A4; A, E, F na A3)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-sablony-A4.pdf" \
-  "file://$PWD/sablony-A4.html"   # a stejně A3 (sablony-A3.html → Ptaci-bistro-sablony-A3.pdf)
+  --print-to-pdf="vystup/Ptaci-bistro-sablony-A4.pdf" \
+  "file://$PWD/vystup/sablony-A4.html"   # a stejně A3 (vystup/sablony-A3.html → vystup/Ptaci-bistro-sablony-A3.pdf)
 ```
 *(Na Linuxu použij `google-chrome` nebo `chromium` se stejnými přepínači.)*
 
@@ -78,7 +78,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
   ```bash
   swift -e '
   import PDFKit; import AppKit
-  let doc = PDFDocument(url: URL(fileURLWithPath: "Ptaci-bistro-navod.pdf"))!
+  let doc = PDFDocument(url: URL(fileURLWithPath: "vystup/Ptaci-bistro-navod.pdf"))!
   for p in [2, 40] {
       let page = doc.page(at: p - 1)!; let r = page.bounds(for: .mediaBox)
       let sz = NSSize(width: r.width * 1.6, height: r.height * 1.6)
@@ -90,7 +90,7 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
       try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: "/tmp/p\(p).png"))
   }'
   ```
-- Na Linuxu: `pdftoppm -png -r 150 -f 2 -l 2 Ptaci-bistro-navod.pdf /tmp/p`
+- Na Linuxu: `pdftoppm -png -r 150 -f 2 -l 2 vystup/Ptaci-bistro-navod.pdf /tmp/p`
 - Kontroluj: přetékání textu, srážky popisků a šipek, zarovnání seznamů, správné překryvy v 3D renderu a počet stran (návod 54 stran, šablony 6 stran).
 
 ---

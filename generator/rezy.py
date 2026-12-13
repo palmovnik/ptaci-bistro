@@ -99,5 +99,5 @@ h2 { font-size: 18px; margin: 6px 0 2px; }
        bar(2000, [hr] * 4, 'Hranolek 20 × 20 × 2000', '#e8d3a8', '<b>na čtvrtiny ≈ %d</b> · 4 hranolky → 16 kusů: 2 do každé sady, 2 zbydou' % hr),
        bar(1000, [ku] * 2, 'Kulatina ø20 × 1000', '#e8d3a8', '<b>napůl ≈ %d</b> · 4 kulatiny → 8 kusů: 1 do každé sady, 1 zbyde' % ku),
        bar(1000, [60] * 14, 'Kulatina ø8 × 1000', '#e8d3a8', '<b>14 kolíčků po 60</b> · 2 do každé sady'))
-open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'rezy.html'), 'w').write(html)
+open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'vystup', 'rezy.html'), 'w').write(html)
 print('rezy.html', 'spárovka využito %d mm, zbytek %d mm' % (used, rest))
