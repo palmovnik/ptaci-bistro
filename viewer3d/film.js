@@ -1359,8 +1359,7 @@ export async function start(el, url, ui) {
   const desky = (...gs) => items.filter((it) => gs.includes(it.userData.g) && /^[A-HP]$/.test(it.userData.d) && it.visible);
   const KROKY = {
     async krabice() {
-      await fly(shot(vidim(), { az: -0.5, el: 0.95, pad: 1.05 }), 300);   // jen krátký přehled, bez popisků
-      await drz(500);
+      // nic: film začíná rovnou šablonou a řezáním (úvodní přehled je zbytečný)
     },
     async sabD() {
       // obdélník → tvar štítu + rohy hned, rohy zatím v barvě dřeva (bez přetahování ploch a blikání)
@@ -1378,7 +1377,7 @@ export async function start(el, url, ui) {
       }));
       await s.pryc();
       await tween(400, (k) => rm.forEach((m) => m.material.color.copy(WOOD).lerp(m.material.userData.c0, k)));   // rohy za čarou zčervenají
-      await sleep(900);
+      await sleep(300);
       cary.forEach((c) => untemp(c.m));
     },
     async rezD() {
@@ -1844,17 +1843,18 @@ export async function start(el, url, ui) {
     const my = run;
     konec = false; camFree = false; drzi = false; controls.enabled = true; controls.autoRotate = false;
     if (ui && ui.hraje) ui.hraje(true);
+    if (od === 0 && sedi) { setStage(0, true); pend.clear(); pendG.clear(); applyState(); od = 1; }   // „V krabici“ se nepřehrává: hned první práce
     try {
       for (let s = od; s < N; s++) {
         K = tempo(s);
         setStage(s, true);
         if (ui && ui.etapa) ui.etapa(s, data.etapy[s], data.barvy_faze[data.etapy[s].faze]);
         akce('');
-        if (s > 0) await drz(450);   // chvilka na přečtení nového kroku
+        if (s > 1) await drz(300);   // chvilka na přečtení nového kroku
         const f = sedi && KROKY[KROK_JMENA[s]];
         await (f ? f() : obecne());
         pend.clear(); pendG.clear(); applyState();
-        await sleep(s === N - 1 ? 0 : 500);
+        await sleep(s === N - 1 || s === 0 ? 0 : 500);
       }
     } catch (e) { if (e !== ABORT) console.error(e); return; }
     if (my !== run) return;
