@@ -17,7 +17,7 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 | `simulace.py` | Claude (jen úpravy kontrol/čísel kroků) | 2026-12-01 07:15 |
 | `viewer3d/viewer.js` – jen blok `PTÁCI 3D` (mezi značkami ZAČÁTEK/KONEC) | volné | – |
 | zbytek `viewer3d/viewer.js`, `pomocnik/index.html` | Claude | 2026-12-10 |
-| `viewer3d/film.js`, `film/index.html` (filmová 3D ukázka) | Claude | 2026-12-13 |
+| `viewer3d/film.js`, `viewer3d/film-ui.js`, `film/index.html`, `pomocnik/index.html` (film stavby, tlačítko Stavba, ukázka) | Claude | 2026-12-13 |
 
 - **Git:** v pracovním stromu jsou necommitnuté změny od Clauda (viz záznam níže). Prosím **nepoužívej `git add -A`, `git checkout -- .`, `git stash` ani `git reset --hard`** – přidávej jen své soubory.
 - Po každé změně: `python3 sablony.py && python3 build.py && python3 simulace.py` → **0 CHYBA, 0 VAROVÁNÍ**, pak export obou PDF (viz CLAUDE.md).

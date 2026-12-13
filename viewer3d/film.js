@@ -1860,6 +1860,7 @@ export async function start(el, url, ui) {
     kulNs = null; for (const k in flipG) delete flipG[k];
     lidAng = 0; tagsOn(false);
   }
+  let cekam = false;
   async function hraj(od) {
     const my = run;
     konec = false; camFree = false; drzi = false; controls.enabled = true; controls.autoRotate = false;
@@ -1875,6 +1876,11 @@ export async function start(el, url, ui) {
         const f = sedi && KROKY[KROK_JMENA[s]];
         await (f ? f() : obecne());
         pend.clear(); pendG.clear(); applyState();
+        if (ui && ui.krokZaKrokem && s < N - 1) {   // Pomocník: po každém kroku stojí, dál až po ťuknutí
+          cekam = true; pauza(true); if (ui.ceka) ui.ceka(true);
+          await sleep(1);   // filmový čas v pauze stojí: pokračuje se po Přehrát (nebo Další)
+          cekam = false; if (ui.ceka) ui.ceka(false);
+        }
         await sleep(s === N - 1 || s === 0 ? 0 : 500);
       }
     } catch (e) { if (e !== ABORT) console.error(e); return; }
@@ -1902,7 +1908,12 @@ export async function start(el, url, ui) {
     else startNavrat();   // po pauze se kamera plynule vrátí do filmu
     if (ui && ui.pauza) ui.pauza(on);
   }
-  el.film = { skoc, pauza, rychlost: (x) => { speed = x; }, dalsi: () => skoc(cur + 1), zpet: () => skoc(cur - 1), znovu: () => skoc(0), etapy: data.etapy, barvy: data.barvy_faze, get cur() { return cur; }, get ft() { return ft; }, get konec() { return konec; } };
+  function zastav() {   // úplný konec (Pomocník zavře stavbu): nic neběží, WebGL se uvolní
+    run++; for (const tw of tws.splice(0)) tw.rej(ABORT);
+    renderer.setAnimationLoop(null); controls.dispose(); renderer.dispose(); renderer.forceContextLoss && renderer.forceContextLoss();
+    canvas.remove();
+  }
+  el.film = { skoc, pauza, zastav, get cekam() { return cekam; }, rychlost: (x) => { speed = x; }, dalsi: () => skoc(cur + 1), zpet: () => skoc(cur - 1), znovu: () => skoc(0), etapy: data.etapy, barvy: data.barvy_faze, get cur() { return cur; }, get ft() { return ft; }, get konec() { return konec; } };
 
   // ---- popisky v úvodním přehledu ----
   const tagBox = document.createElement('div'); tagBox.className = 'f3d-tags'; el.appendChild(tagBox);
