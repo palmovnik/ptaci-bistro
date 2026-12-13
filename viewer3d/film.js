@@ -759,6 +759,16 @@ export async function start(el, url, ui) {
   // ================= KAMERA: střed, azimut, výška, vzdálenost; let obloukem nad stolem =================
   const Y = new Vector3(0, 1, 0);
   const cam = { t: new Vector3(0, 60, 250), az: 2.6, el: 0.7, d: 2400 };
+  // skutečná kamera (vis) plynule dobíhá požadovaný záběr (cam): žádné zastavení a cuknutí mezi přelety
+  const vis = { t: cam.t.clone(), az: cam.az, el: cam.el, d: cam.d };
+  const snapVis = () => { vis.t.copy(cam.t); vis.az = cam.az; vis.el = cam.el; vis.d = cam.d; };
+  function tickVis(dt) {
+    const k = 1 - Math.exp(-dt * 3);
+    vis.t.lerp(cam.t, k);
+    vis.az += Math.atan2(Math.sin(cam.az - vis.az), Math.cos(cam.az - vis.az)) * k;
+    vis.el += (cam.el - vis.el) * k;
+    vis.d = Math.exp(Math.log(vis.d) + (Math.log(cam.d) - Math.log(vis.d)) * k);
+  }
   let camFree = false;   // pauza / konec: kamerou otáčí divák
   const dirOf = (az, el) => new Vector3(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az));
   const controls = new OrbitControls(camera, canvas);
@@ -851,22 +861,23 @@ export async function start(el, url, ui) {
   function startNavrat() { navrat = { t0: performance.now(), pos: camera.position.clone(), tgt: controls.target.clone() }; camFree = false; drzi = false; }
   function camApply() {
     if (camFree) return;
-    const el = Math.max(-1.35, Math.min(1.5, cam.el + natEl));
-    const pos = dirOf(cam.az + natAz, el).multiplyScalar(cam.d).add(cam.t);
+    const el = Math.max(-1.35, Math.min(1.5, vis.el + natEl));
+    const pos = dirOf(vis.az + natAz, el).multiplyScalar(vis.d).add(vis.t);
     if (navrat) {
       const k = easeS(Math.min(1, (performance.now() - navrat.t0) / VRAT_MS));
       camera.position.lerpVectors(navrat.pos, pos, k);
-      controls.target.lerpVectors(navrat.tgt, cam.t, k);
+      controls.target.lerpVectors(navrat.tgt, vis.t, k);
       camera.lookAt(controls.target);
       if (k >= 1) navrat = null;
       return;
     }
     camera.position.copy(pos);
-    camera.lookAt(cam.t); controls.target.copy(cam.t);
+    camera.lookAt(vis.t); controls.target.copy(vis.t);
   }
   function camFromView() {   // po pauze, kdy divák otáčel: film pokračuje odtud
     const r = camera.position.clone().sub(controls.target);
     cam.t.copy(controls.target); cam.d = r.length(); cam.el = Math.asin(Math.max(-1, Math.min(1, r.y / cam.d))); cam.az = Math.atan2(r.x, r.z);
+    snapVis();
   }
   let flyN = 0;
   function fly(to, ms = 1800, { long = false } = {}) {
@@ -874,14 +885,20 @@ export async function start(el, url, ui) {
     const f = { t: cam.t.clone(), az: cam.az, el: cam.el, d: cam.d };
     let daz = to.az - f.az;
     if (!long) daz = Math.atan2(Math.sin(daz), Math.cos(daz));
+    // kamera se hýbe, jen když musí: nový záběr se vejde do současného a není v něm moc malý → zůstane stát
+    const tv = Math.tan(MathUtils.degToRad(camera.fov) / 2);
+    if (Math.abs(daz) < 0.3 && Math.abs(to.el - f.el) < 0.3 && to.d > 0.5 * f.d
+        && f.t.distanceTo(to.t) / tv * 0.8 + to.d < 0.98 * f.d) { flyN++; return Promise.resolve(); }
     const lift = Math.min(0.1, f.t.distanceTo(to.t) / 4000);   // dlouhý přelet: kamera se cestou zvedne nad stůl
-    return tween(ms * Math.max(K, 0.55) / K, (k) => {   // kamera nikdy necuká: let aspoň 0,6 původní délky
+    const D = Math.max(ms * Math.max(K, 0.55), 650) / K;
+    // film nečeká na dolet kamery: akce začne, zatímco kamera ještě plynule dojíždí
+    return Promise.race([sleep(D * 0.5), tween(D, (k) => {   // plynulost dodá dobíhání kamery (vis)
       if (my !== flyN) return;
       const e = easeS(k);
       cam.t.lerpVectors(f.t, to.t, e); cam.az = f.az + daz * e;
       cam.el = f.el + (to.el - f.el) * e + lift * Math.sin(Math.PI * e);
       cam.d = Math.exp(Math.log(f.d) + (Math.log(to.d) - Math.log(f.d)) * e);
-    });
+    })]);
   }
   const zaber = (list, o = {}) => fly(shot(list, o), o.ms ?? 1800, o);
 
@@ -1327,8 +1344,7 @@ export async function start(el, url, ui) {
       const rm = allMeshes(rohy); rm.forEach((m) => m.material.color.copy(WOOD));
       resolve([...P((u) => u.d === 'D'), ...rohy]);
       const D = desky('D1', 'D2');
-      await zaber(D, { az: -0.15, el: 1.1, pad: 1.5 });
-      akce('Čára podle šablony');
+      akce('Čára podle šablony');   // kamera stojí: štíty jsou vidět už z přehledu
       const s = await sablonyNa(D);
       const cary = rohy.map((r) => { const c = rezCara(r); c.m = temp(new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial({ color: 0xC8102E }))); c.m.visible = false; return c; });
       await tween(800, (k) => cary.forEach((c) => {
@@ -1748,7 +1764,7 @@ export async function start(el, url, ui) {
     if (my !== run) return;
     konec = true;
     akce('Hotovo!');
-    controls.target.copy(cam.t); camFree = true; controls.enabled = true; controls.autoRotate = false;   // na konci bez otáčení: zůstává pohled ze strany víka, kde sedí ptáci
+    controls.target.copy(vis.t); camFree = true; controls.enabled = true; controls.autoRotate = false;   // na konci bez otáčení: zůstává pohled ze strany víka, kde sedí ptáci
     if (ui && ui.konec) ui.konec();
   }
   async function skoc(s) {
@@ -1810,7 +1826,7 @@ export async function start(el, url, ui) {
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     viewOffset();
-    if (!paused) { ft += dt * 1000 * speed; tickTweens(); tickChips(dt * speed); }
+    if (!paused) { ft += dt * 1000 * speed; tickTweens(); tickChips(dt * speed); tickVis(dt * Math.min(speed, 3)); }
     for (const t of [tools.vrtacka, tools.srob]) if (t.visible && t.userData.spinning && !paused) t.userData.spin.quaternion.multiply(spinQ.setFromAxisAngle(Y, -dt * speed * (t === tools.srob ? 9 : 40)));   // po směru hodinových ručiček při pohledu od rukojeti = utahování
     if (STROM.visible) strom.snimek(now);
     controls.enabled = paused || konec;
@@ -1824,6 +1840,7 @@ export async function start(el, url, ui) {
   resize();
   setStage(0, false);
   Object.assign(cam, shot(vidim(), { az: -0.5, el: 0.95, pad: 1.05 }));
+  snapVis();
   camApply();
   renderer.setAnimationLoop(frame);
   requestAnimationFrame(() => el.classList.add('hotovo'));
