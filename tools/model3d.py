@@ -340,7 +340,10 @@ def verze(soubor):
 idx = os.path.join(ROOT, 'pomocnik', 'index.html')
 h = open(idx).read()
 h2 = re.sub(r"krmitko\.json\?v=[\w]+", 'krmitko.json?v=' + verze('krmitko.json'), h)
-h2 = re.sub(r"viewer\.js\?v=[\w]+", 'viewer.js?v=' + verze('viewer.js'), h2)
+h2 = re.sub(r"\./3d/viewer\.js\?v=[\w]+", './3d/viewer.js?v=' + verze('viewer.js'), h2)
+film = os.path.join(ROOT, 'film', 'viewer.js')   # film stavby (tlačítko Stavba a #ukazka)
+if os.path.exists(film):
+    h2 = re.sub(r"\.\./film/viewer\.js\?v=[\w]+", '../film/viewer.js?v=' + hashlib.sha1(open(film, 'rb').read()).hexdigest()[:8], h2)
 if h2 != h:
     open(idx, 'w').write(h2)
 print('%s: %d těles, %.0f kB' % (os.path.relpath(path, ROOT), len(out_solids), os.path.getsize(path) / 1024))
