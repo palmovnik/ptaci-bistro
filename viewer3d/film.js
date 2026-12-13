@@ -817,7 +817,7 @@ export async function start(el, url, ui) {
   // Kamera stojí vždy před pracovním místem (díly leží za ním) a skoro se nehýbe:
   // požadovaný úhel se jen jemně natočí kolem jednoho směru.
   const AZ0 = Math.PI - 0.3;
-  const zezadu = () => (cur >= 24 && cur <= 27) || cur === 30;   // panty, víko, kolík a slunečnice (víko se otvírá dozadu): kamera obletí dozadu
+  const zezadu = () => (cur >= 24 && cur <= 27) || cur >= 30;   // panty, víko, kolík a slunečnice (víko se otvírá dozadu): kamera obletí dozadu
   const klidAz = (az) => AZ0 + 0.25 * (az + 0.4) + (zezadu() ? Math.PI : 0);
   const klidEl = (el) => (el < 0 ? el : 0.62 + 0.3 * (Math.min(el, 1.1) - 0.5));
   function shot(list, { az = null, el = null, pad = 1.2, grow = 0, bok = 0 } = {}) {
@@ -1703,7 +1703,7 @@ export async function start(el, url, ui) {
     if (my !== run) return;
     konec = true;
     akce('Hotovo!');
-    controls.target.copy(cam.t); camFree = true; controls.enabled = true; controls.autoRotate = true; controls.autoRotateSpeed = -0.6;
+    controls.target.copy(cam.t); camFree = true; controls.enabled = true; controls.autoRotate = false;   // na konci bez otáčení: zůstává pohled ze strany víka, kde sedí ptáci
     if (ui && ui.konec) ui.konec();
   }
   async function skoc(s) {
