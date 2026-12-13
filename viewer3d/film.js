@@ -835,11 +835,11 @@ export async function start(el, url, ui) {
   // Kamera stojí vždy před pracovním místem (díly leží za ním) a skoro se nehýbe:
   // požadovaný úhel se jen jemně natočí kolem jednoho směru.
   const AZ0 = Math.PI - 0.3;
-  const zezadu = () => (cur >= 24 && cur <= 27) || cur >= 30;   // panty, víko, kolík a slunečnice (víko se otvírá dozadu): kamera obletí dozadu
-  const klidAz = (az) => AZ0 + 0.25 * (az + 0.4) + (zezadu() ? Math.PI : 0);
-  const klidEl = (el) => (el < 0 ? el : 0.62 + 0.3 * (Math.min(el, 1.1) - 0.5));
-  function shot(list, { az = null, el = null, pad = 1.2, grow = 0, bok = 0 } = {}) {
-    az = az == null ? cam.az : klidAz(az) + bok; el = el == null ? cam.el : klidEl(el); pad *= 1.12;
+  const zezadu = () => cur >= 24;   // od pantů do konce zezadu (strana víka) – kamera se otočí jen jednou   // panty, víko, kolík a slunečnice (víko se otvírá dozadu): kamera obletí dozadu
+  const klidAz = (az) => AZ0 + 0.12 * (az + 0.4) + (zezadu() ? Math.PI : 0);
+  const klidEl = (el) => (el < 0 ? Math.max(el, -0.3) : 0.66 + 0.18 * (Math.min(el, 1.1) - 0.5));   // malé výkyvy výšky, pod stůl jen mírně
+  function shot(list, { az = null, el = null, pad = 1.2, grow = 0, bok = 0, elAbs = null } = {}) {
+    az = az == null ? cam.az : klidAz(az) + bok; el = elAbs ?? (el == null ? cam.el : klidEl(el)); pad *= 1.12;
     const b = wbox(list); if (grow) b.expandByScalar(grow);
     const t = b.getCenter(new Vector3());
     return { t, az, el, d: fitD(corners(b), t, dirOf(az, el), pad) };
@@ -874,8 +874,8 @@ export async function start(el, url, ui) {
     const f = { t: cam.t.clone(), az: cam.az, el: cam.el, d: cam.d };
     let daz = to.az - f.az;
     if (!long) daz = Math.atan2(Math.sin(daz), Math.cos(daz));
-    const lift = Math.min(0.28, f.t.distanceTo(to.t) / 1800);   // dlouhý přelet: kamera se cestou zvedne nad stůl
-    return tween(ms * Math.max(K, 0.42) / K, (k) => {   // kamera nikdy necuká: let aspoň 0,6 původní délky
+    const lift = Math.min(0.1, f.t.distanceTo(to.t) / 4000);   // dlouhý přelet: kamera se cestou zvedne nad stůl
+    return tween(ms * Math.max(K, 0.55) / K, (k) => {   // kamera nikdy necuká: let aspoň 0,6 původní délky
       if (my !== flyN) return;
       const e = easeS(k);
       cam.t.lerpVectors(f.t, to.t, e); cam.az = f.az + daz * e;
@@ -1612,7 +1612,7 @@ export async function start(el, url, ui) {
     },
     async G4() {
       const tg = P((u) => u.g === 'E4'), src = P((u) => u.g === 'T' && u.d === 'G');
-      await zaber([...desky('E'), ...src], { az: -0.4, el: 0.8, pad: 1.1 });
+      await zaber([...desky('E'), ...src], { az: -0.4, elAbs: 1.25, pad: 1.1 });   // zezadu, ale vysoko: přes hřeben je vidět i přední střecha
       akce('Poslední kotoučky');
       const pouzite = src.slice().sort((a, b) => wc(a).z - wc(b).z).slice(0, tg.length);
       await prilep(pouzite, tg);
