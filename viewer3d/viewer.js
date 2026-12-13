@@ -206,7 +206,7 @@ export async function start(el, url) {
     s.scale.set(34 + (i % 3) * 8, 13, 8 + (i % 2) * 2); s.position.set(x, 104 + (x + 300) * 0.03, VZ(x) + 15); s.receiveShadow = true; STROM.add(s);
   }
   for (const e of data.eyes) STROM.add(valec([e.c[0], e.c[1], e.c[2] + e.R], [e.c[0], e.c[1], VZ(e.c[0]) - 12], 1.4, provaz, 1.4, 8));
-  // ==== PTÁCI 3D – ZAČÁTEK (vzhled ptáků: PTACI a ptak(); viz KOLABORACE.md) ====
+  // ==== PTÁCI 3D – ZAČÁTEK (vzhled ptáků: PTACI a ptak(); viz docs/KOLABORACE.md) ====
   // Stylizovaní roztomilí 3D ptáci (podle ilustrací v ptaci/*.png):
   // jednolitý kapkovitý tvar těla, sametově matné peří, vrstvená přiléhavá křídla s proužkem,
   // vějířovitý vykrojený ocas, dvoudílný zahnutý zobák, živé oči s odlesky a opeřená stehýnka.

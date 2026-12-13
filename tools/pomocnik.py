@@ -83,7 +83,7 @@ def kontext():
         '# ŠABLONY 1 : 1 (texty a popisky na šablonách)\n\n' + text('sablony-A4.html') + '\n\n' + text('sablony-A3.html'),
         '# ŠTÍTKY NA SÁČKY A DÓZY S BARVOU\n\n' + bez_opakovani(text('stitky.html')),
         '# POLEP KRABICE\n\n' + text('krabice.html'),
-        '# ZÁKLADNÍ PARAMETRY (README)\n\n' + section('README.md', '## Základní parametry', '## Jak projekt funguje'),
+        '# ZÁKLADNÍ PARAMETRY (README)\n\n' + section('README.md', '## Základní parametry', '## Pro vývojáře'),
         '# KONSTRUKČNÍ PRAVIDLA A PROČ JE TO TAK (z dokumentace projektu)\n\n' + section('CLAUDE.md', '## Konstrukční pravidla', '## ⚠️ QR'),
         '# VÝSLEDKY 3D SIMULACE (ověřené míry, kolize, vruty, okraje – podle kroků)\n\n' + open(os.path.join(ROOT, 'simulace-vysledek.txt')).read().strip(),
         '# ZVUKY PTÁKŮ (QR kódy v návodu vedou na palmovnik.github.io/ptaci-bistro/z/<druh>)\n\n' + zvuky(),
