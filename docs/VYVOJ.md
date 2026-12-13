@@ -1,0 +1,59 @@
+# Vývoj – Ptačí bistro
+
+Technický popis projektu. Přehled pro čtenáře je v [README.md](../README.md), pravidla pro AI agenty v [CLAUDE.md](../CLAUDE.md).
+
+## Jak projekt funguje
+
+Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích knihoven** (kromě jednorázové přípravy kreseb ptáků `tools/ptaci_priprav.py`, Pillow) (vlastní 3D vektorový SVG renderer v `render3d.py` a společný geometrický model v `model.py`). Podrobná konstrukční pravidla a postup úprav najdeš v **[CLAUDE.md](../CLAUDE.md)**.
+
+| Soubor | Účel |
+| --- | --- |
+| `model.py` | Jediný zdroj pravdy pro všechny rozměry, díry, vruty, panty a výstupky |
+| `render3d.py` | 3D SVG renderer s řazením ploch a viditelným řešením průniků |
+| `kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D obrázků a piktogramů |
+| `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) a samostatných listů (`stitky.html`, `pro-tatu.html`, `karticka.html`, `dopis.html`) |
+| `ptaci/`, `birds.py` | Kresby 7 ptáků od Gemini (`ptaci/*.png`) a jejich zmenšeniny pro návod (`ptaci/web/`, připraví `tools/ptaci_priprav.py`) |
+| `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`) |
+| `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (120× OK) |
+| `style.css` | Vzhled a tiskové styly návodu |
+| `CLAUDE.md` | Instrukce pro AI agenty (Claude / Gemini): pracovní postup, povinné kontroly a konstrukční pravidla |
+
+## Přegenerování a kontrola
+
+```bash
+# 1. Vygenerovat šablony, návod a spustit 3D simulaci (120 kontrol, 0 chyb)
+python3 sablony.py
+python3 build.py
+python3 simulace.py | tee simulace-vysledek.txt
+
+# 2. Export návodu do PDF (macOS / Google Chrome)
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="Ptaci-bistro-navod.pdf" \
+  "file://$PWD/ptaci-bistro-tisk.html"
+
+# 3. Export šablon do PDF
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="Ptaci-bistro-sablony-A4.pdf" \
+  "file://$PWD/sablony-A4.html"   # a stejně A3 (sablony-A3.html → Ptaci-bistro-sablony-A3.pdf)
+
+# 4. Štítky, list Pro tátu a kartička (stejně: stitky.html → Ptaci-bistro-stitky.pdf,
+#    pro-tatu.html → Ptaci-bistro-pro-tatu.pdf, karticka.html → Ptaci-bistro-karticka.pdf)
+# Všechno najednou i s PNG náhledy pro kontrolu: tools/vyrenderuj_kontrolu.sh <dočasná složka>
+```
+
+## ⚠️ QR kódy – zvuky ptáků
+QR kódy v tištěném návodu vedou na `https://palmovnik.github.io/ptaci-bistro/z/<druh>` (GitHub Pages z větve `main`, kořen). **Nepřejmenovávat účet ani repozitář, nepřepínat repozitář na soukromý, nevypínat Pages a nepřesouvat ani nepřejmenovávat složku `z/` a soubory v ní** – vytištěné QR kódy by přestaly fungovat. Stránky generuje `tools/zvuky.py`, zdroje a licence nahrávek jsou v `z/zdroje.json`.
+
+## Pomocník (chatbot ke stavebnici)
+Kartička „Nevíš si rady? 1. Zeptej se táty. 2. Neví si rady ani táta? Zeptej se Pomocníka!“ má QR kód na `https://palmovnik.github.io/ptaci-bistro/pomocnik/#k=<kód sady>`. Dítě nebo táta tam vyfotí rozdělanou práci a zeptá se; Pomocník (Claude Opus 5.5) zná celý text návodu, sám si prohlíží obrázky kroků a odpovídá s obrázkem kroku z návodu (případně s kroužkem na důležitém místě). Odpovídá srozumitelně pro dítě a vysvětlí i proč se to dělá právě tak.
+
+- `pomocnik/` – stránka chatu (GitHub Pages) a obrázky kroků `kroky/NN.webp`.
+- `pomocnik-worker/` – Cloudflare Worker („vrátný“): API klíč jen v jeho šifrovaném úložišti, pouští jen platné kódy sad (uložené jako hash), denní limit na sadu i celkem, omezení velikosti fotek, CORS jen z GitHub Pages, fotky neukládá. Útratu navíc jistí limit workspace v Anthropic Console.
+- `tools/pomocnik.py` – po změně návodu přegeneruje `kontext.js` a obrázky kroků (potřebuje Pillow a PNG z `tools/vyrenderuj_kontrolu.sh`); pak `npx wrangler deploy` v `pomocnik-worker/`.
+- `tools/pomocnik_kody.py` – kódy sad a kartičky do `soukrome/` (**v .gitignore – kódy nesmí do veřejného repozitáře**; potřebuje `segno`). Zablokování kódu: smazat ho z `soukrome/kody-secret.json` a znovu `npx wrangler secret put KODY < ../soukrome/kody-secret.json`.
+- Předčítání hlasem: Worker (`/hlas`) čte odpovědi neurálním hlasem Azure – česky `AZURE_HLAS` (Antonín), celou anglickou odpověď (Sada PLUS) `AZURE_HLAS_EN` (en-GB Ryan); jazyk pozná `src/hlas.js`, stejná funkce je ve stránce pro záložní hlas z telefonu. Klíč: `npx wrangler secret put AZURE_SPEECH_KEY`. Testy: `cd pomocnik-worker && npm test`.
+- Upozornění pro Jana: když Pomocník neodpovídá (došel kredit, nefunguje klíč, přetížení, neočekávaná chyba, limity, Azure), Worker pošle POST `{title, message, tag}` na webhook Home Assistantu (secret `HA_WEBHOOK`, adresa hooks.nabu.casa). Každý druh nejvýš 1× za hodinu, po opravě přijde „✅ … zase funguje“ se stejným tagem. Bez textů dětí a bez kódů.
+
+⚠️ Adresa `pomocnik/` je vytištěná v QR kódech – **nepřesouvat ani nepřejmenovávat**.
