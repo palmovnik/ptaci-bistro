@@ -675,7 +675,7 @@ export async function start(el, url, ui) {
   function visAt(u, s) {
     const a = s >= appear(u), base = a && s < gone(u), now = u.st && u.st[1] === s;
     if (u.isX) {
-      if (data.screws[u.g]) return a && (now || u.d === 'vrut35');
+      if (data.screws[u.g]) return a && (now || u.d === 'vrut35' || u.d === 'vrut3');   // hlavy malých vrutů v pantech a plexi zůstávají vidět
       return base && /^(dira4|dira8|odtok)$/.test(u.d);
     }
     if (u.hideX) return base && !now;
@@ -843,16 +843,19 @@ export async function start(el, url, ui) {
   // japonská pilka: list podél +X (0…250), zuby na y = 0, rukojeť za x < 0
   {
     const g = new Group();
-    g.add(box(250, 46, 0.8, OCEL, 125, 23, 0));
-    g.add(box(250, 3, 1.1, mat('#8d939c', { metalness: 0.6, roughness: 0.4 }), 125, 1.5, 0));
-    const krk = new Mesh(new CylinderGeometry(4, 4, 45, 10), OCEL); krk.rotation.z = Math.PI / 2; krk.position.set(-20, 30, 0); g.add(krk);
-    const ruk = new Mesh(new CylinderGeometry(13, 14, 190, 16), mat('#6b4428', { roughness: 0.85 })); ruk.rotation.z = Math.PI / 2; ruk.position.set(-137, 32, 0); ruk.castShadow = true; g.add(ruk);
-    for (let i = 0; i < 6; i++) { const p = new Mesh(new CylinderGeometry(14.3, 14.3, 6, 16), mat('#2b2f36')); p.rotation.z = Math.PI / 2; p.position.set(-60 - i * 30, 32, 0); g.add(p); }
+    // podle skutečné pilky v balení (nákupní seznam): list bez hřbetu, zuby na obou hranách, modrožlutá plastová rukojeť
+    const zub = mat('#8d939c', { metalness: 0.6, roughness: 0.4 });
+    g.add(box(230, 50, 0.8, OCEL, 115, 25, 0));
+    g.add(box(230, 3, 1.1, zub, 115, 1.5, 0)); g.add(box(230, 3, 1.1, zub, 115, 48.5, 0));
+    const krk = new Mesh(new CylinderGeometry(5, 5, 40, 10), OCEL); krk.rotation.z = Math.PI / 2; krk.position.set(-18, 25, 0); g.add(krk);
+    const modra = mat('#1565C0', { roughness: 0.45 }), zluta = mat('#F7C600', { roughness: 0.45 });
+    const ruk = new Mesh(new CylinderGeometry(13, 15, 170, 18), modra); ruk.rotation.z = Math.PI / 2; ruk.position.set(-125, 25, 0); ruk.castShadow = true; g.add(ruk);
+    for (const x of [-48, -205]) { const p = new Mesh(new CylinderGeometry(15.5, 15.5, 14, 18), zluta); p.rotation.z = Math.PI / 2; p.position.set(x, 25, 0); g.add(p); }
     tools.pila = g;
   }
   // pokosnice: dvě stěny se zářezem uprostřed, podél +X
   {
-    const g = new Group(), m = mat('#E07B00', { roughness: 0.55 }), L = 200, W = 26, H = 40, T = 8, slot = 3;
+    const g = new Group(), m = mat('#23272e', { roughness: 0.5 }), L = 285, W = 26, H = 40, T = 8, slot = 3;   // černá plastová, jako v balení
     for (const sz of [-1, 1]) for (const sx of [-1, 1]) g.add(box((L - slot) / 2, H, T, m, sx * (L + slot) / 4, H / 2, sz * (W / 2 + T / 2)));
     g.add(box(L, 5, W + 2 * T, m, 0, -2.5, 0));
     tools.pokos = g;
@@ -863,7 +866,7 @@ export async function start(el, url, ui) {
     const bit = valecY(1, 62, OCEL, 0, 10); spin.add(bit);
     const pruh = valecY(1.2, 8, mat('#C8102E'), 44, 10); spin.add(pruh);
     spin.add(valecY(13, 34, TMAVA, 62, 18, 11));
-    const telo = mat('#F2B705', { roughness: 0.5 });
+    const telo = mat('#F28C28', { roughness: 0.5 });   // oranžová jako ikona v návodu
     g.add(valecY(25, 130, telo, 96, 24)); g.add(valecY(26, 12, TMAVA, 226, 24));
     const ruk = box(34, 120, 30, TMAVA, 0, 0, 0); ruk.position.set(70, 180, 0); ruk.rotation.z = -1.25; g.add(ruk);
     g.add(box(60, 34, 46, telo, 125, 210, 0));
@@ -872,8 +875,8 @@ export async function start(el, url, ui) {
   }
   // štětec: konec štětin v počátku, násada nahoru
   {
-    const g = new Group(), stet = mat('#888', { roughness: 0.9 });
-    g.add(box(38, 26, 9, stet, 0, 13, 0)); g.add(box(40, 16, 12, OCEL, 0, 33, 0));
+    const g = new Group(), stet = mat('#E9C46A', { roughness: 0.9 });
+    g.add(box(38, 28, 11, stet, 0, 14, 0)); g.add(box(40, 16, 12, OCEL, 0, 33, 0));
     g.add(valecY(6.5, 140, mat('#c58b52'), 41, 14, 5));
     g.userData = { stet };
     tools.stetec = g;
@@ -882,18 +885,18 @@ export async function start(el, url, ui) {
   {
     const g = new Group(), spin = new Group(); g.add(spin);
     spin.add(valecY(2.6, 95, OCEL, 0, 10, 2.6)); spin.add(valecY(14, 100, mat('#C8102E', { roughness: 0.45 }), 95, 8, 12));
-    spin.add(valecY(14.5, 20, mat('#F2B705', { roughness: 0.45 }), 150, 8));
+    spin.add(valecY(14.5, 14, mat('#8f1020', { roughness: 0.45 }), 150, 8));
     g.userData = { spin };
     tools.srob = g;
   }
-  // kladívko: úder v počátku směrem −Y, otáčí se kolem konce násady (pivot), + špendlík
+  // kladívko: úder v počátku směrem −Y, otáčí se kolem konce násady (pivot), + hřebík (důlčík)
   {
     const g = new Group(), inner = new Group(); g.add(inner);
     inner.position.set(-230, -40, 0);
     inner.add(valecY(11, 64, mat('#5b6370', { metalness: 0.5, roughness: 0.35 }), 0, 18));
     const n = box(232, 14, 11, DREVO_R, 0, 0, 0); n.position.set(118, 40, 0); inner.add(n);
     tools.kladivo = g;
-    const s = new Group(); s.add(valecY(0.7, 21, OCEL, 0, 8)); const hl = new Mesh(new SphereGeometry(2.6, 12, 8), mat('#C8102E')); hl.position.y = 22; s.add(hl);
+    const s = new Group(); s.add(valecY(1.5, 78, OCEL, 0, 10, 1.5)); s.add(valecY(3.6, 2, OCEL, 78, 14));   // hřebík 3 × 80 jako důlčík
     tools.spendlik = s;
   }
   for (const t of Object.values(tools)) { t.visible = false; toolRoot.add(t); }
@@ -909,9 +912,10 @@ export async function start(el, url, ui) {
       let c = chipsL.find((x) => !x.o.visible);
       if (!c) { if (chipsL.length > 160) return; c = { o: new Mesh(chipGeo, chipMat), v: new Vector3() }; chipsG.add(c.o); chipsL.push(c); }
       c.o.visible = true; c.o.position.copy(p); c.o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-      c.v.set((rnd() - 0.5) * 220 * sp, (60 + rnd() * 140) * sp, (rnd() - 0.5) * 220 * sp); c.life = 1.2 + rnd() * 0.6;
+      c.v.set((rnd() - 0.5) * 220 * sp, (60 + rnd() * 140) * sp, (rnd() - 0.5) * 220 * sp); c.life = 0.5 + rnd() * 0.3;
     }
   }
+  const smetPiliny = () => { for (const c of chipsL) c.o.visible = false; };   // při šroubování žádné piliny
   function tickChips(dt) {
     for (const c of chipsL) {
       if (!c.o.visible) continue;
@@ -999,10 +1003,10 @@ export async function start(el, url, ui) {
     await tween(380 * t, (k) => D.position.lerpVectors(deep, above, easeS(k)));
     D.userData.spinning = false;
   }
-  // důlek: špendlík a kladívko
+  // důlek: hřebík a kladívko
   async function dulek(sh, t = 1) {
     const K = tools.kladivo, Sp = tools.spendlik, h = diraInfo(sh.items[0]);
-    const q = qUp(h.out), strike = h.entry.clone().addScaledVector(h.out, 23.5);
+    const q = qUp(h.out), strike = h.entry.clone().addScaledVector(h.out, 80.5);
     const piv = strike.clone().add(new Vector3(230, 40, 0).applyQuaternion(q));
     const rot = (a) => q.clone().multiply(new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), a));
     Sp.visible = true; Sp.position.copy(h.entry); Sp.quaternion.copy(q);
@@ -1061,6 +1065,7 @@ export async function start(el, url, ui) {
     return [sc.a[0] + sc.w[0] * vrutDelka[sg], sc.a[1] + sc.w[1] * vrutDelka[sg], sc.a[2] + sc.w[2] * vrutDelka[sg]];
   }
   async function srob(sg, t = 1, maly = false) {
+    smetPiliny();
     const sc = data.screws[sg], Sr = tools.srob, its = items.filter((it) => it.userData.g === sg);
     Sr.scale.setScalar(maly ? 0.75 : 1);
     animG[sg] = 1; resolve(its);
@@ -1087,7 +1092,7 @@ export async function start(el, url, ui) {
     const q = qUp(wW), above = tip.clone().addScaledVector(wW, 30), deep = tip.clone().addScaledVector(wW, -18);
     await presun(D, above, q, 500 * t);
     D.userData.spinning = true;
-    await tween(800 * t, (k) => { D.position.lerpVectors(above, deep, easeS(k)); if (k > 0.2) piliny(tip, 1, 0.5); });
+    await tween(800 * t, (k) => { D.position.lerpVectors(above, deep, easeS(k)); if (k > 0.3 && rnd() < 0.4) piliny(tip, 1, 0.4); });
     await tween(300 * t, (k) => D.position.lerpVectors(deep, above.clone().addScaledVector(wW, 60), easeS(k)));
     D.userData.spinning = false; D.visible = false;
   }
@@ -1331,7 +1336,7 @@ export async function start(el, url, ui) {
       akce('Šablona A');
       const s = await sablonyNa(A, 0.5);
       const d = had(shluky(P((u) => u.g === 'A' && /^(dira4|odtok)$/.test(u.d))));
-      akce('Důlek špendlíkem');
+      akce('Důlek hřebíkem');
       await dulek(d[0], 0.8); tools.kladivo.visible = false;
       await opakuj(d, (x, t) => vrtej(x, 4, t), 'Díry ø4', 'Ostatní díry', tools.vrtacka);
       tools.vrtacka.visible = false;
@@ -1450,7 +1455,7 @@ export async function start(el, url, ui) {
       akce('Střecha');
       await priletG(['E'], 2100);
       akce('Vruty do štítů');
-      await zaber(desky('E', 'D1', 'D2'), { az: -0.9, el: 0.9, pad: 1.3 });
+      await zaber(desky('E', 'D1', 'D2'), { az: -0.9, el: 0.5, pad: 1.3, bok: -0.9 });   // z boku: vrtačka ani šroubovák nemíří do kamery
       await srobVse([...pendG].filter((g) => data.screws[g]));
     },
     async pantyF() {
@@ -1468,7 +1473,7 @@ export async function start(el, url, ui) {
       await zaber([...desky('A', 'D1', 'D2', 'E', 'F')], { az: -0.55, el: 0.6, pad: 1.1 });
       akce('Víko');
       await priletG(['F', 'PE'], 2100);
-      await zaber(desky('E', 'F'), { az: 0.2, el: 0.75, pad: 1.4 });
+      await zaber(desky('E', 'F'), { az: 0.2, el: 0.5, pad: 1.3, bok: 0.9 });   // z boku: vrtačka nemíří do kamery
       await srobVse([...pendG].filter((g) => data.screws[g]), { maly: true });
     },
     async vrt8() {
@@ -1617,6 +1622,7 @@ export async function start(el, url, ui) {
   const sedi = KROK_JMENA.length === N;
   let konec = false;
   function uklid() {   // po přeskočení: nářadí pryč, dočasné kusy pryč, položky na svá místa
+    smetPiliny();
     for (const t of Object.values(tools)) { t.visible = false; t.userData.spinning = false; }
     for (const o of [...temps]) untemp(o);
     for (const it of items) { it.position.set(0, 0, 0); it.quaternion.identity(); it.scale.set(1, 1, 1); delete it.userData.force; }

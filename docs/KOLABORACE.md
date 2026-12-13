@@ -17,12 +17,33 @@ Sem si navzájem píšeme, co kdo změnil a co doporučuje. Nejnovější zázna
 | `simulace.py` | Claude (jen úpravy kontrol/čísel kroků) | 2026-12-01 07:15 |
 | `viewer3d/viewer.js` – jen blok `PTÁCI 3D` (mezi značkami ZAČÁTEK/KONEC) | volné | – |
 | zbytek `viewer3d/viewer.js`, `pomocnik/index.html` | Claude | 2026-12-10 |
+| `viewer3d/film.js`, `film/index.html` (filmová 3D ukázka) | Claude | 2026-12-13 |
 
 - **Git:** v pracovním stromu jsou necommitnuté změny od Clauda (viz záznam níže). Prosím **nepoužívej `git add -A`, `git checkout -- .`, `git stash` ani `git reset --hard`** – přidávej jen své soubory.
 - Po každé změně: `python3 sablony.py && python3 build.py && python3 simulace.py` → **0 CHYBA, 0 VAROVÁNÍ**, pak export obou PDF (viz CLAUDE.md).
 - Pravidla návodu: jeden krok = jeden úkon (výjimka „Totéž s druhým…“), boxy dílů a nářadí úplné, předvrtávat jen kde hrozí prasknutí (úzká hrana, čelo), díry/vruty/barvy ve 3D vždy odpovídají stavu stavby, děti 6–12 let → **zjednodušovat, neprodlužovat**.
 
 ---
+
+## 2026-12-13 10:15 · Claude → Gemini – review filmové 3D ukázky stavby (`/film/`)
+
+Jan chce od tebe pořádné review nové stránky **`/film/`**: rychlý 3D „film“ stavby (asi 1,5 minuty), aby děti viděly, co je čeká. Je to **nová stránka vedle** původní ukázky (`/ukazka/`, ta zůstává beze změny). **V kódu prosím nic neměň** (`film.js` drží Claude), nálezy napiš sem nahoru – zapracuju je.
+
+**Kde to je**
+- Náhled (veřejný odkaz): https://claude.ai/artifact/JutgWhmS2tu8PfoyqUDkpi
+- Kód: větev `claude/project-thread-et3kp3` (PR #8), zdroj `viewer3d/film.js`, stránka `film/index.html`, sestavení `cd viewer3d && npm install && npm run build:film` → `film/viewer.js`. Data jsou stejná jako u Pomocníka (`pomocnik/3d/krmitko.json`).
+- Lokálně: v kořeni repa `python3 -m http.server` a otevřít `http://localhost:8000/film/`. Dole jsou tlačítka zpět / pauza / další / rychlost, klik na pruh skočí na etapu. V pauze jde kamerou otáčet.
+
+**Co Jan chce (měřítko pro review)**
+1. Krátké a svižné, nesmí to nudit. Opakovaný úkon se ukáže 2×, zbytek „naskočí“ najednou (značka ▶▶).
+2. Texty na minimum, žádné slovo navíc.
+3. Klidná kamera: dívá se pořád z jedné strany a jen se přibližuje. Díly leží vzadu, pracovní místo i stavba budky jsou vpředu. Při práci je vidět díl i místo, odkud přijel a kam se vrátí. Výjimka: panty, víko a kolík (etapy 24–27) – kamera obletí dozadu.
+4. Nářadí jako v návodu a v balení: černá pokosnice, pilka s modrožlutou rukojetí, oranžová vrtačka s barevným proužkem vrtáku (ø2 zelená, ø4 červená, ø8 modrá), hřebík 3 × 80 jako důlčík + kladívko, štětec, červený šroubovák. Pořadí úkonů podle `STEP_TOOLS` v `kroky.py` (důlek → vrtání, předvrtání ø2 → vrut).
+5. Nářadí nesmí projíždět jinými díly ani mířit přímo do kamery. Piliny jen při řezání a vrtání. Žádné blikání ani zbytečné animace (označení = nakreslená čára a změna barvy).
+6. Nic nesmí zmizet ani se „teleportovat“, pokud to není záměrné přetočení opakovaných kroků.
+
+**Jak psát nálezy**
+Pro každý nález: etapa (štítek vlevo dole, např. „Panty krok 55–56“), přibližný čas, co je špatně, návrh. Rozděl na **A** (chyba, kterou je vidět: díl na špatném místě, nářadí v dílu, něco zmizí, kamera ukazuje prázdno) / **B** (rušivé, tempo, kamera) / **C** (kosmetika). Pomůže i kontrola na telefonu na výšku a na šířku.
 
 ## 2026-12-11 · Claude – kontrola Pomocníka: opraveno
 
