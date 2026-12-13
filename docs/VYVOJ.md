@@ -6,7 +6,7 @@ Technický popis projektu. Přehled pro čtenáře je v [README.md](../README.md
 
 Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích knihoven** (kromě jednorázové přípravy kreseb ptáků `tools/ptaci_priprav.py`, Pillow) (vlastní 3D vektorový SVG renderer v `generator/render3d.py` a společný geometrický model v `generator/model.py`). Podrobná konstrukční pravidla a postup úprav najdeš v **[CLAUDE.md](../CLAUDE.md)**.
 
-Generátory leží ve složce `generator/`, hotové výstupy (HTML, PDF) zapisují do kořene repa, protože každý soubor v kořeni je živá adresa na GitHub Pages.
+Generátory leží ve složce `generator/`. Webový návod `ptaci-bistro.html` zapisují do kořene, tiskové HTML a vektorová PDF do `vystup/`; rastrové kopie k tisku jsou v `tisk/`.
 
 | Soubor | Účel |
 | --- | --- |
@@ -32,17 +32,17 @@ python3 generator/simulace.py | tee generator/simulace-vysledek.txt
 # 2. Export návodu do PDF (macOS / Google Chrome)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-navod.pdf" \
-  "file://$PWD/ptaci-bistro-tisk.html"
+  --print-to-pdf="vystup/Ptaci-bistro-navod.pdf" \
+  "file://$PWD/vystup/ptaci-bistro-tisk.html"
 
 # 3. Export šablon do PDF
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="Ptaci-bistro-sablony-A4.pdf" \
-  "file://$PWD/sablony-A4.html"   # a stejně A3 (sablony-A3.html → Ptaci-bistro-sablony-A3.pdf)
+  --print-to-pdf="vystup/Ptaci-bistro-sablony-A4.pdf" \
+  "file://$PWD/vystup/sablony-A4.html"   # a stejně A3 (vystup/sablony-A3.html → vystup/Ptaci-bistro-sablony-A3.pdf)
 
 # 4. Štítky, list Pro tátu a kartička (stejně: stitky.html → Ptaci-bistro-stitky.pdf,
-#    pro-tatu.html → Ptaci-bistro-pro-tatu.pdf, karticka.html → Ptaci-bistro-karticka.pdf)
+#    pro-tatu.html → Ptaci-bistro-pro-tatu.pdf, karticka.html → Ptaci-bistro-karticka.pdf – vše ve vystup/)
 # Všechno najednou i s PNG náhledy pro kontrolu: tools/vyrenderuj_kontrolu.sh <dočasná složka>
 ```
 

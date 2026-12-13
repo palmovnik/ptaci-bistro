@@ -28,7 +28,7 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME)
         pg = b.new_page(viewport={'width': 1600, 'height': 1132}, device_scale_factor=2)
-        pg.goto('file://' + os.path.abspath(os.path.join(ROOT, 'ptaci-bistro-tisk.html')))
+        pg.goto('file://' + os.path.abspath(os.path.join(ROOT, 'vystup', 'ptaci-bistro-tisk.html')))
         pg.wait_for_load_state('networkidle')
         pg.add_style_tag(content='html,body{background:#fff!important} .notice{display:none!important} body *{visibility:hidden!important} .kresba, .kresba *{visibility:visible!important}')
         steps = pg.query_selector_all('.step')

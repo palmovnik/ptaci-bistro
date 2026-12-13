@@ -5,7 +5,7 @@ import re, sys, os
 from PIL import Image, ImageDraw
 src, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
-html = open(os.path.join(os.path.dirname(__file__), '..', 'ptaci-bistro-tisk.html'), encoding='utf-8').read()
+html = open(os.path.join(os.path.dirname(__file__), '..', 'vystup', 'ptaci-bistro-tisk.html'), encoding='utf-8').read()
 pages = re.split(r'<section class="page', html)[1:]
 crops = {}
 for i, pg in enumerate(pages, 1):

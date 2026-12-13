@@ -150,7 +150,7 @@ rows2 = ''.join('<div class="r">%s%s</div>' % (st(PILA), st(VRUT16)) for _ in ra
 rows2 += ''.join('<div class="r">%s</div>' % (st(POKOS) * 2) for _ in range(4))
 rows2 += ''.join('<div class="r">%s</div>' % (st(STETEC) * 2) for _ in range(2))
 html = ARCH % (CSS, rows, rows2)
-out = os.path.join(ROOT, 'doplnky.html')
+out = os.path.join(ROOT, 'vystup', 'doplnky.html')
 open(out, 'w').write(html)
 
 # Náhled umístění na stranách 3 a 4 (mm od levého horního rohu A4 na šířku).
@@ -178,7 +178,7 @@ def pdf(src, dst):
                     '--allow-file-access-from-files', '--print-to-pdf=' + dst, 'file://' + src],
                    check=True, capture_output=True, timeout=120)
 
-dst = os.path.join(ROOT, 'Ptaci-bistro-doplnky.pdf')
+dst = os.path.join(ROOT, 'vystup', 'Ptaci-bistro-doplnky.pdf')
 pdf(out, dst)
 shutil.copy(dst, os.path.join(ROOT, 'tisk', 'Ptaci-bistro-doplnky.pdf'))
 pdf('/tmp/doplnky-nahled.html', '/tmp/doplnky-nahled.pdf')
@@ -226,9 +226,9 @@ ARCH2 = '''<!doctype html><html lang="cs"><head><meta charset="utf-8"><title>Dop
 p1 = ''.join('<div class="r">%s</div>' % (st(POKOS) * 2) for _ in range(4)) + ''.join('<div class="r">%s</div>' % (st(NATIRANI) * 2) for _ in range(4))
 p2 = ''.join('<div class="r">%s</div>' % (st(KOLIK) * 2) for _ in range(4)) + ''.join('<div class="r">%s</div>' % (st(PASKY) * 2) for _ in range(4))
 p3 = ''.join('<div class="r">%s</div>' % st(TATA) for _ in range(8))
-out2 = os.path.join(ROOT, 'doplnky-2.html')
+out2 = os.path.join(ROOT, 'vystup', 'doplnky-2.html')
 open(out2, 'w').write(ARCH2 % (CSS2, p1, p2))
-dst2 = os.path.join(ROOT, 'Ptaci-bistro-doplnky-2.pdf')
+dst2 = os.path.join(ROOT, 'vystup', 'Ptaci-bistro-doplnky-2.pdf')
 pdf(out2, dst2)
 shutil.copy(dst2, os.path.join(ROOT, 'tisk', 'Ptaci-bistro-doplnky-2.pdf'))
 print('Ptaci-bistro-doplnky-2.pdf')

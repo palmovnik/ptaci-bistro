@@ -18,25 +18,25 @@ Všechno je hotové k tisku. Tiskni ze složky [`tisk/`](tisk/), vždy na **100 
 
 | Soubor | Co to je |
 | --- | --- |
-| [Návod](Ptaci-bistro-navod.pdf) | 54 stran A4 na šířku: 67 kroků, díly a vruty 1 : 1, Ptačí přestávky, deník a diplom |
+| [Návod](tisk/Ptaci-bistro-navod.pdf) | 54 stran A4 na šířku: 67 kroků, díly a vruty 1 : 1, Ptačí přestávky, deník a diplom |
 | [Šablony A4](Ptaci-bistro-sablony-A4.pdf) a [A3](Ptaci-bistro-sablony-A3.pdf) | 6 šablon 1 : 1 – přiložit, ťuknout, vrtat |
-| [Pro tátu](Ptaci-bistro-pro-tatu.pdf) | 2 listy: co čekat, plán na 4 dny, rychlé záchrany |
-| [Dopis k dárku](Ptaci-bistro-dopis.pdf) | 1 list úplně navrch krabice |
-| [Kartička s ptáky](Ptaci-bistro-karticka.pdf) | 7 ptáků od krmítka, na parapet |
-| [Štítky na sáčky](Ptaci-bistro-stitky.pdf) a [polep krabice](Ptaci-bistro-krabice.pdf) | samolepky na balení |
-| [Nářezový plán](Ptaci-bistro-rezy.pdf) | jak nařezat desku, hranolky a kulatinu |
+| [Pro tátu](tisk/Ptaci-bistro-pro-tatu.pdf) | 2 listy: co čekat, plán na 4 dny, rychlé záchrany |
+| [Dopis k dárku](tisk/Ptaci-bistro-dopis.pdf) | 1 list úplně navrch krabice |
+| [Kartička s ptáky](tisk/Ptaci-bistro-karticka.pdf) | 7 ptáků od krmítka, na parapet |
+| [Štítky na sáčky](tisk/Ptaci-bistro-stitky.pdf) a [polep krabice](tisk/Ptaci-bistro-krabice.pdf) | samolepky na balení |
+| [Nářezový plán](tisk/Ptaci-bistro-rezy.pdf) | jak nařezat desku, hranolky a kulatinu |
 
 ## Co potřebuješ ty
 
 - **Materiál a balení** – všechno je v **[nákupním seznamu](NAKUPNI-SEZNAM.md)**: co koupit, kolik a co patří do kterého sáčku.
 - **Tiskárnu** na A4 a A3 (nebo copy centrum) – co na jaký papír, je v nákupním seznamu.
-- **Pilu**, nebo nech desku nařezat v prodejně – podle [nářezového plánu](Ptaci-bistro-rezy.pdf).
+- **Pilu**, nebo nech desku nařezat v prodejně – podle [nářezového plánu](tisk/Ptaci-bistro-rezy.pdf).
 - **Nářadí doma na stavbu:** metr, vrtačka s vrtáky ø4 do kovu a ø8 do dřeva (aspoň 11 cm), kladívko, šroubováky PH2 a malý PH1, nůžky. Ostatní je v krabici.
 - **Čas:** stavba zabere asi 10–12 hodin, rozložených do 4 dnů.
 
 ## Jak na to
 
-1. **Nakup a nařež** podle [nákupního seznamu](NAKUPNI-SEZNAM.md) a [nářezového plánu](Ptaci-bistro-rezy.pdf).
+1. **Nakup a nařež** podle [nákupního seznamu](NAKUPNI-SEZNAM.md) a [nářezového plánu](tisk/Ptaci-bistro-rezy.pdf).
 2. **Vytiskni** soubory ze složky [`tisk/`](tisk/) na 100 % (ne „přizpůsobit stránce“). Návod jednostranně, s kroužkovou vazbou nahoře.
 3. **Zabal** díly do 8 sáčků se štítky. Co patří do kterého, je v nákupním seznamu.
 4. **Daruj.** Navrch krabice dej dopis a pod něj list Pro tátu.
