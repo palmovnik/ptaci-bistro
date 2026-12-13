@@ -784,7 +784,7 @@ export async function start(el, url, ui) {
   canvas.addEventListener('pointerdown', () => { pustil = Infinity; });
   window.addEventListener('pointerup', () => { if (drzi) pustil = performance.now(); });
   canvas.addEventListener('wheel', () => { if (drzi) pustil = performance.now(); }, { passive: true });
-  controls.maxPolarAngle = Math.PI * 0.49; controls.minDistance = 150; controls.maxDistance = 5000; controls.screenSpacePanning = true;
+  controls.maxPolarAngle = Math.PI * 0.95; controls.minDistance = 150; controls.maxDistance = 5000; controls.screenSpacePanning = true;
   let panelH = 0;
   function viewOffset() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
