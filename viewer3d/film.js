@@ -847,7 +847,7 @@ export async function start(el, url, ui) {
     g.add(valecY(25, 130, telo, 96, 24)); g.add(valecY(26, 12, TMAVA, 226, 24));
     const ruk = box(34, 120, 30, TMAVA, 0, 0, 0); ruk.position.set(70, 180, 0); ruk.rotation.z = -1.25; g.add(ruk);
     g.add(box(60, 34, 46, telo, 125, 210, 0));
-    g.userData = { spin, bit, pruh, setBit(d) { bit.scale.set(d / 2, 1, d / 2); pruh.scale.set(d / 2, 1, d / 2); pruh.material.color.set(DIA_COL[d] || '#888'); } };
+    g.userData = { spin, bit, pruh, setBit(d) { bit.scale.set(d / 2, bit.scale.y, d / 2); pruh.scale.set(d / 2, 1, d / 2); pruh.material.color.set(DIA_COL[d] || '#888'); } };
     tools.vrtacka = g;
   }
   // štětec: konec štětin v počátku, násada nahoru
@@ -920,7 +920,7 @@ export async function start(el, url, ui) {
   function shiftWorld(it, from, to) {
     const p = it.parent; it.position.copy(p.worldToLocal(to.clone())).sub(p.worldToLocal(from.clone()));
   }
-  const wc = (it) => { root.updateMatrixWorld(true); return it.parent.localToWorld(it.userData.c.clone()); };
+  const wc = (it) => { root.updateMatrixWorld(true); return it.localToWorld(it.userData.c.clone()); };   // i s vlastním posunem položky
 
   // ---- díra: kde je, odkud se vrtá ----
   const DIRY = new Set(['dira2', 'dira4', 'dira8', 'odtok', 'dirka', 'dulek']);
@@ -964,12 +964,18 @@ export async function start(el, url, ui) {
   // vrtání jedné díry
   async function vrtej(sh, dia, t = 1, hloubka = null) {
     const D = tools.vrtacka, h = diraInfo(sh.items.find((x) => x.userData.isX) || sh.items[0]);
-    D.userData.setBit(dia);
+    if (D.visible && D.userData.dia !== dia) {   // výměna vrtáku
+      const b = D.userData.bit;
+      await tween(250, (k) => b.scale.y = 1 - k);
+      D.userData.setBit(dia);
+      await tween(250, (k) => b.scale.y = k);
+    } else D.userData.setBit(dia);
+    D.userData.dia = dia;
     const q = qUp(h.out), above = h.entry.clone().addScaledVector(h.out, 30), deep = h.entry.clone().addScaledVector(h.out, -(hloubka ?? Math.min(h.len + 1, 20)));
     await presun(D, above, q, 550 * t);
     D.userData.spinning = true;
-    await tween(1000 * t, (k) => { D.position.lerpVectors(above, deep, easeS(k)); if (k > 0.15) piliny(h.entry, 1, 0.6); });
-    resolve(sh.items); glow(sh.items, 500);
+    await tween(1000 * t, (k) => { D.position.lerpVectors(above, deep, easeS(k)); if (k > 0.15 && t > 0.2) piliny(h.entry, 1, 0.6); });
+    resolve(sh.items); if (t > 0.2) glow(sh.items, 500);
     await tween(380 * t, (k) => D.position.lerpVectors(deep, above, easeS(k)));
     D.userData.spinning = false;
   }
@@ -985,7 +991,7 @@ export async function start(el, url, ui) {
       await tween(ms * Math.max(0.6, t), (k) => { K.quaternion.copy(rot(a + (b - a) * k)); });
       if (b === 0) Sp.position.addScaledVector(h.out, -1);
     }
-    Sp.visible = false; resolve(sh.items); glow(sh.items, 400);
+    Sp.visible = false; resolve(sh.items); if (t > 0.2) glow(sh.items, 400);
     await tween(160 * t, (k) => K.quaternion.copy(rot(-0.75 * k)));
   }
   // šablona: bílý papír na desku (ležící desky A, D)
@@ -1001,13 +1007,13 @@ export async function start(el, url, ui) {
     return { pryc: () => tween(600, (k) => sh.forEach((m) => { m.material.opacity = op * (1 - k); m.position.y += 0.6; })).then(() => sh.forEach(untemp)) };
   }
   // řez pilkou podél čáry a–b na desce s normálou n (roh štítu)
-  async function rezPilou(a, b, n, ms) {
+  async function rezPilou(a, b, n, ms, rychle = false) {
     const Pl = tools.pila, L = b.clone().sub(a).normalize(), A = 0.25;
     const u = L.clone().multiplyScalar(Math.cos(A)).addScaledVector(n, -Math.sin(A)).normalize(), hh = L.clone().multiplyScalar(Math.sin(A)).addScaledVector(n, Math.cos(A)).normalize();
     const q = qBasis(u, hh);
     const at = (front, stroke) => front.clone().addScaledVector(n, -9).sub(new Vector3(190 + stroke, 0, 0).applyQuaternion(q));
-    await presun(Pl, at(a, 0), q, 600);
-    const tahy = Math.max(3, Math.round(ms / 330));
+    await presun(Pl, at(a, 0), q, rychle ? 200 : 600);
+    const tahy = rychle ? 1 : Math.max(2, Math.round(ms / 650));
     await tween(ms, (k) => { const f = a.clone().lerp(b, easeS(k)); Pl.position.copy(at(f, Math.sin(k * Math.PI * 2 * tahy) * 38)); if (rnd() < 0.5) piliny(f, 1, 0.5); });
   }
   // řez v pokosnici: hranolek / kulatina podél světové osy X, řez v místě x
@@ -1019,7 +1025,7 @@ export async function start(el, url, ui) {
     const u = new Vector3(0, 0, 1), q = qBasis(u, Y.clone());
     const at = (y, stroke) => new Vector3(x, y, z).sub(new Vector3(125 + stroke, 0, 0).applyQuaternion(q));
     await presun(Pl, at(vyska + 4, 0), q, rychle ? 120 : 500);
-    const tahy = rychle ? 1 : Math.max(3, Math.round(ms / 300));
+    const tahy = rychle ? 1 : Math.max(2, Math.round(ms / 600));
     await tween(ms, (k) => { Pl.position.copy(at(vyska + 4 - (vyska + 3.5) * k, Math.sin(k * Math.PI * 2 * tahy) * (rychle ? 70 : 50))); if (rnd() < (rychle ? 0.9 : 0.6)) piliny(new Vector3(x, vyska * (1 - k) + 1, z), 1, 0.6); });
     await tween(rychle ? 90 : 300, (k) => Pl.position.copy(at(0.5 + 40 * k, 0)));
   }
@@ -1053,7 +1059,7 @@ export async function start(el, url, ui) {
   async function srobVse(sgs, { pomalu = 2, maly = false } = {}) {
     root.updateMatrixWorld(true);
     sgs = had(sgs.map((g) => ({ g, c: G[g].outer.localToWorld(v3(data.screws[g].b)) }))).map((x) => x.g);
-    for (let i = 0; i < sgs.length; i++) await srob(sgs[i], i < pomalu ? 1 : 0.45, maly);
+    for (let i = 0; i < sgs.length; i++) { if (i === pomalu) akce('…a další vruty stejně', true); await srob(sgs[i], i < pomalu ? 1 : 0.18, maly); }
     tools.srob.visible = false;
   }
   // natírání štětcem: barva přibývá za štětcem (ořezová rovina)
@@ -1108,6 +1114,17 @@ export async function start(el, url, ui) {
     await Promise.all(prace);
   }
 
+  // čára řezu rohu štítu: přepona trojúhelníku na horní ploše desky
+  function rezCara(r) {
+    const V = r.userData.V, tri = V.slice(0, 3), off = sub(V[3], V[0]), E3 = [[0, 1], [1, 2], [2, 0]];
+    let bi = 0, bl = 0; E3.forEach(([x, y], j) => { const l = Math.hypot(...sub(tri[x], tri[y])); if (l > bl) { bl = l; bi = j; } });
+    const [ia, ib] = E3[bi];
+    root.updateMatrixWorld(true);
+    const W = (p) => r.localToWorld(v3(p)), P2 = (p) => [p[0] + off[0], p[1] + off[1], p[2] + off[2]];
+    const a0 = W(tri[ia]), a1 = W(P2(tri[ia])), top = a1.y > a0.y;
+    const pick = (p) => (top ? W(P2(p)) : W(p));
+    return { A: pick(tri[ia]), B: pick(tri[ib]), n: (top ? a1.clone().sub(a0) : a0.clone().sub(a1)).normalize() };
+  }
   // ---- díl, na kterém se pracuje, se přesune stranou na volné místo (nářadí pak nezasahuje do ostatních dílů) ----
   const MISTO = () => (cur < 19 ? new Vector3(0, 0, -20) : new Vector3(-1000, 0, 330));
   async function vyjmi(list, cam = null, ms = 900) {
@@ -1130,7 +1147,15 @@ export async function start(el, url, ui) {
   }
 
   // ================= SCÉNÁŘ: co se v které etapě děje =================
-  const akce = (t) => ui && ui.akce && ui.akce(t);
+  const akce = (t, ff = false) => ui && ui.akce && ui.akce(t, ff);
+  const RYCHLE = 0.07;   // opakované kroky: první dva ukázat, zbytek „přetočit“
+  async function opakuj(list, fn, text, dalsi) {
+    for (let i = 0; i < list.length; i++) {
+      if (i === 0 && text) akce(text);
+      if (i === 2 && dalsi) akce(dalsi, true);
+      await fn(list[i], i < 2 ? 1 : RYCHLE, i);
+    }
+  }
   const vidim = () => items.filter((it) => it.visible && meshesOf(it).length);
   const mojeG = (g, f = () => true) => items.filter((it) => it.userData.g === g && f(it.userData));
   const desky = (...gs) => items.filter((it) => gs.includes(it.userData.g) && /^[A-HP]$/.test(it.userData.d) && it.visible);
@@ -1145,46 +1170,47 @@ export async function start(el, url, ui) {
       tagsOn(false);
     },
     async sabD() {
+      // obdélník → tvar štítu + rohy hned, rohy zatím v barvě dřeva (bez přetahování ploch a blikání)
+      const rohy = P((u) => u.d === 'odpad');
+      const rm = allMeshes(rohy); rm.forEach((m) => m.material.color.copy(WOOD));
+      resolve([...P((u) => u.d === 'D'), ...rohy]);
       const D = desky('D1', 'D2');
       await zaber(D, { az: -0.15, el: 1.1, pad: 1.5 });
-      akce('Na štíty přiložíme šablonu D');
-      resolve(P((u) => u.d === 'D'));   // obdélník → tvar štítu hned (jinak by se červené rohy přetahovaly s obdélníkem a blikaly)
+      akce('Podle šablony D nakreslíme čáru – rohy za ní půjdou pryč');
       const s = await sablonyNa(D);
-      akce('Rohy za čarou (červeně) půjdou pryč');
-      for (const r of P((u) => u.d === 'odpad')) { resolve([r]); glow([r], 600, 0xff6a3a); await sleep(450); }
-      await sleep(700);
+      const cary = rohy.map((r) => { const c = rezCara(r); c.m = temp(new Mesh(new BoxGeometry(1, 1, 1), new MeshBasicMaterial({ color: 0xC8102E }))); c.m.visible = false; return c; });
+      await tween(800, (k) => cary.forEach((c) => {
+        const B = c.A.clone().lerp(c.B, easeS(k)), L = B.distanceTo(c.A);
+        c.m.visible = L > 0.5; c.m.position.copy(c.A).lerp(B, 0.5).addScaledVector(c.n, 1.2);
+        c.m.scale.set(Math.max(0.5, L), 1.8, 1.8); c.m.quaternion.setFromUnitVectors(new Vector3(1, 0, 0), c.B.clone().sub(c.A).normalize());
+      }));
       await s.pryc();
+      await tween(400, (k) => rm.forEach((m) => m.material.color.copy(WOOD).lerp(m.material.userData.c0, k)));   // rohy za čarou zčervenají
+      await sleep(900);
+      cary.forEach((c) => untemp(c.m));
     },
     async rezD() {
-      const rohy = P((u) => u.d === 'odpad').sort((a, b) => a.userData.g.localeCompare(b.userData.g));
-      let ns = null;
-      for (let i = 0; i < rohy.length; i++) {
-        if (!ns || !ns.g.includes(rohy[i].userData.g)) {
-          if (ns) await ns.vrat();
-          ns = await vyjmi(desky(rohy[i].userData.g), { az: -0.3, el: 0.95, pad: 1.6 }); ns.g = rohy[i].userData.g;
+      const rohy = P((u) => u.d === 'odpad');
+      const po = ['D1', 'D2'].map((g) => rohy.filter((r) => r.userData.g === g)).filter((l) => l.length);
+      let n = 0;
+      for (const [j, l] of po.entries()) {
+        const ns = await vyjmi(desky(l[0].userData.g), { az: -0.3, el: 0.95, pad: 1.45 });
+        for (const r of l) {
+          const c = rezCara(r), pomalu = n < 2;
+          if (n === 0) akce('Japonskou pilkou uřízneme roh podél čáry');
+          if (n === 2) akce('…a další rohy stejně', true);
+          await rezPilou(c.A, c.B, c.n, pomalu ? 1600 : 350, !pomalu);
+          const c0 = wc(r), b = wbox(desky(r.userData.g)), ven = c0.clone().sub(b.getCenter(new Vector3())).setY(0).normalize();
+          r.userData.force = true;
+          await tween(pomalu ? 550 : 200, (k) => { shiftWorld(r, c0, c0.clone().addScaledVector(ven, 45 * k).add(new Vector3(0, 25 * Math.sin(Math.PI * k), 0))); fade([r], 1 - k); });
+          fade([r], 1); r.position.set(0, 0, 0); delete r.userData.force; resolve([r]);
+          n++;
         }
-        const r = rohy[i], V = r.userData.V, tri = V.slice(0, 3), off = sub(V[3], V[0]);
-        let bi = 0, bl = 0; [[0, 1], [1, 2], [2, 0]].forEach(([x, y], j) => { const l = Math.hypot(...sub(tri[x], tri[y])); if (l > bl) { bl = l; bi = j; } });
-        const [ia, ib] = [[0, 1], [1, 2], [2, 0]][bi];
-        root.updateMatrixWorld(true);
-        const W = (p) => r.parent.localToWorld(v3(p));
-        const a0 = W(tri[ia]), a1 = W([tri[ia][0] + off[0], tri[ia][1] + off[1], tri[ia][2] + off[2]]);
-        const top = a1.y > a0.y, n = (top ? a1.clone().sub(a0) : a0.clone().sub(a1)).normalize();
-        const pick = (p) => (top ? W([p[0] + off[0], p[1] + off[1], p[2] + off[2]]) : W(p));
-        const A = pick(tri[ia]), B = pick(tri[ib]);
-        await zaber([r, A.clone().addScaledVector(n, 70), A.clone().add(new Vector3(-90, 0, -90)), B.clone().add(new Vector3(90, 0, 90))], { az: -0.35 + (i % 2) * 0.3, el: 0.85, pad: 1.25, ms: i ? 1300 : 1800 });
-        akce(`Japonskou pilkou uřízneme roh ${i + 1} ze ${rohy.length}`);
-        await rezPilou(A, B, n, i < 2 ? 2600 : 1700);
-        // roh odpadne
-        const c0 = wc(r), b = wbox(desky(r.userData.g)), ven = c0.clone().sub(b.getCenter(new Vector3())).setY(0).normalize();
-        r.userData.force = true;
-        await tween(650, (k) => { shiftWorld(r, c0, c0.clone().addScaledVector(ven, 45 * k).add(new Vector3(0, 25 * Math.sin(Math.PI * k), 0))); fade([r], 1 - k); });
-        fade([r], 1); r.position.set(0, 0, 0); delete r.userData.force; resolve([r]);
+        tools.pila.visible = false;
+        await ns.vrat(j === po.length - 1 ? 900 : 600);
       }
-      tools.pila.visible = false;
-      if (ns) await ns.vrat();
       akce('Štíty mají tvar domečku');
-      await zaber(desky('D1', 'D2'), { el: 0.9, pad: 1.4 });
+      await sleep(600);
     },
     rezB: () => hranolek('B', 'Z prvního hranolku 2 dlouhé lišty B'),
     rezC: () => hranolek('C', 'Z druhého hranolku 2 krátké lišty C'),
@@ -1205,61 +1231,60 @@ export async function start(el, url, ui) {
       const prvni = disky.slice().sort((a, b) => wc(a).distanceTo(wc(dirDisk)) - wc(b).distanceTo(wc(dirDisk)))[0];
       const ost = had(disky.filter((x) => x !== prvni).map((it) => ({ it, c: wc(it) }))).map((x) => x.it);
       const poradi = [prvni, ...ost];
-      // tyč v souřadnicích modelu: osa x od −280 do 220 (navrtaný konec), y = 690, z = 10 – zjištěno z tělesa
+      // tyč v souřadnicích modelu (osa x, navrtaný konec x1) – zjištěno z tělesa
       const xs = tyc.userData.V.map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), L0 = x1 - x0;
       const ty = tyc.userData.c.y, tz = tyc.userData.c.z, R = Math.max(...tyc.userData.V.map((p) => p[2])) - tz;
       tyc.userData.force = true; applyState();
-      const { dm } = await vyjmi([tyc], { az: -0.45, el: 0.75, pad: 1.1 });
+      // stranou jde tyč i místo pro kotoučky (kotoučky pak doskáčou kousek vedle, ne přes celý stůl)
+      const ns = await vyjmi([tyc, dirTyc, ...disky, dirDisk], { az: -0.4, el: 0.85, pad: 1.1 }), dm = ns.dm;
       const W = (x) => root.localToWorld(new Vector3(x, ty, tz).add(dm));
-      await zaber([W(x1 - 200), W(x1 + 40)], { az: -0.45, el: 0.7, pad: 1.3, ms: 900 });
       akce('V pokosnici uřízneme kotouček 1 cm – od navrtaného konce');
       const q90 = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), Math.PI / 2);
       const skok = async (it, extra, xk, ms) => {
-        const c = it.userData.c, start = new Vector3(xk - 5, ty, tz).add(dm);
+        const c = it.userData.c, cT = c.clone().add(dm), start = new Vector3(xk - 5, ty, tz).add(dm);
         it.userData.force = true; for (const e of extra) e.userData.force = true; applyState();
         await tween(ms, (k) => {
-          const e = ease(k), qq = q90.clone().slerp(qI, e), p = start.clone().lerp(c, e); p.z += Math.sin(Math.PI * e) * 140;
+          const e = ease(k), qq = q90.clone().slerp(qI, e), p = start.clone().lerp(cT, e); p.z += Math.sin(Math.PI * e) * 50;
           for (const o of [it, ...extra]) { o.quaternion.copy(qq); o.position.copy(p).sub(c.clone().applyQuaternion(qq)); }
         });
-        for (const o of [it, ...extra]) { o.position.set(0, 0, 0); o.quaternion.identity(); delete o.userData.force; }
+        for (const o of [it, ...extra]) { o.position.copy(dm); o.quaternion.identity(); delete o.userData.force; }
         resolve([it, ...extra]);
       };
       for (let i = 0; i < poradi.length; i++) {
         const pomalu = i < 2, xk = x1 - i * 11, xr = xk - 10.5;
-        if (i === 2) { akce('…a tak dál, celkem 30 kotoučků'); zaber([W(x1 - 200), W(x1), ...disky.map(wc)], { el: 0.85, pad: 1.1, ms: 2200 }).catch(() => {}); }
-        await rezPokos(root.localToWorld(new Vector3(xr, ty, tz)).x, W(0).z, tz + R, pomalu ? 1700 : 230, !pomalu);
+        if (i === 2) akce('…a dalších 28 kotoučků stejně', true);
+        await rezPokos(W(xr).x, W(0).z, tz + R, pomalu ? 1500 : 110, !pomalu);
         if (i === 0) resolve([dirTyc]);
         const s = (xr - 0.5 - x0) / L0; tyc.scale.x = s; tyc.position.x = x0 * (1 - s) + dm.x;
-        const sk = skok(poradi[i], i === 0 ? [dirDisk] : [], xk, pomalu ? 800 : 420);
+        const sk = skok(poradi[i], i === 0 ? [dirDisk] : [], xk, pomalu ? 700 : 260);
         if (pomalu) await sk; else sk.catch(() => {});
       }
-      await sleep(500);
+      await sleep(300);
       tools.pila.visible = false; tools.pokos.visible = false;
       akce('Zbytek kulatiny už nepotřebujeme. Kotoučky obrousíme.');
-      await tween(600, (k) => fade([tyc], 1 - k));
-      fade([tyc], 1); tyc.scale.x = 1; tyc.position.set(0, 0, 0); delete tyc.userData.force; resolve([tyc]);
+      await tween(500, (k) => fade([tyc], 1 - k));
+      tyc.userData.force = false; applyState(); fade([tyc], 1); tyc.scale.x = 1; tyc.position.copy(dm);
+      await ns.vrat();
+      delete tyc.userData.force; resolve([tyc]);
     },
     async vrtA() {
       const A = desky('A');
       const ns = await vyjmi(A, { az: -0.3, el: 1.1, pad: 1.35 });
       akce('Šablonu A přilepíme na dno');
       const s = await sablonyNa(A, 0.5);
-      akce('Díry ø4 (červený vrták) – na vruty a odtoky');
       const d = had(shluky(P((u) => u.g === 'A' && /^(dira4|odtok)$/.test(u.d))));
-      for (let i = 0; i < d.length; i++) await vrtej(d[i], 4, i < 2 ? 1 : 0.22);
+      await opakuj(d, (x, t) => vrtej(x, 4, t), 'Díry ø4 (červený vrták) – na vruty a odtoky', '…a ostatní díry stejně');
       tools.vrtacka.visible = false;
       await s.pryc();
       await ns.vrat();
     },
     async vrtE() {
       const ns = await vyjmi(desky('E'), { az: -0.4, el: 1.1, pad: 1.4 });
-      akce('Špendlíkem a kladívkem důlky – sem přijdou kotoučky');
       const du = had(shluky(P((u) => u.d === 'dulek')));
-      for (let i = 0; i < du.length; i++) await dulek(du[i], i < 1 ? 1 : 0.3);
+      await opakuj(du, (x, t) => dulek(x, t), 'Špendlíkem a kladívkem důlky – sem přijdou kotoučky', '…a ostatní důlky stejně');
       tools.kladivo.visible = false;
-      akce('A 4 díry ø4 na vruty');
       const d = had(shluky(P((u) => u.d === 'dira4')));
-      for (let i = 0; i < d.length; i++) await vrtej(d[i], 4, i < 1 ? 1 : 0.3);
+      await opakuj(d, (x, t) => vrtej(x, 4, t), 'A 4 díry ø4 na vruty', '…a ostatní díry stejně');
       tools.vrtacka.visible = false;
       await ns.vrat();
     },
@@ -1278,9 +1303,8 @@ export async function start(el, url, ui) {
     },
     async dulkyF() {
       const ns = await vyjmi(desky('F'), { az: -0.3, el: 1.1, pad: 1.4 });
-      akce('Důlky na víku F – pro kotoučky a kolík');
       const du = had(shluky(P((u) => u.d === 'dulek')));
-      for (let i = 0; i < du.length; i++) await dulek(du[i], i < 1 ? 1 : 0.3);
+      await opakuj(du, (x, t) => dulek(x, t), 'Důlky na víku F – pro kotoučky a kolík', '…a ostatní důlky stejně');
       tools.kladivo.visible = false;
       await ns.vrat();
     },
@@ -1348,7 +1372,7 @@ export async function start(el, url, ui) {
       await tween(700, (k) => fade(Pp, Math.max(0.05, k)));
       for (const it of Pp) delete it.userData.force; resolve(Pp); fade(Pp, 1);
       const d = had(shluky(P((u) => u.d === 'dira4')));
-      for (let i = 0; i < d.length; i++) await vrtej(d[i], 4, i < 1 ? 1 : 0.25);
+      await opakuj(d, (x, t) => vrtej(x, 4, t), null, '…a ostatní díry stejně');
       tools.vrtacka.visible = false;
       await ns.vrat();
     },
@@ -1476,9 +1500,10 @@ export async function start(el, url, ui) {
     for (let i = 0; i < kb.length; i++) {
       const k = kb[i], konec = odMax ? k.b.min.x : k.b.max.x, dal = kb[i + 1] ? (odMax ? kb[i + 1].b.max.x : kb[i + 1].b.min.x) : konec + (odMax ? -1.5 : 1.5);
       const xr = (konec + dal) / 2;
-      await zaber([new Vector3(xr - 150, 0, hz - 70), new Vector3(xr + 150, 60, hz + 70)], { az: -0.55 + i * 0.25, el: 0.6, pad: 1.1, ms: 1300 });
-      await rezPokos(xr, hz, H, i === 0 ? 2400 : 1700);
-      stock.userData.force = false; resolve([k.it]); glow([k.it], 500);
+      if (i === 0) await zaber([new Vector3(xr - 180, 0, hz - 80), new Vector3(xr + 180, 60, hz + 80)], { az: -0.5, el: 0.65, pad: 1.1, ms: 900 });
+      if (i === 1) akce('…a druhý řez stejně', true);
+      await rezPokos(xr, hz, H, i === 0 ? 1600 : 450, i > 0);
+      stock.userData.force = false; resolve([k.it]);
       const zx0 = dal, zx1 = odMax ? sb.min.x : sb.max.x;
       if (Math.abs(zx1 - zx0) > 1) zbytekBox(zx0, zx1); else if (zbytek) { untemp(zbytek); zbytek = null; }
       applyState();
@@ -1520,7 +1545,7 @@ export async function start(el, url, ui) {
     for (const o of [...temps]) untemp(o);
     for (const it of items) { it.position.set(0, 0, 0); it.quaternion.identity(); it.scale.set(1, 1, 1); delete it.userData.force; }
     fade(items, 1);
-    for (const m of allMeshes(items)) if (m.material.emissive) m.material.emissive.setHex(0);
+    for (const m of allMeshes(items)) { if (m.material.emissive) m.material.emissive.setHex(0); if (m.material.userData.mat === 'cut') m.material.color.copy(m.material.userData.c0); }
     for (const k in animG) delete animG[k];
     for (const k in offG) delete offG[k];
     lidAng = 0; tagsOn(false);
