@@ -347,7 +347,7 @@ function model3d() {
       nb.focus({ preventScroll: true });   // přesun v DOM focus ztratí
     };
     nb.onclick = () => naplno(!M3D.classList.contains('full'));
-    // Stavba: film stavby krok za krokem přes celou obrazovku (film/viewer.js z viewer3d/film.js); starý „Průběh stavby“ se nepoužívá
+    // Stavba: film stavby přes celou obrazovku (běží dál, pauza a kroky v panelu) (film/viewer.js z viewer3d/film.js); starý „Průběh stavby“ se nepoužívá
     let film = null;
     const zavriStavbu = () => {
       if (!film) return;
@@ -363,14 +363,14 @@ function model3d() {
       M3D.appendChild(box);
       film = { box, zapnulFull, h: null };
       const my = film;
-      import('../film/viewer.js?v=24').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { krokZaKrokem: true, zavrit: zavriStavbu }); })
+      import('../film/viewer.js?v=007f7507').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { zavrit: zavriStavbu }); })
         .catch((err) => { console.error(err); zavriStavbu(); });
     });
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && film) zavriStavbu(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && film) { e.stopPropagation(); zavriStavbu(); } }, true);
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=de9e64b9').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
+    import('./3d/viewer.js?v=8991f637').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
   }
   return M3D;
 }
@@ -639,7 +639,7 @@ function ukazka() {
   <p class="tip">K tomu tištěný návod krok za krokem jako u Lega: 67 kroků s obrázky, díly rozdělené do sáčků. Dítě řeže, vrtá, natírá a šroubuje, táta pomůže tam, kde je v návodu „s tátou“.</p></div>`;
   // film stavby (stejný jako /film/ a Stavba v Pomocníkovi) – přehraje se sám
   const box = chat.querySelector('.film-box');
-  import('../film/viewer.js?v=24').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
+  import('../film/viewer.js?v=007f7507').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
 }
 
 if (/^#ukazka/.test(location.hash)) ukazka();

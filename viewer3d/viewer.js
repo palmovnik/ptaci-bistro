@@ -857,7 +857,7 @@ export async function start(el, url) {
   function zavriVic() { ui.classList.remove('vic'); btn('vic')?.setAttribute('aria-expanded', false); }
   el.addEventListener('click', (ev) => {
     const a = ev.target.closest('[data-a]')?.dataset.a; if (!a) return;
-    if (a === 'prehrat') { if (B.s == null) film(); return; }
+    if (a === 'prehrat') { if (B.s == null) { if (FILM) film(); else prehrat(); } return; }   // Pomocník: zopakuje krátké úvodní stavění (celá stavba je pod tlačítkem Stavba)
     if (filmJede || filmT) zastavFilm();   // jiné tlačítko během přehrávání: konec přehrávání
     focus = null;   // jiné tlačítko: záběr na cíl z „Ukázat ve 3D“ už neplatí
     dosloz();   // ťuknutí na tlačítko během úvodního stavění → hned hotovo
