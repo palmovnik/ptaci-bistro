@@ -701,7 +701,7 @@ _kc = ('<div class="kc"><div class="kc-h"><b>Kdo k nám chodí na oběd</b><span
 page('<div class="kcards">%s%s</div>' % (_kc, _kc), cls='p-card')
 
 # ================================================================== PAGE 15 — ŠTÍTKY (pro dárce)
-# Štítky jen s číslem a názvem fáze – obsah je překvapení. Co do kterého sáčku patří, je v NAKUPNI-SEZNAM.md (sekce E).
+# Štítky jen s číslem a názvem fáze – obsah je překvapení. Co do kterého sáčku patří, je v NAKUPNI-SEZNAM.md („Co patří do kterého sáčku“).
 labels = [(0, 'Nářadí', 'vracej sem po každé fázi')] + [(n, t, tm) for n, t, tm in bags]
 lab_html = ''.join('<div class="label lab1">%s<div><b>%s</b><span>%s</span></div></div>' % (bag(n, 9) if n else bag('', 9, TOOLBAG), ('Sáček&nbsp;%d' % n) if n else 'Sáček', t) for n, t, _ in labels)
 page('''
