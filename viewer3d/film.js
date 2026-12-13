@@ -1385,11 +1385,17 @@ export async function start(el, url, ui) {
       const po = ['D1', 'D2'].map((g) => rohy.filter((r) => r.userData.g === g)).filter((l) => l.length);
       let n = 0;
       for (const [j, l] of po.entries()) {
+        if (j > 0) {   // druhý štít se neřeže: rohy rovnou odpadnou
+          akce('Druhý štít stejně', true);
+          for (const r of l) r.userData.force = true;
+          await tween(450, (k) => fade(l, 1 - k));
+          for (const r of l) { delete r.userData.force; } fade(l, 1); resolve(l);
+          continue;
+        }
         const ns = await vyjmi(desky(l[0].userData.g), { az: -0.3, el: 0.95, pad: 1.45 });
         for (const r of l) {
           const c = rezCara(r), pomalu = n < 2;
           if (n === 0) akce('Řežeme roh');
-          if (n === 2) akce('Další rohy', true);
           await rezPilou(c.A, c.B, c.n, pomalu ? 1600 : 350, !pomalu);
           const c0 = wc(r), b = wbox(desky(r.userData.g)), ven = c0.clone().sub(b.getCenter(new Vector3())).setY(0).normalize();
           r.userData.force = true;
@@ -1572,20 +1578,35 @@ export async function start(el, url, ui) {
       for (const it of Pp) it.userData.force = true; applyState();
       await tween(700, (k) => fade(Pp, Math.max(0.05, k)));
       for (const it of Pp) delete it.userData.force; resolve(Pp); fade(Pp, 1);
-      // ochranná fólie (modravá) zůstává při vrtání, pak se strhne (krok 46)
+      // ochranná fólie (modravá) zůstává při vrtání, pak se strhne od rohu (krok 46)
       const folie = Pp.map((it) => {
-        const b = wbox([it]), sz = b.getSize(new Vector3()), piv = temp(new Group());
-        piv.position.set(b.min.x, b.max.y + 0.5, (b.min.z + b.max.z) / 2);
-        const m = new Mesh(new PlaneGeometry(sz.x, sz.z), new MeshStandardMaterial({ color: '#7fbfff', transparent: true, opacity: 0.5, roughness: 0.3, side: DoubleSide, depthWrite: false }));
-        m.rotation.x = -Math.PI / 2; m.position.x = sz.x / 2; piv.add(m);
-        return { piv, m };
+        const b = wbox([it]), sz = b.getSize(new Vector3());
+        const geo = new PlaneGeometry(sz.x, sz.z, 28, 28), p0 = Float32Array.from(geo.attributes.position.array);
+        const m = temp(new Mesh(geo, new MeshStandardMaterial({ color: '#8cc6f2', transparent: true, opacity: 0.72, roughness: 0.25, side: DoubleSide, depthWrite: false })));
+        m.rotation.x = -Math.PI / 2; m.position.set((b.min.x + b.max.x) / 2, b.max.y + 0.5, (b.min.z + b.max.z) / 2);
+        return { m, p0, w: sz.x, h: sz.z };
       });
+      // stržení: ohyb (válec r = 6 mm) jede úhlopříčně od rohu, odloupnutá část se zvedá a vrací přes zbytek
+      const strhni = (f, t) => {
+        const R = 6, dx = f.w, dy = f.h, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L, sf = t * (L + Math.PI * R + 40);
+        const pos = f.m.geometry.attributes.position, a0 = f.p0;
+        for (let i = 0; i < pos.count; i++) {
+          const x = a0[3 * i], y = a0[3 * i + 1], sv = (x + f.w / 2) * ux + (y + f.h / 2) * uy, a = sf - sv;
+          let s2 = sv, z = 0;
+          if (a > 0) {
+            if (a < Math.PI * R) { const th = a / R; s2 = sf - R * Math.sin(th); z = R * (1 - Math.cos(th)); }
+            else { const e = a - Math.PI * R; s2 = sf + e * 0.94; z = 2 * R + e * 0.34; }
+          }
+          pos.setXYZ(i, x + ux * (s2 - sv), y + uy * (s2 - sv), z);
+        }
+        pos.needsUpdate = true; f.m.geometry.computeVertexNormals();
+      };
       const d = had(shluky(P((u) => u.d === 'dira4')));
       await opakuj(d, (x, t) => vrtej(x, 4, t), null, 'Ostatní díry', tools.vrtacka);
       tools.vrtacka.visible = false;
       akce('Fólii pryč');
-      await tween(1100, (k) => folie.forEach((f, i) => { const e = easeS(clamp01(k * 1.4 - i * 0.4)); f.piv.rotation.z = e * 2.3; f.m.material.opacity = 0.5 * (1 - e); }));
-      folie.forEach((f) => untemp(f.piv));
+      await tween(1600, (k) => folie.forEach((f, i) => { const e = clamp01(k * 1.35 - i * 0.35); strhni(f, easeS(e)); f.m.material.opacity = 0.72 * (1 - clamp01((e - 0.8) / 0.2)); }));
+      folie.forEach((f) => untemp(f.m));
       await ns.vrat();
     },
     async plexi() {
@@ -1765,15 +1786,15 @@ export async function start(el, url, ui) {
     await presun(Hb, C[0], qE(0), 450);
     for (let i = 0; i < 4; i++) {
       const a = C[i], e = C[(i + 1) % 4], u = e.clone().sub(a).normalize();
-      if (i) await tween(160, (k) => Hb.quaternion.slerpQuaternions(qE(i - 1), qE(i), easeS(k)));
-      await tween(900, (k) => {
-        const p = a.clone().lerp(e, easeS(k)).addScaledVector(u, Math.sin(k * Math.PI * 6) * 14);
+      if (i) await tween(110, (k) => Hb.quaternion.slerpQuaternions(qE(i - 1), qE(i), easeS(k)));
+      await tween(450, (k) => {
+        const p = a.clone().lerp(e, easeS(k)).addScaledVector(u, Math.sin(k * Math.PI * 4) * 12);
         Hb.position.copy(p); if (rnd() < 0.45) piliny(p.clone().addScaledVector(out[i], 4), 1, 0.25);
       });
     }
     akce('Všechno stejně', true);
     const q0 = new Quaternion();
-    for (const g of ['D1', 'D2', 'E', 'F', 'B1', 'C1']) {
+    for (const g of ['D1', 'E', 'F']) {
       const l = desky(g); if (!l.length) continue;
       const bb = wbox(l), cc = bb.getCenter(new Vector3()), t = new Vector3(cc.x, bb.max.y, cc.z);
       await presun(Hb, t, q0, 170);
