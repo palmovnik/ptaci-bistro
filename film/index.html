@@ -25,7 +25,8 @@ body { font-family: Rubik, system-ui, -apple-system, 'Segoe UI', sans-serif; col
 .hlava span { font-size: 12px; color: var(--muted); }
 .t2.ff::before { content: '▶▶'; display: inline-block; margin-right: 8px; padding: 0 6px; border-radius: 6px; background: #F2B705; color: var(--ink); font-size: 11px; letter-spacing: -2px; vertical-align: 2px; }
 .panel { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(760px, calc(100% - 20px)); z-index: 3; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 20px; padding: 10px 12px 12px; box-shadow: 0 4px 24px rgba(29,36,48,.14); }
-.prubeh { display: flex; gap: 2px; height: 14px; align-items: center; cursor: pointer; }
+.prubeh { display: flex; gap: 2px; height: 28px; margin: -7px 0 -7px; align-items: center; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.prubeh i.vyber { background: var(--b); height: 14px; opacity: 1; outline: 2px solid #1d2430; outline-offset: 1px; }
 .prubeh i { flex: 1; height: 6px; border-radius: 3px; background: #dfe4ea; transition: height .2s, background .2s; }
 .prubeh i.hot { background: var(--b); opacity: .55; }
 .prubeh i.ted { background: var(--b); height: 12px; opacity: 1; }
@@ -114,7 +115,24 @@ $('zpet').onclick = () => F && F.zpet();
 const RYCHLOSTI = [1, 1.5, 2, 0.6];
 let ri = 0;
 $('rychle').onclick = () => { ri = (ri + 1) % RYCHLOSTI.length; F && F.rychlost(RYCHLOSTI[ri]); $('rychle').textContent = String(RYCHLOSTI[ri]).replace('.', ',') + '×'; };
-$('prubeh').onclick = (e) => { const i = [...$('prubeh').children].indexOf(e.target); if (F && i >= 0) F.skoc(i); };
+// pruh: ťuknout na krok, nebo táhnout prstem a pustit (index podle polohy, ne podle trefení úzkého proužku)
+{
+  const pr = $('prubeh'); let tah = -1, puvodni = null;
+  const idx = (e) => { const r = pr.getBoundingClientRect(), n = pr.children.length; return Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n))); };
+  const ukaz = (i) => {
+    [...pr.children].forEach((b, j) => b.classList.toggle('vyber', j === i));
+    const E = F.etapy[i]; $('faze').textContent = E.nazev; $('kroky').textContent = `krok ${E.kroky}`;
+  };
+  pr.addEventListener('pointerdown', (e) => { if (!F) return; e.preventDefault(); pr.setPointerCapture(e.pointerId); puvodni = [$('faze').textContent, $('kroky').textContent]; tah = idx(e); ukaz(tah); });
+  pr.addEventListener('pointermove', (e) => { if (tah < 0) return; const i = idx(e); if (i !== tah) { tah = i; ukaz(i); } });
+  const konecTahu = (skoc) => (e) => {
+    if (tah < 0) return; const i = tah; tah = -1;
+    [...pr.children].forEach((b) => b.classList.remove('vyber'));
+    if (skoc) F.skoc(i); else if (puvodni) { $('faze').textContent = puvodni[0]; $('kroky').textContent = puvodni[1]; }
+  };
+  pr.addEventListener('pointerup', konecTahu(true));
+  pr.addEventListener('pointercancel', konecTahu(false));
+}
 document.addEventListener('keydown', (e) => {
   if (!F) return;
   if (e.key === ' ') { e.preventDefault(); $('hraj').click(); }
