@@ -1,6 +1,6 @@
 # Ptačí bistro
 
-Dřevěné krmítko pro ptáky jako dárková stavebnice. Dítě (6–12 let) ho s tátou postaví podle obrázkového návodu krok za krokem – v krabici je všechno nařezané a rozdělené do sáčků.
+Dřevěné krmítko pro ptáky jako dárková stavebnice. Dítě (6–12 let) ho s tátou postaví podle obrázkového návodu krok za krokem – v krabici je materiál předřezaný a rozdělený do sáčků. Lišty a kotoučky si dítě uřízne samo.
 
 ![Ptačí bistro – obálka návodu](ukazka/obalka.jpg)
 
