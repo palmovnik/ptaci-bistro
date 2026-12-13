@@ -1,7 +1,7 @@
 import math, os, re
 from model import *
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ptaci-bistro.html')
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ptaci-bistro.html')   # výstupy webu leží v kořeni repa (živé adresy na Pages)
 F = 'Rubik, system-ui, sans-serif'
 RED, BLUE, INKC = '#C8102E', '#0B5CAD', '#1d2430'
 
@@ -258,7 +258,7 @@ BIRD_SIZE = {'konadra': '14 cm – velká jako vrabec.', 'strakapoud': '23 cm �
 
 
 def _qr(sp):
-    t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qr', sp + '.svg')).read()
+    t = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'qr', sp + '.svg')).read()
     m = re.search(r'width="(\d+)" height="(\d+)"', t)
     return t.replace(m.group(0), 'viewBox="0 0 %s %s" style="width:6.4cqw;height:6.4cqw" shape-rendering="crispEdges"' % (m.group(1), m.group(2)), 1)
 

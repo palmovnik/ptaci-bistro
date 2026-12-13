@@ -5,8 +5,8 @@ set -e
 cd "$(dirname "$0")/.."
 OUT=${1:?výstupní složka}
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-python3 sablony.py >/dev/null && python3 build.py >/dev/null && python3 simulace.py > simulace-vysledek.txt
-grep -q "== CHYBA\|== VAROVÁNÍ" simulace-vysledek.txt && { echo "SIMULACE MÁ CHYBY"; exit 1; }
+python3 generator/sablony.py >/dev/null && python3 generator/build.py >/dev/null && python3 generator/simulace.py > generator/simulace-vysledek.txt
+grep -q "== CHYBA\|== VAROVÁNÍ" generator/simulace-vysledek.txt && { echo "SIMULACE MÁ CHYBY"; exit 1; }
 mkdir -p "$OUT/chr"
 timeout 150 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-navod.pdf" "file://$PWD/ptaci-bistro-tisk.html" 2>/dev/null
 for F in A4 A3; do timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-sablony-$F.pdf" "file://$PWD/sablony-$F.html" 2>/dev/null; done
@@ -16,7 +16,7 @@ timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-dat
 timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-dopis.pdf" "file://$PWD/dopis.html" 2>/dev/null
 timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-krabice.pdf" "file://$PWD/krabice.html" 2>/dev/null
 timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-plus.pdf" "file://$PWD/plus.html" 2>/dev/null
-python3 rezy.py >/dev/null && timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-rezy.pdf" "file://$PWD/rezy.html" 2>/dev/null
+python3 generator/rezy.py >/dev/null && timeout 120 "$CHROME" --headless --disable-gpu --no-pdf-header-footer --user-data-dir="$OUT/chr" --print-to-pdf="Ptaci-bistro-rezy.pdf" "file://$PWD/rezy.html" 2>/dev/null
 rm -rf "$OUT/pg" "$OUT/kroky" "$OUT/sab" "$OUT/sab3" "$OUT/st" "$OUT/tt" "$OUT/kk" "$OUT/dd" "$OUT/bx" "$OUT/pl" "$OUT/rz" "$OUT/sp"; mkdir -p "$OUT/rz" "$OUT/pg" "$OUT/sab" "$OUT/sab3" "$OUT/st" "$OUT/tt" "$OUT/kk" "$OUT/dd" "$OUT/bx" "$OUT/pl" "$OUT/sp"
 swift -e '
 import PDFKit; import AppKit

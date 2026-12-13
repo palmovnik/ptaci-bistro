@@ -50,7 +50,7 @@ Všechno je hotové k tisku. Tiskni ze složky [`tisk/`](tisk/), vždy na **100 
 
 ## Pro vývojáře
 
-Návod, šablony i webové stránky generuje čistý Python 3 z jednoho 3D modelu (`model.py`). Jak je přegenerovat a jak funguje Pomocník, je v **[docs/VYVOJ.md](docs/VYVOJ.md)**. Pravidla pro AI agenty jsou v [CLAUDE.md](CLAUDE.md).
+Návod, šablony i webové stránky generuje čistý Python 3 z jednoho 3D modelu (`generator/model.py`). Jak je přegenerovat a jak funguje Pomocník, je v **[docs/VYVOJ.md](docs/VYVOJ.md)**. Pravidla pro AI agenty jsou v [CLAUDE.md](CLAUDE.md).
 
 **Chceš si udělat vlastní kopii?** Co upravit po forku (QR kódy, web, Pomocník), je v **[docs/FORK.md](docs/FORK.md)**.
 

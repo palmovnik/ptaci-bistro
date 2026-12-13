@@ -4,18 +4,20 @@ Technický popis projektu. Přehled pro čtenáře je v [README.md](../README.md
 
 ## Jak projekt funguje
 
-Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích knihoven** (kromě jednorázové přípravy kreseb ptáků `tools/ptaci_priprav.py`, Pillow) (vlastní 3D vektorový SVG renderer v `render3d.py` a společný geometrický model v `model.py`). Podrobná konstrukční pravidla a postup úprav najdeš v **[CLAUDE.md](../CLAUDE.md)**.
+Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích knihoven** (kromě jednorázové přípravy kreseb ptáků `tools/ptaci_priprav.py`, Pillow) (vlastní 3D vektorový SVG renderer v `generator/render3d.py` a společný geometrický model v `generator/model.py`). Podrobná konstrukční pravidla a postup úprav najdeš v **[CLAUDE.md](../CLAUDE.md)**.
+
+Generátory leží ve složce `generator/`, hotové výstupy (HTML, PDF) zapisují do kořene repa, protože každý soubor v kořeni je živá adresa na GitHub Pages.
 
 | Soubor | Účel |
 | --- | --- |
-| `model.py` | Jediný zdroj pravdy pro všechny rozměry, díry, vruty, panty a výstupky |
-| `render3d.py` | 3D SVG renderer s řazením ploch a viditelným řešením průniků |
-| `kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D obrázků a piktogramů |
-| `build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) a samostatných listů (`stitky.html`, `pro-tatu.html`, `karticka.html`, `dopis.html`) |
-| `ptaci/`, `birds.py` | Kresby 7 ptáků od Gemini (`ptaci/*.png`) a jejich zmenšeniny pro návod (`ptaci/web/`, připraví `tools/ptaci_priprav.py`) |
-| `sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`) |
-| `simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (120× OK) |
-| `style.css` | Vzhled a tiskové styly návodu |
+| `generator/model.py` | Jediný zdroj pravdy pro všechny rozměry, díry, vruty, panty a výstupky |
+| `generator/render3d.py` | 3D SVG renderer s řazením ploch a viditelným řešením průniků |
+| `generator/kroky.py` | Definice všech 67 stavebních kroků, 3D i 2D obrázků a piktogramů |
+| `generator/build.py` | Sestavení kompletního HTML návodu (`ptaci-bistro.html`, `ptaci-bistro-tisk.html`) a samostatných listů (`stitky.html`, `pro-tatu.html`, `karticka.html`, `dopis.html`) |
+| `ptaci/`, `generator/birds.py` | Kresby 7 ptáků od Gemini (`ptaci/*.png`) a jejich zmenšeniny pro návod (`ptaci/web/`, připraví `tools/ptaci_priprav.py`) |
+| `generator/sablony.py` | Generování 6 tiskových šablon 1 : 1 (`sablony.html` + k tisku `sablony-A4.html` a `sablony-A3.html`) |
+| `generator/simulace.py` | Automatická 3D kontrola kolizí, hloubek vrutů, okrajových vzdáleností a shody šablon (120× OK) |
+| `generator/style.css` | Vzhled a tiskové styly návodu |
 | `film/`, `viewer3d/film.js`, `viewer3d/film-ui.js` | **Hlavní 3D stavby** – film krok za krokem (kamera přiblíží každý krok: pilka, pokosnice, vrtačka, štětec, šroubovák). `film.js` = scéna a scénář, `film-ui.js` = přehrávač s panelem (`prehravac(root, json, { krokZaKrokem, zavrit, hlava })`). Používá ho `/film/`, Pomocník (tlačítko **Stavba**: po každém kroku stojí, dál po ťuknutí) a ukázka pro kamaráda (`/ukazka/` → `pomocnik/#ukazka`). Čte `pomocnik/3d/krmitko.json`; sestavení `cd viewer3d && npm run build:film` → `film/viewer.js`. Rychlé stavění při otevření Pomocníka a tlačítko Přehrát zůstávají ve `viewer.js`. Ptáci a větev jsou kopie bloku PTÁCI 3D z `viewer.js`. |
 | `CLAUDE.md` | Instrukce pro AI agenty (Claude / Gemini): pracovní postup, povinné kontroly a konstrukční pravidla |
 
@@ -23,9 +25,9 @@ Celý návod i šablony jsou generované čistým Pythonem 3 **bez externích kn
 
 ```bash
 # 1. Vygenerovat šablony, návod a spustit 3D simulaci (120 kontrol, 0 chyb)
-python3 sablony.py
-python3 build.py
-python3 simulace.py | tee simulace-vysledek.txt
+python3 generator/sablony.py
+python3 generator/build.py
+python3 generator/simulace.py | tee generator/simulace-vysledek.txt
 
 # 2. Export návodu do PDF (macOS / Google Chrome)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \

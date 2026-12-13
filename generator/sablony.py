@@ -2,7 +2,7 @@
 import os, math
 from model import E_W, F_W, STUD_X, STUD_D, PIN_P, E_SCREW_D, DRAIN, HINGE_X, HINGE_L, HINGE_LEAF
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sablony.html')
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sablony.html')   # výstup v kořeni repa (živá adresa)
 INK = '#1d2430'
 PHASE_COL = {1: '#E07B00', 2: '#0B5CAD', 3: '#B83280', 4: '#2E8B57', 5: '#0E8C8C', 6: '#C8402E', 7: '#7A55C2'}   # jako v návodu
 COL = {'red': '#C8102E', 'green': '#1E8A3A', 'blue': '#0B5CAD', 'purple': '#7B3FB5'}

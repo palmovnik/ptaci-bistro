@@ -186,7 +186,7 @@ def birdscene(sp, w=34.0):
 
 
 # ------------------------------------------------------------------ kresby od Gemini (ptaci/*.png → ptaci/web/, tools/ptaci_priprav.py)
-_WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ptaci', 'web')
+_WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'ptaci', 'web')
 try:
     META = json.load(open(os.path.join(_WEB, 'meta.json')))
 except OSError:
