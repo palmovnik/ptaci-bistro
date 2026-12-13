@@ -1,10 +1,12 @@
-# Ptačí bistro
+# <img src="ikona.svg" width="44" align="top" alt=""> Ptačí bistro
 
 Dřevěné krmítko pro ptáky jako dárková stavebnice. Dítě (6–12 let) ho s tátou postaví podle obrázkového návodu krok za krokem – v krabici je materiál předřezaný a rozdělený do sáčků. Lišty a kotoučky si dítě uřízne samo.
 
-![Ptačí bistro – obálka návodu](ukazka/obalka.jpg)
+![Návod Ptačí bistro a hotové krmítko](docs/img/hero.jpg)
 
 ## Podívej se
+
+<a href="https://palmovnik.github.io/ptaci-bistro/ukazka/"><img src="docs/img/stavba.gif" width="600" alt="3D animace: krmítko se postaví kus po kusu"></a>
 
 - **[Návod na webu](https://palmovnik.github.io/ptaci-bistro/ptaci-bistro.html)** – celý návod, 67 kroků s obrázky.
 - **[3D ukázka stavby](https://palmovnik.github.io/ptaci-bistro/ukazka/)** – krmítko se samo postaví kus po kusu.
@@ -23,14 +25,11 @@ Všechno je hotové k tisku. Tiskni ze složky [`tisk/`](tisk/), vždy na **100 
 | [Kartička s ptáky](Ptaci-bistro-karticka.pdf) | 7 ptáků od krmítka, na parapet |
 | [Štítky na sáčky](Ptaci-bistro-stitky.pdf) a [polep krabice](Ptaci-bistro-krabice.pdf) | samolepky na balení |
 | [Nářezový plán](Ptaci-bistro-rezy.pdf) | jak nařezat desku, hranolky a kulatinu |
-| [Sada PLUS](Ptaci-bistro-plus.pdf) | náhradní strany pro rodinu bez dílny |
-
-Ke stavebnici patří i **Pomocník** – chat, kterého se dítě zeptá, když neví, jak dál. Otevře se z QR kódu na kartičce v krabici.
 
 ## Co potřebuješ ty
 
-- **Materiál a balení** – všechno je v **[nákupním seznamu](NAKUPNI-SEZNAM.md)**: co koupit, kde, za kolik a co patří do kterého sáčku.
-- **Tiskárnu** na A4 a A3 (nebo copy centrum) – co na jaký papír, je v nákupním seznamu, část C.
+- **Materiál a balení** – všechno je v **[nákupním seznamu](NAKUPNI-SEZNAM.md)**: co koupit, kolik a co patří do kterého sáčku.
+- **Tiskárnu** na A4 a A3 (nebo copy centrum) – co na jaký papír, je v nákupním seznamu.
 - **Pilu**, nebo nech desku nařezat v prodejně – podle [nářezového plánu](Ptaci-bistro-rezy.pdf).
 - **Nářadí doma na stavbu:** metr, vrtačka s vrtáky ø4 do kovu a ø8 do dřeva (aspoň 11 cm), kladívko, šroubováky PH2 a malý PH1, nůžky. Ostatní je v krabici.
 - **Čas:** stavba zabere asi 10–12 hodin, rozložených do 4 dnů.
@@ -39,7 +38,7 @@ Ke stavebnici patří i **Pomocník** – chat, kterého se dítě zeptá, když
 
 1. **Nakup a nařež** podle [nákupního seznamu](NAKUPNI-SEZNAM.md) a [nářezového plánu](Ptaci-bistro-rezy.pdf).
 2. **Vytiskni** soubory ze složky [`tisk/`](tisk/) na 100 % (ne „přizpůsobit stránce“). Návod jednostranně, s kroužkovou vazbou nahoře.
-3. **Zabal** díly do 8 sáčků se štítky. Co patří do kterého, je v nákupním seznamu, část E.
+3. **Zabal** díly do 8 sáčků se štítky. Co patří do kterého, je v nákupním seznamu.
 4. **Daruj.** Navrch krabice dej dopis a pod něj list Pro tátu.
 
 ## Základní parametry krmítka
@@ -52,5 +51,7 @@ Ke stavebnici patří i **Pomocník** – chat, kterého se dítě zeptá, když
 ## Pro vývojáře
 
 Návod, šablony i webové stránky generuje čistý Python 3 z jednoho 3D modelu (`model.py`). Jak je přegenerovat a jak funguje Pomocník, je v **[docs/VYVOJ.md](docs/VYVOJ.md)**. Pravidla pro AI agenty jsou v [CLAUDE.md](CLAUDE.md).
+
+**Chceš si udělat vlastní kopii?** Co upravit po forku (QR kódy, web, Pomocník), je v **[docs/FORK.md](docs/FORK.md)**.
 
 > ⚠️ Adresy `palmovnik.github.io/ptaci-bistro/z/…` a `…/pomocnik/` jsou vytištěné v QR kódech. Nikdy je neměň, nepřesouvej ani nepřejmenovávej.
