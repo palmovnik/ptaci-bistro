@@ -2,7 +2,7 @@
 """Připraví podklady pro Pomocníka (chatbot ke stavebnici).
 
 1. pomocnik-worker/src/kontext.js – celý text návodu, listu Pro tátu, sady PLUS
-   a obsahu sáčků (z vygenerovaných HTML a NAKUPNI-SEZNAM.md). Pomocník z něj odpovídá.
+   a obsahu sáčků (z vygenerovaných HTML a docs/NAKUP-7-SAD.md). Pomocník z něj odpovídá.
 2. pomocnik/kroky/NN.webp – kresba každého kroku (tools/kresby.py, bez čísla a textu), kterou Pomocník
    ukazuje dětem a sám si je prohlíží, když porovnává fotku.
 
@@ -88,7 +88,7 @@ def kontext():
         '# VÝSLEDKY 3D SIMULACE (ověřené míry, kolize, vruty, okraje – podle kroků)\n\n' + open(os.path.join(ROOT, 'simulace-vysledek.txt')).read().strip(),
         '# ZVUKY PTÁKŮ (QR kódy v návodu vedou na palmovnik.github.io/ptaci-bistro/z/<druh>)\n\n' + zvuky(),
         '# 3D POHLEDY NA KRMÍTKO (předgenerované obrázky mimo návod: ze všech stran, popisky dílů, otevřené víko, stavy, rozložené, rentgen vrutů, detaily) – id: název – co ukazuje\n\n' + '\n'.join('%s: %s – %s%s' % (m['id'], m['nazev'], m['popis'], (' | body X,Y v %: ' + '; '.join('%s %s' % (k, ' a '.join('%d,%d' % tuple(p) for p in v)) for k, v in m.get('body', {}).items())) if m.get('body') else '') for m in POHLEDY),
-        '# NÁKUPNÍ SEZNAM A BALENÍ (pro dárce: obchody, ceny, barvy, náhradní díly, obsah sáčků, sada PLUS) – ceny a obchody dětem neříkej\n\n' + open(os.path.join(ROOT, 'NAKUPNI-SEZNAM.md')).read().strip(),
+        '# NÁKUPNÍ SEZNAM A BALENÍ (pro dárce: obchody, ceny, barvy, náhradní díly, obsah sáčků, sada PLUS) – ceny a obchody dětem neříkej\n\n' + open(os.path.join(ROOT, 'docs', 'NAKUP-7-SAD.md')).read().strip(),
     ]
     out = '\n\n'.join(parts)
     dst = os.path.join(ROOT, 'pomocnik-worker', 'src', 'kontext.js')

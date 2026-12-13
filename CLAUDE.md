@@ -21,8 +21,8 @@ Vše běží na čistém **Pythonu 3 bez externích knihoven** (vlastní 3D SVG 
 | `simulace.py` | Automatická 3D verifikace: kolize dílů, trajektorie a hloubky všech vrutů, okrajové vzdálenosti, nářezový plán spárovky, počty dílů, shoda šablon s modelem. |
 | `style.css` | Kompletní vzhled i tiskové styly (`@page` A4 na šířku). |
 | `tools/model3d.py`, `viewer3d/` | 3D prohlížeč nahoře v Pomocníkovi: `tools/model3d.py` vyexportuje díly z `model.py` do `pomocnik/3d/krmitko.json` (spustit po každé změně modelu); `viewer3d/viewer.js` (three.js) se sestaví `cd viewer3d && npm install && npm run build` do `pomocnik/3d/viewer.js`. Po otevření stránky se krmítko za asi 6 s samo postaví (tlačítko Přehrát to zopakuje) v pořadí montáže (`sloz` ve viewer.js), pak přiletí ptáci. Umí: víko, rozložení, písmena, Vruty (rentgen), Průběh stavby (32 etap po krocích návodu: materiál na stole se řeže, vrtá, natírá a skládá – `ETAPY`, `STUL` v `tools/model3d.py`; poslední etapa „Na stromě“ = větev a přilétající ptáci; ptáci sedí i na úvodním 3D – odletí při otevření víka, rozložení nebo Průběhu stavby a vrátí se), Měřit a značku `[[3d:CÍL:stav]]` z Pomocníka (cíle v `tools/model3d.py`, popis v `pomocnik-worker/src/instrukce.js` – měnit obojí spolu). |
-| `README.md`, `docs/` | README = krátký přehled pro čtenáře (co to je, odkazy, co potřebuješ, co dostaneš); bez cen a nákupního seznamu. Technický popis je v `docs/VYVOJ.md`, záznamy spolupráce a kontrol v `docs/KOLABORACE.md` a `docs/KONTROLY.md`. |
-| `NAKUPNI-SEZNAM.md` | Samostatný nákupní seznam a rozdělení do 7 sáčků (udržovat v souladu s `build.py`). |
+| `README.md`, `docs/` | README = krátký přehled pro čtenáře (co to je, odkazy, co potřebuješ, co dostaneš); bez cen, nákupního seznamu a sady PLUS. Repo je projekt pro kohokoliv, ne Janova dokumentace. Co upravit po forku, je v `docs/FORK.md` – při změně adres, QR nebo Workeru ho aktualizuj. Technický popis je v `docs/VYVOJ.md`, záznamy spolupráce a kontrol v `docs/KOLABORACE.md` a `docs/KONTROLY.md`. |
+| `NAKUPNI-SEZNAM.md` | Jednoduchý nákupní seznam na **jednu sadu** pro kohokoliv + co patří do kterého sáčku (udržovat v souladu s `build.py`). Bez sady PLUS a bez Janových objednávek – ty jsou v `docs/NAKUP-7-SAD.md` (záznam nákupu 7 sad, čte ho `tools/pomocnik.py`). |
 
 ---
 
@@ -143,3 +143,5 @@ QR kódy v tištěném návodu vedou na `https://palmovnik.github.io/ptaci-bistr
 ## ⚠️ Pomocník (chatbot)
 QR kódy na kartičkách „Nevíš si rady?“ vedou na `https://palmovnik.github.io/ptaci-bistro/pomocnik/#k=<kód>` – složku `pomocnik/` nepřesouvat ani nepřejmenovávat. **Kódy sad jsou tajné:** leží jen v `soukrome/` (v `.gitignore`), nikdy je necommituj ani nevkládej do souborů v repozitáři. Po změně textů nebo obrázků kroků spusť `tools/pomocnik.py` a nasaď Worker (`pomocnik-worker/`, `npx wrangler deploy`). Popis je v docs/VYVOJ.md.
 
+## Fork
+Kdo si repozitář forkne, musí upravit adresy QR kódů, GitHub Pages a Pomocníka (Worker, API, kódy sad). Úplný seznam je v `docs/FORK.md` – když přidáš další místo s adresou `palmovnik.github.io`, doplň ho tam.
