@@ -4,7 +4,8 @@
   "description": "3D prohlížeč krmítka pro Pomocníka – zdroj; výstup pomocnik/3d/viewer.js",
   "scripts": {
     "build": "esbuild viewer.js --bundle --format=esm --minify --target=es2019 --legal-comments=eof --outfile=../pomocnik/3d/viewer.js && python3 ../tools/model3d.py",
-    "build:film": "esbuild film-ui.js --bundle --format=esm --minify --target=es2019 --legal-comments=eof --outfile=../film/viewer.js"
+    "build:film": "esbuild film-ui.js --bundle --format=esm --minify --target=es2019 --legal-comments=eof --outfile=../film/viewer.js",
+    "build:realne": "esbuild realne-ui.js --bundle --format=esm --minify --target=es2019 --legal-comments=eof --outfile=../pokus-realne/viewer.js"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

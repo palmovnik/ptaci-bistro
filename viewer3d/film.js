@@ -83,7 +83,7 @@ export async function start(el, url, ui) {
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(34, 1, 10, 20000);
-  scene.add(new HemisphereLight(0xffffff, 0xd8c7aa, 2.1));
+  const hemi = new HemisphereLight(0xffffff, 0xd8c7aa, 2.1); scene.add(hemi);
   const sun = new DirectionalLight(0xffffff, 2.3);
   sun.position.set(-500, 1100, 900); sun.castShadow = true;
   sun.target.position.set(0, 0, 250); scene.add(sun.target);
@@ -1947,7 +1947,11 @@ export async function start(el, url, ui) {
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix(); viewOffset();
+    if (R) R.resize(w, h);
   }
+  // pokus „realistický vzhled“ (viewer3d/realne.js): jen když ho přehrávač předá, jinak se nic nemění
+  const R = ui && ui.realne ? ui.realne({ renderer, scene, camera, hemi, sun, fill, ground, root, items, tools, STROM, WOOD, paintable,
+    cil: () => (camFree ? controls.target : vis.t) }) : null;
   new ResizeObserver(resize).observe(el);
   let last = performance.now();
   const spinQ = new Quaternion();
@@ -1961,7 +1965,7 @@ export async function start(el, url, ui) {
     tickNaklon(now);
     if (stredCil && camFree) { const k = easeS(Math.min(1, (now - stredCil.t0) / 450)); controls.target.lerpVectors(stredCil.z, stredCil.f, k); if (k >= 1) stredCil = null; }
     if (camFree) controls.update(); else camApply();
-    renderer.render(scene, camera);
+    if (R) R.render(dt); else renderer.render(scene, camera);
     placeTags();
   }
   // start: vysoký přehled zezadu přes celý stůl
