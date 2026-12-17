@@ -2,109 +2,16 @@
 // tenhle modul jen vymění vzhled: zaoblené hrany dílů, PBR materiály s texturou smrkové spárovky a krycí
 // barvy, fotostudio (plynulé pozadí, měkký stín), osvětlení prostředím (IBL) a tone mapping.
 // Kvůli plynulosti na telefonu bez postprocessingu; rozlišení se samo přizpůsobí výkonu.
-// Textury se generují v prohlížeči (žádné stahování, nic cizího).
+// Textury dřeva, kůry a sněhu jsou skutečné fotky z Poly Haven (CC0), ve složce tex/ vedle stránky.
 import {
-  CanvasTexture, RepeatWrapping, SRGBColorSpace, NoColorSpace, Color, Fog, PMREMGenerator, LinearMipmapLinearFilter,
+  CanvasTexture, RepeatWrapping, SRGBColorSpace, NoColorSpace, Color, Fog, PMREMGenerator,
   NeutralToneMapping, PCFShadowMap, Float32BufferAttribute, Vector3,
-  MeshStandardMaterial, Shape, ExtrudeGeometry, Matrix4, BufferGeometry,
+  MeshStandardMaterial, TextureLoader, DataTexture, Shape, ExtrudeGeometry, Matrix4, BufferGeometry,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 // ---------- šum (periodický, aby textury navazovaly) ----------
 function hash(x, y, s) { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
-function noise(x, y, px, py, s = 0) {   // hodnotový šum s periodou px × py mřížkových buněk
-  const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
-  const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
-  const m = (a, p) => ((a % p) + p) % p;
-  const a = hash(m(xi, px), m(yi, py), s), b = hash(m(xi + 1, px), m(yi, py), s);
-  const c = hash(m(xi, px), m(yi + 1, py), s), d = hash(m(xi + 1, px), m(yi + 1, py), s);
-  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-}
-const fbm = (x, y, px, py, s, o = 4) => { let t = 0, a = 0.5, f = 1; for (let i = 0; i < o; i++) { t += a * noise(x * f, y * f, px * f, py * f, s + i * 17); a *= 0.5; f *= 2; } return t; };
-const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-
-// ---------- dřevo: lamely spárovky, letokruhy, póry, sem tam suk ----------
-// osa u (x obrázku) = podél vláken. Vrací barvu (sRGB), výšku (bump) a drsnost.
-function drevo({ W = 1024, H = 1024, mm = 500, lamely = 12, sv, tm, kontrast = 1, suky = 3, sid = 1, warp = 1 }) {
-  const col = new Uint8ClampedArray(W * H * 4), bump = new Uint8ClampedArray(W * H * 4);
-  const pxmm = W / mm, lamH = H / lamely;
-  const L = [];
-  for (let i = 0; i < lamely; i++) L.push({ ton: 0.86 + hash(i, 3, sid) * 0.2, hue: hash(i, 5, sid) - 0.5, rozteč: (2.2 + hash(i, 7, sid) * 3.2) * pxmm, faze: hash(i, 9, sid) * 50, vlna: 4 + hash(i, 11, sid) * 10 });
-  const K = []; for (let k = 0; k < suky; k++) K.push({ x: hash(k, 21, sid) * W, y: hash(k, 23, sid) * H, r: (3 + hash(k, 25, sid) * 6) * pxmm });
-  for (let y = 0; y < H; y++) {
-    const li = Math.min(lamely - 1, Math.floor(y / lamH)), l = L[li], ly = y - li * lamH;
-    for (let x = 0; x < W; x++) {
-      const nx = x / W, ny = y / H;
-      // průběh letokruhu: pomalé zvlnění + šum, kolem suků se vlákna ohýbají
-      let w = ly + l.faze + (Math.sin(nx * Math.PI * 2 * 2 + l.faze) * l.vlna + (fbm(nx * 6, ny * 6, 6, 6, sid + li) - 0.5) * 26) * warp;
-      let knot = 0;
-      for (const k of K) {
-        let dx = x - k.x, dy = y - k.y; dx -= Math.round(dx / W) * W; dy -= Math.round(dy / H) * H;
-        const d = Math.hypot(dx / 2.2, dy);
-        if (d < k.r * 5) w += (dy >= 0 ? 1 : -1) * k.r * 2.4 * Math.exp(-d / (k.r * 1.6));
-        if (d < k.r * 1.25) knot = Math.max(knot, 1 - sstep(k.r * 0.7, k.r * 1.25, d));
-      }
-      const f = (w / l.rozteč) % 1, fr = f < 0 ? f + 1 : f;
-      const late = Math.pow(sstep(0.62, 0.9, fr) * (1 - sstep(0.93, 1, fr)), 0.9) * kontrast;   // letní dřevo: tmavší úzký pruh
-      const pory = (noise(x / 24, y / 1.3, W / 24, H / 1.3, sid + 40) - 0.5) * 0.09;   // jemné rýhy podél vláken
-      const skvr = (fbm(nx * 3, ny * 3, 3, 3, sid + 80) - 0.5) * 0.12;
-      const sp = ly < 1.2 || ly > lamH - 1.2 ? 0.86 : 1;   // lepená spára mezi lamelami
-      let r = sv[0] + (tm[0] - sv[0]) * late, g = sv[1] + (tm[1] - sv[1]) * late, b = sv[2] + (tm[2] - sv[2]) * late;
-      const k2 = l.ton * (1 + pory + skvr) * sp;
-      r *= k2 * (1 + l.hue * 0.05); g *= k2; b *= k2 * (1 - l.hue * 0.08);
-      if (knot) { const kd = 0.42 + 0.25 * Math.sin(knot * 30); r = r * (1 - knot) + r * kd * knot; g = g * (1 - knot) + g * (kd - 0.05) * knot; b = b * (1 - knot) + b * (kd - 0.1) * knot; }
-      const i = (y * W + x) * 4;
-      col[i] = r; col[i + 1] = g; col[i + 2] = b; col[i + 3] = 255;
-      const h = 150 + late * 50 * kontrast + pory * 300 - knot * 30;
-      bump[i] = bump[i + 1] = bump[i + 2] = h; bump[i + 3] = 255;
-    }
-  }
-  return { col: tex(col, W, H, true), bump: tex(bump, W, H, false), mm };
-}
-// krycí barva: skoro hladká, jen tahy štětce a lehce prosvítající vlákna
-function barva({ W = 512, H = 512, sid = 3 }) {
-  const col = new Uint8ClampedArray(W * H * 4), bump = new Uint8ClampedArray(W * H * 4);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const nx = x / W, ny = y / H;
-    const tah = (noise(nx * 4, ny * 90, 4, 90, sid) - 0.5) * 0.07 + (noise(nx * 12, ny * 260, 12, 260, sid + 5) - 0.5) * 0.04;
-    const vl = (noise(nx * 8, ny * 40, 8, 40, sid + 9) - 0.5) * 0.05;
-    const v = 238 * (1 + tah * 0.6 + vl * 0.5 + (fbm(nx * 5, ny * 5, 5, 5, sid + 20) - 0.5) * 0.05);
-    const i = (y * W + x) * 4; col[i] = col[i + 1] = col[i + 2] = v; col[i + 3] = 255;
-    bump[i] = bump[i + 1] = bump[i + 2] = 128 + tah * 900 + vl * 500; bump[i + 3] = 255;
-  }
-  return { col: tex(col, W, H, true), bump: tex(bump, W, H, false), mm: 250 };
-}
-// sníh pod stromem (poslední etapa – na větvi taky leží sníh)
-function snih({ W = 512, H = 512, sid = 5 }) {
-  const col = new Uint8ClampedArray(W * H * 4), bump = new Uint8ClampedArray(W * H * 4);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const nx = x / W, ny = y / H, n = fbm(nx * 6, ny * 6, 6, 6, sid, 5), s = noise(nx * 160, ny * 160, 160, 160, sid + 3);
-    const i = (y * W + x) * 4, v = 214 + n * 34 + s * 8;
-    col[i] = v - 12; col[i + 1] = v - 4; col[i + 2] = Math.min(255, v + 8); col[i + 3] = 255;
-    bump[i] = bump[i + 1] = bump[i + 2] = n * 200 + s * 50; bump[i + 3] = 255;
-  }
-  return { col: tex(col, W, H, true), bump: tex(bump, W, H, false), mm: 700 };
-}
-// kůra: tmavá, s podélnými rýhami
-function kura({ W = 256, H = 512, sid = 8 }) {
-  const col = new Uint8ClampedArray(W * H * 4), bump = new Uint8ClampedArray(W * H * 4);
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const nx = x / W, ny = y / H;
-    const ry = fbm(nx * 10 + fbm(nx * 3, ny * 3, 3, 3, sid) * 2, ny * 1.5, 10, 1.5, sid + 4, 4);
-    const rz = Math.pow(sstep(0.35, 0.6, ry), 1.5), sk = noise(nx * 60, ny * 30, 60, 30, sid + 9);
-    const i = (y * W + x) * 4, k = 0.45 + rz * 0.55 + sk * 0.12;
-    col[i] = 92 * k; col[i + 1] = 78 * k; col[i + 2] = 66 * k; col[i + 3] = 255;
-    bump[i] = bump[i + 1] = bump[i + 2] = rz * 220 + sk * 30; bump[i + 3] = 255;
-  }
-  return { col: tex(col, W, H, true), bump: tex(bump, W, H, false) };
-}
-function tex(px, W, H, srgb) {
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  cv.getContext('2d').putImageData(new ImageData(px, W, H), 0, 0);
-  const t = new CanvasTexture(cv); t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 8;
-  t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; t.minFilter = LinearMipmapLinearFilter;
-  return t;
-}
 
 // ---------- UV z polohy: plochy desky dostanou vlákna podél nejdelší osy dílu ----------
 function uvBox(geo, V, sid) {
@@ -121,7 +28,7 @@ function uvBox(geo, V, sid) {
     let u, v;
     if (os.includes(g)) { u = P[g]; v = P[os.find((k) => k !== g)]; }
     else { u = P[os[0]] * 0.25; v = P[os[1]]; }   // čelo: zhuštěné letokruhy
-    uv[i * 2] = u + ou; uv[i * 2 + 1] = v + ov;
+    uv[i * 2] = v + ov; uv[i * 2 + 1] = u + ou;
   }
   geo.setAttribute('uv', new Float32BufferAttribute(uv, 2));
 }
@@ -178,7 +85,7 @@ function zaobli(s, R) {
     if (nz >= na && nz >= nb) { U = a; W = bb; }          // plocha desky
     else if (nb >= na) { U = a; W = z * 1.0 + 137; }        // bok podél vláken
     else { U = bb * 0.12; W = z + 251; }                    // čelo
-    uv[2 * i] = U + ou; uv[2 * i + 1] = W + ov;
+    uv[2 * i] = W + ov; uv[2 * i + 1] = U + ou;   // textura má vlákna svisle (osa v)
   }
   g.setAttribute('uv', new Float32BufferAttribute(uv, 2));
   return g;
@@ -230,22 +137,25 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
   scene.fog = new Fog(BG, 3000, 8000);
 
   // --- textury ---
-  const SMRK = drevo({ sv: [236, 214, 176], tm: [196, 158, 108], lamely: 12, kontrast: 1, suky: 3, sid: 11 });
-  const KRYT = barva({});
-  const SNIH = snih({}), KURA = kura({});
+  // skutečné textury z Poly Haven (CC0): japanese_cedar_planks přebarvené na smrkovou spárovku, bark_brown_02, snow_02
+  const TL = new TextureLoader(), BASE = new URL('./tex/', document.baseURI).href;
+  const nacti = (f, srgb = true) => { const t = TL.load(BASE + f); t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 8; t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; return t; };
+  const SMRK = { col: nacti('smrk.jpg'), nor: nacti('smrk_nor.jpg', false), rough: nacti('smrk_rough.jpg', false), mm: 560 };
+  const BILA = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); BILA.needsUpdate = true; BILA.colorSpace = SRGBColorSpace;
+  const KRYT = { col: BILA };   // krycí barva: plná barva, vlákna prosvítají jen reliéfem
+  const SNIH = { col: nacti('snih.jpg'), mm: 1400 }, KURA = { col: nacti('kura.jpg'), nor: nacti('kura_nor.jpg', false) };
   const rep = (t, mm) => { t.repeat.set(1 / mm, 1 / mm); };   // UV jsou v mm
-  [SMRK.col, SMRK.bump].forEach((t) => rep(t, SMRK.mm));
-  [KRYT.col, KRYT.bump].forEach((t) => rep(t, KRYT.mm));
+  [SMRK.col, SMRK.nor, SMRK.rough].forEach((t) => rep(t, SMRK.mm));
 
   // --- podklad: jen měkký stín na pozadí studia ---
   const stul = ground.material; stul.opacity = 0.24; stul.color = new Color('#3a2e22');
-  const travaM = new MeshStandardMaterial({ map: SNIH.col, bumpMap: SNIH.bump, bumpScale: 3, roughness: 0.82, metalness: 0, envMapIntensity: 1.2 });
-  SNIH.col.repeat.set(6000 / SNIH.mm, 6000 / SNIH.mm); SNIH.bump.repeat.copy(SNIH.col.repeat);
+  const travaM = new MeshStandardMaterial({ map: SNIH.col, color: '#f4f7ff', roughness: 0.85, metalness: 0, envMapIntensity: 1.2 });
+  SNIH.col.repeat.set(6000 / SNIH.mm, 6000 / SNIH.mm);
   // větev: kůra místo hladké hnědé, sníh na větvi drsný a lehce namodralý
   STROM.traverse((o) => {
     if (!o.isMesh || !o.material.isMeshStandardMaterial) return; const hx = o.material.color.getHexString();
-    if (hx === '6e4b33') { Object.assign(o.material, { map: KURA.col, bumpMap: KURA.bump, bumpScale: 4, roughness: 0.95 }); o.material.color.set('#ffffff'); KURA.col.repeat.set(3, 2); KURA.bump.repeat.set(3, 2); o.material.needsUpdate = true; o.castShadow = o.receiveShadow = true; }
-    if (hx === 'ffffff' && o.geometry.type === 'SphereGeometry') { Object.assign(o.material, { map: SNIH.col, bumpMap: SNIH.bump, bumpScale: 2, roughness: 0.8 }); o.material.needsUpdate = true; o.castShadow = true; }
+    if (hx === '6e4b33') { Object.assign(o.material, { map: KURA.col, normalMap: KURA.nor, roughness: 0.95 }); o.material.color.set('#ffffff'); KURA.col.repeat.set(3, 2); KURA.nor.repeat.set(3, 2); o.material.needsUpdate = true; o.castShadow = o.receiveShadow = true; }
+    if (hx === 'ffffff' && o.geometry.type === 'SphereGeometry') { Object.assign(o.material, { map: SNIH.col, roughness: 0.8 }); o.material.color.set('#f4f7ff'); o.material.needsUpdate = true; o.castShadow = true; }
   });
   ground.receiveShadow = true;
 
@@ -283,7 +193,7 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
       const m = o.material, k = m.userData.mat;
       if (['wood', 'wood2', 'green', 'yellow', 'red', 'cut'].includes(k)) {
         if (!o.geometry.attributes.uv) uvBox(o.geometry, u.V, u.idx || 0);
-        m.map = SMRK.col; m.bumpMap = SMRK.bump; m.bumpScale = 0.9; m.roughness = 0.74; m.envMapIntensity = 0.7;
+        m.map = SMRK.col; m.normalMap = SMRK.nor; m.normalScale.set(0.7, 0.7); m.roughnessMap = SMRK.rough; m.roughness = 1; m.envMapIntensity = 0.7;
         if (k === 'wood' || k === 'wood2') { m.color.set('#ffffff'); m.userData.c0 = m.color.clone(); }
         else if (k === 'cut') m.userData.c0 = new Color('#e9a08f');
         else { m.userData.c0 = m.userData.c0.clone().offsetHSL(0, -0.02, 0.06); m.userData.barva = true; }
@@ -303,10 +213,10 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
     for (const m of natrene) {
       const jeBarva = !(m.color.r === 1 && m.color.g === 1 && m.color.b === 1);
       const map = jeBarva ? KRYT.col : SMRK.col;
-      if (m.map !== map) { m.map = map; m.bumpMap = jeBarva ? KRYT.bump : SMRK.bump; m.roughness = jeBarva ? 0.5 : 0.74; m.bumpScale = jeBarva ? 0.5 : 0.9; }
+      if (m.map !== map) { m.map = map; m.roughness = jeBarva ? 0.62 : 1; m.normalScale.setScalar(jeBarva ? 0.3 : 0.7); }   // stejné mapy = bez překompilování shaderu
     }
     // barva „přibývající“ za štětcem je kopie materiálu s ořezovou rovinou → krycí textura hned
-    scene.traverse((o) => { const m = o.material; if (m && m.clippingPlanes && m.clippingPlanes.length && m.userData.barva && m.map !== KRYT.col) { m.map = KRYT.col; m.bumpMap = KRYT.bump; m.roughness = 0.5; } });
+    scene.traverse((o) => { const m = o.material; if (m && m.clippingPlanes && m.clippingPlanes.length && m.userData.barva && m.map !== KRYT.col) { m.map = KRYT.col; m.roughness = 0.62; m.normalScale.setScalar(0.3); } });
     const venku = STROM.visible;
     const gm = venku ? travaM : stul;
     if (ground.material !== gm) {
