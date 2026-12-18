@@ -227,9 +227,18 @@ async function pocitej(sada, env) {
     env.POCTY.put(kS, String(nS + 1), { expirationTtl: 172800 }),
     env.POCTY.put(kV, String(nV + 1), { expirationTtl: 172800 }),
   ]);
+  await prvniOtazka(env, sada);
   await pulLimitu(env, `p:${sada}:${d}`, nS + 1, limitSada(env), `${sada} má dnes za sebou polovinu limitu: ${nS + 1} z ${limitSada(env)} otázek.`);
   await pulLimitu(env, `p:vse:${d}`, nV + 1, limitVse(env), `Všechny sady dohromady mají dnes polovinu limitu: ${nV + 1} z ${limitVse(env)} otázek.`);
   return limitSada(env) - nS - 1;
+}
+// znamení pro Jana: sada poprvé položila otázku (jednou za celou dobu, klíč bez expirace)
+async function prvniOtazka(env, sada) {
+  try {
+    if (!env.HA_WEBHOOK || (await env.POCTY.get(`prvni:${sada}`))) return;
+    await env.POCTY.put(`prvni:${sada}`, new Date().toISOString());
+    await posliJanovi(env, 'prvni-otazka', `${sada} položila Pomocníkovi první otázku – někdo staví.`);
+  } catch (e) { console.error('prvni otazka', e?.message); }
 }
 // upozornění pro Jana, když sada (nebo všechny dohromady) dnes vyčerpá polovinu limitu – každé nejvýš 1× za den
 async function pulLimitu(env, klic, n, limit, text) {
