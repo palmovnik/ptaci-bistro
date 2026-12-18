@@ -380,7 +380,7 @@ function model3d() {
       M3D.appendChild(box);
       film = { box, zapnulFull, h: null };
       const my = film;
-      import('../film/viewer.js?v=007f7507').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { zavrit: zavriStavbu }); })
+      import('../film/viewer.js?v=9cd12a09').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { zavrit: zavriStavbu }); })
         .catch((err) => { console.error(err); zavriStavbu(); });
     };
     M3D.querySelector('.m3d-dole .cela').addEventListener('click', otevriStavbu);
@@ -661,7 +661,7 @@ function ukazka() {
   <p class="tip">K tomu tištěný návod krok za krokem jako u Lega: 67 kroků s obrázky, díly rozdělené do sáčků. Dítě řeže, vrtá, natírá a šroubuje, táta pomůže tam, kde je v návodu „s tátou“.</p></div>`;
   // film stavby (stejný jako /film/ a Stavba v Pomocníkovi) – přehraje se sám
   const box = chat.querySelector('.film-box');
-  import('../film/viewer.js?v=007f7507').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
+  import('../film/viewer.js?v=9cd12a09').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
 }
 
 if (/^#ukazka/.test(location.hash)) ukazka();
