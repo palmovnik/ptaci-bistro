@@ -80,7 +80,7 @@ def kontext():
         '# KARTIČKA NA PARAPET „Kdo k nám chodí na oběd“ (sáček 7, dvě stejné kartičky)\n\n' + text('vystup/karticka.html').split('Ptačí bistro · krmítko postavil')[0],
         '# ŘEZY NA PILE (jen pro tátu/výrobce – díly už jsou v krabici uřezané)\n\n' + text('vystup/rezy.html'),
         '# HOTOVÉ KRMÍTKO – ROZMĚRY (z 3D modelu, mm)\n\n' + ROZMERY,
-        '# ŠABLONY 1 : 1 (texty a popisky na šablonách)\n\n' + text('sablony-A4.html') + '\n\n' + text('sablony-A3.html'),
+        '# ŠABLONY 1 : 1 (texty a popisky na šablonách)\n\n' + text('vystup/sablony-A4.html') + '\n\n' + text('vystup/sablony-A3.html'),
         '# ŠTÍTKY NA SÁČKY A DÓZY S BARVOU\n\n' + bez_opakovani(text('vystup/stitky.html')),
         '# POLEP KRABICE\n\n' + text('vystup/krabice.html'),
         '# ZÁKLADNÍ PARAMETRY (README)\n\n' + section('README.md', '## Základní parametry', '## Pro vývojáře'),

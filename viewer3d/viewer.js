@@ -725,7 +725,9 @@ export async function start(el, url) {
         R = Math.max(R, Math.min(w * 0.3, cr.right - br.left + 4)); colB = Math.max(colB, br.bottom - cr.top + 4);
       }
     }
-    const ph = B.s != null && !panel.hidden && h ? Math.max(0, Math.min(h * 0.5, h - panel.offsetTop)) : 0;
+    let ph = B.s != null && !panel.hidden && h ? Math.max(0, Math.min(h * 0.5, h - panel.offsetTop)) : 0;
+    const dole = el.querySelector('.m3d-dole');   // Pomocník: tlačítka Rozložit a 3D stavba dole uprostřed – krmítko nad ně, ať nezakrývají dno
+    if (dole && dole.offsetParent && h && w) { const cr = canvas.getBoundingClientRect(); ph = Math.max(ph, Math.min(h * 0.35, cr.bottom - dole.getBoundingClientRect().top + 4)); }
     return { w, h, R, ph, colB };
   }
   // střed obrazu (kam míří kamera) posunutý doleva od pravého sloupce (o offX × jeho šířka) a nad panel stavby

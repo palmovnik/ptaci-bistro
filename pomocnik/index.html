@@ -177,7 +177,7 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 @keyframes celaBlik { 0%, 100% { transform: translateX(-50%) scale(1); } 30% { transform: translateX(-50%) scale(1.06); } 60% { transform: translateX(-50%) scale(.99); } }
 @media (prefers-reduced-motion: reduce) { .m3d-dole { animation: none !important; } }
 .m3d .prehrat { display: none; }
-.m3d .m3d-tip { bottom: 66px; }   /* Stavba: film krok za krokem přes celé 3D */
+.m3d .m3d-tip { bottom: auto; top: 12px; } .m3d.full .m3d-tip { top: calc(12px + env(safe-area-inset-top)); }   /* nápověda nahoře – dole by s tlačítky zakrývala dno krmítka */
 .ukazka .film-box { position: relative; height: clamp(420px, 72vh, 760px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; }
 .m3d.full { position: fixed; inset: 0; height: auto; margin: 0; border-radius: 0; z-index: 20; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 .m3d.full .naplno { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
@@ -380,7 +380,7 @@ function model3d() {
       M3D.appendChild(box);
       film = { box, zapnulFull, h: null };
       const my = film;
-      import('../film/viewer.js?v=007f7507').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { zavrit: zavriStavbu }); })
+      import('../film/viewer.js?v=9cd12a09').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { zavrit: zavriStavbu }); })
         .catch((err) => { console.error(err); zavriStavbu(); });
     };
     M3D.querySelector('.m3d-dole .cela').addEventListener('click', otevriStavbu);
@@ -392,7 +392,7 @@ function model3d() {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && film) { e.stopPropagation(); zavriStavbu(); } }, true);
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=4c743813').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
+    import('./3d/viewer.js?v=d0387086').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
   }
   return M3D;
 }
@@ -661,7 +661,7 @@ function ukazka() {
   <p class="tip">K tomu tištěný návod krok za krokem jako u Lega: 67 kroků s obrázky, díly rozdělené do sáčků. Dítě řeže, vrtá, natírá a šroubuje, táta pomůže tam, kde je v návodu „s tátou“.</p></div>`;
   // film stavby (stejný jako /film/ a Stavba v Pomocníkovi) – přehraje se sám
   const box = chat.querySelector('.film-box');
-  import('../film/viewer.js?v=007f7507').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
+  import('../film/viewer.js?v=9cd12a09').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
 }
 
 if (/^#ukazka/.test(location.hash)) ukazka();
