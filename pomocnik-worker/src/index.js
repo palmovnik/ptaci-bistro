@@ -168,7 +168,7 @@ const limitVse = (env) => Number(env.LIMIT_VSE || 1000);
 // Přečtení odpovědi přirozeným hlasem (Azure Speech, neurální hlas). Bez klíče vrátí 501 a stránka čte hlasem z telefonu.
 // Text se nikam neukládá; tarif F0 je zdarma a po vyčerpání měsíčních znaků jen odmítne (nic nedoplácí).
 const MAX_HLAS = 3000;
-const limitHlas = (env) => Number(env.LIMIT_HLAS || 20000);   // znaků za den na sadu
+const limitHlas = (env) => Number(env.LIMIT_HLAS || 40000);   // znaků za den na sadu
 async function hlas(req, env, cors) {
   const { kod, text } = await telo(req);
   const sada = await overKod(kod, env);
@@ -227,7 +227,17 @@ async function pocitej(sada, env) {
     env.POCTY.put(kS, String(nS + 1), { expirationTtl: 172800 }),
     env.POCTY.put(kV, String(nV + 1), { expirationTtl: 172800 }),
   ]);
+  await pulLimitu(env, `p:${sada}:${d}`, nS + 1, limitSada(env), `${sada} má dnes za sebou polovinu limitu: ${nS + 1} z ${limitSada(env)} otázek.`);
+  await pulLimitu(env, `p:vse:${d}`, nV + 1, limitVse(env), `Všechny sady dohromady mají dnes polovinu limitu: ${nV + 1} z ${limitVse(env)} otázek.`);
   return limitSada(env) - nS - 1;
+}
+// upozornění pro Jana, když sada (nebo všechny dohromady) dnes vyčerpá polovinu limitu – každé nejvýš 1× za den
+async function pulLimitu(env, klic, n, limit, text) {
+  try {
+    if (!env.HA_WEBHOOK || n < Math.ceil(limit / 2) || (await env.POCTY.get(klic))) return;
+    await env.POCTY.put(klic, '1', { expirationTtl: 172800 });
+    await posliJanovi(env, 'pul-limitu', text);
+  } catch (e) { console.error('pul limitu', e?.message); }
 }
 
 function zpravy(vstup, sada) {
