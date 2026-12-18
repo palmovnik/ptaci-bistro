@@ -44,5 +44,5 @@ for sada in sorted(data):
     posl = max(d)
     print(f"{sada:<11}{sum(1 for v in d.values() if v.get('dotazy')):>5}{sum(v.get('otevreni', 0) for v in d.values()):>8}{q:>8}"
           f"{sum(v.get('fotky', 0) for v in d.values()):>7}{max(v.get('dotazy', 0) for v in d.values()):>9}{usd:>8.2f}  {posl} {d[posl].get('posledni', '')}")
-print(f"\nCelkem asi {celkem:.2f} USD. Limit: 40 dotazů na sadu a den, 250 celkem.")
+print(f"\nCelkem asi {celkem:.2f} USD. Limit: 400 dotazů na sadu a den, 2000 celkem (wrangler.toml).")
 print('Pozor na sadu, která má mnohem víc dotazů než ostatní nebo naráží na denní limit – kód mohl uniknout.')
