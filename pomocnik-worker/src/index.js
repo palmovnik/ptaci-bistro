@@ -54,7 +54,7 @@ export default {
     try {
       if (url.pathname === '/stav' && req.method === 'POST') return json(await stav(req, env), 200, cors);
       if (url.pathname === '/chat' && req.method === 'POST') {
-        const d = await chat(req, env);
+        const d = await chat(req, env, ctx);
         ctx.waitUntil(vyreseno(env, ['kredit', 'klic', 'pretizeni', 'chyba'], 'Pomocník zase odpovídá.'));
         return json(d, 200, cors);
       }
@@ -231,6 +231,15 @@ async function pocitej(sada, env) {
   await pulLimitu(env, `p:vse:${d}`, nV + 1, limitVse(env), `Všechny sady dohromady mají dnes polovinu limitu: ${nV + 1} z ${limitVse(env)} otázek.`);
   return limitSada(env) - nS - 1;
 }
+// znamení pro Jana, že sadu začal někdo používat: jednou za sadu, při její úplně první otázce (bez textu otázky)
+// značka u:<sada> nevyprší; zapíše se až po doručení, takže při výpadku webhooku to zkusí další otázka
+async function prvniOtazka(env, sada) {
+  try {
+    if (!env.HA_WEBHOOK || (await env.POCTY.get(`u:${sada}`))) return;
+    const r = await posliJanovi(env, `prvni-${sada}`, `🐦 ${sada}: někdo právě položil první otázku Pomocníkovi.`);
+    if (r.ok) await env.POCTY.put(`u:${sada}`, new Date().toISOString());
+  } catch (e) { console.error('prvni otazka', e?.message); }
+}
 // upozornění pro Jana, když sada (nebo všechny dohromady) dnes vyčerpá polovinu limitu – každé nejvýš 1× za den
 async function pulLimitu(env, klic, n, limit, text) {
   try {
@@ -292,13 +301,14 @@ async function obrazek(url, co) {
   return { type: 'image', source: { type: 'base64', media_type: 'image/webp', data: btoa(s) } };
 }
 
-async function chat(req, env) {
+async function chat(req, env, ctx) {
   if (Number(req.headers.get('Content-Length') || 0) > 12_000_000) throw new Chyba('Fotky jsou moc velké. Pošli méně fotek.', 413);
   const vstup = await telo(req);
   const sada = await overKod(vstup.kod, env);
   const messages = zpravy(vstup.zpravy, sada);   // vstup.rezim (starší stránky) se ignoruje
   await zavora(env, 'c:' + sada);
   const zbyva = await pocitej(sada, env);
+  ctx.waitUntil(prvniOtazka(env, sada));   // mimo odpověď, dítě na to nečeká
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, ...(env.TEST_BASE_URL ? { baseURL: env.TEST_BASE_URL } : {}) });
 
   const usage = { in: 0, out: 0, cr: 0, cw: 0, cw1h: 0 };
