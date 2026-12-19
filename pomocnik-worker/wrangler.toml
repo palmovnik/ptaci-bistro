@@ -13,6 +13,7 @@ OBRAZKY_URL = "https://palmovnik.github.io/ptaci-bistro/pomocnik/kroky/"
 LIMIT_SADA = "400"  # dotazů na sadu za den (při polovině přijde Janovi upozornění)
 LIMIT_VSE = "2000"  # dotazů celkem za den (při polovině přijde Janovi upozornění)
 LIMIT_HLAS = "40000"  # znaků předčítání na sadu za den
+LIMIT_USD = "50"  # měsíční limit útraty workspace ptaci-bistro-50us v Claude Console (při polovině přijde Janovi upozornění; limit sám hlídá Console)
 AZURE_REGION = "swedencentral"   # oblast Azure Speech (West Europe nebere nové zákazníky) (klíč: npx wrangler secret put AZURE_SPEECH_KEY)
 AZURE_HLAS = "cs-CZ-AntoninNeural"   # nebo cs-CZ-VlastaNeural
 AZURE_HLAS_EN = "en-GB-RyanNeural"   # jen celé anglické odpovědi (Sada PLUS); česky čte vždy AZURE_HLAS
