@@ -719,7 +719,7 @@ export async function start(el, url) {
     let R = 0, colB = 0;   // šířka pravého sloupce a jeho spodek (pod ním je plátno zase volné)
     if (w) {
       const cr = canvas.getBoundingClientRect();
-      for (const b of el.querySelectorAll(':scope > .naplno, :scope > .prehrat')) {   // tlačítka v pravém sloupci (v Pomocníkovi je Celá dole v liště a Zpět jen po otočení – záběr je neřeší)
+      for (const b of el.querySelectorAll('.naplno, .prehrat, .domu')) {
         if (!b.offsetParent) continue;   // i dočasně schované (Přehrát při stavění, Zpět) – můžou se kdykoli ukázat
         const br = b.getBoundingClientRect();
         R = Math.max(R, Math.min(w * 0.3, cr.right - br.left + 4)); colB = Math.max(colB, br.bottom - cr.top + 4);
