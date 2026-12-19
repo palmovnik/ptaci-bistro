@@ -88,6 +88,7 @@ function proJana(e, cesta) {
     return null;
   }
   const m = String(e?.message || e).slice(0, 200), s = e?.status;
+  if (/spend limit|usage limit|spending limit/i.test(m)) return ['kredit', 'Pomocník vyčerpal měsíční limit útraty workspace v Claude Console – do konce měsíce neodpovídá. Limit jde zvýšit v Console → Workspaces.'];
   if (/credit balance|billing|insufficient/i.test(m)) return ['kredit', 'Došel kredit u Anthropicu – Pomocník neodpovídá. Dobij kredit v Claude Console.'];
   if (s === 401 || s === 403) return ['klic', `API klíč Pomocníka nefunguje (${s}) – Pomocník neodpovídá.`];
   if (s === 429 || s === 529 || /overloaded|rate limit/i.test(m)) return ['pretizeni', `Claude API je přetížené nebo limit (${s}) – Pomocník teď neodpovídá.`];
@@ -228,6 +229,7 @@ async function pocitej(sada, env) {
     env.POCTY.put(kV, String(nV + 1), { expirationTtl: 172800 }),
   ]);
   await prvniOtazka(env, sada);
+  await desataOtazka(env, sada);
   await pulLimitu(env, `p:${sada}:${d}`, nS + 1, limitSada(env), `${sada} má dnes za sebou polovinu limitu: ${nS + 1} z ${limitSada(env)} otázek.`);
   await pulLimitu(env, `p:vse:${d}`, nV + 1, limitVse(env), `Všechny sady dohromady mají dnes polovinu limitu: ${nV + 1} z ${limitVse(env)} otázek.`);
   return limitSada(env) - nS - 1;
@@ -239,6 +241,29 @@ async function prvniOtazka(env, sada) {
     await env.POCTY.put(`prvni:${sada}`, new Date().toISOString());
     await posliJanovi(env, 'prvni-otazka', `${sada} položila Pomocníkovi první otázku – někdo staví.`);
   } catch (e) { console.error('prvni otazka', e?.message); }
+}
+// znamení pro Jana: sada položila celkem 10 otázek (jednou za celou dobu; počítadlo c:<sada> se zapisuje jen do 10, pak už jen čte)
+export async function desataOtazka(env, sada) {
+  try {
+    if (!env.HA_WEBHOOK) return;
+    const n = Number((await env.POCTY.get(`c:${sada}`)) || 0);
+    if (n >= 10) return;
+    await env.POCTY.put(`c:${sada}`, String(n + 1));
+    if (n + 1 === 10) await posliJanovi(env, 'desata-otazka', `${sada} položila Pomocníkovi už 10 otázek – staví se naostro.`);
+  } catch (e) { console.error('desata otazka', e?.message); }
+}
+// odhad útraty za měsíc (UTC, jako vyúčtování v Console); při polovině limitu workspace (LIMIT_USD) jednou za měsíc upozornění
+const limitUsd = (env) => Number(env.LIMIT_USD || 50);
+export async function mesicniUtrata(env, usd) {
+  try {
+    if (!(usd > 0)) return;
+    const mesic = new Date().toISOString().slice(0, 7), k = `u:${mesic}`;
+    const celkem = Math.round((Number((await env.POCTY.get(k)) || 0) + usd) * 10000) / 10000;
+    await env.POCTY.put(k, String(celkem), { expirationTtl: 400 * 86400 });
+    if (!env.HA_WEBHOOK || celkem < limitUsd(env) / 2 || (await env.POCTY.get(`pu:${mesic}`))) return;
+    await env.POCTY.put(`pu:${mesic}`, '1', { expirationTtl: 40 * 86400 });
+    await posliJanovi(env, 'pul-kreditu', `Pomocník má tento měsíc utracenou asi polovinu limitu: ${celkem.toFixed(2)} $ z ${limitUsd(env)} $ (odhad Workeru, přesně v Claude Console).`);
+  } catch (e) { console.error('mesicni utrata', e?.message); }
 }
 // upozornění pro Jana, když sada (nebo všechny dohromady) dnes vyčerpá polovinu limitu – každé nejvýš 1× za den
 async function pulLimitu(env, klic, n, limit, text) {
@@ -355,6 +380,7 @@ async function chat(req, env) {
   const usd = (usage.in * 4 + usage.out * 20 + usage.cr * 0.2 + (usage.cw - usage.cw1h) * 5 + usage.cw1h * 8) / 1e6;
   const sFotkou = (vstup.zpravy.at(-1)?.fotky || []).length ? 1 : 0;
   await zapisStat(env, sada, { dotazy: 1, fotky: sFotkou, odmitnuto: res.stop_reason === 'refusal' ? 1 : 0, usd });
+  await mesicniUtrata(env, usd);
 
   if (res.stop_reason === 'refusal') return { text: 'Na tohle ti neodpovím. Zeptej se mě na něco ke stavbě krmítka.', zbyva };
   const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
