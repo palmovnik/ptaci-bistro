@@ -195,7 +195,7 @@ Zámek bloku `PTÁCI 3D` uvolněn, necommitováno – předávám ke kontrole a 
 ```bash
 cd viewer3d && npm run build          # sestaví pomocnik/3d/viewer.js
 cd .. && python3 -m http.server 8790 &   # pokud už neběží
-NODE_PATH=/Users/jansefranek/Git/zimni-kolo-2027/node_modules node pracovni/ptaci-3d/fotky.js $PWD/pracovni/ptaci-3d
+NODE_PATH=<složka s node_modules> node pracovni/ptaci-3d/fotky.js $PWD/pracovni/ptaci-3d
 ```
 Skript uloží detaily `bird-a.png` (koňadra), `bird-b.png` (modřinka), `bird-c.png` (hýl), `bird-d.png` (brhlík) do `pracovni/ptaci-3d/`.
 

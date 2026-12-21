@@ -7,13 +7,16 @@ import { INSTRUKCE } from './instrukce.js';
 import { KONTEXT, POHLEDY } from './kontext.js';
 import { ssml } from './hlas.js';
 
-const MODEL = 'claude-opus-5-5';
+const MODEL = 'claude-opus-5-6';
 const MAX_ZPRAV = 16;          // délka konverzace, kterou bereme
 const MAX_TEXT = 2000;         // znaků v jedné zprávě
 const MAX_FOTEK = 3;           // v jedné zprávě
 const MAX_FOTKA_B64 = 2_000_000;
 const FOTKY_V_HISTORII = 2;    // jen poslední 2 zprávy s fotkou posíláme i s obrázky
 const MAX_KOL = 4;             // kol s nástrojem v jednom dotazu
+const MAX_TOKENS = 8000;       // myšlení se počítá do limitu – s 3000 se odpověď u fotek mohla uříznout (platí se jen použité)
+const MAX_TELO = 12_000_000;   // bajtů požadavku /chat (fotky)
+const MAX_TELO_MALE = 20_000;  // /stav a /hlas
 
 const NASTROJE = [{
   name: 'prohlednout_kroky',
@@ -52,14 +55,15 @@ export default {
     if (!cors) return json({ chyba: 'Nepovolený původ.' }, 403);
     const url = new URL(req.url);
     try {
-      if (url.pathname === '/stav' && req.method === 'POST') return json(await stav(req, env), 200, cors);
+      await brzdaIp(req, env);   // brzda podle IP před ověřením kódu – hádání kódů i zahlcení Workeru
+      if (url.pathname === '/stav' && req.method === 'POST') return json(await stav(req, env, ctx), 200, cors);
       if (url.pathname === '/chat' && req.method === 'POST') {
-        const d = await chat(req, env);
+        const d = await chat(req, env, ctx);
         ctx.waitUntil(vyreseno(env, ['kredit', 'klic', 'pretizeni', 'chyba'], 'Pomocník zase odpovídá.'));
         return json(d, 200, cors);
       }
       if (url.pathname === '/hlas' && req.method === 'POST') {
-        const r = await hlas(req, env, cors);
+        const r = await hlas(req, env, cors, ctx);
         ctx.waitUntil(vyreseno(env, ['hlas'], 'Předčítání hlasem zase funguje.'));
         return r;
       }
@@ -83,7 +87,7 @@ function proJana(e, cesta) {
   if (e instanceof Chyba) {
     if (e.typ === 'limit-vse') return ['limit-vse', 'Všechny sady dohromady vyčerpaly dnešní limit otázek – Pomocník do půlnoci (UTC) neodpovídá.'];
     if (e.typ === 'limit-sada') return ['limit-sada', `${e.sada} vyčerpala dnešní limit otázek.`];
-    if (e.status === 413) return ['fotky', 'Požadavek s fotkami byl moc velký (413) – dítě nemohlo poslat otázku.'];
+    if (e.status === 413 && cesta === '/chat') return ['fotky', 'Požadavek s fotkami byl moc velký (413) – dítě nemohlo poslat otázku.'];
     if (e.status === 502 && cesta === '/hlas') return ['hlas', `Předčítání hlasem (Azure) nejde – chyba ${e.azure ?? '?'} (kvóta nebo klíč).`];
     return null;
   }
@@ -113,8 +117,8 @@ async function vyreseno(env, typy, text) {
     }
   } catch (e) { console.error('vyreseno', e?.message); }
 }
-function posliJanovi(env, typ, text) {
-  return fetch(env.HA_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'Ptačí bistro – Pomocník', message: text, tag: `pomocnik-${typ}` }) });
+function posliJanovi(env, typ, text) {   // nejvýš 5 s – vázne-li Home Assistant, nic dalšího nečeká
+  return fetch(env.HA_WEBHOOK, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ title: 'Ptačí bistro – Pomocník', message: text, tag: `pomocnik-${typ}` }), signal: AbortSignal.timeout(5000) });
 }
 
 function corsHeaders(req, env) {
@@ -147,12 +151,37 @@ async function overKod(kod, env) {
   return sada;
 }
 
-// tělo požadavku: rozbitý JSON je chyba klienta (400), ne pád Pomocníka (jinak by šel poplach Janovi)
-async function telo(req) {
+// tělo požadavku: rozbitý JSON je chyba klienta (400), ne pád Pomocníka (jinak by šel poplach Janovi).
+// Velikost hlídá i při čtení – hlavička Content-Length nemusí přijít (nebo může lhát).
+export async function telo(req, max = MAX_TELO_MALE) {
+  const prilis = () => new Chyba(max > MAX_TELO_MALE ? 'Fotky jsou moc velké. Pošli méně fotek.' : 'Požadavek je moc velký.', 413);
+  if (Number(req.headers.get('Content-Length') || 0) > max) throw prilis();
+  const kusy = []; let n = 0;
+  if (req.body) {
+    const r = req.body.getReader();
+    for (;;) {
+      const { done, value } = await r.read();
+      if (done) break;
+      n += value.byteLength;
+      if (n > max) { r.cancel().catch(() => {}); throw prilis(); }
+      kusy.push(value);
+    }
+  }
+  const b = new Uint8Array(n); let o = 0;
+  for (const k of kusy) { b.set(k, o); o += k.byteLength; }
   let d;
-  try { d = await req.json(); } catch (e) { throw new Chyba('Chybný požadavek.', 400); }
+  try { d = JSON.parse(new TextDecoder().decode(b)); } catch (e) { throw new Chyba('Chybný požadavek.', 400); }
   if (!d || typeof d !== 'object') throw new Chyba('Chybný požadavek.', 400);
   return d;
+}
+
+// brzda podle IP (Workers Rate Limiting, binding BRZDA_IP): nejvýš 30 požadavků za minutu z jedné adresy.
+// Dítě se tolik ptát nestihne; kdo hádá kódy, zkusí jich jen pár za minutu.
+async function brzdaIp(req, env) {
+  if (!env.BRZDA_IP) return;
+  const ip = req.headers.get('CF-Connecting-IP') || 'neznama';
+  const { success } = await env.BRZDA_IP.limit({ key: ip });
+  if (!success) throw new Chyba('Moc požadavků naráz. Počkej chvilku a zkus to znovu.', 429);
 }
 
 // přesná brzda proti dávce souběžných dotazů (KV počítadlo je jen hrubé a pomalé): Workers Rate Limiting, na sadu za minutu
@@ -170,7 +199,7 @@ const limitVse = (env) => Number(env.LIMIT_VSE || 1000);
 // Text se nikam neukládá; tarif F0 je zdarma a po vyčerpání měsíčních znaků jen odmítne (nic nedoplácí).
 const MAX_HLAS = 3000;
 const limitHlas = (env) => Number(env.LIMIT_HLAS || 40000);   // znaků za den na sadu
-async function hlas(req, env, cors) {
+async function hlas(req, env, cors, ctx) {
   const { kod, text } = await telo(req);
   const sada = await overKod(kod, env);
   await zavora(env, 'h:' + sada);
@@ -193,15 +222,15 @@ async function hlas(req, env, cors) {
   });
   if (!r.ok) { console.error('azure', r.status, (await r.text()).slice(0, 200)); throw Object.assign(new Chyba('Hlas teď nejde.', 502), { azure: r.status }); }
   await env.POCTY.put(kH, String(nH + t.length), { expirationTtl: 172800 });   // KV není přesné, na hrubý limit stačí
-  await zapisStat(env, sada, { hlas_znaky: t.length });
+  ctx.waitUntil(zapisStat(env, sada, { hlas_znaky: t.length }));
   return new Response(r.body, { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
 }
 
-async function stav(req, env) {
+async function stav(req, env, ctx) {
   const { kod } = await telo(req);
   const sada = await overKod(kod, env);
   const n = Number((await env.POCTY.get(`n:${sada}:${dnes()}`)) || 0);
-  await zapisStat(env, sada, { otevreni: 1 });
+  ctx.waitUntil(zapisStat(env, sada, { otevreni: 1 }));
   return { ok: true, sada, zbyva: Math.max(0, limitSada(env) - n) };
 }
 
@@ -217,7 +246,7 @@ async function zapisStat(env, sada, pridej) {
   } catch (e) { console.error('stat', e?.message); }
 }
 
-async function pocitej(sada, env) {
+async function pocitej(sada, env, ctx) {
   const d = dnes();
   const kS = `n:${sada}:${d}`, kV = `n:vse:${d}`;
   const [nS, nV] = await Promise.all([env.POCTY.get(kS), env.POCTY.get(kV)]).then((a) => a.map((x) => Number(x || 0)));
@@ -228,10 +257,13 @@ async function pocitej(sada, env) {
     env.POCTY.put(kS, String(nS + 1), { expirationTtl: 172800 }),
     env.POCTY.put(kV, String(nV + 1), { expirationTtl: 172800 }),
   ]);
-  await prvniOtazka(env, sada);
-  await desataOtazka(env, sada);
-  await pulLimitu(env, `p:${sada}:${d}`, nS + 1, limitSada(env), `${sada} má dnes za sebou polovinu limitu: ${nS + 1} z ${limitSada(env)} otázek.`);
-  await pulLimitu(env, `p:vse:${d}`, nV + 1, limitVse(env), `Všechny sady dohromady mají dnes polovinu limitu: ${nV + 1} z ${limitVse(env)} otázek.`);
+  // zprávy pro Jana až mimo odpověď dítěti (ctx.waitUntil) – pomalý Home Assistant nesmí zdržet otázku
+  ctx.waitUntil((async () => {
+    await prvniOtazka(env, sada);
+    await desataOtazka(env, sada);
+    await pulLimitu(env, `p:${sada}:${d}`, nS + 1, limitSada(env), `${sada} má dnes za sebou polovinu limitu: ${nS + 1} z ${limitSada(env)} otázek.`);
+    await pulLimitu(env, `p:vse:${d}`, nV + 1, limitVse(env), `Všechny sady dohromady mají dnes polovinu limitu: ${nV + 1} z ${limitVse(env)} otázek.`);
+  })());
   return limitSada(env) - nS - 1;
 }
 // znamení pro Jana: sada poprvé položila otázku (jednou za celou dobu, klíč bez expirace)
@@ -326,13 +358,12 @@ async function obrazek(url, co) {
   return { type: 'image', source: { type: 'base64', media_type: 'image/webp', data: btoa(s) } };
 }
 
-async function chat(req, env) {
-  if (Number(req.headers.get('Content-Length') || 0) > 12_000_000) throw new Chyba('Fotky jsou moc velké. Pošli méně fotek.', 413);
-  const vstup = await telo(req);
+async function chat(req, env, ctx) {
+  const vstup = await telo(req, MAX_TELO);
   const sada = await overKod(vstup.kod, env);
   const messages = zpravy(vstup.zpravy, sada);   // vstup.rezim (starší stránky) se ignoruje
   await zavora(env, 'c:' + sada);
-  const zbyva = await pocitej(sada, env);
+  const zbyva = await pocitej(sada, env, ctx);
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 1, ...(env.TEST_BASE_URL ? { baseURL: env.TEST_BASE_URL } : {}) });
 
   const usage = { in: 0, out: 0, cr: 0, cw: 0, cw1h: 0 };
@@ -340,7 +371,7 @@ async function chat(req, env) {
   for (let kolo = 0; kolo < MAX_KOL; kolo++) {
     res = await client.beta.messages.create({
       model: MODEL,
-      max_tokens: 3000,
+      max_tokens: MAX_TOKENS,
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'medium' },
@@ -354,6 +385,8 @@ async function chat(req, env) {
     usage.cr += res.usage.cache_read_input_tokens || 0;
     usage.cw += res.usage.cache_creation_input_tokens || 0;
     usage.cw1h += res.usage.cache_creation?.ephemeral_1h_input_tokens || 0;
+    // Opus 5.6: volání nástroje, které nesedí na schéma (strict), skončí schema_enforcement_failed – odpověď zahodit, nic nespouštět, zkusit znovu (stojí jedno kolo)
+    if (res.stop_reason === 'schema_enforcement_failed' && kolo < MAX_KOL - 1) continue;
     if (res.stop_reason !== 'tool_use') break;
     messages.push({ role: 'assistant', content: res.content });
     const vysledky = [];
@@ -376,13 +409,25 @@ async function chat(req, env) {
     messages.push({ role: 'user', content: vysledky });
   }
   console.log(JSON.stringify({ sada, model: res.model, stop: res.stop_reason, ...usage }));
-  // odhad ceny v USD (Opus 5.5: vstup 4, výstup 20, čtení cache 0,2, zápis cache 5 min 5 / 1 h 8 za 1M tokenů)
+  // odhad ceny v USD (Opus 5.6: vstup 4, výstup 20, čtení cache 0,2, zápis cache 5 min 5 / 1 h 8 za 1M tokenů)
   const usd = (usage.in * 4 + usage.out * 20 + usage.cr * 0.2 + (usage.cw - usage.cw1h) * 5 + usage.cw1h * 8) / 1e6;
   const sFotkou = (vstup.zpravy.at(-1)?.fotky || []).length ? 1 : 0;
-  await zapisStat(env, sada, { dotazy: 1, fotky: sFotkou, odmitnuto: res.stop_reason === 'refusal' ? 1 : 0, usd });
-  await mesicniUtrata(env, usd);
+  ctx.waitUntil((async () => {
+    await zapisStat(env, sada, { dotazy: 1, fotky: sFotkou, odmitnuto: res.stop_reason === 'refusal' ? 1 : 0, usd });
+    await mesicniUtrata(env, usd);
+  })());
 
   if (res.stop_reason === 'refusal') return { text: 'Na tohle ti neodpovím. Zeptej se mě na něco ke stavbě krmítka.', zbyva };
-  const text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
-  return { text: text || 'Promiň, nevím, co odpovědět. Zkus otázku napsat jinak nebo pošli jinou fotku.', zbyva };
+  if (res.stop_reason === 'schema_enforcement_failed') return { text: 'Promiň, něco se mi zamotalo. Zeptej se prosím ještě jednou.', zbyva };
+  return { text: textOdpovedi(res), zbyva };
+}
+
+// text odpovědi; když došel limit délky (max_tokens), uříznutou poslední větu zahodit a říct to
+export function textOdpovedi(res) {
+  let text = res.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim();
+  if (res.stop_reason === 'max_tokens' && text) {
+    const konec = Math.max(text.lastIndexOf('. '), text.lastIndexOf('.\n'), text.lastIndexOf('!'), text.lastIndexOf('?'), text.lastIndexOf(']]'));
+    text = (konec > 0 ? text.slice(0, konec + (text[konec] === ']' ? 2 : 1)) : text) + '\n\nDál už jsem to nestihl napsat. Zeptej se na menší kousek.';
+  }
+  return text || 'Promiň, nevím, co odpovědět. Zkus otázku napsat jinak nebo pošli jinou fotku.';
 }

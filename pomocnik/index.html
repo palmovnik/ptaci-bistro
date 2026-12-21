@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<!-- pojistka: skripty, obrázky a zvuk jen z tohoto webu, dotazy jen na Worker Pomocníka (inline skript a onload u obrázků potřebují 'unsafe-inline') -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://ptaci-bistro-pomocnik.ptaci-bistro-pomocnik.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">
 <title>Pomocník · Ptačí bistro</title>
@@ -273,27 +275,28 @@ function vyrez(img) {   // jednotky: šířka rámečku = 1, výška = 2/3
   t.hidden = false;
 }
 
+// text odpovědi nahoře, obrázky a 3D pod ním (v pořadí, jak přišly) – na telefonu by obrázek na začátku zakryl celý text
 function vykresli(text) {
   const radky = esc(text).split('\n');
-  let html = '', seznam = false;
+  let html = '', pod = '', seznam = false;
   for (let r of radky) {
     r = r.trim();
     const k = /^\[\[krok:(\d{1,2})\]\]$/.exec(r);
     const s = /^\[\[(sipka|detail):(\d{1,2}):(\d{1,3}(?:\.\d+)?):(\d{1,3}(?:\.\d+)?)\]\]$/.exec(r);
     const p = /^\[\[(pohled|pohled-detail):([a-z0-9-]{2,40})(?::(\d{1,3}(?:\.\d+)?)[:,] ?(\d{1,3}(?:\.\d+)?))?\]\]$/.exec(r);   // bod bere i „58,44“ (tak je v podkladech)
     const t3 = /^\[\[3d:([a-zA-Z0-9-]{1,30})((?::[a-z]{3,10}){0,4})\]\]$/.exec(r);
-    if (t3) { html += `<button type="button" class="ukaz3d" data-cil="${t3[1]}" data-stav="${t3[2].slice(1)}"><svg class="i" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/></svg>Ukázat ve 3D</button>`; continue; }
+    if (t3) { pod += `<button type="button" class="ukaz3d" data-cil="${t3[1]}" data-stav="${t3[2].slice(1)}"><svg class="i" viewBox="0 0 24 24" width="18" height="18"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5"/></svg>Ukázat ve 3D</button>`; continue; }
     if (seznam && !/^[-•*] /.test(r)) { html += '</ul>'; seznam = false; }
-    if (k) { html += obrazek(k[1]); continue; }
-    if (s) { html += obrazek(s[2]); continue; }   // kroužky do kreseb kroků už nedáváme (odhad míjel) – jen celý krok
-    if (p) { html += p[3] != null ? obrazek(p[2], +p[3], +p[4], p[1] === 'pohled-detail') : obrazek(p[2]); continue; }
+    if (k) { pod += obrazek(k[1]); continue; }
+    if (s) { pod += obrazek(s[2]); continue; }   // kroužky do kreseb kroků už nedáváme (odhad míjel) – jen celý krok
+    if (p) { pod += p[3] != null ? obrazek(p[2], +p[3], +p[4], p[1] === 'pohled-detail') : obrazek(p[2]); continue; }
     if (!r) continue;
     r = r.replace(/\[\[3d:[a-zA-Z0-9:-]+\]\]/g, '').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[\[(krok|sipka|detail):[\d:.]+\]\]/g, '').replace(/\[\[pohled(-detail)?:[a-z0-9:., -]+\]\]/g, '');
     if (/^[-•*] /.test(r)) { if (!seznam) { html += '<ul>'; seznam = true; } html += `<li>${r.slice(2)}</li>`; }
     else html += `<p>${r}</p>`;
   }
   if (seznam) html += '</ul>';
-  return html;
+  return html + pod;
 }
 
 function bublina(kdo, html, cls = '') {
@@ -381,7 +384,7 @@ function uvod() {
   chat.innerHTML = `<div class="uvod">
   <div class="pozdrav"><img src="../ptaci/web/konadra-sm.webp" alt=""><h1>Pomocník</h1></div>
   <p><b>Ptej se na cokoliv</b> ke stavbě – napiš, řekni nebo vyfoť.</p>
-  <p class="soukromi">Odpovídá umělá inteligence Claude. Fotky ani otázky si nikde neukládá.</p>
+  <p class="soukromi">Odpovídá umělá inteligence Claude. My fotky ani otázky neukládáme, Anthropic (firma za Claudem) je do 30 dní smaže.</p>
   <div class="akce"><button type="button" class="velke" id="uFoto"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.2h3l1.6-2.4h6.8L17 8.2h3c.8 0 1.4.6 1.4 1.4v8.6c0 .8-.6 1.4-1.4 1.4H4c-.8 0-1.4-.6-1.4-1.4V9.6c0-.8.6-1.4 1.4-1.4z"/><circle cx="12" cy="13.4" r="3.6"/></svg>Vyfoť</button>${mic}</div>
   <div class="cipy"><small>Můžeš se zeptat třeba:</small>${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
   chat.querySelector('.uvod').prepend(model3d());
