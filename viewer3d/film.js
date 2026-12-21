@@ -1950,7 +1950,7 @@ export async function start(el, url, ui) {
     camera.aspect = w / h; camera.updateProjectionMatrix(); viewOffset();
     if (R) R.resize(w, h);
   }
-  // pokus „realistický vzhled“ (viewer3d/realne.js): jen když ho přehrávač předá, jinak se nic nemění
+  // realistický vzhled (viewer3d/realne.js): přehrávač ho předá jako ui.realne; bez něj původní „hračkový“ vzhled
   const R = ui && ui.realne ? ui.realne({ data, renderer, scene, camera, hemi, sun, fill, ground, root, items, tools, STROM, WOOD, paintable,
     cil: () => (camFree ? controls.target : vis.t) }) : null;
   new ResizeObserver(resize).observe(el);

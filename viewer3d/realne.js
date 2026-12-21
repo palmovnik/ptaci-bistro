@@ -2,7 +2,7 @@
 // tenhle modul jen vymění vzhled: zaoblené hrany dílů, PBR materiály s texturou smrkové spárovky a krycí
 // barvy, fotostudio (plynulé pozadí, měkký stín), osvětlení prostředím (IBL) a tone mapping.
 // Kvůli plynulosti na telefonu bez postprocessingu; rozlišení se samo přizpůsobí výkonu.
-// Textury dřeva, kůry a sněhu jsou skutečné fotky z Poly Haven (CC0), ve složce tex/ vedle stránky.
+// Textury dřeva a kůry a HDRI ateliéru jsou skutečné fotky z Poly Haven (CC0), ve složce film/tex/ (adresa v parametru tex).
 import {
   CanvasTexture, RepeatWrapping, SRGBColorSpace, NoColorSpace, Color, Fog, PMREMGenerator,
   NeutralToneMapping, PCFShadowMap, Float32BufferAttribute, Vector3,
@@ -111,7 +111,7 @@ function hladke(g, crease) {
   return g;
 }
 
-export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground, items, tools, STROM, WOOD, paintable, cil }) {
+export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground, items, tools, STROM, WOOD, paintable, cil, tex }) {
   // --- renderer: lineární světlo, AgX tone mapping, měkké stíny ---
   renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.type = PCFShadowMap;
@@ -144,10 +144,10 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
       const t = new DataTexture(d, w, h, RGBAFormat, HalfFloatType); t.mapping = EquirectangularReflectionMapping;
       t.colorSpace = LinearSRGBColorSpace; t.magFilter = t.minFilter = LinearFilter; t.needsUpdate = true;
       const env = pm.fromEquirectangular(t).texture; t.dispose();
-      scene.environment = env; ENV.dilna = 0.38; ENV.venku = 0.5; scene.environmentIntensity = STROM.visible ? ENV.venku : ENV.dilna;
+      scene.environment = env; ENV.dilna = 0.38; ENV.venku = 0.5; scene.environmentIntensity = ENV.dilna;
       scene.environmentRotation.y = 2.2;   // okna šikmo zezadu zleva, jako slunce
     };
-    img.src = new URL('./tex/studio.png', document.baseURI).href;
+    img.src = tex + 'studio.png';
   }
   // fotostudio: plynulé pozadí bez horizontu, světlejší dole (jako papírový pozadový pás)
   const BG = new Color('#e4e0d9');
@@ -158,29 +158,27 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
     cx.fillStyle = gr; cx.fillRect(0, 0, 4, 256);
     const t = new CanvasTexture(cv); t.colorSpace = SRGBColorSpace; scene.background = t;
   }
-  const BG_STUDIO = scene.background, BG_ZIMA = new Color('#e6ebf2');
+  const BG_STUDIO = scene.background;
   scene.fog = new Fog(BG, 3000, 8000);
 
   // --- textury ---
-  // skutečné textury z Poly Haven (CC0): japanese_cedar_planks přebarvené na smrkovou spárovku, bark_brown_02, snow_02
-  const TL = new TextureLoader(), BASE = new URL('./tex/', document.baseURI).href;
+  // skutečné textury z Poly Haven (CC0): japanese_cedar_planks přebarvené na smrkovou spárovku, bark_brown_02
+  const TL = new TextureLoader(), BASE = tex;
   const nacti = (f, srgb = true) => { const t = TL.load(BASE + f, (tt) => renderer.initTexture(tt));   /* nahrát do GPU hned, ne až při prvním zobrazení */ t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 8; t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; return t; };
   const SMRK = { col: nacti('smrk.jpg'), nor: nacti('smrk_nor.jpg', false), rough: nacti('smrk_rough.jpg', false), mm: 560 };
   const BILA = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); BILA.needsUpdate = true; BILA.colorSpace = SRGBColorSpace;
   const KRYT = { col: BILA };   // krycí barva: plná barva, vlákna prosvítají jen reliéfem
-  const SNIH = { col: nacti('snih.jpg'), mm: 1400 }, KURA = { col: nacti('kura.jpg'), nor: nacti('kura_nor.jpg', false) };
+  const KURA = { col: nacti('kura.jpg'), nor: nacti('kura_nor.jpg', false) };
   const rep = (t, mm) => { t.repeat.set(1 / mm, 1 / mm); };   // UV jsou v mm
   [SMRK.col, SMRK.nor, SMRK.rough].forEach((t) => rep(t, SMRK.mm));
 
   // --- podklad: jen měkký stín na pozadí studia ---
   const stul = ground.material; stul.opacity = 0.24; stul.color = new Color('#3a2e22');
-  const travaM = new MeshStandardMaterial({ map: SNIH.col, color: '#f4f7ff', roughness: 0.85, metalness: 0, envMapIntensity: 1.2 });
-  SNIH.col.repeat.set(6000 / SNIH.mm, 6000 / SNIH.mm);
-  // větev: kůra místo hladké hnědé, sníh na větvi drsný a lehce namodralý
+  // větev: kůra místo hladké hnědé, sníh pryč
   STROM.traverse((o) => {
     if (!o.isMesh || !o.material.isMeshStandardMaterial) return; const hx = o.material.color.getHexString();
     if (hx === '6e4b33') { Object.assign(o.material, { map: KURA.col, normalMap: KURA.nor, roughness: 0.95 }); o.material.color.set('#ffffff'); KURA.col.repeat.set(3, 2); KURA.nor.repeat.set(3, 2); o.material.needsUpdate = true; o.castShadow = o.receiveShadow = true; }
-    if (hx === 'ffffff' && o.geometry.type === 'SphereGeometry') { Object.assign(o.material, { map: SNIH.col, roughness: 0.8 }); o.material.color.set('#f4f7ff'); o.material.needsUpdate = true; o.castShadow = true; }
+    if (hx === 'ffffff' && o.geometry.type === 'SphereGeometry') o.visible = false;   // bez sněhu na větvi
   });
   ground.receiveShadow = true;
 
@@ -245,17 +243,7 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
     }
     // barva „přibývající“ za štětcem je kopie materiálu s ořezovou rovinou → krycí textura hned
     scene.traverse((o) => { const m = o.material; if (m && m.clippingPlanes && m.clippingPlanes.length && m.userData.barva && m.map !== KRYT.col) { m.map = KRYT.col; m.roughness = 0.62; m.normalScale.setScalar(0.3); } });
-    const venku = STROM.visible;
-    const gm = venku ? travaM : stul;
-    if (ground.material !== gm) {
-      ground.material = gm; ground.receiveShadow = true;
-      // venku: zimní světlo (chladnější slunce, víc oblohy), v dílně teplé světlo od okna
-      sun.color.set(venku ? '#f3f5ff' : '#ffe9cc'); sun.intensity = venku ? 3.6 : 4.6;
-      scene.environmentIntensity = venku ? ENV.venku : ENV.dilna; hemi.color.set(venku ? '#dfe8ff' : '#f4f0ea');
-      scene.fog.color.set(venku ? '#e6ebf2' : '#e4e0d9');
-      scene.background = venku ? BG_ZIMA : BG_STUDIO; ground.scale.setScalar(venku ? 4 : 1);
-      scene.fog.near = venku ? 2200 : 3000; scene.fog.far = venku ? 6500 : 8000;
-    }
+    // konec na větvi: stejné studio jako celý film (Jan nechce sníh ani bílé pozadí)
   }
 
   // --- vykreslení přímo (tone mapping v rendereru), rozlišení podle výkonu zařízení ---
