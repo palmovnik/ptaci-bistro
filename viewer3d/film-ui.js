@@ -1,6 +1,7 @@
 // Přehrávač filmu stavby: 3D + panel (průběh, texty, ovládání). Používá ho stránka /film/ i Pomocník (tlačítko Stavba).
 // prehravac(root, jsonUrl, { krokZaKrokem, zavrit, hlava }) → { zastav() }
 import { start } from './film.js';
+import { realne as realneVzhled } from './realne.js';
 
 const CSS = `
 .fp { overflow: hidden; font-family: Rubik, system-ui, -apple-system, 'Segoe UI', sans-serif; color: #1d2430; --c: #7A55C2;
@@ -9,6 +10,7 @@ const CSS = `
 .fp-3d { position: absolute; inset: 0; }
 .fp-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .8s; touch-action: none; }
 .fp-3d.hotovo canvas { opacity: 1; }
+.fp.realne .fp-3d::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(48,38,28,.16) 100%); }   /* jemná vinětace jako u fotky */
 .fp-hlava { position: absolute; left: calc(12px + env(safe-area-inset-left)); top: calc(12px + env(safe-area-inset-top)); z-index: 3; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); padding: 6px 12px 6px 6px; border-radius: 999px; box-shadow: 0 2px 10px rgba(29,36,48,.1); }
 .fp-hlava img { width: 30px; height: 30px; }
 .fp-hlava b { font-weight: 800; font-size: 15px; }
@@ -60,9 +62,11 @@ const IK = {
   tuk: '<svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>',
 };
 
-export function prehravac(root, jsonUrl, { krokZaKrokem = false, zavrit = null, hlava = true, ptak = '../ptaci/web/konadra-sm.webp' } = {}) {
+export function prehravac(root, jsonUrl, { krokZaKrokem = false, zavrit = null, hlava = true, ptak = '../ptaci/web/konadra-sm.webp', realne = true, tex = '../film/tex/' } = {}) {
+  // realne: fotorealistický vzhled (viewer3d/realne.js); tex = složka s texturami, relativně ke stránce (../film/tex/ platí pro film/, pomocnik/ i ukazka/)
+  const texUrl = new URL(tex, document.baseURI).href;
   if (!document.getElementById('fp-css')) { const st = document.createElement('style'); st.id = 'fp-css'; st.textContent = CSS; document.head.appendChild(st); }
-  root.classList.add('fp'); if (zavrit) root.classList.add('sx');
+  root.classList.add('fp'); root.classList.toggle('realne', !!realne); if (zavrit) root.classList.add('sx');
   root.innerHTML = `<div class="fp-3d"></div><div class="fp-bez3d">Tenhle prohlížeč neumí 3D (WebGL).</div>
   ${hlava ? `<div class="fp-hlava"><img src="${ptak}" alt=""><div><b>Ptačí bistro</b> <span>${krokZaKrokem ? 'stavba krok za krokem' : 'takhle se postaví'}</span></div></div>` : ''}
   ${zavrit ? '<button type="button" class="fp-zavrit" aria-label="Zavřít stavbu" title="Zavřít"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
@@ -83,7 +87,7 @@ export function prehravac(root, jsonUrl, { krokZaKrokem = false, zavrit = null, 
   const el = q('.fp-3d'), panel = q('.fp-panel'), pr = q('.prubeh'), faze = q('.faze'), kroky = q('.kroky'), text = q('.t2');
   let F = null, konec = false, pauzaOn = false, ceka = false, pryc = false;
   const ui = {
-    krokZaKrokem,
+    krokZaKrokem, realne: realne ? (a) => realneVzhled({ ...a, tex: texUrl }) : null,
     panelH: () => panel.offsetHeight + 24,
     etapa(i, E, col) {
       konec = false;
