@@ -6,7 +6,8 @@
 import {
   CanvasTexture, RepeatWrapping, SRGBColorSpace, NoColorSpace, Color, Fog, PMREMGenerator,
   NeutralToneMapping, PCFShadowMap, Float32BufferAttribute, Vector3,
-  MeshStandardMaterial, TextureLoader, DataTexture, Shape, ExtrudeGeometry, Matrix4, BufferGeometry,
+  MeshStandardMaterial, TextureLoader, DataTexture, DataUtils, RGBAFormat, HalfFloatType, EquirectangularReflectionMapping,
+  LinearSRGBColorSpace, LinearFilter, Shape, ExtrudeGeometry, Matrix4, BufferGeometry,
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
@@ -122,8 +123,29 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
 
   // --- osvětlení prostředím (studio / dílna) ---
   const pm = new PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.45;
+  scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;   // než se načte skutečné HDRI
+  const ENV = { dilna: 0.45, venku: 0.55 };
+  scene.environmentIntensity = ENV.dilna;
+  // skutečné HDRI ateliéru s okny (Poly Haven photo_studio_loft_hall, CC0), zmenšené na 256 × 128:
+  // PNG = vlevo mantisa RGB, vpravo exponent (R − 128) → lineární světlo
+  {
+    const img = new Image();
+    img.onload = () => {
+      const w = img.width / 2, h = img.height, cv = document.createElement('canvas'); cv.width = img.width; cv.height = h;
+      const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0); const px = cx.getImageData(0, 0, img.width, h).data;
+      const d = new Uint16Array(w * h * 4);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const i = (y * img.width + x) * 4, f = Math.pow(2, px[(y * img.width + w + x) * 4] - 128) / 255, o = ((h - 1 - y) * w + x) * 4;
+        d[o] = DataUtils.toHalfFloat(px[i] * f); d[o + 1] = DataUtils.toHalfFloat(px[i + 1] * f); d[o + 2] = DataUtils.toHalfFloat(px[i + 2] * f); d[o + 3] = DataUtils.toHalfFloat(1);
+      }
+      const t = new DataTexture(d, w, h, RGBAFormat, HalfFloatType); t.mapping = EquirectangularReflectionMapping;
+      t.colorSpace = LinearSRGBColorSpace; t.magFilter = t.minFilter = LinearFilter; t.needsUpdate = true;
+      const env = pm.fromEquirectangular(t).texture; t.dispose();
+      scene.environment = env; ENV.dilna = 0.38; ENV.venku = 0.5; scene.environmentIntensity = STROM.visible ? ENV.venku : ENV.dilna;
+      scene.environmentRotation.y = 2.2;   // okna šikmo zezadu zleva, jako slunce
+    };
+    img.src = new URL('./tex/studio.png', document.baseURI).href;
+  }
   // fotostudio: plynulé pozadí bez horizontu, světlejší dole (jako papírový pozadový pás)
   const BG = new Color('#e4e0d9');
   {
@@ -196,7 +218,7 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
         m.map = SMRK.col; m.normalMap = SMRK.nor; m.normalScale.set(0.7, 0.7); m.roughnessMap = SMRK.rough; m.roughness = 1; m.envMapIntensity = 0.7;
         if (k === 'wood' || k === 'wood2') { m.color.set('#ffffff'); m.userData.c0 = m.color.clone(); }
         else if (k === 'cut') m.userData.c0 = new Color('#e9a08f');
-        else { m.userData.c0 = m.userData.c0.clone().offsetHSL(0, -0.02, 0.06); m.userData.barva = true; }
+        else { m.userData.c0 = m.userData.c0.clone().offsetHSL(0, 0.04, -0.02); m.userData.barva = true; }   // krycí barva: sytější, ne vybledlá
         m.needsUpdate = true;
       } else if (k === 'metal') { m.color.set('#cdd1d6'); m.metalness = 1; m.roughness = 0.3; m.userData.c0 = m.color.clone(); m.needsUpdate = true; }
       else if (k === 'plexi') { m.color.set('#eef6fb'); m.opacity = 0.14; m.userData.op0 = 0.14; m.roughness = 0.03; m.envMapIntensity = 2.2; m.needsUpdate = true; }
@@ -223,7 +245,7 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
       ground.material = gm; ground.receiveShadow = true;
       // venku: zimní světlo (chladnější slunce, víc oblohy), v dílně teplé světlo od okna
       sun.color.set(venku ? '#f3f5ff' : '#ffe9cc'); sun.intensity = venku ? 3.6 : 4.6;
-      scene.environmentIntensity = venku ? 0.55 : 0.32; hemi.color.set(venku ? '#dfe8ff' : '#f4f0ea');
+      scene.environmentIntensity = venku ? ENV.venku : ENV.dilna; hemi.color.set(venku ? '#dfe8ff' : '#f4f0ea');
       scene.fog.color.set(venku ? '#e6ebf2' : '#e4e0d9');
       scene.background = venku ? BG_ZIMA : BG_STUDIO; ground.scale.setScalar(venku ? 4 : 1);
       scene.fog.near = venku ? 2200 : 3000; scene.fog.far = venku ? 6500 : 8000;

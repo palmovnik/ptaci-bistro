@@ -14,12 +14,14 @@
 /* Film stavby: celé ovládání je v přehrávači (viewer3d/film-ui.js), stránka jen dodá plochu */
 html, body { margin: 0; height: 100%; overflow: hidden; background: #cfc6b8; }
 #film { position: fixed; inset: 0; }
+/* jemná vinětace jako u fotky – jen CSS, výkon nestojí nic */
+#film .fp-3d::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(48,38,28,.16) 100%); }
 </style>
 </head>
 <body>
 <div id="film"></div>
 <script type="module">
-import { spust } from './viewer.js?v=3';
+import { spust } from './viewer.js?v=4';
 spust(document.getElementById('film'), '../pomocnik/3d/krmitko.json');
 </script>
 </body>
