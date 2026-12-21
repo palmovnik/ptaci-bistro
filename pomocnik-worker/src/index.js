@@ -206,8 +206,7 @@ async function hlas(req, env, cors, ctx) {
   if (!env.AZURE_SPEECH_KEY) throw new Chyba('Hlas není nastavený.', 501);
   if (typeof text !== 'string' || !text.trim()) throw new Chyba('Není co číst.', 400);
   const t = text.slice(0, MAX_HLAS);
-  const kH = `h:${sada}:${dnes()}`;
-  const nH = Number((await env.POCTY.get(kH)) || 0);
+  const nH = (await stat(env, sada)).hlas_znaky || 0;   // limit čte ze statistiky dne – žádný zápis navíc
   if (nH + t.length > limitHlas(env)) throw new Chyba('Předčítání má pro dnešek volno. Přečti si to s tátou, zítra to zase půjde.', 429);
   const h = ssml(t, env);   // česky Antonín, celá anglická odpověď anglickým hlasem (src/hlas.js)
   const r = await fetch(`https://${env.AZURE_REGION || 'westeurope'}.tts.speech.microsoft.com/cognitiveservices/v1`, {
@@ -221,7 +220,6 @@ async function hlas(req, env, cors, ctx) {
     body: h.ssml,
   });
   if (!r.ok) { console.error('azure', r.status, (await r.text()).slice(0, 200)); throw Object.assign(new Chyba('Hlas teď nejde.', 502), { azure: r.status }); }
-  await env.POCTY.put(kH, String(nH + t.length), { expirationTtl: 172800 });   // KV není přesné, na hrubý limit stačí
   ctx.waitUntil(zapisStat(env, sada, { hlas_znaky: t.length }));
   return new Response(r.body, { status: 200, headers: { ...cors, 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } });
 }
@@ -229,13 +227,18 @@ async function hlas(req, env, cors, ctx) {
 async function stav(req, env, ctx) {
   const { kod } = await telo(req);
   const sada = await overKod(kod, env);
-  const n = Number((await env.POCTY.get(`n:${sada}:${dnes()}`)) || 0);
+  const n = (await stat(env, sada)).dotazy || 0;
   ctx.waitUntil(zapisStat(env, sada, { otevreni: 1 }));
   return { ok: true, sada, zbyva: Math.max(0, limitSada(env) - n) };
 }
 
 // Statistika pro tátu (tools/pomocnik_prehled.py): jen počty a útrata za sadu a den, žádné texty ani fotky.
 // Klíč s:<sada>:<den>, drží se ~13 měsíců. KV není transakční – při souběhu se může ztratit jednotka, na přehled stačí.
+// Z téhož klíče se čtou i denní limity (dotazy, hlas_znaky): bezplatný Cloudflare dovolí jen 1000 zápisů do KV denně,
+// proto má otázka jen 2 zápisy (statistika sady a měsíční útrata) a předčítání 1. Selhaný zápis nikdy nezastaví odpověď.
+async function stat(env, sada, den = dnes()) {
+  try { return JSON.parse((await env.POCTY.get(`s:${sada}:${den}`)) || '{}'); } catch (e) { console.error('stat cteni', e?.message); return {}; }
+}
 async function zapisStat(env, sada, pridej) {
   try {
     const k = `s:${sada}:${dnes()}`;
@@ -246,17 +249,14 @@ async function zapisStat(env, sada, pridej) {
   } catch (e) { console.error('stat', e?.message); }
 }
 
+// denní limity ze statistik všech sad (čtení je levné, zápisy ne); otázka se započítá až se statistikou po odpovědi
 async function pocitej(sada, env, ctx) {
   const d = dnes();
-  const kS = `n:${sada}:${d}`, kV = `n:vse:${d}`;
-  const [nS, nV] = await Promise.all([env.POCTY.get(kS), env.POCTY.get(kV)]).then((a) => a.map((x) => Number(x || 0)));
+  const sady = [...new Set(Object.values(JSON.parse(env.KODY || '{}')))];
+  const pocty = await Promise.all(sady.map((x) => stat(env, x, d).then((st) => [x, st.dotazy || 0])));
+  const nS = Object.fromEntries(pocty)[sada] || 0, nV = pocty.reduce((a, [, n]) => a + n, 0);
   if (nS >= limitSada(env)) throw Object.assign(new Chyba('Pro dnešek už Pomocník odpověděl na hodně otázek. Zkus to zítra, nebo se podívej do návodu s tátou.', 429, 'limit-sada'), { sada });
   if (nV >= limitVse(env)) throw new Chyba('Pomocník má pro dnešek volno. Zkus to zítra.', 429, 'limit-vse');
-  // KV není přesné počítadlo, na hrubý denní limit stačí
-  await Promise.all([
-    env.POCTY.put(kS, String(nS + 1), { expirationTtl: 172800 }),
-    env.POCTY.put(kV, String(nV + 1), { expirationTtl: 172800 }),
-  ]);
   // zprávy pro Jana až mimo odpověď dítěti (ctx.waitUntil) – pomalý Home Assistant nesmí zdržet otázku
   ctx.waitUntil((async () => {
     await prvniOtazka(env, sada);

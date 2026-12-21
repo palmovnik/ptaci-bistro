@@ -47,7 +47,7 @@ async function chat(odpovedi, envNavic = {}, haVazne = false) {
     return new Response(JSON.stringify({ id: 'msg_' + poslano.length, type: 'message', role: 'assistant', model: body.model, usage: { input_tokens: 10, output_tokens: 5 }, ...o }), { headers: { 'Content-Type': 'application/json' } });
   };
   try {
-    const env = { KODY: JSON.stringify({ [await sha256(KOD)]: 'Sada 1' }), POCTY: kv(), ANTHROPIC_API_KEY: 'test', TEST_BASE_URL: 'https://api.example', HA_WEBHOOK: 'https://ha.example/hook', ...envNavic };
+    const env = { KODY: JSON.stringify({ [await sha256(KOD)]: 'Sada 1', [await sha256('JINY')]: 'Sada 2' }), POCTY: kv(), ANTHROPIC_API_KEY: 'test', TEST_BASE_URL: 'https://api.example', HA_WEBHOOK: 'https://ha.example/hook', ...envNavic };
     const req = new Request('https://pomocnik.example/chat', { method: 'POST', headers: { Origin: ORIGIN, 'Content-Type': 'application/json' }, body: JSON.stringify({ kod: KOD, zpravy: [{ role: 'user', text: 'Kam dát pant?' }] }) });
     const r = await worker.fetch(req, env, { waitUntil: (p) => cekam.push(p) });
     if (!haVazne) await Promise.all(cekam);
@@ -89,4 +89,35 @@ test('brzda podle IP: po vyčerpání 429 ještě před ověřením kódu', asyn
   const r = await zavolej();
   assert.equal(r.status, 429);
   assert.equal(r.headers.get('Access-Control-Allow-Origin'), ORIGIN);
+});
+
+// ---- bezplatný Cloudflare: 1000 zápisů do KV denně ----
+const dnesUtc = () => new Date().toISOString().slice(0, 10);
+const ODP = [{ stop_reason: 'end_turn', content: [{ type: 'text', text: 'Kloubem ven.' }] }];
+
+test('otázka zapíše do KV jen statistiku sady a měsíční útratu (když už proběhla 1. a 10. otázka)', async () => {
+  const pocty = kv(); pocty.m.set('prvni:Sada 1', 'x'); pocty.m.set('c:Sada 1', '10');
+  const zapisy = []; const put = pocty.put; pocty.put = async (k, v, o) => { zapisy.push(k); return put(k, v, o); };
+  const { r } = await chat(ODP, { POCTY: pocty });
+  assert.equal(r.status, 200);
+  assert.deepEqual(zapisy.sort(), [`s:Sada 1:${dnesUtc()}`, `u:${dnesUtc().slice(0, 7)}`].sort());
+  assert.equal(JSON.parse(pocty.m.get(`s:Sada 1:${dnesUtc()}`)).dotazy, 1);
+});
+
+test('když KV nebere zápisy (vyčerpaný limit), dítě odpověď dostane', async () => {
+  const pocty = kv(); pocty.put = async () => { throw new Error('KV put() limit exceeded for the day.'); };
+  const { r, d } = await chat(ODP, { POCTY: pocty });
+  assert.equal(r.status, 200);
+  assert.equal(d.text, 'Kloubem ven.');
+});
+
+test('denní limit sady i všech sad se počítá ze statistik', async () => {
+  const pocty = kv();
+  pocty.m.set(`s:Sada 1:${dnesUtc()}`, JSON.stringify({ dotazy: 5 }));
+  assert.equal((await chat(ODP, { POCTY: pocty, LIMIT_SADA: '5' })).r.status, 429);
+  const pocty2 = kv();
+  pocty2.m.set(`s:Sada 1:${dnesUtc()}`, JSON.stringify({ dotazy: 2 }));
+  pocty2.m.set(`s:Sada 2:${dnesUtc()}`, JSON.stringify({ dotazy: 3 }));
+  assert.equal((await chat(ODP, { POCTY: pocty2, LIMIT_VSE: '5' })).r.status, 429);
+  assert.equal((await chat(ODP, { POCTY: kv(), LIMIT_VSE: '5' })).r.status, 200);
 });
