@@ -9,16 +9,22 @@
 <meta name="color-scheme" content="only light">
 <title>Pomocník · Ptačí bistro</title>
 <link rel="icon" href="/ptaci-bistro/ikona.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/ptaci-bistro/ikona-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800;900&display=swap">
 <style>
-:root { --ink: #1d2430; --muted: #5d6877; --blue: #0B5CAD; --red: #C8102E; --yellow: #F7D117; --callout: #EAF4FD; --soft: #F2F5F8; }
+/* písmo Rubik (OFL) přímo z repozitáře – ne z Google Fonts, ať se IP dětí nedostane ke Googlu; jeden proměnný soubor na všechny řezy */
+@font-face { font-family: 'Rubik'; font-weight: 300 900; font-display: swap; src: url(pismo/rubik-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Rubik'; font-weight: 300 900; font-display: swap; src: url(pismo/rubik-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --ink: #1d2430; --muted: #5d6877; --blue: #0B5CAD; --red: #C8102E; --yellow: #F7D117; --callout: #EAF4FD; --soft: #F2F5F8; --fialova: #7A55C2; color-scheme: only light; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; height: 100dvh; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; height: 100dvh; overflow-x: hidden; }
 body { font-family: Rubik, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ink); background: #fff; display: flex; flex-direction: column; -webkit-text-size-adjust: 100%; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 svg.i { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
 main { flex: 1; overflow-y: auto; padding: calc(12px + env(safe-area-inset-top)) 16px 8px; scroll-behavior: smooth; }
 .wrap { max-width: 680px; margin: 0 auto; }
+@media (prefers-reduced-motion: reduce) { .terc, .premysli i, .ikona.zapnuto, .m3d-dole { animation: none !important; } }
+
+/* ---------- zprávy ---------- */
 .msg { margin: 0 0 18px; display: flex; }
 .msg.ja { justify-content: flex-end; }
 .bub { font-size: 16px; line-height: 1.45; overflow-wrap: break-word; hyphens: manual; }
@@ -30,32 +36,6 @@ main { flex: 1; overflow-y: auto; padding: calc(12px + env(safe-area-inset-top))
 .bub b { font-weight: 800; }
 .bub .fotky { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; justify-content: flex-end; }
 .bub .fotky img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; }
-figure.krok { margin: 12px 0; position: relative; border-radius: 14px; background: #fff; cursor: zoom-in; }
-figure.krok:not(.detail) { max-width: 520px; overflow: visible; border-radius: 0; }
-.cela .ram { position: relative; }
-figure.krok.cela figcaption { position: static; background: none; color: var(--muted); font: 600 13px Rubik, sans-serif; padding: 4px 0 0; }
-.detail { box-shadow: inset 0 0 0 1px #E6EBF0; }
-figure.krok img { width: 100%; display: block; }
-figure.krok figcaption { position: absolute; left: 10px; top: 10px; background: var(--ink); color: #fff; font-weight: 800; font-size: 13px; padding: 3px 10px; border-radius: 999px; }
-.detail { aspect-ratio: 3 / 2; }
-.detail .vyrez { position: absolute; inset: 0; overflow: hidden; }
-.detail .vyrez img { position: absolute; max-width: none; }
-.terc { position: absolute; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid var(--red); border-radius: 50%; box-shadow: 0 0 0 3px #fff; animation: puls 1.4s ease-in-out infinite; pointer-events: none; }
-.terc::after { content: ''; position: absolute; left: 92%; top: 92%; width: 70%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
-@media (prefers-reduced-motion: reduce) { .terc, .premysli i, .ikona.zapnuto { animation: none; } }
-@keyframes puls { 50% { transform: translate(-50%, -50%) scale(1.12); } }
-.uvod { margin: 6px 0 22px; font-size: 16px; line-height: 1.45; }
-.uvod h1, .uvod h2 { margin: 0 0 2px; font-size: 20px; font-weight: 900; }
-.pozdrav { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
-.pozdrav img { width: 40px; height: 40px; object-fit: contain; flex: none; }
-.pozdrav h1, .pozdrav h2 { margin: 0; }
-.akce { display: flex; gap: 8px; margin-top: 12px; }
-.velke { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; min-height: 54px; padding: 8px 12px; border-radius: 16px; background: var(--callout); color: var(--blue); font: 700 16px/1.15 Rubik, sans-serif; cursor: pointer; }
-.velke.hlavni { background: var(--blue); color: #fff; }
-.velke svg.i { flex: none; }
-.uvod p { margin: 0 0 6px; }
-.cipy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-.cipy button { border: 0; background: var(--callout); color: var(--blue); font: 600 15px Rubik, sans-serif; min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
 .premysli { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
 .premysli i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); display: inline-block; animation: hop 1s infinite; }
 .premysli i:nth-child(2) { animation-delay: .15s; } .premysli i:nth-child(3) { animation-delay: .3s; }
@@ -63,158 +43,157 @@ figure.krok figcaption { position: absolute; left: 10px; top: 10px; background: 
 .chyba .bub { color: #9b1027; display: flex; gap: 8px; align-items: flex-start; }
 .chyba .bub::before { content: '!'; flex: none; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; background: #9b1027; color: #fff; font: 800 14px/22px Rubik, sans-serif; text-align: center; }
 .chyba .bub .cipy { margin-top: 8px; }
-.uvod .cipy { margin-top: 14px; gap: 6px 8px; }
+.cist { float: right; margin: -10px -4px 4px 12px; border: 0; background: none; color: var(--blue); font: 600 14px Rubik, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; min-height: 44px; border-radius: 999px; }
+.cist:hover { background: var(--callout); }
+figure.krok, .ukaz3d { clear: both; }   /* obrázek až pod tlačítkem Přečíst */
+.cist svg.i { width: 20px; height: 20px; }
+.cist.hraje { color: var(--red); }
+.ukaz3d { display: inline-flex; align-items: center; gap: 8px; border: 0; background: var(--fialova); color: #fff; font: 700 14px Rubik, sans-serif; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; margin: 4px 12px 8px 0; }
+
+/* ---------- obrázky kroků a pohledů v odpovědi ---------- */
+figure.krok { margin: 12px 0; position: relative; max-width: 520px; background: #fff; cursor: zoom-in; }
+figure.krok img { width: 100%; display: block; }
+figure.krok.cela img { width: auto; height: auto; max-width: 100%; max-height: min(60vh, 420px); }   /* height:auto – jinak Safari s width/height v img roztáhne obrázek */
+.cela .ram { position: relative; }
+figure.krok figcaption { color: var(--muted); font: 600 13px Rubik, sans-serif; padding: 4px 0 0; }
+figure.krok.detail { aspect-ratio: 3 / 2; margin-bottom: 34px; border-radius: 14px; box-shadow: inset 0 0 0 1px #E6EBF0; }
+figure.krok.detail figcaption { position: absolute; left: 0; top: 100%; }
+.detail .vyrez { position: absolute; inset: 0; overflow: hidden; border-radius: 14px; }
+.detail .vyrez img { position: absolute; max-width: none; }
+.terc { position: absolute; width: 16%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid var(--red); border-radius: 50%; box-shadow: 0 0 0 3px #fff; animation: puls 1.4s ease-in-out infinite; pointer-events: none; }
+.terc::after { content: ''; position: absolute; left: 92%; top: 92%; width: 70%; height: 6px; background: var(--red); transform-origin: 0 50%; transform: rotate(45deg); border-radius: 3px; box-shadow: 0 0 0 2px #fff; }
+@keyframes puls { 50% { transform: translate(-50%, -50%) scale(1.12); } }
+
+/* zvětšený obrázek přes celou obrazovku */
+.zaves { position: fixed; inset: 0; background: rgba(10,15,25,.92); display: none; align-items: center; justify-content: center; z-index: 9; padding: 12px; }
+.zaves.on { display: flex; }
+.zaves figure { margin: 0; position: relative; max-width: 100%; max-height: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+.zaves img { max-width: 100%; max-height: calc(100dvh - 70px); display: block; border-radius: 10px; background: #fff; }
+.zaves .terc { width: 12%; }
+.zaves figcaption { margin-top: 8px; background: var(--ink); color: #fff; font: 800 13px Rubik, sans-serif; padding: 3px 10px; border-radius: 999px; }
+.zaves .zavrit { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 8px; color: #fff; background: rgba(20,26,36,.88); box-shadow: 0 0 0 2px rgba(255,255,255,.9); z-index: 1; }   /* vidět i na bílém obrázku */
+.zaves .zavrit:active { background: #3a4452; }
+
+/* ---------- úvod ---------- */
+.uvod { margin: 6px 0 22px; font-size: 16px; line-height: 1.45; }
+.uvod h1, .uvod h2 { margin: 0 0 2px; font-size: 20px; font-weight: 900; }
+.uvod p { margin: 0 0 6px; }
+.uvod .soukromi { margin: -2px 0 12px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.pozdrav { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+.pozdrav img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.pozdrav h1, .pozdrav h2 { margin: 0; }
+.akce { display: flex; gap: 8px; margin-top: 12px; }
+.velke { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; min-height: 54px; padding: 8px 12px; border-radius: 16px; background: var(--callout); color: var(--blue); font: 700 16px/1.15 Rubik, sans-serif; cursor: pointer; }
+.velke.hlavni { background: var(--blue); color: #fff; }
+.velke svg.i { flex: none; }
+.cipy { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.cipy button { border: 0; background: var(--callout); color: var(--blue); font: 600 15px Rubik, sans-serif; min-height: 44px; padding: 10px 16px; border-radius: 999px; cursor: pointer; }
+.cipy button:active, .cipy button:hover { background: #d9e8fb; }
+.uvod .cipy { gap: 6px 8px; }
 .uvod .cipy small { flex-basis: 100%; font-size: 13px; color: #69727e; }
 .uvod .cipy button { font-size: 14.5px; line-height: 1.25; padding: 8px 14px; text-align: left; }   /* příklady otázek jako tlačítka */
-.cipy button:active, .cipy button:hover { background: #d9e8fb; }
-footer { flex: none; background: #fff; padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
+.stop { max-width: 480px; margin: 14vh auto 0; font-size: 16px; line-height: 1.45; text-align: center; }
+.stop h2 { margin: 0 0 8px; font-size: 22px; font-weight: 900; }
+.stop img { width: 110px; }
+
+/* ---------- dolní lišta: fotka, otázka, mluvení, poslat ---------- */
+footer { flex: none; background: #fff; padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 .nahled { display: flex; gap: 8px; margin: 0 auto 8px; max-width: 680px; flex-wrap: wrap; }
 .nahled:empty { display: none; }
 .nahled div { position: relative; }
 .nahled img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; display: block; }
-.nahled button::before { content: ''; position: absolute; inset: -8px; }
 .nahled button { position: absolute; right: -6px; top: -6px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: var(--ink); color: #fff; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.nahled button::before { content: ''; position: absolute; inset: -8px; }
 .nahled button svg.i { width: 12px; height: 12px; stroke-width: 3; }
 .radek { display: flex; gap: 4px; align-items: flex-end; max-width: 680px; margin: 0 auto; background: var(--soft); border-radius: 26px; padding: 4px; }
 .ikona { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: none; color: var(--blue); cursor: pointer; display: grid; place-items: center; padding: 0; }
 .ikona:active { background: #e3e9ef; }
-.radek > .ikona, .radek > .poslat { width: 48px; height: 46px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-.radek > .ikona svg.i, .radek > .poslat svg.i { width: 21px; height: 21px; }
-.radek > .ikona span, .radek > .poslat span { font: 600 10px/1 Rubik, sans-serif; }
-textarea { flex: 1; min-height: 44px; max-height: min(140px, 22vh); resize: none; border: 0; background: none; padding: 11px 6px; font: 400 16px/1.3 Rubik, sans-serif; color: var(--ink); }
-textarea:focus { outline: none; }
-textarea::placeholder { color: #6b7684; }
 .poslat { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .poslat svg.i { stroke-width: 2.6; }
 .poslat:disabled { opacity: .35; cursor: default; }
+.radek > .ikona, .radek > .poslat { width: 52px; height: 48px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.radek > .ikona svg.i, .radek > .poslat svg.i { width: 21px; height: 21px; }
+.radek > .ikona span, .radek > .poslat span { font: 600 12px/1 Rubik, sans-serif; }
+textarea { flex: 1; min-width: 0; min-height: 44px; max-height: min(140px, 22vh); resize: none; border: 0; background: none; padding: 11px 6px; font: 400 16px/1.3 Rubik, sans-serif; color: var(--ink); }
+textarea:focus { outline: none; }
+textarea::placeholder { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ikona.zapnuto, .velke.zapnuto { background: var(--red); color: #fff; animation: dych 1.2s ease-in-out infinite; }
 @keyframes dych { 50% { box-shadow: 0 0 0 7px rgba(200,16,46,.18); } }
-.cist { margin-top: 6px; border: 0; background: none; color: var(--blue); font: 600 14px Rubik, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px 8px 0; min-height: 40px; }
-.cist svg.i { width: 20px; height: 20px; }
-.cist.hraje { color: var(--red); }
-.zaves { position: fixed; inset: 0; background: rgba(10,15,25,.92); display: none; align-items: center; justify-content: center; z-index: 9; padding: 12px; }
-.zaves.on { display: flex; }
-.zaves figure { margin: 0; position: relative; max-width: 100%; max-height: 100%; }
-.zaves img { max-width: 100%; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); display: block; border-radius: 10px; background: #fff; }
-.zaves .terc { width: 12%; }
-.zaves figcaption { position: absolute; left: 10px; top: 10px; background: var(--ink); color: #fff; font: 800 13px Rubik, sans-serif; padding: 3px 10px; border-radius: 999px; }
-.zaves .zavrit { position: absolute; top: calc(8px + env(safe-area-inset-top)); right: 8px; color: #fff; background: rgba(20,26,36,.88); box-shadow: 0 0 0 2px rgba(255,255,255,.9); z-index: 1; }   /* vidět i na bílém obrázku */
-.zaves .zavrit:active { background: #3a4452; }
-.stop { max-width: 480px; margin: 14vh auto 0; font-size: 16px; line-height: 1.45; text-align: center; }
-.stop h2 { margin: 0 0 8px; font-size: 22px; font-weight: 900; }
-.stop img { width: 110px; }
-[hidden] { display: none !important; }
-:root { color-scheme: only light; }
-html, body { overflow-x: hidden; }
-textarea { min-width: 0; }
-textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #5d6877; }
-figure.krok.cela img { width: auto; height: auto; max-width: 100%; max-height: min(60vh, 420px); }   /* height:auto – jinak Safari s width/height v img roztáhne obrázek */
-figure.krok.detail { max-width: 520px; }
-figure.krok.detail { margin-bottom: 34px; }
-.detail .vyrez { border-radius: 14px; }
-figure.krok.detail figcaption { position: absolute; left: 0; top: 100%; background: none; color: var(--muted); font: 600 13px Rubik, sans-serif; padding: 4px 0 0; }
-.zaves figure { display: flex; flex-direction: column; align-items: flex-start; }
-.zaves figcaption { position: static !important; margin-top: 8px; }
-.zaves img { max-height: calc(100dvh - 70px) !important; }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-.cist { min-height: 44px !important; }
-footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
-/* 3D krmítko nahoře v úvodu */
-.m3d { --l: 72px; position: relative; height: clamp(262px, 34vh, 420px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
-.m3d canvas { position: absolute; left: var(--l); top: 0; width: calc(100% - var(--l)); height: 100%; display: block; cursor: grab; opacity: 0; transition: opacity .5s; }
+
+/* ---------- 3D krmítko nahoře v úvodu (pomocnik/3d/viewer.js) ---------- */
+.m3d { position: relative; height: clamp(262px, 34vh, 420px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
+.uvod > .m3d { border-bottom: 1px solid #E9EDF2; border-radius: 20px 20px 0 0; }
+@media (min-width: 700px) and (min-height: 700px) { .m3d { height: clamp(300px, 50vh, 480px); } }   /* počítač a tablet: víc místa, krmítko není malé uprostřed širokého pruhu */
+.m3d.full { position: fixed; inset: 0; height: auto; margin: 0; border-radius: 0; z-index: 20; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.m3d canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; cursor: grab; opacity: 0; transition: opacity .5s; }
 .m3d canvas:active { cursor: grabbing; }
 .m3d.hotovo canvas { opacity: 1; }
-.m3d > img { position: absolute; left: var(--l); top: 0; width: calc(100% - var(--l)); height: 100%; object-fit: contain; transition: opacity .5s; }
+.m3d > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .5s; }   /* fotka hotového krmítka jen jako záloha, když se 3D nenačte – jinak by prozradila úvodní stavění */
+.m3d:not(.bez3d) > img { display: none; }
 .m3d.hotovo > img { opacity: 0; pointer-events: none; }
-.m3d:not(.bez3d) > img { display: none; }   /* fotka hotového krmítka jen jako záloha, když se 3D nenačte – jinak by prozradila úvodní stavění */
-.m3d.bez3d .m3d-ui, .m3d.bez3d .m3d-tip { display: none; }
-.m3d-ui { position: absolute; left: 4px; top: 50%; transform: translateY(-50%); z-index: 4; width: 64px; display: flex; flex-direction: column; gap: 0; padding: 3px; background: rgba(255,255,255,.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 18px; box-shadow: 0 1px 2px rgba(29,36,48,.08), 0 4px 16px rgba(29,36,48,.08); }
-.m3d-ui button.ik { flex: none; border: 0; background: none; color: #56606e; width: 100%; min-height: 44px; padding: 3px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 15px; cursor: pointer; transition: background .15s, color .15s; -webkit-tap-highlight-color: transparent; }
-.m3d-ui button.ik svg.f { width: 20px; height: 20px; fill: currentColor; display: block; }
-.m3d-ui button.ik span { font: 600 11px/1.05 Rubik, sans-serif; letter-spacing: .01em; }
-.m3d-ui button.ik[aria-pressed="true"] { background: #E4EEFA; color: var(--blue); }
-.m3d-ui .dal { position: absolute; left: calc(100% + 6px); bottom: 0; display: none; gap: 0; padding: 3px; background: rgba(255,255,255,.94); border-radius: 18px; box-shadow: 0 2px 10px rgba(29,36,48,.14); }
-.m3d-ui.vic .dal { display: flex; }
-.m3d-ui .dal button.ik { width: 64px; }
-.m3d-ui button.ik[data-a="vic"][aria-expanded="true"], .m3d-ui:has(.dal [aria-pressed="true"]) button.ik[data-a="vic"] { background: #E4EEFA; color: var(--blue); }
-.m3d-ui button.ik.stavba svg.f { color: #7A55C2; }
-.m3d .domu { opacity: 0; pointer-events: none; transition: opacity .3s; } .m3d.posunuto .domu { opacity: 1; pointer-events: auto; }
-.uvod > .m3d { border-bottom: 1px solid #E9EDF2; border-radius: 20px 20px 0 0; }
-.m3d-ui button.ik.stavba span { line-height: 1.05; font-size: 10.5px; }
-.m3d-ui button.ik:disabled { opacity: .35; cursor: default; }
-.m3d-ui button.ik.stavba[aria-pressed="true"] { background: #7A55C2; color: #fff; } .m3d-ui button.ik.stavba[aria-pressed="true"] svg.f { color: #fff; }
-.m3d.bez3d .m3d-ui { display: none; } .m3d.bez3d > img { height: 100%; }
-.m3d .domu { position: absolute; right: 8px; top: 108px; z-index: 3; }
-.m3d .domu svg.i { width: 19px; height: 19px; }
-.m3d.full .domu { top: calc(108px + env(safe-area-inset-top)); }
-.m3d:has(.m3d-panel:not([hidden])) .domu { top: 58px; } .m3d.full:has(.m3d-panel:not([hidden])) .domu { top: calc(58px + env(safe-area-inset-top)); }   /* ve stavbě Přehrát není */
-.m3d-tip { position: absolute; left: calc(50% + var(--l) / 2); bottom: 8px; transform: translateX(-50%); background: rgba(255,255,255,.75); color: #5f6873; font: 400 13px Rubik, sans-serif; padding: 3px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
-.m3d-tip.pryc { opacity: 0; }
-.m3d .naplno { position: absolute; right: 8px; top: 8px; z-index: 3; }
-.m3d .prehrat { position: absolute; right: 8px; top: 58px; z-index: 3; }   /* pod Celá (pravý sloupec), ať se nebije s popiskem nahoře */
-.m3d.full .prehrat { top: calc(58px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
-.m3d:has(.m3d-panel:not([hidden])) .prehrat, .m3d.bez3d .prehrat { display: none; }
-.m3d .prehrat { transition: opacity .3s; }
-.m3d.stavi .prehrat { opacity: 0; pointer-events: none; }   /* během stavění a sypání schované */
-.m3d .naplno, .m3d .domu, .m3d .prehrat { min-width: 52px; height: 44px; border: 0; border-radius: 14px; background: rgba(255,255,255,.86); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px 6px; }
-.m3d .naplno span, .m3d .domu span, .m3d .prehrat span { font: 600 11px/1 Rubik, sans-serif; }
-.m3d .naplno svg.i, .m3d .prehrat svg.i { width: 19px; height: 19px; }
-.m3d.bez3d:not(.full) .naplno { display: none; }   /* z celé obrazovky musí vést cesta ven, i když 3D selže */
 .m3d-film { position: absolute; inset: 0; z-index: 30; }
-/* čistý vzhled: levé menu je schované (víko se otevře ťuknutím, rentgen a rozložení ukazuje Pomocník v odpovědích); 3D přes celou šířku */
-.m3d .m3d-ui { display: none; }
-.m3d.m3d, .m3d.full.full { --l: 0px; }
-/* dole uprostřed jen dvě tlačítka: Rozložit a 3D stavba (otevře film stavby); během úvodního stavění schovaná */
-.m3d-dole { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 3; display: flex; gap: 8px; transition: opacity .3s; }
+/* levé menu prohlížeče je schované (víko se otevře ťuknutím, rentgen a rozložení ukazuje Pomocník v odpovědích); jeho tlačítka dál ovládá kód */
+.m3d .m3d-ui, .m3d .prehrat { display: none; }
+/* pravý horní roh: Zpět (objeví se, když dítě krmítko otočí nebo přiblíží) */
+.m3d .domu { position: absolute; right: 8px; top: 8px; z-index: 3; min-width: 52px; height: 44px; border: 0; border-radius: 14px; background: rgba(255,255,255,.86); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 2px 6px; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.m3d .domu span { font: 600 11px/1 Rubik, sans-serif; }
+.m3d .domu svg.i { width: 19px; height: 19px; }
+.m3d.posunuto .domu { opacity: 1; pointer-events: auto; }
+.m3d.full .domu { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
+/* nápověda nahoře – dole by s tlačítky zakrývala dno krmítka */
+.m3d-tip { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: rgba(255,255,255,.75); color: #5f6873; font: 400 13px Rubik, sans-serif; padding: 3px 10px; border-radius: 999px; white-space: nowrap; pointer-events: none; transition: opacity .6s; }
+.m3d.full .m3d-tip { top: calc(12px + env(safe-area-inset-top)); }
+.m3d-tip.pryc { opacity: 0; }
+.m3d.bez3d .m3d-tip { display: none; }
+@media (max-width: 400px) { .m3d-tip { font-size: 12px; } }
+/* dole uprostřed: Rozložit a 3D stavba (otevře film stavby); během úvodního stavění schovaná */
+.m3d-dole { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 3; display: flex; gap: 4px; padding: 4px; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 999px; box-shadow: 0 2px 12px rgba(29,36,48,.16); transition: opacity .3s; }
 .m3d.full .m3d-dole { bottom: calc(16px + env(safe-area-inset-bottom)); }
-.m3d.stavi .m3d-dole, .m3d.bez3d .m3d-dole, .m3d.film .m3d-dole { opacity: 0; pointer-events: none; }
-.m3d-dole { padding: 4px; gap: 4px; background: rgba(255,255,255,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 999px; box-shadow: 0 2px 12px rgba(29,36,48,.16); }
-.m3d-dole .pil { height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: 700 15px/1 Rubik, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 7px; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s; }
-.m3d-dole .pil svg { width: 20px; height: 20px; fill: #7A55C2; flex: none; }
-.m3d-dole .pil:hover { background: #F1EDF9; }
-.m3d-dole .pil[aria-pressed="true"] { background: #7A55C2; color: #fff; } .m3d-dole .pil[aria-pressed="true"] svg { fill: #fff; }
+.m3d.stavi:not(.full) .m3d-dole, .m3d.bez3d:not(.full) .m3d-dole, .m3d.film .m3d-dole { opacity: 0; pointer-events: none; }
+.m3d.full.stavi .pil:not(.naplno), .m3d.full.bez3d .pil:not(.naplno) { display: none; }   /* z celé obrazovky musí vést cesta ven vždycky, i při stavění nebo když 3D selže */
 .m3d:not(.stavi) .m3d-dole { animation: celaBlik 1.6s ease-in-out .4s 1; }
 @keyframes celaBlik { 0%, 100% { transform: translateX(-50%) scale(1); } 30% { transform: translateX(-50%) scale(1.06); } 60% { transform: translateX(-50%) scale(.99); } }
-@media (prefers-reduced-motion: reduce) { .m3d-dole { animation: none !important; } }
-.m3d .prehrat { display: none; }
-.m3d .m3d-tip { bottom: 66px; }   /* Stavba: film krok za krokem přes celé 3D */
-.ukazka .film-box { position: relative; height: clamp(420px, 72vh, 760px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; }
-.m3d.full { position: fixed; inset: 0; height: auto; margin: 0; border-radius: 0; z-index: 20; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-.m3d.full .naplno { top: calc(8px + env(safe-area-inset-top)); right: calc(8px + env(safe-area-inset-right)); }
-.m3d.full .m3d-ui { left: calc(4px + env(safe-area-inset-left)); }
-.m3d.full { --l: calc(72px + env(safe-area-inset-left)); }
-.m3d-co { position: absolute; left: calc(var(--l) + (100% - var(--l) - 60px) / 2); top: 10px; transform: translateX(-50%); background: var(--ink); color: #fff; font: 800 13px/1.25 Rubik, sans-serif; padding: 6px 12px; border-radius: 16px; width: max-content; text-align: center; white-space: pre; pointer-events: none; z-index: 2; }
-.m3d-tags { position: absolute; left: var(--l); top: 0; right: 0; height: 100%; pointer-events: none; overflow: hidden; }
+.m3d-dole .pil { height: 40px; padding: 0 16px 0 12px; border: 0; border-radius: 999px; background: none; color: var(--ink); font: 700 15px/1 Rubik, sans-serif; cursor: pointer; display: flex; align-items: center; gap: 7px; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background .15s, color .15s; }
+.m3d-dole .pil svg { width: 20px; height: 20px; fill: var(--fialova); flex: none; }
+.m3d-dole .pil svg.i { fill: none; stroke: var(--fialova); stroke-width: 2.2; }
+.m3d-dole .naplno span { min-width: 2.9em; }   /* Celá/Menší stejně široké – lišta necuká */
+.m3d-dole .pil:hover { background: #F1EDF9; }
+.m3d-dole .pil[aria-pressed="true"] { background: var(--fialova); color: #fff; } .m3d-dole .pil[aria-pressed="true"] svg { fill: #fff; }
+/* popisek dílu, písmena dílů, měření */
+.m3d-co { position: absolute; left: calc((100% - 60px) / 2); top: 10px; transform: translateX(-50%); background: var(--ink); color: #fff; font: 800 13px/1.25 Rubik, sans-serif; padding: 6px 12px; border-radius: 16px; width: max-content; text-align: center; white-space: pre; pointer-events: none; z-index: 2; }
+.m3d-tags { position: absolute; left: 0; top: 0; right: 0; height: 100%; pointer-events: none; overflow: hidden; }
 .m3d-tags span { position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 14px/26px Rubik, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff; transition: opacity .25s; }
-/* Stavba po etapách, Měřit, ukázání z Pomocníka [[3d:…]] */
-
-.m3d-panel { position: absolute; left: calc(var(--l) + 4px); right: 8px; bottom: 8px; z-index: 3; background: rgba(255,255,255,.95); border-radius: 14px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(29,36,48,.18); font: 14px/1.35 Rubik, sans-serif; color: var(--ink); }
+.m3d-mm { position: absolute; left: 0; top: 0; z-index: 2; background: #d62828; color: #fff; font: 800 14px Rubik, sans-serif; padding: 3px 9px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
+/* panel stavby po etapách a ukázání z Pomocníka [[3d:…]] */
+.m3d-panel { position: absolute; left: 4px; right: 8px; bottom: 8px; z-index: 3; background: rgba(255,255,255,.95); border-radius: 14px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(29,36,48,.18); font: 14px/1.35 Rubik, sans-serif; color: var(--ink); }
+.m3d.full .m3d-panel { bottom: calc(8px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
 .m3d-st { display: flex; gap: 8px; align-items: center; }
-.m3d-st input { flex: 1; accent-color: #7A55C2; }
+.m3d-st input { flex: 1; accent-color: var(--fialova); }
 .m3d-st button { border: 0; width: 44px; height: 44px; flex: none; border-radius: 50%; background: #EEF2F6; font: 800 18px Rubik, sans-serif; color: var(--ink); cursor: pointer; }
 .m3d-st-t { margin-top: 6px; }
 .m3d-st-t b { color: #fff; padding: 1px 8px; border-radius: 999px; font-weight: 700; }
 .m3d-st-t span { color: #5b6573; font-size: 13px; }
-.m3d-mm { position: absolute; left: var(--l); top: 0; z-index: 2; background: #d62828; color: #fff; font: 800 14px Rubik, sans-serif; padding: 3px 9px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
-.m3d.full .m3d-panel { bottom: calc(8px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
-.ukaz3d { display: inline-flex; align-items: center; gap: 8px; border: 0; background: #7A55C2; color: #fff; font: 700 14px Rubik, sans-serif; min-height: 44px; padding: 0 14px; border-radius: 999px; cursor: pointer; margin: 4px 12px 8px 0; }
-@media (max-width: 400px) { .m3d-tip { font-size: 12px; } }
-@media (orientation: landscape) and (max-height: 500px) {   /* na šířku: 3D vlevo, Pomocník s Vyfoť/Mluv vpravo */
+.m3d.filmuje .m3d-st { display: none; } .m3d.filmuje .m3d-panel { right: auto; padding: 6px 8px; }   /* přehrávání stavby: jen název fáze */
+@media (pointer: fine) and (min-width: 1000px) { .m3d.full .domu span { font-size: 13px; } }
+
+/* ukázka pro tátu (#ukazka): jen 3D stavění, bez chatu */
+.uvod.ukazka > .m3d { height: clamp(320px, 62vh, 620px); }
+.ukazka .film-box { position: relative; height: clamp(420px, 72vh, 760px); margin: 0 0 18px; border-radius: 20px; overflow: hidden; }
+.ukazka .tip { color: var(--muted); font-size: 15px; }
+.ukazka .akce { margin: 0 0 16px; } .ukazka .akce .velke { width: 100%; }
+.m3d.film { margin-bottom: 10px; }
+.m3d.film .domu, .m3d.film .m3d-st, .m3d.film .m3d-tip { display: none; }
+.m3d.film .m3d-panel { left: 8px; right: auto; padding: 6px 8px; }
+
+/* telefon na šířku: 3D vlevo, Pomocník s Vyfoť/Mluv vpravo (pod 3D musí být vidět i Pomocník) */
+@media (orientation: landscape) and (max-height: 500px) {
   .uvod { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 18px; align-items: start; }
   .uvod > .m3d { grid-column: 1; grid-row: 1 / span 4; height: calc(100dvh - 120px); min-height: 220px; margin: 0; border-bottom: 0; border-radius: 20px; }
   .uvod > :not(.m3d) { grid-column: 2; }
   .uvod .cipy { margin-top: 8px; } .uvod .cipy button { min-height: 40px; padding: 6px 12px; }
   figure.krok.detail { max-width: min(520px, 90vh); }   /* výřez i text odpovědi na jednu obrazovku */
   .nahled img { width: 48px; height: 48px; }
-}   /* na šířku musí být pod 3D vidět i Pomocník */
-@media (max-width: 350px) { .m3d-tip { font-size: 12px; } }
-.uvod.ukazka > .m3d { height: clamp(320px, 62vh, 620px); }   /* ukázka pro tátu (#ukazka): jen 3D stavění, bez chatu */
-.ukazka .tip { color: var(--muted); font-size: 15px; }
-.m3d.film .m3d-ui, .m3d.film .naplno, .m3d.film .prehrat, .m3d.film .domu, .m3d.film .m3d-st, .m3d.film .m3d-tip { display: none; }
-.m3d.filmuje .m3d-st { display: none; } .m3d.filmuje .m3d-panel { right: auto; padding: 6px 8px; }   /* přehrávání stavby: jen název fáze */   /* ukázka: jen přehrávání */
-.m3d.film { margin-bottom: 10px; } .m3d.film .m3d-panel { left: 8px; right: auto; padding: 6px 8px; }
-.ukazka .akce { margin: 0 0 16px; } .ukazka .akce .velke { width: 100%; }
-@media (pointer: fine) and (min-width: 1000px) { .m3d.full .m3d-ui button.ik span, .m3d.full .naplno span, .m3d.full .prehrat span, .m3d.full .domu span { font-size: 13px; } }
+}
 </style>
 </head>
 <body>
@@ -222,7 +201,7 @@ footer { box-shadow: 0 -12px 12px -12px rgba(29,36,48,.12); }
 <footer id="dole">
   <div class="nahled" id="nahled"></div>
   <div class="radek">
-    <button class="ikona" type="button" id="galerie" title="Přidat fotku z galerie" aria-label="Přidat fotku z galerie"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.6" cy="9.6" r="1.7"/><path d="M3.5 17.5l5-5 4 4 2.5-2.5 5.5 5"/></svg><span>Galerie</span></button>
+    <button class="ikona" type="button" id="galerie" title="Přidat fotku – vyfotit nebo z galerie" aria-label="Přidat fotku – vyfotit nebo z galerie"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.2h3l1.6-2.4h6.8L17 8.2h3c.8 0 1.4.6 1.4 1.4v8.6c0 .8-.6 1.4-1.4 1.4H4c-.8 0-1.4-.6-1.4-1.4V9.6c0-.8.6-1.4 1.4-1.4z"/><circle cx="12" cy="13.4" r="3.6"/></svg><span>Fotka</span></button>
     <textarea id="text" rows="1" aria-label="Otázka" placeholder="Napiš otázku" enterkeyhint="send"></textarea>
     <button class="ikona" type="button" id="mluv" title="Mluv – zeptat se hlasem" aria-label="Mluv – zeptat se hlasem" hidden><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><span>Mluv</span></button>
     <button class="poslat" type="button" id="poslat" aria-label="Poslat" title="Poslat" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5.5M6 11.2l6-6 6 6"/></svg><span>Poslat</span></button>
@@ -343,8 +322,7 @@ function model3d() {
     M3D.className = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'm3d' : 'm3d stavi';   // Přehrát schované hned od načtení (krmítko se bude stavět)
     M3D.setAttribute('aria-live', 'off');   // popisky 3D nečíst jako zprávy chatu
     M3D.innerHTML = `<img src="${POHLEDY}hotovo-000.webp" alt="Hotové krmítko">
-  <button type="button" class="naplno" aria-label="Celá obrazovka" title="Celá obrazovka"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Celá</span></button>
-  <div class="m3d-dole" role="group" aria-label="Krmítko ve 3D"><button type="button" class="pil rozloz" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1.8 9.6 10.4 2.4v2.9L3.6 11z"/><path d="M22.2 9.6 13.6 2.4v2.9l6.8 5.7z"/><rect x="5" y="13.6" width="14" height="7.8" rx="1.3"/><path d="M12 7.6v3.4M8.6 9.2l1.2 1.6M15.4 9.2l-1.2 1.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span>Rozložit</span></button><button type="button" class="pil cela" aria-label="3D stavba – celá stavba krok za krokem" title="Celá stavba krok za krokem"><svg viewBox="0 0 24 24"><path d="M3 20.5V16h4.6v-4.5h4.6V7h4.6V2.5H21v18z"/></svg><span>3D stavba</span></button></div>
+  <div class="m3d-dole" role="group" aria-label="Krmítko ve 3D"><button type="button" class="pil rozloz" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1.8 9.6 10.4 2.4v2.9L3.6 11z"/><path d="M22.2 9.6 13.6 2.4v2.9l6.8 5.7z"/><rect x="5" y="13.6" width="14" height="7.8" rx="1.3"/><path d="M12 7.6v3.4M8.6 9.2l1.2 1.6M15.4 9.2l-1.2 1.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span>Rozložit</span></button><button type="button" class="pil cela" aria-label="3D stavba – celá stavba krok za krokem" title="Celá stavba krok za krokem"><svg viewBox="0 0 24 24"><path d="M3 20.5V16h4.6v-4.5h4.6V7h4.6V2.5H21v18z"/></svg><span>3D stavba</span></button><button type="button" class="pil naplno" aria-label="Celá obrazovka" title="Celá obrazovka"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Celá</span></button></div>
   <div class="m3d-tip pryc">${matchMedia('(pointer: fine)').matches ? 'Otáčej myší · klikni na víko' : 'Otáčej prstem · ťukni na víko'}</div><div class="m3d-co" hidden></div>
   <button type="button" class="domu" data-a="domu" aria-label="Zpět na začátek" title="Zpět na začátek"><svg class="i" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></svg><span>Zpět</span></button>
   <div class="m3d-ui" role="group" aria-label="Krmítko ve 3D"><button type="button" class="ik" data-a="vika" aria-pressed="false" aria-label="Otevřít víko" title="Otevřít víko"><svg class="f" viewBox="0 0 24 24"><path d="M2.4 11.6 11.4 4v2.9l-7.6 6.4z"/><path d="M12.6 4.2l8.6-2.4.7 2.5-8.7 2.4z"/><path fill-rule="evenodd" d="M6.2 12.2h11.6c.7 0 1.2.5 1.2 1.2V20c0 .7-.5 1.2-1.2 1.2H6.2c-.7 0-1.2-.5-1.2-1.2v-6.6c0-.7.5-1.2 1.2-1.2zM10.5 16v5.2h3V16z"/></svg><span>Víko</span></button><button type="button" class="ik" data-a="rozloz" aria-pressed="false" aria-label="Rozložit" title="Rozložit"><svg class="f" viewBox="0 0 24 24"><path d="M1.8 9.6 10.4 2.4v2.9L3.6 11z"/><path d="M22.2 9.6 13.6 2.4v2.9l6.8 5.7z"/><rect x="5" y="13.6" width="14" height="7.8" rx="1.3"/><path d="M12 7.6v3.4M8.6 9.2l1.2 1.6M15.4 9.2l-1.2 1.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span>Rozložit</span></button><button type="button" class="ik" data-a="vic" aria-expanded="false" aria-label="Víc možností" title="Víc možností"><svg class="f" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></svg><span>Víc</span></button><div class="dal"><button type="button" class="ik" data-a="pismena" aria-pressed="false" aria-label="Písmena" title="Písmena"><svg class="f" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8.2 17 12 7.2l3.8 9.8M9.6 13.7h4.8" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="2.2" stroke-linejoin="round"/></svg><span>Písmena</span></button><button type="button" class="ik" data-a="vruty" aria-pressed="false" aria-label="Vruty" title="Vruty"><svg class="f" viewBox="0 0 24 24"><rect x="5" y="2.6" width="14" height="4.6" rx="1.4"/><path d="M9.2 8.2h5.6v8L12 21.6l-2.8-5.4z"/><path d="M8.6 11.6l6.8-1.8M8.6 14.8l6.8-1.8" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="1.4"/></svg><span>Vruty</span></button><button type="button" class="ik" data-a="meric" aria-pressed="false" aria-label="Měřit" title="Měřit"><svg class="f" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 5.8h5.6c1.9 0 3.4 1.5 3.4 3.4v8.4H6c-1.9 0-3.4-1.5-3.4-3.4V9.2C2.6 7.3 4.1 5.8 6 5.8zm2.8 3.6a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6z"/><rect x="14" y="13.6" width="8" height="4" rx=".8"/><path d="M16.6 13.6v1.6M19.2 13.6v1.6" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="1.1"/></svg><span>Měřit</span></button></div></div>`;
@@ -380,7 +358,7 @@ function model3d() {
       M3D.appendChild(box);
       film = { box, zapnulFull, h: null };
       const my = film;
-      import('../film/viewer.js?v=007f7507').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { zavrit: zavriStavbu }); })
+      import('../film/viewer.js?v=9cd12a09').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { zavrit: zavriStavbu }); })
         .catch((err) => { console.error(err); zavriStavbu(); });
     };
     M3D.querySelector('.m3d-dole .cela').addEventListener('click', otevriStavbu);
@@ -392,7 +370,7 @@ function model3d() {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && film) { e.stopPropagation(); zavriStavbu(); } }, true);
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=4c743813').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
+    import('./3d/viewer.js?v=ea23226f').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
   }
   return M3D;
 }
@@ -403,6 +381,7 @@ function uvod() {
   chat.innerHTML = `<div class="uvod">
   <div class="pozdrav"><img src="../ptaci/web/konadra-sm.webp" alt=""><h1>Pomocník</h1></div>
   <p><b>Ptej se na cokoliv</b> ke stavbě – napiš, řekni nebo vyfoť.</p>
+  <p class="soukromi">Odpovídá umělá inteligence Claude. Fotky ani otázky si nikde neukládá.</p>
   <div class="akce"><button type="button" class="velke" id="uFoto"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.2h3l1.6-2.4h6.8L17 8.2h3c.8 0 1.4.6 1.4 1.4v8.6c0 .8-.6 1.4-1.4 1.4H4c-.8 0-1.4-.6-1.4-1.4V9.6c0-.8.6-1.4 1.4-1.4z"/><circle cx="12" cy="13.4" r="3.6"/></svg>Vyfoť</button>${mic}</div>
   <div class="cipy"><small>Můžeš se zeptat třeba:</small>${cipy.map((t) => `<button type="button">${t}</button>`).join('')}</div></div>`;
   chat.querySelector('.uvod').prepend(model3d());
@@ -472,13 +451,14 @@ async function poslat(opak) {   // opak = stejná otázka znovu („Zkusit znovu
   if (!opak) $('text').placeholder = 'Napiš otázku';
   const hlasem = poslatHlasem; poslatHlasem = false;
   const zprava = { role: 'user', text, fotky: sFotkami };
+  chat.querySelector('.uvod .cipy')?.remove();   // příklady otázek po první otázce schovat
   const mojeB = bublina('ja', (zprava.fotky.length ? `<div class="fotky">${zprava.fotky.map((f) => `<img src="${f}" alt="Tvoje fotka">`).join('')}</div>` : '') + (text ? `<p>${esc(text)}</p>` : ''));
   if (!opak) { $('text').value = ''; fotky = []; nahled(); $('text').style.height = ''; }
   const cek = bublina('on', '<span class="premysli"><i></i><i></i><i></i> Pomocník se dívá do návodu…</span>');
   try {
     const d = await api('/chat', { kod, zpravy: [...historie, zprava] });
     cek.remove();
-    const b = bublina('on', vykresli(d.text) + (HLAS || azure ? `<button type="button" class="cist">${I_REPRO}<span>Přečíst</span></button>` : ''));
+    const b = bublina('on', (HLAS || azure ? `<button type="button" class="cist">${I_REPRO}<span>Přečíst</span></button>` : '') + vykresli(d.text));
     const cb = b.querySelector('.cist');
     if (cb) { cb.onclick = () => precti(d.text, cb); if (hlasem && !naslouchani) precti(d.text, cb); }   // dítě už mluví znovu – nečíst mu do mikrofonu
     historie.push(zprava, { role: 'assistant', text: d.text });
@@ -661,7 +641,7 @@ function ukazka() {
   <p class="tip">K tomu tištěný návod krok za krokem jako u Lega: 67 kroků s obrázky, díly rozdělené do sáčků. Dítě řeže, vrtá, natírá a šroubuje, táta pomůže tam, kde je v návodu „s tátou“.</p></div>`;
   // film stavby (stejný jako /film/ a Stavba v Pomocníkovi) – přehraje se sám
   const box = chat.querySelector('.film-box');
-  import('../film/viewer.js?v=007f7507').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
+  import('../film/viewer.js?v=9cd12a09').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
 }
 
 if (/^#ukazka/.test(location.hash)) ukazka();

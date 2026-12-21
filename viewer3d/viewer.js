@@ -719,13 +719,15 @@ export async function start(el, url) {
     let R = 0, colB = 0;   // šířka pravého sloupce a jeho spodek (pod ním je plátno zase volné)
     if (w) {
       const cr = canvas.getBoundingClientRect();
-      for (const b of el.querySelectorAll('.naplno, .prehrat, .domu')) {
+      for (const b of el.querySelectorAll(':scope > .naplno, :scope > .prehrat')) {   // tlačítka v pravém sloupci (v Pomocníkovi je Celá dole v liště a Zpět jen po otočení – záběr je neřeší)
         if (!b.offsetParent) continue;   // i dočasně schované (Přehrát při stavění, Zpět) – můžou se kdykoli ukázat
         const br = b.getBoundingClientRect();
         R = Math.max(R, Math.min(w * 0.3, cr.right - br.left + 4)); colB = Math.max(colB, br.bottom - cr.top + 4);
       }
     }
-    const ph = B.s != null && !panel.hidden && h ? Math.max(0, Math.min(h * 0.5, h - panel.offsetTop)) : 0;
+    let ph = B.s != null && !panel.hidden && h ? Math.max(0, Math.min(h * 0.5, h - panel.offsetTop)) : 0;
+    const dole = el.querySelector('.m3d-dole');   // Pomocník: tlačítka Rozložit a 3D stavba dole uprostřed – krmítko nad ně, ať nezakrývají dno
+    if (dole && dole.offsetParent && h && w) { const cr = canvas.getBoundingClientRect(); ph = Math.max(ph, Math.min(h * 0.35, cr.bottom - dole.getBoundingClientRect().top + 4)); }
     return { w, h, R, ph, colB };
   }
   // střed obrazu (kam míří kamera) posunutý doleva od pravého sloupce (o offX × jeho šířka) a nad panel stavby

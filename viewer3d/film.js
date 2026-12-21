@@ -887,7 +887,8 @@ export async function start(el, url, ui) {
     let daz = to.az - f.az;
     if (!long) daz = Math.atan2(Math.sin(daz), Math.cos(daz));
     // kamera se hýbe, jen když musí: nový záběr se vejde do současného a není v něm moc malý → zůstane stát
-    const tv = Math.tan(MathUtils.degToRad(camera.fov) / 2);
+    // užší strana obrazu rozhoduje: na telefonu na výšku je vodorovný úhel jen asi polovina svislého (jinak díly utečou z kraje)
+    const ch = canvas.clientHeight || 1, tv = Math.tan(MathUtils.degToRad(camera.fov) / 2) * Math.min(1, (canvas.clientWidth || ch) / ch, (ch - panelH) / ch);
     if (Math.abs(daz) < 0.3 && Math.abs(to.el - f.el) < 0.3 && to.d > 0.5 * f.d
         && f.t.distanceTo(to.t) / tv * 0.8 + to.d < 0.98 * f.d) { flyN++; return Promise.resolve(); }
     const lift = Math.min(0.1, f.t.distanceTo(to.t) / 4000);   // dlouhý přelet: kamera se cestou zvedne nad stůl
