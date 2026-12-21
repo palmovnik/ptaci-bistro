@@ -115,7 +115,10 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
   // --- renderer: lineární světlo, AgX tone mapping, měkké stíny ---
   renderer.toneMapping = NeutralToneMapping; renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.type = PCFShadowMap;
-  sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 9; sun.shadow.blurSamples = 12;
+  // telefon/tablet: menší stínová mapa a nižší výchozí rozlišení (iPhone má devicePixelRatio 3)
+  const DOTYK = matchMedia('(pointer: coarse)').matches;
+  const SM = DOTYK ? 1024 : 2048;
+  sun.shadow.mapSize.set(SM, SM); sun.shadow.radius = DOTYK ? 5 : 9; sun.shadow.blurSamples = DOTYK ? 6 : 12;
   sun.shadow.bias = -0.00025; sun.shadow.normalBias = 0.6;
   if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; }
   sun.color.set('#ffe9cc'); sun.intensity = 4.6; sun.position.set(-600, 1900, 650);
@@ -161,7 +164,7 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
   // --- textury ---
   // skutečné textury z Poly Haven (CC0): japanese_cedar_planks přebarvené na smrkovou spárovku, bark_brown_02, snow_02
   const TL = new TextureLoader(), BASE = new URL('./tex/', document.baseURI).href;
-  const nacti = (f, srgb = true) => { const t = TL.load(BASE + f); t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 8; t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; return t; };
+  const nacti = (f, srgb = true) => { const t = TL.load(BASE + f, (tt) => renderer.initTexture(tt));   /* nahrát do GPU hned, ne až při prvním zobrazení */ t.wrapS = t.wrapT = RepeatWrapping; t.anisotropy = 8; t.colorSpace = srgb ? SRGBColorSpace : NoColorSpace; return t; };
   const SMRK = { col: nacti('smrk.jpg'), nor: nacti('smrk_nor.jpg', false), rough: nacti('smrk_rough.jpg', false), mm: 560 };
   const BILA = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); BILA.needsUpdate = true; BILA.colorSpace = SRGBColorSpace;
   const KRYT = { col: BILA };   // krycí barva: plná barva, vlákna prosvítají jen reliéfem
@@ -209,7 +212,10 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
         }
       }
     }
+    // stín vrhají jen desky, lišty, výstupky a kulatina; drobnosti (vruty, díry, značky) ne → stínový průchod je o ~3/4 lehčí
+    const velky = !!RAD[u.d] || u.d === 'kulatina';
     for (const o of it.children) {
+      if (o.isMesh) { o.castShadow = velky && o.castShadow; if (!velky) o.receiveShadow = false; }
       if (o.isLineSegments) { o.material.visible = false; continue; }   // obrysové čáry = „hračka“
       if (!o.isMesh) continue;
       const m = o.material, k = m.userData.mat;
@@ -253,9 +259,15 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
   }
 
   // --- vykreslení přímo (tone mapping v rendereru), rozlišení podle výkonu zařízení ---
-  const MAXPR = Math.min(window.devicePixelRatio || 1, 2);
-  let pr = MAXPR, acc = 0, nfr = 0, cekej = 0;
+  const MAXPR = Math.min(window.devicePixelRatio || 1, DOTYK ? 1.5 : 2);
+  let pr = DOTYK ? Math.min(MAXPR, 1.25) : MAXPR, acc = 0, nfr = 0, cekej = 0;
   renderer.setPixelRatio(pr);
+  // předkompilovat shadery všech dílů, nářadí i stromu hned na začátku → žádné zaškobrtnutí, když se poprvé objeví
+  {
+    const skryte = []; scene.traverse((o) => { if (!o.visible) { skryte.push(o); o.visible = true; } });
+    try { renderer.compile(scene, camera); } catch (e) { /* jen optimalizace */ }
+    for (const o of skryte) o.visible = false;
+  }
   return {
     resize() {},
     render(dt) {
@@ -263,7 +275,7 @@ export function realne({ data, renderer, scene, camera, hemi, sun, fill, ground,
       renderer.render(scene, camera);
       // průměr snímků za ~1 s: pomalé → nižší rozlišení, rychlé → zpět výš (krok 0,25, s klidem mezi změnami)
       if (dt > 0 && dt < 0.2) { acc += dt; nfr++; }
-      if (acc > 1) {
+      if (acc > 0.5) {
         const ms = acc / nfr * 1000; acc = 0; nfr = 0;
         if (cekej > 0) cekej--;
         else if (ms > 22 && pr > 0.75) { pr = Math.max(0.75, pr - 0.25); renderer.setPixelRatio(pr); cekej = 1; }
