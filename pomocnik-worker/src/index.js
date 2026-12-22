@@ -4,7 +4,7 @@
 // hlídá denní limity (KV) a velikost požadavku; fotky nikam neukládá.
 import Anthropic from '@anthropic-ai/sdk';
 import { INSTRUKCE } from './instrukce.js';
-import { KONTEXT, POHLEDY } from './kontext.js';
+import { KONTEXT, KONTEXT_PLUS, POHLEDY } from './kontext.js';
 import { ssml } from './hlas.js';
 
 const MODEL = 'claude-opus-5-6';
@@ -42,8 +42,10 @@ const NASTROJE = [{
 
 const SYSTEM = [
   { type: 'text', text: INSTRUKCE },
-  { type: 'text', text: KONTEXT, cache_control: { type: 'ephemeral', ttl: '1h' } },   // velký stálý prefix: 1 h (otázky chodí s pauzami)
+  { type: 'text', text: KONTEXT, cache_control: { type: 'ephemeral', ttl: '1h' } },   // velký stálý prefix: 1 h (otázky chodí s pauzami), společný všem sadám
 ];
+// Sada PLUS má navíc své strany a odeslání do Anglie – až za společným prefixem, ať ostatní sady za ně neplatí a cache se nedělí
+const SYSTEM_PLUS = [...SYSTEM, { type: 'text', text: KONTEXT_PLUS, cache_control: { type: 'ephemeral', ttl: '1h' } }];
 // druhý bod cache (5 min) je na textu poslední zprávy dítěte – delší TTL musí být v požadavku dřív než kratší
 
 const dnesCesky = () => new Intl.DateTimeFormat('cs-CZ', { timeZone: 'Europe/Prague', day: 'numeric', month: 'numeric', year: 'numeric' }).format(new Date());
@@ -375,7 +377,7 @@ async function chat(req, env, ctx) {
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
       output_config: { effort: 'medium' },
-      system: SYSTEM,
+      system: sada === 'Sada PLUS' ? SYSTEM_PLUS : SYSTEM,
       tools: NASTROJE,
       tool_choice: kolo === MAX_KOL - 1 ? { type: 'none' } : { type: 'auto' },
       messages,

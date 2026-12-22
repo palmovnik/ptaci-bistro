@@ -121,3 +121,12 @@ test('denní limit sady i všech sad se počítá ze statistik', async () => {
   assert.equal((await chat(ODP, { POCTY: pocty2, LIMIT_VSE: '5' })).r.status, 429);
   assert.equal((await chat(ODP, { POCTY: kv(), LIMIT_VSE: '5' })).r.status, 200);
 });
+
+test('podklady Sady PLUS dostane jen Sada PLUS, za společným prefixem', async () => {
+  const { KONTEXT, KONTEXT_PLUS } = await import('../src/kontext.js');
+  assert.ok(!KONTEXT.includes('# SADA PLUS'));
+  assert.ok(KONTEXT_PLUS.includes('# SADA PLUS'));
+  const bezPlus = (await chat(ODP)).poslano[0].system;
+  assert.equal(bezPlus.length, 2);
+  assert.ok(!bezPlus.some((b) => b.text.includes('# SADA PLUS')));
+});

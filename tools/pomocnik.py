@@ -75,7 +75,6 @@ def kontext():
     parts = [
         '# NÁVOD PTAČÍ BISTRO (celý text, kroky jsou označené ### KROK N)\n\n' + text('vystup/ptaci-bistro-tisk.html', steps=True),
         '# LIST „PRO TÁTU – PŘEČTI PRVNÍ“\n\n' + text('vystup/pro-tatu.html'),
-        '# SADA PLUS (jen jedna sada, jde do Anglie, pro pětileté dítě) – jiné strany Než začneš a Díly\n\n' + text('vystup/plus.html'),
         '# DOPIS K DÁRKU (leží v krabici navrchu)\n\n' + text('vystup/dopis.html'),
         '# KARTIČKA NA PARAPET „Kdo k nám chodí na oběd“ (sáček 7, dvě stejné kartičky)\n\n' + text('vystup/karticka.html').split('Ptačí bistro · krmítko postavil')[0],
         '# ŘEZY NA PILE (jen pro tátu/výrobce – díly už jsou v krabici uřezané)\n\n' + text('vystup/rezy.html'),
@@ -88,15 +87,21 @@ def kontext():
         '# VÝSLEDKY 3D SIMULACE (ověřené míry, kolize, vruty, okraje – podle kroků)\n\n' + open(os.path.join(ROOT, 'generator', 'simulace-vysledek.txt')).read().strip(),
         '# ZVUKY PTÁKŮ (QR kódy v návodu vedou na palmovnik.github.io/ptaci-bistro/z/<druh>)\n\n' + zvuky(),
         '# 3D POHLEDY NA KRMÍTKO (předgenerované obrázky mimo návod: ze všech stran, popisky dílů, otevřené víko, stavy, rozložené, rentgen vrutů, detaily) – id: název – co ukazuje\n\n' + '\n'.join('%s: %s – %s%s' % (m['id'], m['nazev'], m['popis'], (' | body X,Y v %: ' + '; '.join('%s %s' % (k, ' a '.join('%d,%d' % tuple(p) for p in v)) for k, v in m.get('body', {}).items())) if m.get('body') else '') for m in POHLEDY),
-        '# NÁKUPNÍ SEZNAM A BALENÍ (pro dárce: obchody, ceny, barvy, náhradní díly, obsah sáčků, sada PLUS) – ceny a obchody dětem neříkej\n\n' + open(os.path.join(ROOT, 'docs', 'NAKUP-7-SAD.md')).read().strip(),
+        # jednoduchý seznam na 1 sadu (ne celý záznam nákupu 7 sad – ten je 3× delší a dražší v každé první otázce po pauze)
+        '# NÁKUPNÍ SEZNAM A BALENÍ (na jednu sadu: dřevo, kování, nářadí, barvy, obsah sáčků) – ceny a obchody dětem neříkej\n\n' + open(os.path.join(ROOT, 'NAKUPNI-SEZNAM.md')).read().strip(),
     ]
     out = '\n\n'.join(parts)
+    # Sada PLUS dostane tyhle podklady navíc (Worker je přidá jen jí – ostatní sady za ně neplatí)
+    plus = '\n\n'.join([
+        '# SADA PLUS (jen jedna sada, jde do Anglie, pro pětileté dítě) – jiné strany Než začneš a Díly\n\n' + text('vystup/plus.html'),
+        '# SADA PLUS – NÁKUP A ODESLÁNÍ DO ANGLIE\n\n' + section('docs/NAKUP-7-SAD.md', '## G. Sada PLUS', None),
+    ])
     dst = os.path.join(ROOT, 'pomocnik-worker', 'src', 'kontext.js')
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     with open(dst, 'w') as f:
-        f.write('// Vygenerováno tools/pomocnik.py – neupravovat ručně.\nexport const KONTEXT = %s;\nexport const POHLEDY = %s;\n' % (json.dumps(out, ensure_ascii=False), json.dumps([m['id'] for m in POHLEDY])))
+        f.write('// Vygenerováno tools/pomocnik.py – neupravovat ručně.\nexport const KONTEXT = %s;\nexport const KONTEXT_PLUS = %s;\nexport const POHLEDY = %s;\n' % (json.dumps(out, ensure_ascii=False), json.dumps(plus, ensure_ascii=False), json.dumps([m['id'] for m in POHLEDY])))
     n = len(re.findall(r'### KROK \d+', out))
-    print('kontext.js: %d znaků, %d kroků' % (len(out), n))
+    print('kontext.js: %d znaků (+ %d jen pro Sadu PLUS), %d kroků' % (len(out), len(plus), n))
     return n
 
 
