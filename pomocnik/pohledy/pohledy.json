@@ -23,11 +23,11 @@
    "očko": [
     [
      16,
-     10
+     9
     ],
     [
      84,
-     10
+     9
     ]
    ],
    "vrut v plexi": [
@@ -71,8 +71,12 @@
    ],
    "očko": [
     [
-     29,
-     32
+     30,
+     30
+    ],
+    [
+     69,
+     7
     ]
    ],
    "vrut v plexi": [
@@ -116,8 +120,8 @@
    ],
    "očko": [
     [
-     48,
-     42
+     49,
+     40
     ]
    ],
    "vrut v plexi": [
@@ -153,12 +157,12 @@
   "body": {
    "očko": [
     [
-     68,
-     34
+     69,
+     31
     ],
     [
-     29,
-     10
+     30,
+     7
     ]
    ],
    "vrut v plexi": [
@@ -181,11 +185,11 @@
    "očko": [
     [
      84,
-     13
+     9
     ],
     [
      16,
-     13
+     9
     ]
    ],
    "vrut v plexi": [
@@ -207,12 +211,12 @@
   "body": {
    "očko": [
     [
-     71,
-     10
+     70,
+     7
     ],
     [
-     32,
-     34
+     31,
+     31
     ]
    ],
    "vrut v plexi": [
@@ -250,8 +254,8 @@
    ],
    "očko": [
     [
-     52,
-     42
+     51,
+     40
     ]
    ],
    "vrut v plexi": [
@@ -303,8 +307,12 @@
    ],
    "očko": [
     [
-     71,
-     32
+     31,
+     7
+    ],
+    [
+     70,
+     30
     ]
    ],
    "vrut v plexi": [
@@ -349,11 +357,11 @@
    "očko": [
     [
      15,
-     30
+     32
     ],
     [
      85,
-     30
+     32
     ]
    ],
    "hřeben": [
@@ -500,12 +508,12 @@
    ],
    "očko": [
     [
-     21,
-     23
+     22,
+     22
     ],
     [
-     77,
-     8
+     78,
+     7
     ]
    ],
    "vrut v plexi": [
@@ -575,12 +583,12 @@
    ],
    "očko": [
     [
-     79,
-     11
+     78,
+     8
     ],
     [
-     23,
-     26
+     22,
+     22
     ]
    ],
    "vrut v plexi": [
@@ -623,7 +631,7 @@
     ],
     [
      70,
-     36
+     35
     ]
    ],
    "vrut v plexi": [
@@ -681,7 +689,11 @@
    ],
    "očko": [
     [
-     67,
+     33,
+     32
+    ],
+    [
+     66,
      51
     ]
    ],
@@ -730,12 +742,12 @@
    ],
    "očko": [
     [
-     30,
+     31,
      51
     ],
     [
      70,
-     33
+     34
     ]
    ],
    "vrut v plexi": [
@@ -1016,7 +1028,7 @@
  {
   "id": "rentgen-strecha-e",
   "nazev": "Rentgen – vruty ve střeše E",
-  "popis": "Střecha E a štíty D průhledné: 4 vruty 3,5 × 30 vedou kolmo střechou do horní šikmé hrany štítů D. Na hotovém krmítku jsou hlavy schované pod krajními výstupky G.",
+  "popis": "Střecha E a štíty D průhledné: 4 vruty 3,5 × 40 vedou kolmo střechou do horní šikmé hrany štítů D. Na hotovém krmítku jsou hlavy schované pod krajními výstupky G.",
   "body": {
    "štítek E": [
     [
@@ -1057,7 +1069,7 @@
  {
   "id": "rentgen-dno",
   "nazev": "Rentgen – vruty ve dně",
-  "popis": "Dno A průhledné, pohled zespodu: 14 vrutů 3,5 × 30 – 6 do dlouhých lišt B, 4 do krátkých lišt C a 4 do štítů D.",
+  "popis": "Dno A průhledné, pohled zespodu: 14 vrutů – 6 do dlouhých lišt B a 4 do krátkých lišt C (3,5 × 30), 4 do štítů D (3,5 × 40).",
   "body": {
    "vrut ve dně": [
     [
@@ -1219,12 +1231,12 @@
    ],
    "očko": [
     [
-     37,
-     46
+     38,
+     45
     ],
     [
-     94,
-     33
+     95,
+     32
     ]
    ],
    "vrut v plexi": [
@@ -1262,7 +1274,7 @@
  {
   "id": "detail-ocko",
   "nazev": "Detail – očko",
-  "popis": "Očko zašroubované do boku (čela) střechy E, 25 mm od její horní hrany; do něj se váže šňůra.",
+  "popis": "Očko zašroubované do boku (čela) střechy E, 12 mm od její horní hrany; do něj se váže šňůra.",
   "body": {
    "očko": [
     [
@@ -1372,8 +1384,12 @@
    ],
    "očko": [
     [
-     68,
-     58
+     25,
+     2
+    ],
+    [
+     66,
+     55
     ]
    ],
    "hřeben": [

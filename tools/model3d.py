@@ -91,7 +91,7 @@ for x, y in HB: vrut('A', 'B1' if y < 100 else 'B2', (x, y, 30), (0, 0, -1), 30,
 SET = 'vruty-dno-C'
 for x, y in HC: vrut('A', 'C1' if x < 150 else 'C2', (x, y, 30), (0, 0, -1), 30, 4, 18, 45, 'vrut35')
 SET, ST = 'vruty-dno-D', 20
-for x, y in HD: vrut('A', D_OF(x), (x, y, 30), (0, 0, -1), 30, 4, 18, 45, 'vrut35')
+for x, y in HD: vrut('A', D_OF(x), (x, y, SCR_STIT), (0, 0, -1), SCR_STIT, 4, 18, 45, 'vrut35')
 SET, ST = 'vruty-plexi', 22
 for g, y, sg in (('P1', 178, 1), ('P2', 42, -1)):
     for x in (39, 261):
@@ -100,7 +100,7 @@ for g, y, sg in (('P1', 178, 1), ('P2', 42, -1)):
 SET, ST = 'vruty-strecha', 23
 for x in (39, 261):
     for dd in E_SCREW_D:
-        vrut('E', D_OF(x), Ept(x, dd, -30), nE, 30, 4, 18, 45, 'vrut35')
+        vrut('E', D_OF(x), Ept(x, dd, -SCR_STIT), nE, SCR_STIT, 4, 18, 45, 'vrut35')
 SET = 'vruty-pant'
 # panty: vruty 3 × 16 přes list pantu do víka F a do horní hrany střechy E
 for x in HINGE_X:
@@ -277,7 +277,7 @@ ROZMERY = {
     'E': mm(ext(roofE(R_), _X), E_W, ext(_A, _Z)), 'F': mm(ext(roofF(R_), _X), F_W, ext(_A, _Z)),
     'G': 'ø' + mm(ext(_G, _X), ext(_G, nE)), 'H': 'kolík ø' + mm(ext(_H, _X), ext(_H, nF)) + ' a kotouček G',
     # kování a vrtáky podle nákupního seznamu
-    'pant': '40 × 25 mm', 'vrut35': '3,5 × 30 mm', 'vrut3': '3 × 16 mm', 'vrut': '3 × 16 mm',
+    'pant': '40 × 25 mm', 'vrut35': '3,5 × 30 mm do lišt, 3,5 × 40 mm do štítů', 'vrut3': '3 × 16 mm', 'vrut': '3 × 16 mm',
     'odtok': 'ø4 mm', 'dira8': 'ø8 mm', 'dira2': 'ø2 mm', 'dira4': 'ø4 mm', 'dirka': 'ø8 mm',
 }
 
@@ -327,7 +327,7 @@ data = {
     'tag_st': {g: GRP_ST[g] for g in ('A', 'B2', 'C1', 'D1', 'D2', 'P1', 'P2', 'E', 'F', 'H')},
     'names': {'A': 'A · dno', 'B': 'B · dlouhá lišta', 'C': 'C · krátká lišta', 'D': 'D · štít', 'P': 'P · plexi',
               'E': 'E · pevná střecha', 'F': 'F · víko (otvírá se)', 'G': 'G · výstupek – kotouček', 'H': 'H · kolík (drží víko zavřené)',
-              'pant': 'Pant', 'ocko': 'Očko na šňůru', 'vrut': 'Vrut 3 × 16 v plexi', 'vrut3': 'Vrut 3 × 16', 'vrut35': 'Vrut 3,5 × 30', 'dira8': 'Díra ø8 pro kolík H (modrá)', 'dira2': 'Předvrtaná díra ø2 (zelená)', 'dira4': 'Průchozí díra ø4 (červená)', 'odtok': 'Odtoková dírka ø4 (červená)',
+              'pant': 'Pant', 'ocko': 'Očko na šňůru', 'vrut': 'Vrut 3 × 16 v plexi', 'vrut3': 'Vrut 3 × 16', 'vrut35': 'Vrut ø3,5', 'dira8': 'Díra ø8 pro kolík H (modrá)', 'dira2': 'Předvrtaná díra ø2 (zelená)', 'dira4': 'Průchozí díra ø4 (červená)', 'odtok': 'Odtoková dírka ø4 (červená)',
               'dirka': 'Dírka pro kolík H', 'seed': 'Slunečnice', 'hranolek': 'Hranolek 20 × 20 – nařežeš z něj lišty', 'kulatina': 'Kulatina ø20 – nařežeš z ní kotoučky', 'dulek': 'Důlek po šabloně – sem přijde kotouček', 'odpad': 'Roh za čarou – uřízne se'},
 }
 path = os.path.join(ROOT, 'pomocnik', '3d', 'krmitko.json')

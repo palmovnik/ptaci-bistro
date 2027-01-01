@@ -64,8 +64,8 @@ ROZMERY = """- Dno A 300 × 220 × 18, kolem něj 4 lišty 20 × 20 (vysoké 20 
 - Střecha ze dvou desek pod 45°: pevná zadní E 300 × 185 (přišroubovaná 4 vruty do štítů), přední víko F 300 × 170 na 2 pantech 25 × 40 (75 mm od konců), zavírá se kolíkem H.
 - Okapy přesahují dno, ať voda kape mimo, a jsou asi 65 mm nad lištami, ať se pták pod ně vejde.
 - Výstupky = červené kotoučky G na střeše v mřížce 37 × 37 mm (jako kostka stavebnice).
-- Očka na zavěšení jsou v bocích střechy E, 25 mm od horní hrany. Celek je asi 300 dlouhý, 280 hluboký (se střechou) a asi 250 vysoký (bez kotoučků).
-- Spárovka smrk 18 mm, vruty nerez A2 3,5 × 30 zápustné a 3 × 16 půlkulaté, každý vrut se předvrtává ø2. Barvy vrtáků: ø2 zelená, ø4 červená, ø8 modrá."""
+- Očka na zavěšení jsou v bocích střechy E, 12 mm od horní hrany – skoro nad těžištěm, aby krmítko viselo rovně. Celek je asi 300 dlouhý, 280 hluboký (se střechou) a asi 250 vysoký (bez kotoučků).
+- Spárovka smrk 18 mm, vruty nerez A2 3,5 × 30 (do lišt) a 3,5 × 40 (do štítů) zápustné a 3 × 16 půlkulaté, každý vrut se předvrtává ø2. Barvy vrtáků: ø2 zelená, ø4 červená, ø8 modrá."""
 
 
 POHLEDY = json.load(open(os.path.join(ROOT, 'pomocnik', 'pohledy', 'pohledy.json')))

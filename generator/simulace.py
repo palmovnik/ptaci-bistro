@@ -5,7 +5,7 @@ Kde návod údaj neobsahuje, simulace to hlásí jako MEZERA a zkusí rozumné v
 Souřadnice: x = délka dna (0..300), y = hloubka (0 = zadní hrana, 220 = přední), z = výška (0 = spodek dna).
 """
 import math, itertools
-from model import E_W, F_W   # šířka střechy E a víka F
+from model import E_W, F_W, SCR_LIST, SCR_STIT   # šířka střechy E a víka F, délky vrutů
 
 S2 = math.sqrt(2)
 REPORT = []
@@ -125,8 +125,8 @@ def screw(step, name, head, direction, length, want):
 
 
 # ================================================================= KROK 1–5: díly
-INV = {  # sáčky / nákupní seznam (jen 2 druhy nerez vrutů: 3,5×30 a 3×16)
-    'vrut 3,5x30': 27, 'vrut 3x16': 22, 'pant 25x40': 2, 'očko 30': 2,
+INV = {  # sáčky / nákupní seznam (3 druhy nerez vrutů: 3,5×30 jen do lišt, 3,5×40 do štítů, 3×16)
+    'vrut 3,5x30': 13, 'vrut 3,5x40': 14, 'vrut 3x16': 22, 'pant 25x40': 2, 'očko 30': 2,
     'kotouček G': 0, 'kolík 8x60': 2}
 USED = {k: 0 for k in INV}
 
@@ -181,7 +181,7 @@ names = ['lišta B zadní', 'lišta B přední', 'lišta C levá', 'lišta C pra
 for nm, (x0, x1, y0, y1) in zip(names, rims):
     place(6, box(nm, x0, x1, y0, y1, 18, 38))
 for hx, hy in red:
-    screw(6, 'vrut 3,5×30 zespodu v [%d,%d]' % (hx, hy), (hx, hy, 0.0), (0, 0, 1), 30,
+    screw(6, 'vrut 3,5×30 zespodu v [%d,%d]' % (hx, hy), (hx, hy, 0.0), (0, 0, 1), SCR_LIST,
           next(n for n, (x0, x1, y0, y1) in zip(names, rims) if x0 <= hx <= x1 and y0 <= hy <= y1))
     USED['vrut 3,5x30'] += 1
 
@@ -195,8 +195,8 @@ for hx, hy in [(39, 80), (39, 140), (261, 80), (261, 140)]:   # kóty 39 / 80 / 
     tgt = 'štít D levý' if hx < 150 else 'štít D pravý'
     gx = 39 if hx < 150 else 261
     log('OK' if abs(hx - gx) < .01 else 'CHYBA', 7, 'díra x=%d je ve středu tloušťky štítu (%.1f mm od stěny)' % (hx, 9 - abs(hx - gx)))
-    screw(7, 'vrut 3,5×30 zespodu v [%d,%d]' % (hx, hy), (hx, hy, -2.0), (0, 0, 1), 30, tgt)
-    USED['vrut 3,5x30'] += 1
+    screw(7, 'vrut 3,5×40 zespodu v [%d,%d]' % (hx, hy), (hx, hy, 0.0), (0, 0, 1), SCR_STIT, tgt)
+    USED['vrut 3,5x40'] += 1
 for x, y in blue:
     covered = sorted({b.name for b in WORLD for a in range(0, 360, 30) if b.inside((x + 2 * math.cos(math.radians(a)), y + 2 * math.sin(math.radians(a)), 18.5), 0.01)})
     log('CHYBA' if covered else 'OK', 7, 'odtoková díra [%d,%d] %s' % (x, y, ('zakrytá: ' + ', '.join(covered)) if covered else 'volná'))
@@ -236,12 +236,12 @@ log('OK' if -d_under >= 2 else 'VAROVÁNÍ', 9, 'vůle mezi zadním plexi a stř
 for x in (39, 261):                             # díry E: 39 od konce, 58 a 95 od horní hrany
     for dd in (58, 95):  # šablona E: vruty pod výstupky
         head = add(add(add(E_top, (x, 0, 0)), mul(uE, dd)), mul(nE, 18.5))
-        screw(9, 'vrut 3,5×30 střechou E [x=%d, %d mm od hrany]' % (x, dd), head, mul(nE, -1), 30,
+        screw(9, 'vrut 3,5×40 střechou E [x=%d, %d mm od hrany]' % (x, dd), head, mul(nE, -1), SCR_STIT,
               'štít D levý' if x < 150 else 'štít D pravý')
         entry = add(add(E_top, (x, 0, 0)), mul(uE, dd))
         margin_y = entry[1] - 45.0
         log('OK' if margin_y >= 8.0 else 'CHYBA', 9, 'okrajová vzdálenost vrutu E [%d,%d] od zadní hrany štítu = %.1f mm (≥ 8 mm)' % (x, dd, margin_y))
-        USED['vrut 3,5x30'] += 1
+        USED['vrut 3,5x40'] += 1
 eave = 30  # přesah na koncích
 log('OK', 9, 'přesah E na koncích = %d mm na obou stranách (300 − 240)/2' % ((300 - 240) // 2))
 e_drip_y = min(v[1] for v in E.verts)
@@ -304,17 +304,39 @@ log('CHYBA' if studs_hit else 'OK', 11, 'hlavička kolíku ø20 %s výstupky' % 
 log('OK', 11, 'kolík H bez provázku – očko na štítu ani provázek nejsou potřeba')
 
 # ================================================================= KROK 12: očka na zavěšení
-EYE_D = 25   # krok 18: díra ø2 2,5 cm od horní hrany E, uprostřed tloušťky
+from model import EYE_D   # krok 18: díra ø2 1,2 cm od horní hrany E, uprostřed tloušťky
 for x in (39, 261):
     xs, sgn = (300.5, -1) if x > 150 else (-0.5, 1)
     p = add(add(add(E_top, mul(uE, EYE_D)), mul(nE, 9)), (xs, 0, 0))
     lens = screw(12, 'očko vodorovně do boku střechy E [%s], závit 25 mm' % ('vpravo' if x > 150 else 'vlevo'), p, (sgn, 0, 0), 25.5, 'střecha E')
     USED['očko 30'] += 1
 eye_y = add(add(E_top, mul(uE, EYE_D)), mul(nE, 9))[1]
-vol_cm = None
-# těžiště krmítka (přibližně: dno + lišty + štíty + střecha + zrní) leží nad y = 110; náklon = atan(posun / výška)
-tilt = math.degrees(math.atan2(110 - eye_y, (18 + H + 25) - 90))
-log('OK' if abs(tilt) < 5 else 'VAROVÁNÍ', 12, 'očka jsou %.1f mm za středem → krmítko visí nakloněné asi o %.1f° (pod 5° nepoznáš)' % (110 - eye_y, abs(tilt)))
+eye_z = add(add(E_top, mul(uE, EYE_D)), mul(nE, 9))[2]
+# náklon: krmítko se otočí tak, aby těžiště viselo přesně pod očky. Těžiště z objemů a hustot dílů (kg/m³).
+RHO = {'smrk': 430, 'buk': 700, 'plexi': 1190, 'slunečnice': 420}
+def teziste(zrni):
+    m = []   # (hmotnost kg, y, z)
+    def blok(a, b, c, y, z, rho): m.append((a * b * c * 1e-9 * RHO[rho], y, z))
+    blok(300, 220, 18, 110, 9, 'smrk')                                   # dno A
+    for x0, x1, y0, y1 in rims: blok(x1 - x0, y1 - y0, 20, (y0 + y1) / 2, 28, 'smrk')
+    for _ in range(2):                                                   # štíty D = obdélník + špička
+        blok(18, W, SIDE, 110, 18 + SIDE / 2, 'smrk')
+        blok(18, W / 2, H - SIDE, 110, 18 + SIDE + (H - SIDE) / 3, 'smrk')
+    for y in (43.5, 176.5): blok(PLEXI_W, PLEXI_H, PLEXI_T, y, (zb + zt) / 2, 'plexi')
+    c = add(add(E_top, mul(uE, E_W / 2)), mul(nE, 9)); blok(300, E_W, 18, c[1], c[2], 'smrk')
+    c = add(add(peak, mul(uF, F_W / 2)), mul(nF, 9)); blok(300, F_W, 18, c[1], c[2], 'smrk')
+    for d in (40, 77):                                                   # 7 + 7 kotoučků na F, na E o 18 mm níž
+        for top, u, n, dd in ((add(peak, mul(nF, 18)), uF, nF, d), (add(E_top, mul(nE, 18)), uE, nE, d + 18)):
+            c = add(add(top, mul(u, dd)), mul(n, 5)); m.append((7 * math.pi * 100 * 10 * 1e-9 * RHO['buk'], c[1], c[2]))
+    m.append((0.05, E_top[1], E_top[2]))                                 # panty, očka a vruty nahoře (odhad)
+    if zrni: blok(252 - 48, 175 - 45, zrni, 110, 18 + zrni / 2, 'slunečnice')
+    t = sum(q[0] for q in m)
+    return t, sum(q[0] * q[1] for q in m) / t, sum(q[0] * q[2] for q in m) / t
+for co, zrni in (('prázdné', 0), ('plné', zt - 18 - 5)):
+    kg, ty, tz = teziste(zrni)
+    tilt = math.degrees(math.atan2(ty - eye_y, eye_z - tz))
+    log('OK' if abs(tilt) <= 2 else 'CHYBA', 12, '%s krmítko (%.1f kg) visí %s o %.1f° (očka %.1f mm od těžiště, mez 2°)' % (co, kg, 'předkem dolů' if tilt > 0 else 'zadkem dolů', abs(tilt), abs(ty - eye_y)))
+log('OK' if EYE_D >= 9 else 'CHYBA', 12, 'očko %d mm od horní hrany E není blíž ke kraji než k ploše desky (9 mm)' % EYE_D)
 log('OK' if 27 < 75 - 5 else 'CHYBA', 12, 'závit očka (díra 27 mm od konce E) nekoliduje s panty (od 75 mm)')
 
 # ================================================================= KROK 13: výstupky
@@ -363,7 +385,7 @@ JOINTS = [('dno → lišty B', '34–36', 3.5, 10, 40, True, False, 'předvrtán
           ('plexi → hrana štítů', '47–50', 3.0, 9, 25, True, False, ''),
           ('pant → víko F', '55–56', 3.0, 18, 6, True, False, 'předvrtáno ø2, rozteč děr daná pantem'),
           ('pant → horní hrana E', '57–58', 3.0, 6, None, True, True, 'předvrtáno ø2, čelo vláken, malé zatížení'),
-          ('očko → bok E', '16–18, 64', 3.0, 9, EYE_D, True, False, 'předvrtáno ø2')]
+          ('očko → bok E', '16–18, 64', 3.0, 9, EYE_D, True, False, 'předvrtáno ø2, malé zatížení (asi 2 kg na očko), blíž k těžišti = visí rovně')]
 for name, st, d, side, end, pre, eg, why in JOINTS:
     need_side = (3 if pre else 5) * d
     need_end = (7 if pre else 10) * d
@@ -377,7 +399,7 @@ for name, st, d, side, end, pre, eg, why in JOINTS:
         log('INFO', st, '%s: pod normou EN 1995 (%s), přijato: %s' % (name, ', '.join(bad), why))
     else:
         log('OK', st, '%s: vzdálenosti splňují EN 1995 %s' % (name, 's předvrtáním' if pre else 'bez předvrtání'))
-lath_margin = 20 - (30 - 18)
+lath_margin = 20 - (SCR_LIST - 18)
 log('OK' if lath_margin - 1 >= 1.5 else 'VAROVÁNÍ', '35–36', 'vrut 3,5×30 v liště 20 mm: s hlavou v rovině dna zbývá %d mm do horní plochy lišty, i při přetažení o 1 mm %d mm – nevyleze' % (lath_margin, lath_margin - 1))
 hinge_margin = 18 - (16 - 1)
 log('OK' if hinge_margin >= 2 else 'VAROVÁNÍ', '55–56', 'vrut 3×16 pantem do víka F 18 mm: zbývá %d mm – nevyleze na spodní straně' % hinge_margin)

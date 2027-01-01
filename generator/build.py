@@ -488,8 +488,9 @@ wood = [('A', T_A(11, 9), 1, 'Dno', '300 × 220 mm', False), ('B', T_B(11, 4), 2
         ('G', T_G(4, 4), 30, 'Kotouček (výstupek)', 'ø20 × 10 mm (2 navíc)', True), ('H', T_H(4, 7), 1, 'Kolík H', 'ø8 × 60 mm + 1 z kotoučků', True),
         ('P', T_P(11, 7), 2, 'Plexi 3 mm', '240 × 110 mm', False)]
 wood_html = ''.join('<div class="pcard"><span class="ltr">%s</span>%s<div class="pimg">%s</div><div class="pinfo"><b>%d×</b> %s<small>%s</small></div></div>' % (ltr, '<span class="pmake">vyrobíš</span>' if mk else '', img, cnt, nm, dim) for ltr, img, cnt, nm, dim, mk in wood)
-hw = [(screw_svg(30, 3.5), '27×', 'Vrut 3,5 × 30 (z toho 9 náhradních)', 'lišty, štíty a střecha · nerez'),
-      (screw_svg(16, 3, 1.0, 'pan'), '22×', 'Vrut 3 × 16 (z toho 6 náhradních)', 'plexi a panty · nerez'),
+hw = [(screw_svg(30, 3.5), '13×', 'Vrut 3,5 × 30 (3 náhradní)', 'lišty dna · nerez'),
+      (screw_svg(40, 3.5), '14×', 'Vrut 3,5 × 40 (6 náhradních)', 'štíty a střecha · nerez'),
+      (screw_svg(16, 3, 1.0, 'pan'), '22×', 'Vrut 3 × 16 (6 náhradních)', 'plexi a panty · nerez'),
       (icon('hinge', 3), '2×', 'Pant 25 × 40 mm', 'víko'),
       (icon('eye', 3), '2×', 'Očko se závitem', 'zavěšení')]
 hw_html = ''.join('<div class="hw"><div class="hwimg">%s</div><div class="hwt"><b>%s</b> %s<small>%s</small></div></div>' % tuple(nbsp(x) if isinstance(x, str) and not x.startswith('<') else x for x in h) for h in hw)
@@ -718,7 +719,8 @@ shop = [
                ('Tyč kulatá ø20 × 1000 mm, buk', '75 Kč', '30 kotoučků.'),
                ('Tyč kulatá ø8 × 1000 mm, buk', '21 Kč', 'Uřízni 2× 60 mm: zajišťovací kolík víka a 1 náhradní (z 1 m je asi 15 kolíků).')]),
     ('Plexi (e-shop s řezáním na míru)', [('Plexisklo akrylátové (PMMA) lité, čiré 3 mm, 2× 240 × 110', '≈ 100 Kč', 'Musí být čiré, ať je vidět, kolik zbývá zrní (Hornbach má 3mm akrylát jen kouřový a opálový). Celou desku 1020 × 1010 nech v e-shopu (Dencop) rovnou nařezat na 16 kusů – vystačí na 7 sad i se 2 náhradními. Akrylát venku nežloutne.')]),
-    ('Kování (jen 2 druhy vrutů – nerez A2)', [('Vrut 3,5 × 30, zápustná hlava, nerez A2, 27 ks (balení 100 ks)', '100 Kč', 'Všechny vruty se předvrtávají ø2, takže stačí obyčejný nerezový vrut do dřeva. Na všechno dřevo: lišty dna (10×), štíty (4×) i střecha (4×) + do každého sáčku 3 náhradní (13 + 7 + 7).'),
+    ('Kování (3 druhy vrutů – nerez A2)', [('Vrut 3,5 × 30, zápustná hlava, nerez A2, 13 ks (balení 100 ks)', '100 Kč', 'Všechny vruty se předvrtávají ø2, takže stačí obyčejný nerezový vrut do dřeva. Jen na lišty dna (10×) + 3 náhradní. Delší vrut by z lišty vylezl.'),
+                ('Vrut 3,5 × 40, zápustná hlava, nerez A2, 14 ks', '', 'Štíty ke dnu (4×) a střecha ke štítům (4×) – drží celé krmítko + do sáčku 5 i 6 po 3 náhradních (7 + 7).'),
                 ('Vrut 3 × 16, půlkulatá hlava, nerez A2, 22 ks (balení 40 ks)', '44 Kč', 'Plexi (8×) i panty (8×) + do sáčku 5 i 6 po 3 náhradních (11 + 11). Delší vrut by u pantu prošel víkem skrz.'),
                 ('Kloubový závěs (pant) 25 × 40 mm, pozinkovaný, 2 ks', '2× 13 Kč', 'Užší pant se vejde na 18mm hranu střechy; v nerezu je až 35 × 50.'),
                 ('Očko se závitem zavřené 30, pomosazené, 2 ks (Mekr\'s, balení 10 ks)', '27 Kč', 'Díra je předvrtaná 27 mm hluboko – delší závit by se nedotáhl. Krmítko na očkách visí.')]),
@@ -768,8 +770,8 @@ PACK = [('Volně v krabici', 'desky A, E, F, 2× D, 2 hranolky 20 × 20 × 50 cm
         ('Sáček 2 · Šablony a vrtání', 'šablony A, E, F (A3)'),
         ('Sáček 3 · Barvy a výstupky', '3 dózy barvy, sada 3 štětců, 2 kolíky ø8 × 60'),
         ('Sáček 4 · Dno', 'vruty 3,5 × 30 (13×, z toho 3 náhradní)'),
-        ('Sáček 5 · Zásobník', '2× plexi 240 × 110, šablony P a S (A4), vruty 3,5 × 30 (7×) a 3 × 16 (11×), v obou po 3 náhradních'),
-        ('Sáček 6 · Střecha', '2 panty 25 × 40, 2 očka se závitem, vruty 3,5 × 30 (7×) a 3 × 16 (11×), v obou po 3 náhradních'),
+        ('Sáček 5 · Zásobník', '2× plexi 240 × 110, šablony P a S (A4), vruty 3,5 × 40 (7×) a 3 × 16 (11×), v obou po 3 náhradních'),
+        ('Sáček 6 · Střecha', '2 panty 25 × 40, 2 očka se závitem, vruty 3,5 × 40 (7×) a 3 × 16 (11×), v obou po 3 náhradních'),
         ('Sáček 7 · Ptačí menu', '2 šňůry po 1 m a kartička s ptáky; sáček přilep na pytel slunečnice 3 kg (sada PLUS bez slunečnice)')]
 SHOP = SHOP.replace('__PACK__', ''.join('<li><b>%s:</b> %s</li>' % (h, nbsp(t)) for h, t in PACK))
 
@@ -805,7 +807,7 @@ page(nbsp('''
       <li>Barva je do druhého dne suchá. Kotoučky natři 2. den, 3. den ráno je nalep – lepidlo drží za 2 hodiny.</li></ul></div>
     <div class="tt"><h3>Kde se nejčastěji chybuje</h3><ul>
       <li>Plexi vrtej jen vrtákem do kovu ø4, pomalu, s odřezkem pod ním. Hřebíkem do plexi neťukej – praskne.</li>
-      <li>Velké vruty 3,5 × 30 šroubuj, až se hlava schová do dřeva (jinak v&nbsp;kroku 65 nedosedne kotouček). Malé 3 × 16 (plexi, panty) jen dokud hlava nedosedne – jinak plexi praskne nebo se vrut protočí.</li>
+      <li>Velké vruty 3,5 × 30 (lišty) a 3,5 × 40 (štíty, střecha) šroubuj, až se hlava schová do dřeva (jinak v&nbsp;kroku 65 nedosedne kotouček). Malé 3 × 16 (plexi, panty) jen dokud hlava nedosedne – jinak plexi praskne nebo se vrut protočí.</li>
       <li>Páska na vrtáku hlídá hloubku – vrtej, dokud se nedotkne dřeva.</li>
       <li>Natírej a lep v teple (nad 10 °C), ne v zimní garáži – jinak barva ani lepidlo nezaschnou včas.</li>
       <li>Vrták ø2 je tenký: nízké otáčky, rovně, netlač (v&nbsp;sáčku Nářadí jsou 3).</li>
