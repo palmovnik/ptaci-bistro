@@ -1,5 +1,5 @@
 
-== INFO (11)
+== INFO (12)
   [krok 12–13, 33–36] Výklad „vystředěné (30 mm od rohů)“: lišty se nekříží, díry pod lištami
   [krok 12–13, 33–36] Výklad „zarovnané do rohu“: lišty se KŘÍŽÍ, díry pod lištami
   [krok 30–31] 23 kotoučků G (13 + 10; další 4 v kroku 65) se lepí nenatřeným spodkem na natřenou střechu lepidlem MS polymer (Mamut Glue) – drží i na barvě a venku
@@ -10,9 +10,10 @@
   [krok 53–54] střecha E → šikmá hrana štítů: pod normou EN 1995 (k hraně 9 < 10.5 mm), přijato: předvrtáno ø2
   [krok 55–56] pant → víko F: pod normou EN 1995 (ke konci 6 < 21.0 mm), přijato: předvrtáno ø2, rozteč děr daná pantem
   [krok 57–58] pant → horní hrana E: pod normou EN 1995 (k hraně 6 < 9.0 mm), přijato: předvrtáno ø2, čelo vláken, malé zatížení
+  [krok 16–18, 64] očko → bok E: pod normou EN 1995 (ke konci 12 < 21.0 mm), přijato: předvrtáno ø2, malé zatížení (asi 2 kg na očko), blíž k těžišti = visí rovně
   [krok 66] zásobník pojme ~3.4 l (~1.4 kg slunečnice); v balení 3 kg = asi 2 plnění
 
-== OK (121)
+== OK (123)
   [krok 1] Přířezy A, E, F, 2× D se vejdou do spárovky 300 × 1200 (příčné řezy, spotřeba 792 mm z 1200)
   [krok 1, 22–27] Odřezky: zbytek 408 mm → 5× 75 × 300 + úzký pás od D = 6 podložek (kroky 22, 25, 27 potřebují 6 naráz)
   [krok 4] Sklon střechy na štítu = 45.0° (víko i střecha pak leží v pravém úhlu)
@@ -39,13 +40,13 @@
   [krok 38–42] štít D levý sedí bez kolize
   [krok 38–42] štít D pravý sedí bez kolize
   [krok 38–42] díra x=39 je ve středu tloušťky štítu (9.0 mm od stěny)
-  [krok 38–42] vrut 3,5×30 zespodu v [39,80]: vzduch 2 mm → dno A 18 mm → vzduch 2 mm → štít D levý 10 mm → špička v „štít D levý“
+  [krok 38–42] vrut 3,5×40 zespodu v [39,80]: vzduch 0 mm → dno A 18 mm → vzduch 0 mm → štít D levý 22 mm → špička v „štít D levý“
   [krok 38–42] díra x=39 je ve středu tloušťky štítu (9.0 mm od stěny)
-  [krok 38–42] vrut 3,5×30 zespodu v [39,140]: vzduch 2 mm → dno A 18 mm → vzduch 2 mm → štít D levý 10 mm → špička v „štít D levý“
+  [krok 38–42] vrut 3,5×40 zespodu v [39,140]: vzduch 0 mm → dno A 18 mm → vzduch 0 mm → štít D levý 22 mm → špička v „štít D levý“
   [krok 38–42] díra x=261 je ve středu tloušťky štítu (9.0 mm od stěny)
-  [krok 38–42] vrut 3,5×30 zespodu v [261,80]: vzduch 2 mm → dno A 18 mm → vzduch 2 mm → štít D pravý 10 mm → špička v „štít D pravý“
+  [krok 38–42] vrut 3,5×40 zespodu v [261,80]: vzduch 0 mm → dno A 18 mm → vzduch 0 mm → štít D pravý 22 mm → špička v „štít D pravý“
   [krok 38–42] díra x=261 je ve středu tloušťky štítu (9.0 mm od stěny)
-  [krok 38–42] vrut 3,5×30 zespodu v [261,140]: vzduch 2 mm → dno A 18 mm → vzduch 2 mm → štít D pravý 10 mm → špička v „štít D pravý“
+  [krok 38–42] vrut 3,5×40 zespodu v [261,140]: vzduch 0 mm → dno A 18 mm → vzduch 0 mm → štít D pravý 22 mm → špička v „štít D pravý“
   [krok 38–42] odtoková díra [70,31] volná
   [krok 38–42] odtoková díra [70,189] volná
   [krok 38–42] odtoková díra [110,31] volná
@@ -70,13 +71,13 @@
   [krok 43–51] mezera na zrní pod plexi = 20 mm (slunečnice je ~5 mm silná)
   [krok 14–18, 52–54] střecha E sedí bez kolize
   [krok 14–18, 52–54] vůle mezi zadním plexi a střechou E = 4.9 mm
-  [krok 14–18, 52–54] vrut 3,5×30 střechou E [x=39, 58 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D levý 12 mm → špička v „štít D levý“
+  [krok 14–18, 52–54] vrut 3,5×40 střechou E [x=39, 58 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D levý 22 mm → špička v „štít D levý“
   [krok 14–18, 52–54] okrajová vzdálenost vrutu E [39,58] od zadní hrany štítu = 36.7 mm (≥ 8 mm)
-  [krok 14–18, 52–54] vrut 3,5×30 střechou E [x=39, 95 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D levý 12 mm → špička v „štít D levý“
+  [krok 14–18, 52–54] vrut 3,5×40 střechou E [x=39, 95 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D levý 22 mm → špička v „štít D levý“
   [krok 14–18, 52–54] okrajová vzdálenost vrutu E [39,95] od zadní hrany štítu = 10.6 mm (≥ 8 mm)
-  [krok 14–18, 52–54] vrut 3,5×30 střechou E [x=261, 58 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D pravý 12 mm → špička v „štít D pravý“
+  [krok 14–18, 52–54] vrut 3,5×40 střechou E [x=261, 58 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D pravý 22 mm → špička v „štít D pravý“
   [krok 14–18, 52–54] okrajová vzdálenost vrutu E [261,58] od zadní hrany štítu = 36.7 mm (≥ 8 mm)
-  [krok 14–18, 52–54] vrut 3,5×30 střechou E [x=261, 95 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D pravý 12 mm → špička v „štít D pravý“
+  [krok 14–18, 52–54] vrut 3,5×40 střechou E [x=261, 95 mm od hrany]: vzduch 1 mm → střecha E 18 mm → vzduch 1 mm → štít D pravý 22 mm → špička v „štít D pravý“
   [krok 14–18, 52–54] okrajová vzdálenost vrutu E [261,95] od zadní hrany štítu = 10.6 mm (≥ 8 mm)
   [krok 14–18, 52–54] přesah E na koncích = 30 mm na obou stranách (300 − 240)/2
   [krok 14–18, 52–54] okap střechy E přesahuje zadní hranu dna A o 20.8 mm (y=-20.8 mm)
@@ -102,7 +103,9 @@
   [krok 19, 60–63] kolík H bez provázku – očko na štítu ani provázek nejsou potřeba
   [krok 16–18, 64] očko vodorovně do boku střechy E [vlevo], závit 25 mm: vzduch 1 mm → střecha E 25 mm → špička v „střecha E“
   [krok 16–18, 64] očko vodorovně do boku střechy E [vpravo], závit 25 mm: vzduch 1 mm → střecha E 25 mm → špička v „střecha E“
-  [krok 16–18, 64] očka jsou 11.3 mm za středem → krmítko visí nakloněné asi o 4.1° (pod 5° nepoznáš)
+  [krok 16–18, 64] prázdné krmítko (2.1 kg) visí předkem dolů o 1.3° (očka 2.8 mm od těžiště, mez 2°)
+  [krok 16–18, 64] plné krmítko (3.5 kg) visí předkem dolů o 1.1° (očka 2.6 mm od těžiště, mez 2°)
+  [krok 16–18, 64] očko 12 mm od horní hrany E není blíž ke kraji než k ploše desky (9 mm)
   [krok 16–18, 64] závit očka (díra 27 mm od konce E) nekoliduje s panty (od 75 mm)
   [krok 30–31, 65] hlava vrutu E [39,58] je přesně pod výstupkem (zakrytá)
   [krok 30–31, 65] hlava vrutu E [39,95] je přesně pod výstupkem (zakrytá)
@@ -114,7 +117,6 @@
   [krok 57] vrtání po barvení jen skrz díru v pantu do hrany E (ø2) – na viditelné barvě vrták ani páska nejsou
   [krok 54] od díry pro vrut E k nejbližšímu nalepenému výstupku je 27 mm volno – šroubovák se vejde
   [krok 47–50] plexi → hrana štítů: vzdálenosti splňují EN 1995 s předvrtáním
-  [krok 16–18, 64] očko → bok E: vzdálenosti splňují EN 1995 s předvrtáním
   [krok 35–36] vrut 3,5×30 v liště 20 mm: s hlavou v rovině dna zbývá 8 mm do horní plochy lišty, i při přetažení o 1 mm 7 mm – nevyleze
   [krok 55–56] vrut 3×16 pantem do víka F 18 mm: zbývá 3 mm – nevyleze na spodní straně
   [krok 10, 30–31, 65] kotoučky: 13 (F) + 10 (E) + 4 (na vruty, předtím podložky plexi) + 1 hlavička kolíku = 28 z 30, 2 náhradní
@@ -128,7 +130,8 @@
   [krok 19, 55–59] šablona F (panty 75 mm od konců): 2 značek přesně odpovídá stavbě
   [krok 38] šablona S 260 × 180 mm přesně vyplní vnitřek dna mezi lištami (260 × 180)
   [krok 38–39] šablona S (rohy štítů): 8 značek přesně odpovídá stavbě
-  [krok Σ] vrut 3,5x30: použito 18, v balení 27
+  [krok Σ] vrut 3,5x30: použito 10, v balení 13
+  [krok Σ] vrut 3,5x40: použito 8, v balení 14
   [krok Σ] vrut 3x16: použito 16, v balení 22
   [krok Σ] pant 25x40: použito 2, v balení 2
   [krok Σ] očko 30: použito 2, v balení 2

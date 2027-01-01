@@ -127,7 +127,8 @@ def pin_hole(top=True, out=0.05):
 
 
 RIDGE_TOP = 223 + 25.5
-EYE_D = 25   # očka: kolmo do boku střechy E, 25 mm od její horní hrany (≈ 8d od konce desky, ke kterému očko táhne)
+EYE_D = 12   # očka: kolmo do boku střechy E, 12 mm od její horní hrany – skoro nad těžištěm, krmítko visí rovně (při 25 mm vychází předek asi o 2 cm níž)
+SCR_LIST, SCR_STIT = 30, 40   # délka vrutů 3,5 mm: dno → lišty 30 (40 by z lišty vylezl), dno → štíty a střecha E → štíty 40 (22 mm ve štítu)
 
 
 def seeds():

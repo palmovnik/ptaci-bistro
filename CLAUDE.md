@@ -35,7 +35,7 @@ Každou změnu v kódu **vždy** dotáhni až k přegenerovaným výstupům a ov
 ```bash
 python3 generator/sablony.py && python3 generator/build.py && python3 generator/simulace.py | tee generator/simulace-vysledek.txt
 ```
-- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 120× `OK`).
+- **Tvrdý požadavek:** `simulace.py` musí projít s **0 chybami a 0 varováními** (nesmí vypsat sekci `== CHYBA` ani `== VAROVÁNÍ`; aktuálně 123× `OK`).
 - Pokud měníš jakýkoliv rozměr, díru, vrut, výstupek nebo šablonu, přidej/uprav odpovídající kontrolu i v `simulace.py`.
 
 ### 2. Export do PDF (bez záhlaví a zápatí)
@@ -108,10 +108,10 @@ Nikdy nevěř jen tomu, že skript doběhl bez chyby. Po změně layoutu, CSS, 2
 3. **Přesah střechy proti dešti:**
    - `E = 300 × 185 mm`, `F = 300 × 170 mm` — okapové hrany přesahují vně půdorysu dna `A` (`220 mm`), aby voda kapala mimo podestu, a zároveň jsou asi 65 mm nad lištami, aby se ptáci na liště vešli pod okap (delší střecha je moc nízko).
 4. **Okrajové vzdálenosti vrutů a oček:**
-   - Vruty `3,5 × 30` ze střechy `E` do horní hrany štítů `D` (`E_SCREW_D = [58, 95]`) musí držet bezpečnou vzdálenost od zadní hrany štítu (aktuálně 10,55 mm na osu vrutu), aby dřevo neprasklo.
+   - Vruty `3,5 × 40` ze střechy `E` do horní hrany štítů `D` (`E_SCREW_D = [58, 95]`) musí držet bezpečnou vzdálenost od zadní hrany štítu (aktuálně 10,55 mm na osu vrutu), aby dřevo neprasklo.
    - Všechny 4 hlavy vrutů ve střeše `E` musí být schované přesně pod krajními výstupky (`STUD_D` a `E_SCREW_D` jsou provázané).
-   - Očka na zavěšení v bocích `E` jsou `EYE_D = 25 mm` od horní hrany.
-   - Vruty jsou obyčejné nerez A2 (3,5 × 30 zápustné, 3 × 16 půlkulaté). **Předvrtává se ø2 každý vrut** (lišty, spodek štítů, střecha → štíty, plexi, panty, očka) – smrk je náchylný k praskání a desky jsou tenčí než 7d. `simulace.py` (tabulka `JOINTS`) porovnává vzdálenosti s EN 1995-1-1 tab. 8.2 a odchylky vypisuje jako INFO s důvodem.
+   - Očka na zavěšení v bocích `E` jsou `EYE_D = 12 mm` od horní hrany, skoro nad těžištěm. **Neposouvat zpět na 25 mm** – první stavitelé hlásili křivé krmítko a výpočet dává předek asi o 2 cm níž. `simulace.py` počítá těžiště z hmotností dílů a hlídá náklon do 2°.
+   - Vruty jsou obyčejné nerez A2 (3,5 × 30 zápustné jen do lišt, 3,5 × 40 zápustné dno → štíty a střecha → štíty, 3 × 16 půlkulaté). Čtyřicítka do lišty nesmí, vylezla by ven (`SCR_LIST`, `SCR_STIT` v `model.py`). Prvních 7 sad má všude 3,5 × 30 a tištěný návod s očky 2,5 cm od hrany. **Předvrtává se ø2 každý vrut** (lišty, spodek štítů, střecha → štíty, plexi, panty, očka) – smrk je náchylný k praskání a desky jsou tenčí než 7d. `simulace.py` (tabulka `JOINTS`) porovnává vzdálenosti s EN 1995-1-1 tab. 8.2 a odchylky vypisuje jako INFO s důvodem.
 5. **Barevný kód vrtáků a struktura úvodu:**
    - V celém návodu i šablonách platí jednotný barevný kód vrtáků: **`ø2` = zelená (`#1E8A3A`)**, **`ø4` = červená (`#C8102E`, dřevo i plexi)**, **`ø8` = modrá (`#0B5CAD`)**. Platí shodně pro křížky na šablonách (`sablony.py`), popisky u vrtačky (`kroky.py` / `DIA_COL`) i barevné proužky na ikonách vrtáků na str. 3 (`build.py`).
    - Rozdělení úvodních stran: **str. 2 = Proč stavíme** (nauka o ptácích), **str. 3 = nářadí a pomůcky** (v balení + půjč si od táty, pravidla, sáčky, legenda), **str. 4 = díly, kování a materiál v krabici**.

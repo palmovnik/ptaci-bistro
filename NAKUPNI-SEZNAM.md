@@ -16,7 +16,8 @@ Všechno na **jedno krmítko**. Skoro všechno seženeš v hobbymarketu, plexi n
 
 | Co | Kolik | Poznámka |
 |---|---|---|
-| Vrut 3,5 × 30, zápustná hlava, nerez A2 | 27 | 18 + 9 náhradních |
+| Vrut 3,5 × 30, zápustná hlava, nerez A2 | 13 | na lišty dna: 10 + 3 náhradní |
+| Vrut 3,5 × 40, zápustná hlava, nerez A2 | 14 | na štíty a střechu: 8 + 6 náhradních; do lišt nepatří, vylezl by ven |
 | Vrut 3 × 16, **půlkulatá** hlava, nerez A2 | 22 | 16 + 6 náhradních; zápustná hlava by plexi rozštípla |
 | Pant 25 × 40 mm | 2 | větší se na hranu desky nevejde |
 | Očko se závitem, zavřené (asi 30 mm) | 2 | závit nejvýš 27 mm |
@@ -94,8 +95,8 @@ Vždy ze složky [`tisk/`](tisk/), na **100 %** (ne „přizpůsobit stránce“
 - **2 · Šablony a vrtání:** šablony A, E, F.
 - **3 · Barvy a výstupky:** 3 dózy s barvou, štětce, 2 kousky kulatiny ø8 × 60.
 - **4 · Dno:** 13 vrutů 3,5 × 30.
-- **5 · Zásobník:** 2 plexi, šablony P a S, 7 vrutů 3,5 × 30, 11 vrutů 3 × 16.
-- **6 · Střecha:** 2 panty, 2 očka, 7 vrutů 3,5 × 30, 11 vrutů 3 × 16.
+- **5 · Zásobník:** 2 plexi, šablony P a S, 7 vrutů 3,5 × 40, 11 vrutů 3 × 16.
+- **6 · Střecha:** 2 panty, 2 očka, 7 vrutů 3,5 × 40, 11 vrutů 3 × 16.
 - **7 · Ptačí menu:** 2 šňůry a kartička s ptáky; sáček přilep páskou na pytel slunečnice.
 
 **Pořadí v krabici odspodu:** dřevo, pokosnice a pilka, slunečnice se sáčkem 7, sáčky 6 až 1, sáček Nářadí, návod, list Pro tátu a navrch dopis.

@@ -20,7 +20,7 @@ import math                  # noqa: E402
 from PIL import Image        # noqa: E402
 
 OUT = os.path.join(ROOT, 'pomocnik', 'pohledy')
-CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+CHROME = os.environ.get('CHROME', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome')
 W, H = 900, 600
 INKC = '#1d2430'
 
@@ -54,12 +54,12 @@ def hotove(seeds=True, lid=0.0, pin_shaft=False):
     return s
 
 
-def e_vruty():   # 4 vruty 3,5 × 30 ze střechy E do horní hrany štítů (pod výstupky)
-    return [q for x in (39, 261) for dd in E_SCREW_D for q in screw(Ept(x, dd, -30), nE, 30, 4)]
+def e_vruty():   # 4 vruty 3,5 × 40 ze střechy E do horní hrany štítů (pod výstupky)
+    return [q for x in (39, 261) for dd in E_SCREW_D for q in screw(Ept(x, dd, -SCR_STIT), nE, SCR_STIT, 4)]
 
 
-def dno_vruty():  # vruty 3,5 × 30 zespodu dnem do lišt a štítů
-    return [q for x, y in HB + HC + HD for q in screw((x, y, 30), (0, 0, -1), 30, 4)]
+def dno_vruty():  # vruty zespodu dnem: 3,5 × 30 do lišt, 3,5 × 40 do štítů
+    return [q for L, pts in ((SCR_LIST, HB + HC), (SCR_STIT, HD)) for x, y in pts for q in screw((x, y, L), (0, 0, -1), L, 4)]
 
 
 def plexi_vruty():  # vruty 3 × 16 přes plexi do svislých hran štítů
@@ -142,10 +142,10 @@ add_view('rozlozene', 'Rozložené krmítko', 'Všechny dřevěné díly a plexi
                                        T(add(Fpt(261, 40, 24), mH), 'H')])
 
 # ---------- 6. rentgen – schované vruty ----------
-add_view('rentgen-strecha-e', 'Rentgen – vruty ve střeše E', 'Střecha E a štíty D průhledné: 4 vruty 3,5 × 30 vedou kolmo střechou do horní šikmé hrany štítů D. Na hotovém krmítku jsou hlavy schované pod krajními výstupky G.',
+add_view('rentgen-strecha-e', 'Rentgen – vruty ve střeše E', 'Střecha E a štíty D průhledné: 4 vruty 3,5 × 40 vedou kolmo střechou do horní šikmé hrany štítů D. Na hotovém krmítku jsou hlavy schované pod krajními výstupky G.',
          [base(G_)] + rims(G_) + [gable(x, 'plexi') for x in GABLE_X] + plexi() + [roofE('plexi')] + e_vruty(),
          az=200, el=30, overlays=[T(Ept(150, 120, 2), 'E'), T((39, 110, 60), 'D'), T((261, 110, 60), 'D')])
-add_view('rentgen-dno', 'Rentgen – vruty ve dně', 'Dno A průhledné, pohled zespodu: 14 vrutů 3,5 × 30 – 6 do dlouhých lišt B, 4 do krátkých lišt C a 4 do štítů D.',
+add_view('rentgen-dno', 'Rentgen – vruty ve dně', 'Dno A průhledné, pohled zespodu: 14 vrutů – 6 do dlouhých lišt B a 4 do krátkých lišt C (3,5 × 30), 4 do štítů D (3,5 × 40).',
          [base('plexi')] + rims(G_) + gables('yellow') + plexi() + dno_vruty(), az=30, el=-35)
 add_view('rentgen-plexi', 'Rentgen – vruty v plexi', 'Štíty D průhledné: vruty 3 × 16 vedou přes plexi P do svislých hran štítů, 2 v každém rohu.',
          [base(G_)] + rims(G_) + [gable(x, 'plexi') for x in GABLE_X] + plexi() + plexi_vruty(), az=30, el=25)
@@ -160,7 +160,7 @@ add_view('detail-kolik', 'Detail – kolík H', 'Kolík H na víku F – když s
 add_view('detail-kolik-otevreno', 'Detail – dírka pro kolík', 'Otevřené víko: ze spodku víka trčí dřívko kolíku H, dírka ø8 je v horní šikmé hraně štítu D – vlevo, když stojíš před víkem.',
          hotove(lid=LID, pin_shaft=True), az=15, el=35, focus=BOX((250, 140, 230), (80, 110, 110)))
 ep = eye_base(300, 1)
-add_view('detail-ocko', 'Detail – očko', 'Očko zašroubované do boku (čela) střechy E, 25 mm od její horní hrany; do něj se váže šňůra.',
+add_view('detail-ocko', 'Detail – očko', 'Očko zašroubované do boku (čela) střechy E, 12 mm od její horní hrany; do něj se váže šňůra.',
          hotove(), az=160, el=15, overlays=EYES_OV, focus=BOX(ep, (60, 60, 60), (40, 60, 50)))
 add_view('detail-plexi', 'Detail – vrut v plexi', 'Roh zásobníku: plexi P přišroubované vrutem 3 × 16 s půlkulatou hlavou do hrany štítu D.',
          hotove(), az=20, el=15, focus=BOX((250, 210, 85), (60, 50, 85)))

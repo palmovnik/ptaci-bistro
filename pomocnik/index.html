@@ -371,7 +371,7 @@ function model3d() {
       M3D.appendChild(box);
       film = { box, zapnulFull, h: null };
       const my = film;
-      import('../film/viewer.js?v=fb93d9fe').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=de137dbf', { zavrit: zavriStavbu }); })
+      import('../film/viewer.js?v=793ba298').then((m) => { if (film === my) my.h = m.prehravac(box, './3d/krmitko.json?v=0d47ff7b', { zavrit: zavriStavbu }); })
         .catch((err) => { console.error(err); zavriStavbu(); });
     };
     M3D.querySelector('.m3d-dole .cela').addEventListener('click', otevriStavbu);
@@ -383,7 +383,7 @@ function model3d() {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && film) { e.stopPropagation(); zavriStavbu(); } }, true);
     document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && M3D.classList.contains('full')) naplno(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && M3D.classList.contains('full') && !document.fullscreenElement) naplno(false); });
-    import('./3d/viewer.js?v=ea23226f').then((m) => m.start(M3D, './3d/krmitko.json?v=de137dbf')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
+    import('./3d/viewer.js?v=ea23226f').then((m) => m.start(M3D, './3d/krmitko.json?v=0d47ff7b')).catch((e) => { console.error(e); M3D.classList.add('bez3d'); if (M3D.classList.contains('full')) naplno(false); });
   }
   return M3D;
 }
@@ -655,7 +655,7 @@ function ukazka() {
   <p class="tip">K tomu tištěný návod krok za krokem jako u Lega: 67 kroků s obrázky, díly rozdělené do sáčků. Dítě řeže, vrtá, natírá a šroubuje, táta pomůže tam, kde je v návodu „s tátou“.</p></div>`;
   // film stavby (stejný jako /film/ a Stavba v Pomocníkovi) – přehraje se sám
   const box = chat.querySelector('.film-box');
-  import('../film/viewer.js?v=fb93d9fe').then((m) => m.prehravac(box, './3d/krmitko.json?v=de137dbf', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
+  import('../film/viewer.js?v=793ba298').then((m) => m.prehravac(box, './3d/krmitko.json?v=0d47ff7b', { hlava: false })).catch((e) => { console.error(e); box.textContent = 'Tenhle prohlížeč neumí 3D.'; });
 }
 
 if (/^#ukazka/.test(location.hash)) ukazka();
